@@ -74,14 +74,14 @@ describe("companiesHiring", () => {
           roles: 5,
           titles: ["Data Engineer", "Senior Data Engineer", "Analytics Data Engineer"],
           careersUrl: "https://job-boards.greenhouse.io/acme",
-          sourceCredit: "via Greenhouse",
+          source: "greenhouse",
         },
         {
           company: "Beta",
           roles: 1,
           titles: ["Data Engineer"],
           careersUrl: "https://jobs.lever.co/beta",
-          sourceCredit: "via Lever",
+          source: "lever",
         },
       ],
     });
@@ -109,6 +109,34 @@ describe("companiesHiring", () => {
     expect(HIRING_SIGNALS_LIMITS.days).toBe(30);
     expect((await hiring("data")).companies).toEqual([
       expect.objectContaining({ company: "Acme", roles: 1, titles: ["Data Engineer"] }),
+    ]);
+  });
+
+  it("gives a company on two systems a row per board, so titles stay with the board that lists them", async () => {
+    await board("lever", "kavak", "Kavak", [
+      raw("l1", { company: "Kavak" }),
+      raw("l2", { company: "Kavak", title: "Senior Data Engineer", postedAt: NOW - 2 * DAY }),
+    ]);
+    await board("workday", "kavak.wd10/External_Career_KAVAK_MX", "Kavak", [
+      raw("w1", { company: "Kavak", title: "Lead Data Engineer" }),
+    ]);
+    const found = await hiring("data engineer");
+    expect(found.totalCompanies).toBe(2);
+    expect(found.companies).toEqual([
+      expect.objectContaining({
+        company: "Kavak",
+        roles: 2,
+        titles: ["Data Engineer", "Senior Data Engineer"],
+        careersUrl: "https://jobs.lever.co/kavak",
+        source: "lever",
+      }),
+      expect.objectContaining({
+        company: "Kavak",
+        roles: 1,
+        titles: ["Lead Data Engineer"],
+        careersUrl: expect.stringContaining("External_Career_KAVAK_MX"),
+        source: "workday",
+      }),
     ]);
   });
 

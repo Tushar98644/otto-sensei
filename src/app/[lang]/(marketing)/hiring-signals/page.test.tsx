@@ -86,11 +86,13 @@ describe("the hiring signals page", () => {
     expect(html).not.toMatch(/ATS score|beat the ATS|guarantee/i);
   });
 
-  it("reads in German", async () => {
+  it("reads in German, crediting the source in German too", async () => {
+    await seed();
     setRootLang("de");
     const html = await render();
     expect(html).toContain("Sieh, wer einstellt");
     expect(html).toContain("Auf die Warteliste");
+    expect(html).toContain("Karriereseite von Acme </span>über Greenhouse</a>");
   });
 });
 

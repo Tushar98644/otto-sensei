@@ -12,6 +12,7 @@ import { getLocalize, localizedMetadata } from "@/i18n/publish";
 import { rich } from "@/i18n/rich";
 import { getFormat, getLocale, getMessages } from "@/i18n/server";
 import { HIRING_SIGNALS_LIMITS } from "@/lib/job-feed/hiring-signals";
+import { SOURCE_INFO } from "@/lib/job-feed/sources";
 import {
   claudeCodeCommand,
   COMPANIES_HIRING_TOOL,
@@ -220,7 +221,7 @@ function ExampleTable({
                       <span className="sr-only">
                         {fmt(t.careersLink, { company: company.company })}{" "}
                       </span>
-                      {company.sourceCredit}
+                      {fmt(t.via, { source: SOURCE_INFO[company.source].name })}
                     </a>
                   </td>
                 </tr>

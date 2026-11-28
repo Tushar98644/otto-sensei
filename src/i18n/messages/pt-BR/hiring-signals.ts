@@ -23,6 +23,7 @@ export default {
     titles: "Cargos de exemplo",
     careers: "Página de carreira",
     careersLink: "Página de carreira da {company}",
+    via: "via {source}",
     more: {
       one: "e mais {count} empresa",
       other: "e mais {count} empresas",

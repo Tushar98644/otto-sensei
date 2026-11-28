@@ -12,6 +12,7 @@ import {
   searchPublicJobs,
   type PublicJob,
 } from "@/lib/job-feed/public-search";
+import { sourceCredit } from "@/lib/job-feed/sources";
 import { EMPLOYMENT_LABELS, type Seniority } from "@/lib/job-feed/types";
 import { log } from "@/lib/log";
 import { absoluteUrl } from "@/lib/seo/urls";
@@ -302,6 +303,7 @@ export function createOttoJobsServer(): McpServer {
         "Find which companies are hiring for a role or skill right now, from employers' own career sites (Greenhouse, Lever, Ashby, Workday and similar). " +
         `Returns up to ${maxCompanies} companies with the most matching openings first posted in the last ${days} days: ` +
         `each with that number, up to ${maxTitles} example job titles, its careers page and its source. ` +
+        "A company with boards on two hiring systems is listed once per board. " +
         "Counts and titles only; job descriptions are not included.",
       inputSchema: z.object({
         query: z
@@ -344,7 +346,7 @@ export function createOttoJobsServer(): McpServer {
               openRoles: company.roles,
               exampleTitles: company.titles,
               careersUrl: company.careersUrl,
-              source: company.sourceCredit,
+              source: sourceCredit(company.source),
             })),
           },
           note,

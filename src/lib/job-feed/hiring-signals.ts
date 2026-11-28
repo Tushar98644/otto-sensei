@@ -6,7 +6,6 @@ import { careersUrl } from "./careers";
 import { FLAG, toMinutes } from "./codes";
 import { PUBLIC_SEARCH_LIMITS, remoteOnly, wordConditions } from "./public-search";
 import { queryWords, rowsOf, shownConditions } from "./records";
-import { sourceCredit } from "./sources";
 import type { BoardSource } from "./types";
 
 export const HIRING_SIGNALS_LIMITS = {
@@ -35,7 +34,7 @@ export type HiringCompany = {
   roles: number;
   titles: string[];
   careersUrl: string;
-  sourceCredit: string;
+  source: BoardSource;
 };
 
 export type HiringSignals = { companies: HiringCompany[]; totalCompanies: number };
@@ -57,7 +56,7 @@ function titleList(value: string[] | string): string[] {
     : [];
 }
 
-// Employers with the most matching openings first posted in the last 30 days, in one bounded query.
+// Employers with the most matching openings first posted in the last 30 days, one row per company board so every count, title, link and credit comes from one board.
 export async function companiesHiring(
   db: Db,
   filters: { q: string; remote?: boolean },
@@ -89,23 +88,22 @@ export async function companiesHiring(
           join ${jobBoards} on ${jobBoards.id} = ${listings.board}
           where ${and(...conditions)}
         ), top as (
-          select key, mode() within group (order by company) as company,
-            mode() within group (order by board) as board,
+          select key, board, mode() within group (order by company) as company,
             count(*)::int as roles, max(at) as newest, (count(*) over ())::int as total
           from matched
-          group by key
-          order by roles desc, newest desc, key
+          group by key, board
+          order by roles desc, newest desc, key, board
           limit ${HIRING_SIGNALS_LIMITS.companies}::int
         )
         select top.company, top.roles, top.total, b.source, b.token,
           (select coalesce(json_agg(x.title order by x.at desc, x.title), '[]'::json) from (
-            select m.title, max(m.at) as at from matched m where m.key = top.key
+            select m.title, max(m.at) as at from matched m where m.key = top.key and m.board = top.board
             group by m.title order by at desc, m.title
             limit ${HIRING_SIGNALS_LIMITS.titles}::int
           ) x) as titles
         from top
         join ${jobBoards} b on b.id = top.board
-        order by top.roles desc, top.newest desc, top.key
+        order by top.roles desc, top.newest desc, top.key, top.board
       `),
     );
     const companies = rows.flatMap((row) => {
@@ -117,7 +115,7 @@ export async function companiesHiring(
           roles: Number(row.roles),
           titles: titleList(row.titles),
           careersUrl: url,
-          sourceCredit: sourceCredit(row.source),
+          source: row.source,
         },
       ];
     });
