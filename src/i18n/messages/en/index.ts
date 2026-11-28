@@ -36,6 +36,7 @@ import prep from "./prep";
 import pricing from "./pricing";
 import product from "./product";
 import promo from "./promo";
+import resumeChecker from "./resume-checker";
 import resumeExamples from "./resume-examples";
 import resumeTemplates from "./resume-templates";
 import seo from "./seo";
@@ -92,6 +93,7 @@ const en = {
   pricing,
   product,
   promo,
+  resumeChecker,
   resumeExamples,
   resumeTemplates,
   seo,

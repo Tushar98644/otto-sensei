@@ -12,8 +12,8 @@ import { ROUTES } from "@/components/site/routes";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusPill } from "@/components/ui/status";
+import { RecruiterReportView, ReportCounts } from "@/components/checks/recruiter-report";
 import { FixFirst, type FixFirstEntry } from "@/components/studio/fix-first";
-import { Tab, TabList, TabPanel, Tabs } from "@/components/ui/tabs";
 import { TrackView } from "@/lib/analytics/track-view";
 import type { RecruiterCheck, RecruiterReport } from "@/lib/checks/types";
 import { MAX_TOP, reviewResume, type ResumeReview, type ReviewItem } from "@/lib/lint/review";
@@ -29,18 +29,13 @@ import { useActiveReport, useActiveResume, useStudioStore } from "@/lib/store/re
 import { countText } from "../count";
 import { useReadByRules } from "../import-notes";
 import { reviewOverall } from "../otto";
-import { ChecksList } from "../review/checks-list";
 import { RereadNote } from "../review/reread-note";
 import { HiringSystemsPanel } from "../review/hiring-systems-panel";
 import { openTarget, targetLabel } from "../review/open-target";
-import { ReadTextPanel } from "../review/read-text-panel";
 import { useCheckText } from "../review/use-check-text";
 import { reviewItemDomId, WordsChecks } from "../review/words-checks";
 import { STEP_BAR_CLASSES } from "../step-bar";
-import { useMediaQuery } from "../use-media-query";
 import { resetWhenIn } from "../usage";
-
-const SIDE_BY_SIDE = "(min-width: 64rem)";
 
 type Studio = Messages["studio"];
 
@@ -53,7 +48,6 @@ export function ReviewStep() {
   const readBy = useReadByRules(resume?.id ?? null);
   const { me, user } = useMe();
   const upgradeTo = nextPlan(user?.plan ?? "free");
-  const sideBySide = useMediaQuery(SIDE_BY_SIDE);
   const [tab, setTab] = useState("checks");
   const lint = useMessages("lint");
   const locale = useLocale();
@@ -135,7 +129,7 @@ export function ReviewStep() {
             </>
           ) : null}
         </OttoNote>
-        <CountsSummary report={report} review={review} t={t} format={format} />
+        <ReportCounts counts={report.counts} words={wordsToFix(review)} />
         {readBy === "rules_past_allowance" ? (
           <p className="flex items-start gap-2 text-sm text-muted">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -174,33 +168,12 @@ export function ReviewStep() {
         />
       )}
 
-      {sideBySide ? (
-        <div className="grid grid-cols-2 items-start gap-6">
-          <div className="flex flex-col gap-8">
-            {scanned ? null : <WordsChecks resumeId={resume.id} review={review} />}
-            <ChecksList checks={report.checks} title={t.softwareChecks} />
-          </div>
-          <div className="sticky top-20">
-            <ReadTextPanel report={report} />
-          </div>
-        </div>
-      ) : (
-        <Tabs value={tab} onValueChange={setTab}>
-          <TabList aria-label={studio.steps.review}>
-            <Tab value="checks">{t.checksTab}</Tab>
-            <Tab value="text" data-tour="studio-read-text-tab">
-              {t.textTab}
-            </Tab>
-          </TabList>
-          <TabPanel value="checks" className="flex flex-col gap-8">
-            {scanned ? null : <WordsChecks resumeId={resume.id} review={review} />}
-            <ChecksList checks={report.checks} title={t.softwareChecks} />
-          </TabPanel>
-          <TabPanel value="text">
-            <ReadTextPanel report={report} hideHeading />
-          </TabPanel>
-        </Tabs>
-      )}
+      <RecruiterReportView
+        report={report}
+        lead={scanned ? null : <WordsChecks resumeId={resume.id} review={review} />}
+        tab={tab}
+        onTabChange={setTab}
+      />
 
       <HiringSystemsPanel />
 
@@ -266,40 +239,4 @@ function readMeta(studio: Studio, format: Format, report: RecruiterReport): stri
     pages: countText(format, studio.counts.pages, report.pageCount),
     words: countText(format, studio.counts.words, report.wordCount),
   });
-}
-
-type CountsSummaryProps = {
-  report: RecruiterReport;
-  review: ResumeReview;
-  t: Studio["review"];
-  format: Format;
-};
-
-function CountsSummary({ report, review, t, format }: CountsSummaryProps) {
-  const { fail, warn, pass } = report.counts;
-  const words = wordsToFix(review);
-  return (
-    <ul aria-label={t.results} className="flex flex-wrap gap-2">
-      {words > 0 ? (
-        <li>
-          <StatusPill status="warn">{countText(format, t.inWords, words)}</StatusPill>
-        </li>
-      ) : null}
-      {fail > 0 ? (
-        <li>
-          <StatusPill status="fail">{countText(format, t.problems, fail)}</StatusPill>
-        </li>
-      ) : null}
-      {warn > 0 ? (
-        <li>
-          <StatusPill status="warn">{countText(format, t.warnings, warn)}</StatusPill>
-        </li>
-      ) : null}
-      {pass > 0 ? (
-        <li>
-          <StatusPill status="pass">{countText(format, t.filePassed, pass)}</StatusPill>
-        </li>
-      ) : null}
-    </ul>
-  );
 }
