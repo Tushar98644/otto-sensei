@@ -1,8 +1,10 @@
 import { roomForResume } from "@/components/account/pro-tools";
+import { CHAR_LIMITS } from "@/components/studio/editor/limits";
 import { setTailorDraft, type TailorDraft } from "@/components/studio/tailor/session";
 import { openSample } from "@/components/studio/upload/sample-start";
 import { handOffUpload } from "@/components/studio/upload/upload-handoff";
 import { track } from "@/lib/analytics/client";
+import { emptyResume, newBullet, newExperience } from "@/lib/resume/schema";
 import { flushStudio, useStudioStore } from "@/lib/store/resume-store";
 
 export type StudioHandoff = { job: TailorDraft } & (
@@ -44,6 +46,22 @@ export async function openStudioWith(handoff: StudioHandoff, retry?: () => void)
   }
   setStep("fix");
   setTailorDraft(handoff.job);
+  flushStudio();
+  return true;
+}
+
+// The bullet checker's lines open on Fix as one job's bullets; the job's name and dates stay the visitor's to add.
+export async function openStudioWithLines(
+  lines: readonly string[],
+  retry?: () => void,
+): Promise<boolean> {
+  await loadStudio();
+  if (!(await roomForResume(retry))) return false;
+  const { addResume, setStep } = useStudioStore.getState();
+  const bullets = lines.map((line) => newBullet(line.slice(0, CHAR_LIMITS.bullet)));
+  addResume({ ...emptyResume(), source: "import", experience: [{ ...newExperience(), bullets }] });
+  track("resume_imported", { source: "paste" });
+  setStep("fix");
   flushStudio();
   return true;
 }

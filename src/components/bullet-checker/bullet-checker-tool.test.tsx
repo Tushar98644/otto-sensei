@@ -1,6 +1,8 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { PLANS } from "@/config/plans";
 import type { Locale } from "@/i18n/config";
 import { formatFor } from "@/i18n/intl";
@@ -10,7 +12,47 @@ import { PASTED_LINES_MAX } from "@/lib/lint/pasted";
 import type { LintContext, LintIssueId } from "@/lib/lint/types";
 import { BulletCheckerTool, BulletResults, type BulletCheckerProps } from "./bullet-checker-tool";
 
+vi.mock("next/navigation", async (original) => ({
+  ...(await original<typeof import("next/navigation")>()),
+  useRouter: () => ({ prefetch: () => {}, push: () => {} }),
+}));
+
 const FIX_HREF = "/login?next=%2Fstudio";
+const SRC = fileURLToPath(new URL("../../", import.meta.url));
+// Taking the lines to the studio is the visitor's own step after the check, so its modules aren't the check's.
+const LEAVES = new Set([
+  "@/components/match-check/open-studio",
+  "@/components/account/upgrade-prompt",
+]);
+const IMPORT =
+  /(?:^|[\s;])(?:import|export)\s+(?!type\s)(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']|\bimport\(\s*["']([^"']+)["']\s*\)/gm;
+
+function sourceFile(spec: string, from: string): string | null {
+  const base = spec.startsWith("@/")
+    ? resolve(SRC, spec.slice(2))
+    : spec.startsWith(".")
+      ? resolve(dirname(from), spec)
+      : null;
+  if (base === null) return null;
+  const tries = [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`];
+  return tries.find((path) => /\.tsx?$/.test(path) && existsSync(path)) ?? null;
+}
+
+// Every module the page's check can run, lazily loaded ones included.
+function checkModules(entry: string): string[] {
+  const seen = new Set<string>();
+  const queue = [entry];
+  for (let path = queue.pop(); path !== undefined; path = queue.pop()) {
+    if (seen.has(path)) continue;
+    seen.add(path);
+    for (const match of readFileSync(path, "utf8").matchAll(IMPORT)) {
+      const spec = match[1] ?? match[2] ?? "";
+      const next = LEAVES.has(spec) ? null : sourceFile(spec, path);
+      if (next) queue.push(next);
+    }
+  }
+  return [...seen];
+}
 
 async function props(locale: Locale = "en"): Promise<BulletCheckerProps> {
   const t = await loadMessages(locale, "bulletChecker");
@@ -73,8 +115,16 @@ describe("BulletCheckerTool", () => {
   });
 
   it("checks in the browser and calls nothing over the network", () => {
-    const source = readFileSync(new URL("./bullet-checker-tool.tsx", import.meta.url), "utf8");
-    expect(source).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|\/api\//);
+    const modules = checkModules(resolve(SRC, "components/bullet-checker/bullet-checker-tool.tsx"));
+    expect(modules).toEqual(
+      expect.arrayContaining(
+        ["bullets.ts", "pasted.ts", "i18n.ts"].map((name) => resolve(SRC, "lib/lint", name)),
+      ),
+    );
+    const calling = modules.filter((path) =>
+      /\bfetch\(|XMLHttpRequest|sendBeacon|\/api\//.test(readFileSync(path, "utf8")),
+    );
+    expect(calling).toEqual([]);
   });
 });
 
@@ -103,7 +153,7 @@ describe("BulletResults", () => {
       PLANS.free.limits.fix,
     );
     expect(html).toContain(body);
-    expect(html).toMatch(/<a[^>]*href="\/login\?next=%2Fstudio"[^>]*>Let Otto fix it/);
+    expect(html).toMatch(/<button[^>]*>Let Otto fix it/);
   });
 
   it("says when nothing is flagged and offers no fix", async () => {

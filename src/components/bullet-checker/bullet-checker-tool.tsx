@@ -10,13 +10,14 @@ import {
   ShieldCheck,
   TriangleExclamationPoint,
 } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { OttoNote } from "@/components/mascot/otto-note";
-import { IntentLink } from "@/components/site/intent-link";
 import { TextLink } from "@/components/site/text-link";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonClasses } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { PLANS } from "@/config/plans";
@@ -32,6 +33,13 @@ import type { ExamplePair } from "./example-pairs";
 
 // The rules and their word lists load on first use, so the page itself stays light.
 const loadLint = () => import("@/lib/lint/bullets");
+// The studio's store loads only when the visitor takes their lines there.
+const loadOpener = () => import("@/components/match-check/open-studio");
+
+// Mounts only once a Free account with a resume already saved hands over another one.
+const UpgradeHost = dynamic(() =>
+  import("@/components/account/upgrade-prompt").then((module) => module.UpgradePromptHost),
+);
 
 type ToolMessages = Messages["bulletChecker"]["tool"];
 type LintLines = Awaited<ReturnType<typeof loadLint>>["lintLines"];
@@ -47,7 +55,7 @@ export type BulletCheckerProps = {
   locale: Locale;
   pairs: Partial<Record<LintIssueId, LinkedPair>>;
   sample: readonly string[];
-  // Sign-in, then the studio, in the page's language.
+  // Sign-in, then the studio with the checked lines, in the page's language.
   fixHref: string;
 };
 
@@ -275,19 +283,70 @@ export function BulletResults({
       </ol>
       {flagged > 0 ? (
         <OttoNote live={false} message={format.plural(t.cta.body, PLANS.free.limits.fix)}>
-          <div className="flex w-full flex-col items-start gap-2">
-            <IntentLink
-              href={fixHref}
-              className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}
-            >
-              {t.cta.button}
-              <ArrowRight />
-            </IntentLink>
-            <p className="text-sm text-subtle">{t.cta.note}</p>
-          </div>
+          <FixButton lines={lines} href={fixHref} t={t.cta} />
         </OttoNote>
       ) : null}
     </>
+  );
+}
+
+function FixButton({
+  lines,
+  href,
+  t,
+}: {
+  lines: readonly string[];
+  href: string;
+  t: ToolMessages["cta"];
+}) {
+  const router = useRouter();
+  const [opening, setOpening] = useState(false);
+  const [upgrade, setUpgrade] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  function prepare() {
+    router.prefetch(href);
+    void loadOpener().catch(() => undefined);
+  }
+
+  async function open() {
+    setOpening(true);
+    setFailed(false);
+    try {
+      const { openStudioWithLines } = await loadOpener();
+      // "Replace it" in the prompt trashes the old resume and runs this again.
+      if (await openStudioWithLines(lines, () => void open())) {
+        router.push(href);
+        return;
+      }
+      setUpgrade(true);
+    } catch {
+      setFailed(true);
+    }
+    setOpening(false);
+  }
+
+  return (
+    <div className="flex w-full flex-col items-start gap-2">
+      <Button
+        size="lg"
+        loading={opening}
+        className="w-full sm:w-auto"
+        onPointerEnter={prepare}
+        onFocus={prepare}
+        onClick={() => void open()}
+      >
+        {t.button}
+        <ArrowRight />
+      </Button>
+      <p className="text-sm text-subtle">{t.note}</p>
+      {failed ? (
+        <p role="alert" className="text-sm font-medium text-fail-ink">
+          {t.failed}
+        </p>
+      ) : null}
+      {upgrade ? <UpgradeHost /> : null}
+    </div>
   );
 }
 

@@ -50,6 +50,7 @@ export default {
       },
       button: "Deja que Otto las corrija",
       note: "Inicia sesión con Google o con un código por correo y corrige tus líneas en el estudio.",
+      failed: "El estudio no se abrió. Revisa tu conexión y vuelve a intentarlo.",
     },
   },
   faqTitle: "Qué hace el revisor",

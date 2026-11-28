@@ -50,6 +50,7 @@ export default {
       },
       button: "Laisse Otto les corriger",
       note: "Connecte-toi avec Google ou un code reçu par e-mail, puis corrige tes lignes dans le studio.",
+      failed: "Le studio ne s'est pas ouvert. Vérifie ta connexion, puis réessaie.",
     },
   },
   faqTitle: "Ce que fait le vérificateur",

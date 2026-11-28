@@ -50,6 +50,7 @@ export default {
       },
       button: "Deixe o Otto ajustar",
       note: "Entre com o Google ou com um código por e-mail e ajuste suas linhas no estúdio.",
+      failed: "O estúdio não abriu. Confira sua conexão e tente de novo.",
     },
   },
   faqTitle: "O que o verificador faz",

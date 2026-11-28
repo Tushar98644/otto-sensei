@@ -50,6 +50,8 @@ export default {
       },
       button: "Lass Otto sie verbessern",
       note: "Melde dich mit Google oder einem Code per E-Mail an und verbessere deine Zeilen dann im Studio.",
+      failed:
+        "Das Studio hat sich nicht geöffnet. Prüfe deine Verbindung und versuch es dann noch einmal.",
     },
   },
   faqTitle: "Was der Check macht",

@@ -47,6 +47,7 @@ export default {
       },
       button: "Let Otto fix it",
       note: "Sign in with Google or an emailed code, then fix your lines in the studio.",
+      failed: "The studio didn't open. Check your connection, then try again.",
     },
   },
   faqTitle: "What the checker does",
