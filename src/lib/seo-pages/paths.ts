@@ -11,9 +11,18 @@ export const SEO_PATHS = {
   applicationTracker: "/job-application-tracker",
   interviewPrep: "/interview-prep",
   portfolioBuilder: "/portfolio-website-builder",
+  freeTools: "/free-tools",
+  resumeChecker: "/resume-checker",
+  bulletChecker: "/resume-bullet-checker",
+  jobPostChecker: "/job-post-checker",
+  hiringSignals: "/hiring-signals",
+  githubPortfolio: "/github-portfolio",
   llms: "/llms.txt",
   llmsFull: "/llms-full.txt",
 } as const;
+
+// The Otto Jobs MCP server (docs/mcp.md); clients need the www origin, since they may not follow redirects.
+export const OTTO_JOBS_MCP_PATH = "/api/mcp";
 
 // /job-match?job=<link> opens the check with that job post read.
 export const JOB_MATCH_PARAM = "job";
@@ -23,6 +32,9 @@ export const SEO_PAGES_UPDATED = "2026-11-21";
 
 // Bump when the home, pricing, job match, resume builder or other product pages change in substance.
 export const PRODUCT_PAGES_UPDATED = "2026-11-24";
+
+// Bump when the free tools hub or the free tool pages change in substance.
+export const FREE_TOOLS_UPDATED = "2026-11-28";
 
 export function atsPath(id: HiringSystemId): string {
   return `${SEO_PATHS.ats}/${id}`;

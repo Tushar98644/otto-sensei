@@ -15,6 +15,7 @@ import email from "./email";
 import emails from "./emails";
 import fileChecks from "./file-checks";
 import formats from "./formats";
+import freeTools from "./free-tools";
 import github from "./github";
 import home from "./home";
 import interview from "./interview";
@@ -73,6 +74,7 @@ const en = {
   emails,
   fileChecks,
   formats,
+  freeTools,
   github,
   home,
   interview,

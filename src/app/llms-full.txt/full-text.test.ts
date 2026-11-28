@@ -8,8 +8,10 @@ import { ATS_GUIDES, GENERAL_ADVICE, guideHeadline, isIndexed } from "@/lib/seo-
 import { COMPETITORS, compareTitle, ottoReasons } from "@/lib/seo-pages/compare";
 import { ROLE_EXAMPLES } from "@/lib/seo-pages/examples";
 import { calendarDate, calendarMonth, exampleHeadline } from "@/lib/seo-pages/pages";
-import { SEO_PATHS } from "@/lib/seo-pages/paths";
+import { noAccountTools } from "@/lib/seo-pages/free-tools";
+import { OTTO_JOBS_MCP_PATH, SEO_PATHS } from "@/lib/seo-pages/paths";
 import { homeFaq } from "../[lang]/(marketing)/_components/faq";
+import { freeToolsFaq } from "../[lang]/(marketing)/free-tools/faq";
 import { priceCopy } from "../[lang]/(marketing)/_components/price-copy";
 import { letterContent } from "../[lang]/(marketing)/cover-letter-generator/content";
 import { prepContent } from "../[lang]/(marketing)/interview-prep/content";
@@ -54,10 +56,20 @@ describe("llms-full.txt", () => {
     const examples = ROLE_EXAMPLES.flatMap((example) => example.faq);
     const faqs = [...HOME_FAQ, ...BILLING_FAQ, ...JOB_MATCH_FAQ, ...TEMPLATES_FAQ, ...BUILDER_FAQ];
     const tools = TOOLS.flatMap((tool) => tool.faq);
-    for (const item of [...faqs, ...examples, ...tools]) {
+    for (const item of [...faqs, ...examples, ...tools, ...freeToolsFaq(EN.freeTools.faq)]) {
       expect(text).toContain(item.question);
       expect(text).toContain(nodeText(item.answer));
     }
+  });
+
+  it("carries the free tools hub, each served tool page, Otto for Chrome and Otto Jobs", () => {
+    expect(text).toContain(`## Free tools (no account)\n\nPage: ${BASE}${SEO_PATHS.freeTools}\n`);
+    for (const tool of noAccountTools()) expect(text).toContain(`${BASE}${tool.page.path}`);
+    expect(text).toContain(`## Otto for Chrome\n\nPage: ${BASE}/free-tools#chrome\n`);
+    expect(text).toContain("Otto never presses Submit.");
+    expect(text).toMatch(/Tailor, Letter and Fill with Otto come with Pro and Max/);
+    expect(text).toContain(`## Otto Jobs MCP\n\nPage: ${BASE}/free-tools#mcp\n`);
+    expect(text).toContain(`Server URL: ${BASE}${OTTO_JOBS_MCP_PATH}`);
   });
 
   it("carries each tool page: its page link, intro, features and steps", () => {

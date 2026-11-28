@@ -24,6 +24,7 @@ export default {
     links: {
       resumeBuilder: "Criador de currículo",
       jobMatch: "Verificação de compatibilidade",
+      freeTools: "Ferramentas grátis",
       coverLetters: "Cartas de apresentação",
       applicationTracker: "Controle de candidaturas",
       interviewPrep: "Preparação para entrevistas",

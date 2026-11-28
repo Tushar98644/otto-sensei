@@ -12,7 +12,12 @@ import { sampleResume } from "@/lib/portfolio/testing";
 import { ATS_GUIDES, INDEXED_ATS_GUIDES, isIndexed } from "@/lib/seo-pages/ats";
 import { COMPETITORS } from "@/lib/seo-pages/compare";
 import { ROLE_EXAMPLES } from "@/lib/seo-pages/examples";
-import { PRODUCT_PAGES_UPDATED, SEO_PAGES_UPDATED } from "@/lib/seo-pages/paths";
+import { FREE_TOOL_PAGES, GITHUB_PORTFOLIO_PAGE, isServed } from "@/lib/seo-pages/pages";
+import {
+  FREE_TOOLS_UPDATED,
+  PRODUCT_PAGES_UPDATED,
+  SEO_PAGES_UPDATED,
+} from "@/lib/seo-pages/paths";
 import { AI_CRAWLERS } from "@/lib/seo/crawlers";
 import { absoluteUrl } from "@/lib/seo/urls";
 import { GET as getFullText } from "./llms-full.txt/route";
@@ -86,9 +91,16 @@ const TOOLS = [
   "/interview-prep",
   "/portfolio-website-builder",
 ];
+// The hub, and each tool page another branch builds once src/i18n/pages.ts serves it.
+const FREE_TOOLS = [
+  ...[GITHUB_PORTFOLIO_PAGE].filter(isServed).map((page) => page.path),
+  "/free-tools",
+  ...FREE_TOOL_PAGES.filter(isServed).map((page) => page.path),
+];
 const GUIDES = [
   "/resume-builder",
   ...TOOLS,
+  ...FREE_TOOLS,
   "/resume-examples",
   ...EXAMPLES.map((slug) => `/resume-examples/${slug}`),
   "/resume-templates",
@@ -203,19 +215,21 @@ describe("sitemap", () => {
           : LEGAL_LAST_UPDATED
         : PRODUCT.includes(path)
           ? PRODUCT_PAGES_UPDATED
-          : example
-            ? example.updated
-            : competitor
-              ? competitor.checked
-              : path === "/resume-examples"
-                ? ROLE_EXAMPLES.map((item) => item.updated)
-                    .sort()
-                    .at(-1)
-                : path === "/compare"
-                  ? COMPETITORS.map((item) => item.checked)
+          : FREE_TOOLS.includes(path)
+            ? FREE_TOOLS_UPDATED
+            : example
+              ? example.updated
+              : competitor
+                ? competitor.checked
+                : path === "/resume-examples"
+                  ? ROLE_EXAMPLES.map((item) => item.updated)
                       .sort()
                       .at(-1)
-                  : SEO_PAGES_UPDATED;
+                  : path === "/compare"
+                    ? COMPETITORS.map((item) => item.checked)
+                        .sort()
+                        .at(-1)
+                    : SEO_PAGES_UPDATED;
       expect(entry.lastModified, path).toBe(day);
       expect(String(entry.lastModified), path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }

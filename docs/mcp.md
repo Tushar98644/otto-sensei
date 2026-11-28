@@ -73,6 +73,12 @@ Otto Jobs is a public, read-only [MCP](https://modelcontextprotocol.io) server. 
   - `npx @modelcontextprotocol/inspector@2.17.0 --cli https://www.ottosensei.com/api/mcp --method tools/list --strict`
   - `npx @modelcontextprotocol/inspector@2.17.0 --cli https://www.ottosensei.com/api/mcp --method tools/call --tool-name search --tool-arg query="data analyst remote"`
 
+## On the site
+
+- `/free-tools#mcp` shows the URL and these steps for Claude, Claude Code and ChatGPT, in every language.
+- `llms.txt` and `llms-full.txt` have an "Otto Jobs MCP" section with the same URL and steps.
+- The words live in `src/i18n/messages/*/free-tools.ts`; the URL comes from `OTTO_JOBS_MCP_PATH` in `src/lib/seo-pages/paths.ts`. Change them with this page.
+
 ## Directory listings (not done yet)
 
 - **Official MCP Registry:** [mcp/server.json](mcp/server.json) names the server `com.ottosensei/jobs`.

@@ -41,4 +41,14 @@ describe("SiteFooter", () => {
     expect(html).toContain('href="/es/compare"');
     expect(html).not.toContain(`href="${SEO_PATHS.compare}"`);
   });
+
+  it("links the free tools hub under Product, in each language", async () => {
+    const en = renderToStaticMarkup(await SiteFooter({ locale: "en" }));
+    const product = en.slice(en.indexOf(">Product</h2>"));
+    expect(product.slice(0, product.indexOf("</ul>"))).toContain(
+      `href="${SEO_PATHS.freeTools}">Free tools<`,
+    );
+    const de = renderToStaticMarkup(await SiteFooter({ locale: "de" }));
+    expect(de).toContain('href="/de/free-tools">Kostenlose Tools<');
+  });
 });

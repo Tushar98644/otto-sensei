@@ -1,0 +1,111 @@
+import type { Messages } from "..";
+import type { Translation } from "../../types";
+
+// The free tools hub, in French; button names in Claude and ChatGPT stay as those apps show them.
+export default {
+  meta: {
+    title: "Outils gratuits pour chercher un emploi, sans compte",
+    description:
+      "Des outils gratuits pour ta recherche d'emploi, sans compte : vérifie ton CV et ses lignes, compare-le à une offre et utilise des modèles et exemples gratuits.",
+    baseDescription:
+      "Des outils gratuits pour ta recherche d'emploi, sans compte : compare ton CV à une offre et utilise des modèles et des exemples de CV gratuits par métier.",
+  },
+  crumb: "Outils gratuits",
+  eyebrow: "Sans compte ni carte",
+  title: "Des outils gratuits pour",
+  titleEm: "ta recherche d'emploi",
+  intro:
+    "Vérifie ton CV, teste ses lignes et compare-le à une offre d'emploi. Les outils de cette page marchent sans compte et sans carte.",
+  baseIntro:
+    "Compare ton CV à une offre d'emploi et utilise des modèles et des exemples gratuits. Les outils de cette page marchent sans compte et sans carte.",
+  seekersTitle: "Pour les candidats",
+  hiringTitle: "Pour les fondateurs et les recruteurs",
+  comesWith: "Inclus dans {pro}",
+  tools: {
+    resumeChecker: {
+      name: "Vérificateur de CV",
+      text: "Importe ton CV pour voir le texte que les logiciels de recrutement en lisent, avec une raison claire pour chaque problème.",
+    },
+    bulletChecker: {
+      name: "Vérificateur de lignes de CV",
+      text: "Colle les lignes de ton CV pour voir celles qui commencent mollement, n'ont ni chiffre ni résultat, ou sont trop longues.",
+    },
+    jobMatch: {
+      name: "Test de compatibilité",
+      text: "Colle ton CV et une offre d'emploi ou son lien pour voir quelles compétences de l'offre ton CV montre.",
+    },
+    resumeTemplates: {
+      name: "Modèles de CV",
+      text: "{freeFormats} se téléchargent gratuitement en PDF, sans compte. Les {proCount} autres formats viennent avec {pro}.",
+    },
+    resumeExamples: {
+      name: "Exemples de CV",
+      text: "{count} exemples de CV complets par métier, chacun avec des lignes plus fortes, des compétences et les erreurs courantes.",
+    },
+    githubPortfolio: {
+      name: "De GitHub au portfolio",
+      text: "Otto rédige des lignes de projet à partir de tes dépôts publics pour un site portfolio à ton propre lien. Il faut un compte.",
+    },
+    jobPostChecker: {
+      name: "Vérificateur d'offres d'emploi",
+      text: "Colle une offre pour voir comment l'expérience et les compétences qu'elle demande se comparent à des offres ouvertes similaires.",
+    },
+    hiringSignals: {
+      name: "Signaux de recrutement",
+      text: "Vois quelles entreprises recrutent en ce moment pour un poste ou une compétence, compté sur leurs propres pages carrières.",
+    },
+  },
+  chrome: {
+    title: "Otto pour Chrome",
+    intro: "Otto compare les offres d'emploi à ton CV, sur la page même où tu les lis.",
+    free: "Gratuit : le badge Otto sur chaque offre, la compatibilité des compétences, la vérification du droit de travailler et Enregistrer dans ton tableau.",
+    pro: "Avec {pro} et {max} : Adapter, Lettre et Remplir avec Otto, qui remplit les formulaires de candidature à partir de ton CV.",
+    submit:
+      "Otto n'appuie jamais sur Envoyer. Tu vérifies chaque formulaire et tu l'envoies toi-même.",
+    account: "Nécessite un compte {brand} gratuit.",
+    cta: "Ajouter à Chrome",
+    soon: "Bientôt sur le Chrome Web Store.",
+    newTab: "(s'ouvre dans un nouvel onglet)",
+    summary:
+      "Une extension Chrome qui compare les offres d'emploi à ton CV, sur la page. Le badge, la compatibilité, la vérification du droit de travailler et Enregistrer sont gratuits ; Adapter, Lettre et Remplir avec Otto viennent avec {pro} et {max}.",
+  },
+  mcp: {
+    title: "Otto Jobs dans Claude et ChatGPT",
+    intro:
+      "Otto Jobs est un connecteur gratuit, en lecture seule, pour les assistants IA. Demande des offres ouvertes avec tes propres mots, et chaque réponse renvoie vers l'offre d'origine. Sans connexion.",
+    url: "URL du serveur",
+    claude: {
+      one: "Ouvre les Paramètres, puis Connectors, et choisis « Add custom connector ».",
+      two: "Colle l'URL du serveur et laisse l'authentification vide.",
+      three: "Dans une conversation, active-le depuis le menu +, sous Connectors.",
+      team: "Sur un forfait Team ou Enterprise, c'est un Owner qui l'ajoute.",
+    },
+    claudeCode: "Dans Claude Code, lance :",
+    chatgpt: {
+      one: "Ouvre chatgpt.com/plugins, choisis +, puis « Add custom MCP server ».",
+      two: "Colle l'URL du serveur et choisis aucune authentification.",
+      three: "Choisis « Create as a plugin ».",
+      plans: "ChatGPT ne dit pas quels forfaits autorisent les serveurs personnalisés.",
+    },
+    never:
+      "Il ne montre jamais les descriptions de poste : chaque résultat cite sa source et renvoie vers l'offre d'origine.",
+  },
+  faqTitle: "Questions fréquentes",
+  faq: {
+    account: {
+      question: "Faut-il un compte pour ces outils ?",
+      answer:
+        "Non. Les outils de cette page marchent sans compte et sans carte, sauf ceux marqués {pro}. Otto pour Chrome nécessite un compte gratuit.",
+    },
+    score: {
+      question: "Les outils donnent-ils une note à mon CV ?",
+      answer:
+        "Non. Chaque vérification donne une raison claire au lieu d'une note sur 100, et aucune ne peut promettre un entretien.",
+    },
+    mcp: {
+      question: "Que fait Otto Jobs dans Claude ou ChatGPT ?",
+      answer:
+        "Il cherche les offres ouvertes sur Otto par poste, compétence, entreprise ou lieu, et renvoie les plus récentes avec des liens vers les offres d'origine. Il est en lecture seule et ne demande aucune connexion.",
+    },
+  },
+} satisfies Translation<Messages["freeTools"]>;

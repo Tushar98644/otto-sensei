@@ -24,6 +24,7 @@ export default {
     links: {
       resumeBuilder: "Créateur de CV",
       jobMatch: "Test de compatibilité",
+      freeTools: "Outils gratuits",
       coverLetters: "Lettres de motivation",
       applicationTracker: "Suivi des candidatures",
       interviewPrep: "Préparation aux entretiens",

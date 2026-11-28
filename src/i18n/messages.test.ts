@@ -15,6 +15,7 @@ const MARKETING_CORE: readonly PageKey[] = [
   "/",
   "/pricing",
   "/job-match",
+  "/free-tools",
   "/resume-builder",
   "/cover-letter-generator",
   "/job-application-tracker",

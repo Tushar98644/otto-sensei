@@ -1,6 +1,7 @@
-import { BRAND } from "@/config/brand";
+import { BRAND, BRAND_PROFILES } from "@/config/brand";
 import { PAID_PLANS, PLANS, PRICES_USD, type BillingInterval } from "@/config/plans";
 import type { BillingOffer } from "@/lib/billing/intervals";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { absoluteUrl } from "./urls";
 
 export type JsonLdData = Record<string, unknown>;
@@ -55,7 +56,13 @@ export function organizationJsonLd(base: string): JsonLdData {
       contactType: "customer support",
       email: BRAND.supportEmail,
     },
+    sameAs: organizationProfiles(),
   };
+}
+
+// Pages that are Otto Sensei's own: its company profiles and its Chrome Web Store listing.
+export function organizationProfiles(): string[] {
+  return [...BRAND_PROFILES, ...(CHROME_STORE_URL ? [CHROME_STORE_URL] : [])];
 }
 
 // The publisher as articles name it: enough to stand alone, tied to the full node by its @id.
@@ -205,5 +212,35 @@ export function freeToolJsonLd(tool: FreeToolInfo, base: string, language = "en"
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url },
     publisher: { "@id": organizationId(base) },
     isPartOf: { "@id": softwareId(base) },
+  };
+}
+
+export type BrowserExtensionInfo = {
+  name: string;
+  description: string;
+  installUrl: string;
+  path: string;
+};
+
+// Otto for Chrome on the page that offers it: free to install, its description naming the Pro parts.
+export function browserExtensionJsonLd(
+  extension: BrowserExtensionInfo,
+  base: string,
+  language = "en",
+): JsonLdData {
+  return {
+    "@context": CONTEXT,
+    "@type": "SoftwareApplication",
+    "@id": `${absoluteUrl(extension.path, base)}#chrome-extension`,
+    name: extension.name,
+    description: extension.description,
+    applicationCategory: "BrowserApplication",
+    operatingSystem: "Chrome",
+    installUrl: extension.installUrl,
+    url: extension.installUrl,
+    inLanguage: language,
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: extension.installUrl },
+    publisher: { "@id": organizationId(base) },
   };
 }

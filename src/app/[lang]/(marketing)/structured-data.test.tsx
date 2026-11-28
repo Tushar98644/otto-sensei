@@ -3,7 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { TITLE_SUFFIX } from "@/components/site/page-metadata";
 import { BRAND } from "@/config/brand";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { JOB_COUNTS_FALLBACK } from "@/lib/job-feed/counts";
+import { noAccountTools } from "@/lib/seo-pages/free-tools";
+import { absoluteUrl } from "@/lib/seo/urls";
 import { TEMPLATE_LIST } from "@/lib/pdf/templates";
 import { SEO_LIMITS } from "@/lib/seo/limits";
 import { ATS_IDS } from "@/lib/seo-pages/ats";
@@ -21,6 +24,7 @@ import InterviewPrepPage, {
   generateMetadata as interviewPrepMetadata,
 } from "./interview-prep/page";
 import TrackerPage, { generateMetadata as trackerMetadata } from "./job-application-tracker/page";
+import FreeToolsPage, { generateMetadata as freeToolsMetadata } from "./free-tools/page";
 import JobMatchPage, { generateMetadata as jobMatchMetadata } from "./job-match/page";
 import PortfolioPage, {
   generateMetadata as portfolioMetadata,
@@ -108,6 +112,7 @@ describe("FAQ markup", () => {
     ["home", async () => renderToStaticMarkup(await HomePage())],
     ["pricing", pricingHtml],
     ["job match", async () => renderToStaticMarkup(await JobMatchPage())],
+    ["free tools", async () => renderToStaticMarkup(await FreeToolsPage())],
     ["resume templates", async () => renderToStaticMarkup(await ResumeTemplatesPage())],
     ["resume builder", async () => renderToStaticMarkup(await ResumeBuilderPage())],
     ["cover letter generator", async () => renderToStaticMarkup(await CoverLetterPage())],
@@ -152,6 +157,31 @@ describe("page JSON-LD", () => {
       url: expect.stringMatching(/\/job-match$/),
     });
     expect(words(html)).toContain(String(app?.description));
+  });
+
+  it("free tools files Otto for Chrome as a free browser app, and lists only the no-account tools it links", async () => {
+    const html = renderToStaticMarkup(await FreeToolsPage());
+    expect(ofType(html, "WebApplication")).toEqual([]);
+    const extensions = ofType(html, "SoftwareApplication");
+    if (!CHROME_STORE_URL) {
+      expect(extensions).toEqual([]);
+      return;
+    }
+    expect(extensions).toHaveLength(1);
+    expect(extensions[0]).toMatchObject({
+      applicationCategory: "BrowserApplication",
+      operatingSystem: "Chrome",
+      installUrl: CHROME_STORE_URL,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0" },
+    });
+    expect(String(extensions[0]?.description)).toMatch(/Fill with Otto come with Pro/);
+    expect(html).toContain(`href="${CHROME_STORE_URL}"`);
+    const [list] = ofType(html, "ItemList");
+    const urls = (list?.itemListElement as { url: string }[]).map((item) => item.url);
+    expect(urls).toEqual(noAccountTools().map((tool) => absoluteUrl(tool.page.path)));
+    for (const url of urls) expect(html).toContain(`href="${new URL(url).pathname}"`);
+    expect(ofType(html, "BreadcrumbList")).toHaveLength(1);
   });
 
   it.each(ATS_IDS)("the %s guide is a tech article headlined like its h1", async (system) => {
@@ -230,6 +260,7 @@ async function publicMetadata(): Promise<[string, Metadata][]> {
     ["/", await homeMetadata()],
     ["/pricing", await pricingMetadata()],
     ["/job-match", await jobMatchMetadata()],
+    ["/free-tools", await freeToolsMetadata()],
     ["/resume-builder", await builderMetadata()],
     ["/cover-letter-generator", await coverLetterMetadata()],
     ["/job-application-tracker", await trackerMetadata()],
