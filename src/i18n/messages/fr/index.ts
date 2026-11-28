@@ -36,6 +36,7 @@ import portfolioDesigns from "./portfolio-designs";
 import prep from "./prep";
 import pricing from "./pricing";
 import product from "./product";
+import resumeChecker from "./resume-checker";
 import resumeExamples from "./resume-examples";
 import resumeTemplates from "./resume-templates";
 import seo from "./seo";
@@ -91,6 +92,7 @@ const fr: Translations = {
   prep,
   pricing,
   product,
+  resumeChecker,
   resumeExamples,
   resumeTemplates,
   seo,
