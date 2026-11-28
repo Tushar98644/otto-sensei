@@ -17,9 +17,11 @@ export default {
     },
     always: "en cada pago",
   },
+  planInterval: { month: "{plan} mensual", year: "{plan} anual" },
   cap: "Como máximo {cap} de descuento por pago.",
   newCustomers: "Para clientes nuevos.",
   existingCustomers: "Para clientes actuales.",
   noTrial: "No vale con la prueba de {price}.",
+  trialOnly: "{plan} solo con la prueba de {price}.",
   ends: "Termina el {date}.",
 } satisfies Translation<Messages["promo"]>;

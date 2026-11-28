@@ -12,8 +12,8 @@ const offer = (overrides: Partial<PromoOffer> = {}): PromoOffer => ({
   off: { kind: "percent", percent: 50, capCents: null },
   cycles: 3,
   interval: "month",
-  plans: ["pro"],
-  trial: true,
+  plans: [{ plan: "pro", interval: null }],
+  trial: null,
   expiresAt: null,
   customers: "any",
   ...overrides,
@@ -47,7 +47,13 @@ describe("promoLine", () => {
     const line = promoLine(
       en,
       EN,
-      offer({ plans: ["pro", "max"], off: { kind: "amount", cents: 500 } }),
+      offer({
+        plans: [
+          { plan: "pro", interval: null },
+          { plan: "max", interval: null },
+        ],
+        off: { kind: "amount", cents: 500 },
+      }),
     );
     expect(line).toBe("Code PRODUCTHUNT: $5 off Pro and Max for your first 3 months.");
     expect(promoLine(en, EN, offer({ off: { kind: "amount", cents: 250 } }))).toContain(
@@ -62,7 +68,7 @@ describe("promoLine", () => {
       offer({
         off: { kind: "percent", percent: 25, capCents: 1000 },
         customers: "new",
-        trial: false,
+        trial: "excluded",
       }),
     );
     expect(line).toBe(
@@ -72,6 +78,40 @@ describe("promoLine", () => {
       "For existing customers.",
     );
     expect(promoLine(en, EN, offer({ trial: null }))).not.toContain("trial");
+  });
+
+  it("names the billing period a plan is limited to, even on a code with no end", () => {
+    const yearly = offer({
+      cycles: null,
+      interval: "year",
+      plans: [
+        { plan: "pro", interval: "year" },
+        { plan: "max", interval: "year" },
+      ],
+    });
+    expect(promoLine(en, EN, yearly)).toBe(
+      "Code PRODUCTHUNT: 50% off Pro yearly and Max yearly on every payment.",
+    );
+    const mixed = offer({
+      interval: null,
+      plans: [
+        { plan: "pro", interval: "year" },
+        { plan: "max", interval: "month" },
+      ],
+    });
+    expect(promoLine(en, EN, mixed)).toBe(
+      "Code PRODUCTHUNT: 50% off Pro yearly and Max monthly for your first 3 billing periods.",
+    );
+  });
+
+  it("says when the code comes only with the trial", () => {
+    expect(promoLine(en, EN, offer({ trial: "only" }))).toBe(
+      "Code PRODUCTHUNT: 50% off Pro for your first 3 months. Pro only with the $1 trial.",
+    );
+    const monthly = offer({ trial: "only", plans: [{ plan: "pro", interval: "month" }] });
+    expect(promoLine(en, EN, monthly)).toContain(
+      "off Pro monthly for your first 3 months. Pro monthly only with the $1 trial.",
+    );
   });
 
   it("formats the numbers and date for the page's language", async () => {

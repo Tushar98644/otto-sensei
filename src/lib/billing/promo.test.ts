@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
+import { promoLine } from "@/components/pricing/promo-line";
+import { formatFor } from "@/i18n/intl";
+import en from "@/i18n/messages/en/promo";
 import { resetEnvForTests } from "@/lib/env";
 import { createCheckout, getDiscountByCode } from "./dodo";
 import { dodoId, installFakeDodo, type FakeDodo } from "./dodo-testing";
@@ -13,6 +16,7 @@ import {
 } from "./promo-code";
 
 const PRO_MONTH = dodoId("pdt", "promonth");
+const PRO_YEAR = dodoId("pdt", "proyear");
 const PRO_TRIAL = dodoId("pdt", "protrial");
 const MAX_MONTH = dodoId("pdt", "maxmonth");
 const MAX_YEAR = dodoId("pdt", "maxyear");
@@ -274,14 +278,22 @@ describe("promoCovers", () => {
 });
 
 describe("promoOffer", () => {
-  it("names every plan on sale, and the trial, for an unrestricted code", () => {
+  const line = (overrides: Partial<Promo>) => {
+    const offer = promoOffer(promo(overrides));
+    return offer && promoLine(en, formatFor("en"), offer);
+  };
+
+  it("names every plan on sale, with no period or trial note, for an unrestricted code", () => {
     expect(promoOffer(promo())).toEqual({
       code: "LAUNCH",
       off: { kind: "percent", percent: 50, capCents: null },
       cycles: 3,
       interval: null,
-      plans: ["pro", "max"],
-      trial: true,
+      plans: [
+        { plan: "pro", interval: null },
+        { plan: "max", interval: null },
+      ],
+      trial: null,
       expiresAt: null,
       customers: "any",
     });
@@ -289,22 +301,63 @@ describe("promoOffer", () => {
 
   it("names the plans and billing period of the products it is restricted to", () => {
     const offer = promoOffer(promo({ productIds: [PRO_MONTH, MAX_MONTH] }));
-    expect(offer).toMatchObject({ plans: ["pro", "max"], interval: "month", trial: false });
+    expect(offer).toMatchObject({
+      plans: [
+        { plan: "pro", interval: null },
+        { plan: "max", interval: "month" },
+      ],
+      interval: "month",
+      trial: "excluded",
+    });
     expect(promoOffer(promo({ productIds: [MAX_YEAR] }))).toMatchObject({
-      plans: ["max"],
+      plans: [{ plan: "max", interval: "year" }],
       interval: "year",
       trial: null,
     });
+  });
+
+  it("names a yearly-only code's period even when it has no end", () => {
+    useEnv({ DODO_PRO_YEARLY_PRODUCT_ID: PRO_YEAR });
+    expect(line({ productIds: [PRO_YEAR, MAX_YEAR], cycles: null })).toBe(
+      "Code LAUNCH: 50% off Pro yearly and Max yearly on every payment.",
+    );
+  });
+
+  it("names each plan's own period when the code mixes them", () => {
+    useEnv({ DODO_PRO_YEARLY_PRODUCT_ID: PRO_YEAR });
+    expect(line({ productIds: [PRO_YEAR, MAX_MONTH] })).toBe(
+      "Code LAUNCH: 50% off Pro yearly and Max monthly for your first 3 billing periods.",
+    );
+  });
+
+  it("says a code only on the trial product comes only with the trial", () => {
     expect(promoOffer(promo({ productIds: [PRO_TRIAL] }))).toMatchObject({
-      plans: ["pro"],
+      plans: [{ plan: "pro", interval: null }],
       interval: "month",
-      trial: true,
+      trial: "only",
     });
+    expect(line({ productIds: [PRO_TRIAL] })).toBe(
+      "Code LAUNCH: 50% off Pro for your first 3 months. Pro only with the $1 trial.",
+    );
+    useEnv({ DODO_PRO_YEARLY_PRODUCT_ID: PRO_YEAR });
+    expect(line({ productIds: [PRO_TRIAL, MAX_YEAR] })).toBe(
+      "Code LAUNCH: 50% off Pro monthly and Max yearly for your first 3 billing periods. Pro monthly only with the $1 trial.",
+    );
+  });
+
+  it("says nothing about the trial when the code covers both ways to pay Pro monthly", () => {
+    expect(promoOffer(promo({ productIds: [PRO_MONTH, PRO_TRIAL] }))?.trial).toBeNull();
+  });
+
+  it("is null when the code covers the trial and Pro yearly but not paid Pro monthly", () => {
+    useEnv({ DODO_PRO_YEARLY_PRODUCT_ID: PRO_YEAR });
+    expect(promoOffer(promo({ productIds: [PRO_TRIAL, PRO_YEAR] }))).toBeNull();
   });
 
   it("says nothing about the trial when none is on sale", () => {
     useEnv({ DODO_PRO_TRIAL_PRODUCT_ID: undefined });
     expect(promoOffer(promo())?.trial).toBeNull();
+    expect(promoOffer(promo({ productIds: [PRO_MONTH] }))?.trial).toBeNull();
   });
 
   it("is null when the code covers nothing on sale, or its saving can't be put in dollars", () => {

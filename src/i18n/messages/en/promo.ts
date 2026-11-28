@@ -14,9 +14,11 @@ export default {
     },
     always: "on every payment",
   },
+  planInterval: { month: "{plan} monthly", year: "{plan} yearly" },
   cap: "At most {cap} off each payment.",
   newCustomers: "For new customers.",
   existingCustomers: "For existing customers.",
   noTrial: "Not with the {price} trial.",
+  trialOnly: "{plan} only with the {price} trial.",
   ends: "Ends {date}.",
 } as const;
