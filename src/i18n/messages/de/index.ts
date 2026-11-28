@@ -5,6 +5,7 @@ import api from "./api";
 import app from "./app";
 import applications from "./applications";
 import ats from "./ats";
+import bulletChecker from "./bullet-checker";
 import calendar from "./calendar";
 import careerLog from "./career-log";
 import careerLogLines from "./career-log-lines";
@@ -60,6 +61,7 @@ const de: Translations = {
   app,
   applications,
   ats,
+  bulletChecker,
   calendar,
   careerLog,
   careerLogLines,
