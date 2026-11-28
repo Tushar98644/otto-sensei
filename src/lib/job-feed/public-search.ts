@@ -1,5 +1,5 @@
 import { and, sql, type SQL } from "drizzle-orm";
-import type { Db } from "@/db/client";
+import type { Db, Tx } from "@/db/client";
 import { jobBoards, listings, titles } from "@/db/schema";
 import { absoluteUrl } from "@/lib/seo/urls";
 import { FLAG, listingIdOf } from "./codes";
@@ -111,6 +111,16 @@ function wordCondition(word: string, sids: readonly number[]): SQL {
       and c.location ~* ${pattern})))`;
 }
 
+// One condition per query word; skill names are read only when there are words.
+export async function wordConditions(db: Db | Tx, words: readonly string[]): Promise<SQL[]> {
+  if (words.length === 0) return [];
+  const names = await skillNames(db);
+  return words.map((word) => wordCondition(word, skillsStartingWith(names, word)));
+}
+
+export const remoteOnly = (): SQL =>
+  sql`(${listings.flags} & ${FLAG.remote | FLAG.openingRemote}) <> 0`;
+
 const clamp = (value: number, max: number, min: number) =>
   Math.min(max, Math.max(min, Math.floor(Number.isFinite(value) ? value : min)));
 
@@ -128,15 +138,13 @@ export async function searchPublicJobs(
     await tx.execute(
       sql`set local statement_timeout = ${sql.raw(`'${PUBLIC_SEARCH_LIMITS.timeout}'`)}`,
     );
-    const names = words.length > 0 ? await skillNames(tx) : new Map<number, string>();
     const conditions = [
       shownConditions(now),
       sql`(${listings.flags} & ${sql.raw(String(FLAG.copy))}) = 0`,
       sql`${jobBoards.source} <> ${HIDDEN_SOURCE}`,
-      ...words.map((word) => wordCondition(word, skillsStartingWith(names, word))),
+      ...(await wordConditions(tx, words)),
     ];
-    if (filters.remote)
-      conditions.push(sql`(${listings.flags} & ${FLAG.remote | FLAG.openingRemote}) <> 0`);
+    if (filters.remote) conditions.push(remoteOnly());
     const found = rowsOf<{ id: number | string; total: number }>(
       await tx.execute(sql`
         select ${listings.id} as id, (count(*) over ())::int as total

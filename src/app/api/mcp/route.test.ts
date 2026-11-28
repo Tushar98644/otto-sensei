@@ -153,13 +153,13 @@ describe("/api/mcp", () => {
       serverInfo: { name: "otto-jobs", title: "Otto Jobs" },
       capabilities: { tools: {} },
     });
-    expect(hello.instructions).toMatch(/search.*fetch/s);
+    expect(hello.instructions).toMatch(/search.*fetch.*companies_hiring/s);
 
     expect((await legacy("notifications/initialized")).status).toBe(202);
 
     const listed = await reply(await legacy("tools/list"));
     const tools = listed.result!.tools!;
-    expect(tools.map((tool) => tool.name)).toEqual(["search", "fetch"]);
+    expect(tools.map((tool) => tool.name)).toEqual(["search", "fetch", "companies_hiring"]);
     for (const tool of tools) {
       expect(tool.title).toBeTruthy();
       expect(tool.annotations).toMatchObject({
@@ -213,7 +213,7 @@ describe("/api/mcp", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
     const tools = (await reply(res)).result!.tools!;
-    expect(tools.map((tool) => tool.name)).toEqual(["search", "fetch"]);
+    expect(tools.map((tool) => tool.name)).toEqual(["search", "fetch", "companies_hiring"]);
     expect(tools[0]!.annotations).toMatchObject({ readOnlyHint: true, openWorldHint: false });
 
     const call = await POST(
@@ -261,7 +261,57 @@ describe("/api/mcp", () => {
     const body = (await limited.json()) as RpcReply;
     expect(body).toMatchObject({ jsonrpc: "2.0", error: { code: -32000 } });
     expect(typeof body.id).toBe("number");
+    const hiring = await legacy(
+      "tools/call",
+      { name: "companies_hiring", arguments: { query: "x" } },
+      ip,
+    );
+    expect(hiring.status).toBe(429);
     expect((await legacyCall("search", { query: "x" })).isError).toBeFalsy();
+  });
+
+  it("counts companies hiring for a role from company boards, with no job text", async () => {
+    await seedJobs();
+    const db = await getDb();
+    await saveJobs(
+      db,
+      { source: "himalayas", board: "" },
+      [
+        {
+          externalId: "https://himalayas.app/companies/beta/jobs/backend",
+          company: "Beta",
+          title: "Backend Engineer",
+          location: "Remote",
+          remote: true,
+          employmentType: "full_time",
+          postedAt: NOW - DAY,
+          validThrough: null,
+          url: "https://himalayas.app/companies/beta/jobs/backend",
+          text: POST_TEXT,
+        },
+      ],
+      NOW,
+      { snapshot: false },
+    );
+    const found = await legacyCall("companies_hiring", { query: "backend engineer", remote: true });
+    const companies = [
+      {
+        company: "GitLab",
+        openRoles: 1,
+        exampleTitles: ["Senior Backend Engineer"],
+        careersUrl: "https://job-boards.greenhouse.io/gitlab",
+        source: "via Greenhouse",
+      },
+    ];
+    expect(found.isError).toBeFalsy();
+    expect(found.structuredContent).toEqual({ companies });
+    expect(JSON.parse(found.content![0]!.text)).toEqual({ companies });
+    expect(found.content![1]!.text).toMatch(/^Showing 1 of 1 companies .* last 30 days/);
+    expect(JSON.stringify(found)).not.toContain(POST_TEXT);
+    const none = await legacyCall("companies_hiring", { query: "lighthouse keeper" });
+    expect(none.structuredContent).toEqual({ companies: [] });
+    expect(none.content![1]!.text).toMatch(/^No company posted a matching opening/);
+    expect((await legacyCall("companies_hiring", { query: "" })).isError).toBe(true);
   });
 
   it("refuses batches and bodies it can't parse, so neither skips the tool-call limit", async () => {

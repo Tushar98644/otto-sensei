@@ -16,6 +16,7 @@ import emails from "./emails";
 import fileChecks from "./file-checks";
 import formats from "./formats";
 import github from "./github";
+import hiringSignals from "./hiring-signals";
 import home from "./home";
 import interview from "./interview";
 import jobForm from "./job-form";
@@ -71,6 +72,7 @@ const ptBR: Translations = {
   fileChecks,
   formats,
   github,
+  hiringSignals,
   home,
   interview,
   jobForm,
