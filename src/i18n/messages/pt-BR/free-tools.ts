@@ -7,6 +7,8 @@ export default {
     title: "Ferramentas grátis para procurar emprego, sem conta",
     description:
       "Ferramentas grátis para sua busca de emprego, sem conta: verifique seu currículo e suas linhas, compare com uma vaga e use modelos e exemplos grátis.",
+    baseDescription:
+      "Ferramentas grátis para sua busca de emprego, sem conta: compare seu currículo com uma vaga e use modelos e exemplos de currículo grátis por cargo.",
   },
   crumb: "Ferramentas grátis",
   eyebrow: "Sem conta, sem cartão",
@@ -14,6 +16,8 @@ export default {
   titleEm: "sua busca de emprego",
   intro:
     "Verifique seu currículo, teste as linhas dele e compare com uma vaga. As ferramentas desta página funcionam sem conta e sem cartão.",
+  baseIntro:
+    "Compare seu currículo com uma vaga e use modelos e exemplos grátis. As ferramentas desta página funcionam sem conta e sem cartão.",
   seekersTitle: "Para quem procura emprego",
   hiringTitle: "Para fundadores e times de recrutamento",
   comesWith: "Incluído no {pro}",
@@ -90,7 +94,7 @@ export default {
     account: {
       question: "Preciso de conta para usar essas ferramentas?",
       answer:
-        "Não. As ferramentas desta página funcionam sem conta e sem cartão. O Otto para Chrome precisa de uma conta grátis, e o portfólio do GitHub vem com o {pro}.",
+        "Não. As ferramentas desta página funcionam sem conta e sem cartão, exceto as marcadas com {pro}. O Otto para Chrome precisa de uma conta grátis.",
     },
     score: {
       question: "As ferramentas dão uma nota ao meu currículo?",

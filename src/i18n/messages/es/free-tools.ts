@@ -7,6 +7,8 @@ export default {
     title: "Herramientas gratis para buscar empleo, sin cuenta",
     description:
       "Herramientas gratis para tu búsqueda de empleo, sin cuenta: revisa tu currículum y sus líneas, compáralo con una oferta y usa plantillas y ejemplos gratis.",
+    baseDescription:
+      "Herramientas gratis para tu búsqueda de empleo, sin cuenta: compara tu currículum con una oferta y usa plantillas y ejemplos de currículum gratis por puesto.",
   },
   crumb: "Herramientas gratis",
   eyebrow: "Sin cuenta ni tarjeta",
@@ -14,6 +16,8 @@ export default {
   titleEm: "tu búsqueda de empleo",
   intro:
     "Revisa tu currículum, prueba sus líneas y compáralo con una oferta de empleo. Las herramientas de esta página funcionan sin cuenta y sin tarjeta.",
+  baseIntro:
+    "Compara tu currículum con una oferta de empleo y usa plantillas y ejemplos gratis. Las herramientas de esta página funcionan sin cuenta y sin tarjeta.",
   seekersTitle: "Para quienes buscan empleo",
   hiringTitle: "Para fundadores y equipos de selección",
   comesWith: "Incluido en {pro}",
@@ -91,7 +95,7 @@ export default {
     account: {
       question: "¿Necesito una cuenta para estas herramientas?",
       answer:
-        "No. Las herramientas de esta página funcionan sin cuenta y sin tarjeta. Otto para Chrome necesita una cuenta gratis, y el portafolio de GitHub viene con {pro}.",
+        "No. Las herramientas de esta página funcionan sin cuenta y sin tarjeta, salvo las marcadas con {pro}. Otto para Chrome necesita una cuenta gratis.",
     },
     score: {
       question: "¿Las herramientas le ponen una puntuación a mi currículum?",

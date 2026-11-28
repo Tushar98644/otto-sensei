@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { fullTitle } from "@/components/site/page-metadata";
 import { FOOTER_GROUPS, FOOTER_HREFS } from "@/components/site/routes";
@@ -33,6 +35,7 @@ import {
   competitorBySlug,
   ottoReasons,
 } from "./compare";
+import { englishMessages } from "@/i18n/messages";
 import { pageKey } from "@/i18n/pages";
 import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { HUB_TOOLS, claudeCodeCommand, noAccountTools, servedHubTools } from "./free-tools";
@@ -40,6 +43,7 @@ import { atsGuideJsonLd, breadcrumbJsonLd, compareJsonLd, templateListJsonLd } f
 import { llmsTxt } from "./llms";
 import {
   COVER_LETTER_PAGE,
+  BULLET_CHECKER_PAGE,
   FREE_TOOLS_PAGE,
   FREE_TOOL_PAGES,
   GITHUB_PORTFOLIO_PAGE,
@@ -48,10 +52,14 @@ import {
   JOB_MATCH_PAGE,
   PORTFOLIO_PAGE,
   RELATED,
+  RESUME_CHECKER_PAGE,
+  RESUME_EXAMPLES_PAGE,
+  RESUME_TEMPLATES_PAGE,
   TOOL_PAGES,
   TRACKER_PAGE,
   atsGuidePage,
   comparePage,
+  freeToolsCopy,
   isServed,
   pricingPage,
   seoPages,
@@ -678,11 +686,41 @@ describe("free tools hub", () => {
     expect(all.filter((tool) => tool.pro).map((tool) => tool.page)).toEqual([
       GITHUB_PORTFOLIO_PAGE,
     ]);
-    expect(GITHUB_PORTFOLIO_PAGE.description).toMatch(/Comes with Pro\.$/);
+    expect(GITHUB_PORTFOLIO_PAGE.description).toMatch(/With Pro\.$/);
     expect(noAccountTools(() => true)).not.toContainEqual(
       expect.objectContaining({ id: "githubPortfolio" }),
     );
     for (const tool of servedHubTools()) expect(isServed(tool.page), tool.id).toBe(true);
+  });
+
+  it("serves a route exactly when it has a page, so a sibling's route can't drop out of the hub", () => {
+    const routeFile = (path: string) =>
+      existsSync(join(process.cwd(), "src/app/[lang]/(marketing)", path, "page.tsx"));
+    for (const path of Object.values(SEO_PATHS)) {
+      if (routeFile(path))
+        expect(pageKey(path), `${path} needs a PAGE_NAMESPACES entry`).not.toBeNull();
+    }
+    for (const page of HUB_PAGES) expect(isServed(page), page.path).toBe(routeFile(page.path));
+  });
+
+  it("names the resume and bullet checkers only once both are served", () => {
+    const t = englishMessages().freeTools;
+    const full = { description: t.meta.description, intro: t.intro };
+    const base = { description: t.meta.baseDescription, intro: t.baseIntro };
+    expect(freeToolsCopy(t, () => true)).toEqual(full);
+    expect(freeToolsCopy(t, (page) => page !== RESUME_CHECKER_PAGE)).toEqual(base);
+    expect(freeToolsCopy(t, (page) => page !== BULLET_CHECKER_PAGE)).toEqual(base);
+    expect(FREE_TOOLS_PAGE.description).toBe(freeToolsCopy(t).description);
+    expect(`${base.description} ${base.intro}`).not.toMatch(/check your resume|its lines/i);
+    for (const page of [JOB_MATCH_PAGE, RESUME_TEMPLATES_PAGE, RESUME_EXAMPLES_PAGE]) {
+      expect(isServed(page), page.path).toBe(true);
+    }
+    const { min, max } = SEO_LIMITS.description;
+    for (const { description } of [full, base]) {
+      expect(description.length, description).toBeGreaterThanOrEqual(min);
+      expect(description.length, description).toBeLessThanOrEqual(max);
+    }
+    expect(t.faq.account.answer).not.toMatch(/github/i);
   });
 
   it("promises nothing and scores nothing", () => {

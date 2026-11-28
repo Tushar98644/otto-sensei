@@ -7,6 +7,8 @@ export default {
     title: "Outils gratuits pour chercher un emploi, sans compte",
     description:
       "Des outils gratuits pour ta recherche d'emploi, sans compte : vérifie ton CV et ses lignes, compare-le à une offre et utilise des modèles et exemples gratuits.",
+    baseDescription:
+      "Des outils gratuits pour ta recherche d'emploi, sans compte : compare ton CV à une offre et utilise des modèles et des exemples de CV gratuits par métier.",
   },
   crumb: "Outils gratuits",
   eyebrow: "Sans compte ni carte",
@@ -14,6 +16,8 @@ export default {
   titleEm: "ta recherche d'emploi",
   intro:
     "Vérifie ton CV, teste ses lignes et compare-le à une offre d'emploi. Les outils de cette page marchent sans compte et sans carte.",
+  baseIntro:
+    "Compare ton CV à une offre d'emploi et utilise des modèles et des exemples gratuits. Les outils de cette page marchent sans compte et sans carte.",
   seekersTitle: "Pour les candidats",
   hiringTitle: "Pour les fondateurs et les recruteurs",
   comesWith: "Inclus dans {pro}",
@@ -91,7 +95,7 @@ export default {
     account: {
       question: "Faut-il un compte pour ces outils ?",
       answer:
-        "Non. Les outils de cette page marchent sans compte et sans carte. Otto pour Chrome nécessite un compte gratuit, et le portfolio GitHub vient avec {pro}.",
+        "Non. Les outils de cette page marchent sans compte et sans carte, sauf ceux marqués {pro}. Otto pour Chrome nécessite un compte gratuit.",
     },
     score: {
       question: "Les outils donnent-ils une note à mon CV ?",

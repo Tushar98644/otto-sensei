@@ -54,6 +54,7 @@ import {
   comparePage,
   exampleHeadline,
   examplePage,
+  freeToolsCopy,
   isServed,
 } from "@/lib/seo-pages/pages";
 import { SEO_PAGES_UPDATED } from "@/lib/seo-pages/paths";
@@ -210,7 +211,7 @@ function freeToolsLines(base: string): string[] {
   const portfolio = [GITHUB_PORTFOLIO_PAGE].filter(isServed);
   return [
     ...pageHeader("Free tools (no account)", FREE_TOOLS_PAGE.path, base),
-    t.intro,
+    freeToolsCopy(t).intro,
     "",
     ...tools.flatMap((tool) => [
       `### ${tool.title}`,

@@ -2,6 +2,8 @@ import { TITLE_SUFFIX } from "@/components/site/page-metadata";
 import { ROUTES } from "@/components/site/routes";
 import { BRAND } from "@/config/brand";
 import type { Format } from "@/i18n/intl";
+import type { Messages } from "@/i18n/messages";
+import freeToolsEn from "@/i18n/messages/en/free-tools";
 import { FREE_TEMPLATES, PLANS, PRO_TRIAL } from "@/config/plans";
 import { pageKey } from "@/i18n/pages";
 import { planPrice, trialPrice } from "@/lib/billing/prices";
@@ -180,19 +182,11 @@ export const TOOL_PAGES: readonly SeoPage[] = [
   PORTFOLIO_PAGE,
 ];
 
-export const FREE_TOOLS_PAGE: SeoPage = {
-  path: SEO_PATHS.freeTools,
-  title: "Free job search tools, no account needed",
-  description:
-    "Free tools for your job hunt, with no account: check your resume and its lines, match it to a job post, and get free resume templates and examples.",
-  lastModified: FREE_TOOLS_UPDATED,
-};
-
 export const RESUME_CHECKER_PAGE: SeoPage = {
   path: SEO_PATHS.resumeChecker,
-  title: "Free resume checker, no sign-in",
+  title: "Free resume checker: what hiring software sees",
   description:
-    "Upload your resume to see the text hiring software reads from it, with a plain reason for each problem and how to fix it. Free, with no sign-in.",
+    "Upload a PDF or Word resume to see the text hiring software pulls from it and which file checks pass, could be better or fail. No account, no email.",
   lastModified: FREE_TOOLS_UPDATED,
 };
 
@@ -200,21 +194,21 @@ export const BULLET_CHECKER_PAGE: SeoPage = {
   path: SEO_PATHS.bulletChecker,
   title: "Free resume bullet point checker",
   description:
-    "Paste your resume bullet points to see which start weak, lack a number or a result, or run too long, with a tip for each. Free, in your browser.",
+    "Paste your resume lines and see which start weak, miss a number or a result, use passive voice or lean on stock phrases. Free, in your browser, no sign-in.",
   lastModified: FREE_TOOLS_UPDATED,
 };
 
 export const JOB_POST_CHECKER_PAGE: SeoPage = {
   path: SEO_PATHS.jobPostChecker,
-  title: "Free job post checker for hiring teams",
+  ...fitTitle("Free job post checker: compare with similar open jobs"),
   description:
-    "Paste a job post to see how the years of experience it asks for compare with similar open jobs, and which common skills it leaves out. Free, no sign-in.",
+    "Paste a job post to see how its years of experience and skills compare with similar open jobs at the same level. Counts from live posts. Free, no sign-in.",
   lastModified: FREE_TOOLS_UPDATED,
 };
 
 export const HIRING_SIGNALS_PAGE: SeoPage = {
   path: SEO_PATHS.hiringSignals,
-  ...fitTitle("Hiring signals: which companies are hiring now"),
+  ...fitTitle("Hiring signals: which companies are hiring for a role"),
   description:
     "See which companies are hiring for a role or skill right now, counted from their own careers pages, or ask Claude or ChatGPT through Otto Jobs. Free.",
   lastModified: FREE_TOOLS_UPDATED,
@@ -223,7 +217,7 @@ export const HIRING_SIGNALS_PAGE: SeoPage = {
 export const GITHUB_PORTFOLIO_PAGE: SeoPage = {
   path: SEO_PATHS.githubPortfolio,
   title: "Turn your GitHub into a portfolio website",
-  description: `Pick your public GitHub repos and merged pull requests, ${BRAND.mascotName} drafts the project lines, and your portfolio site goes live at your own link. Comes with ${PLANS.pro.name}.`,
+  description: `Connect GitHub and ${BRAND.mascotName} drafts portfolio projects from your public repos and merged pull requests. You check each line, then publish. With ${PLANS.pro.name}.`,
   lastModified: FREE_TOOLS_UPDATED,
 };
 
@@ -231,6 +225,23 @@ export const GITHUB_PORTFOLIO_PAGE: SeoPage = {
 export function isServed(page: Pick<SeoPage, "path">): boolean {
   return pageKey(page.path) !== null;
 }
+
+// The hub's full intro and description name the resume and bullet checkers, so the base copy stands in until both are served.
+export function freeToolsCopy(
+  t: Pick<Messages["freeTools"], "meta" | "intro" | "baseIntro">,
+  served: (page: SeoPage) => boolean = isServed,
+): { description: string; intro: string } {
+  return [RESUME_CHECKER_PAGE, BULLET_CHECKER_PAGE].every(served)
+    ? { description: t.meta.description, intro: t.intro }
+    : { description: t.meta.baseDescription, intro: t.baseIntro };
+}
+
+export const FREE_TOOLS_PAGE: SeoPage = {
+  path: SEO_PATHS.freeTools,
+  title: freeToolsEn.meta.title,
+  description: freeToolsCopy(freeToolsEn).description,
+  lastModified: FREE_TOOLS_UPDATED,
+};
 
 // The free tool pages under the hub, in the order the hub and llms.txt list them.
 export const FREE_TOOL_PAGES: readonly SeoPage[] = [

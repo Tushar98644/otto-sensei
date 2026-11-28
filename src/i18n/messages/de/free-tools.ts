@@ -7,6 +7,8 @@ export default {
     title: "Kostenlose Tools für die Jobsuche, ohne Konto",
     description:
       "Kostenlose Tools für deine Jobsuche, ohne Konto: Prüfe deinen Lebenslauf und seine Zeilen, gleiche ihn mit einer Stellenanzeige ab und nutze Vorlagen und Beispiele.",
+    baseDescription:
+      "Kostenlose Tools für deine Jobsuche, ohne Konto: Gleiche deinen Lebenslauf mit einer Stellenanzeige ab und nutze kostenlose Vorlagen und Beispiele nach Beruf.",
   },
   crumb: "Kostenlose Tools",
   eyebrow: "Kein Konto, keine Karte",
@@ -14,6 +16,8 @@ export default {
   titleEm: "deine Jobsuche",
   intro:
     "Prüfe deinen Lebenslauf, teste seine Zeilen und gleiche ihn mit einer Stellenanzeige ab. Die Tools auf dieser Seite funktionieren ohne Konto und ohne Karte.",
+  baseIntro:
+    "Gleiche deinen Lebenslauf mit einer Stellenanzeige ab und nutze kostenlose Vorlagen und Beispiele. Die Tools auf dieser Seite funktionieren ohne Konto und ohne Karte.",
   seekersTitle: "Für Jobsuchende",
   hiringTitle: "Für Gründer und Recruiting-Teams",
   comesWith: "Gehört zu {pro}",
@@ -91,7 +95,7 @@ export default {
     account: {
       question: "Brauche ich für diese Tools ein Konto?",
       answer:
-        "Nein. Die Tools auf dieser Seite funktionieren ohne Konto und ohne Karte. Otto für Chrome braucht ein kostenloses Konto, und das GitHub-Portfolio gehört zu {pro}.",
+        "Nein. Die Tools auf dieser Seite funktionieren ohne Konto und ohne Karte, außer den mit {pro} markierten. Otto für Chrome braucht ein kostenloses Konto.",
     },
     score: {
       question: "Geben die Tools meinem Lebenslauf eine Punktzahl?",

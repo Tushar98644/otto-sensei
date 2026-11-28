@@ -27,7 +27,7 @@ import {
 } from "@/lib/seo-pages/free-tools";
 import { pageListJsonLd } from "@/lib/seo-pages/json-ld";
 import { examplesIn } from "@/lib/seo-pages/locales/examples";
-import { FREE_TOOLS_PAGE } from "@/lib/seo-pages/pages";
+import { FREE_TOOLS_PAGE, freeToolsCopy } from "@/lib/seo-pages/pages";
 import { OTTO_JOBS_MCP_PATH } from "@/lib/seo-pages/paths";
 import { displayItalic } from "../_components/display-italic";
 import { FaqList, faqEntries } from "../_components/faq-list";
@@ -44,8 +44,9 @@ const CODE_CLASSES =
   "block min-w-0 overflow-x-auto rounded-xl bg-surface-muted px-4 py-3 font-mono text-sm/6 whitespace-pre text-ink";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { meta } = await getMessages("freeTools");
-  return localizedMetadata({ title: meta.title, description: meta.description, path: PATH });
+  const t = await getMessages("freeTools");
+  const { description } = freeToolsCopy(t);
+  return localizedMetadata({ title: t.meta.title, description, path: PATH });
 }
 
 export default async function FreeToolsPage() {
@@ -114,7 +115,7 @@ export default async function FreeToolsPage() {
           </>
         }
       >
-        <p>{t.intro}</p>
+        <p>{freeToolsCopy(t).intro}</p>
       </PageIntro>
 
       <ToolSection id="seekers" title={t.seekersTitle}>

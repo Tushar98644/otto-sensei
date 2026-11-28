@@ -4,6 +4,8 @@ export default {
     title: "Free job search tools, no account needed",
     description:
       "Free tools for your job hunt, with no account: check your resume and its lines, match it to a job post, and get free resume templates and examples.",
+    baseDescription:
+      "Free tools for your job hunt, with no account: match your resume to a job post, and get free resume templates and full resume examples by job.",
   },
   crumb: "Free tools",
   eyebrow: "No account, no card",
@@ -11,6 +13,8 @@ export default {
   titleEm: "your job hunt",
   intro:
     "Check your resume, test its lines and match it to a job post. The tools on this page work without an account or a card.",
+  baseIntro:
+    "Match your resume to a job post, and get free resume templates and examples. The tools on this page work without an account or a card.",
   seekersTitle: "For job seekers",
   hiringTitle: "For founders and hiring teams",
   comesWith: "Comes with {pro}",
@@ -87,7 +91,7 @@ export default {
     account: {
       question: "Do I need an account for these tools?",
       answer:
-        "No. The tools on this page work without an account or a card. Otto for Chrome needs a free account, and the GitHub portfolio comes with {pro}.",
+        "No. The tools on this page work without an account or a card, except any marked {pro}. Otto for Chrome needs a free account.",
     },
     score: {
       question: "Do the tools give my resume a score?",
