@@ -36,6 +36,7 @@ import portfolioDesigns from "./portfolio-designs";
 import prep from "./prep";
 import pricing from "./pricing";
 import product from "./product";
+import promo from "./promo";
 import resumeExamples from "./resume-examples";
 import resumeTemplates from "./resume-templates";
 import seo from "./seo";
@@ -91,6 +92,7 @@ const de: Translations = {
   prep,
   pricing,
   product,
+  promo,
   resumeExamples,
   resumeTemplates,
   seo,

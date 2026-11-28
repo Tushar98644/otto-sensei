@@ -475,6 +475,7 @@ allowlist empty: Vercel's outgoing addresses change.
 | Payments          | Read   | Finding the payments to refund: a refused trial's $1, or a deleted account's charges; the account page's billing history and invoice PDFs (`GET /invoices/payments/{id}`) |
 | Products          | Read   | The catalog check (step 8)                                                                                                                                                |
 | Disputes          | Read   | Reading disputes; the app only logs dispute webhooks today                                                                                                                |
+| Discounts         | Read   | Checking a launch code (`GET /discounts/code/{code}`) for the pricing page and before it goes on a checkout                                                               |
 
 The portal link is a POST under Customers. If **Manage billing** says "payments aren't set up right
 on our side" (Dodo answered `INSUFFICIENT_PERMISSION`), give Customers **Write** too.
@@ -535,6 +536,32 @@ subscription when its period runs out, so it gets the longest one):
 - Cancelling needs no code: the portal cancels at the next billing date (step 2), so someone who
   cancels keeps what they paid for. The app itself cancels at once only when an account is deleted
   or a second trial is refused.
+
+**Launch codes.** A launch (Product Hunt, Reddit, a newsletter) gets its own Dodo discount code and
+a link such as `https://ottosensei.com/pricing?code=PRODUCTHUNT`. Create the code in Dodo's
+discounts: the percentage or USD amount, the subscription cycles, an expiry and a usage limit if
+you want them, and the products it is restricted to (`restricted_to`; none means every plan and
+the trial). The app hard-codes none of it. The app's key needs **Discounts** read (table above):
+without it no code shows and every checkout opens without one.
+
+- Any page opened with `?code=` keeps the code (letters and digits, 3 to 32) in the `otto_promo`
+  cookie for 14 days; the address stays as it is (`src/proxy.ts`, `src/lib/billing/promo-code.ts`).
+- The pricing page shows one line about it, built only from Dodo's answer
+  (`GET /api/billing/promo?code=`, cached 5 minutes): the saving, the plans it covers, how many
+  billing periods, any cap, who may use it, and the expiry. A code Dodo doesn't know, or one
+  expired, used up, not started yet or only for named customers, shows nothing.
+- At checkout the app looks the code up again and sends it as `discount_codes` only when it covers
+  that checkout's product, and adds `promo` to the metadata. `allow_discount_code` stays off, so
+  the buyer still can't type or remove a code, and one code at most goes on a checkout: nothing
+  stacks (invite bonuses are usage, not money off). Top-ups and plan changes never take a code.
+- If Dodo refuses the checkout with the code (a cart below its minimum, say), the app logs
+  `billing.promo_refused` and opens the same checkout without it.
+- PostHog gets `promo_applied` (code, plan, period, trial) when a checkout opens with the code, and
+  `checkout_completed` carries `promo` once it is paid, so each launch's paid users can be counted.
+- **The $1 trial.** A new account checks out on the trial product. Leave it out of the code's
+  products and trial checkouts get no code (the pricing line then says it doesn't apply to the $1
+  trial); include it and Dodo applies the code to the trial product. Check in test mode first what
+  the trial charge and the following renewals come to with the code, before sharing the link.
 
 **Prepaid credit (off until the owner turns it on).** The script also makes `Otto Sensei credit`:
 a one-time $1.00 unit product (the checkout shows it as "Otto Sensei credit × 10", never a $1 option) in USD, tax on top, tax category SaaS, pay what you want off, tagged
@@ -906,10 +933,11 @@ short: until going live, anyone with a public test card can get Pro (the go-live
       `vercel env add NAME production`) `DODO_ENVIRONMENT` (now `live`), `DODO_API_KEY`,
       `DODO_WEBHOOK_SECRET` and the five product ids with the live values. `BILLING_SIGNING_SECRET`
       stays. Redeploy. From now on, never roll production back to a build made with the test values.
-8. **Live smoke test.** Start a real $1 trial with your own card (discount codes are off at
-   checkout), and check the webhook, the plan and the trial reminder. Then cancel in **Manage
-   billing**, or refund yourself from the dashboard if the balance covers it. For 48 hours, watch the
-   logs for `billing.webhook_invalid`, `billing.provider_failed`, `billing.unsigned_subscription`,
+8. **Live smoke test.** Start a real $1 trial with your own card (open the pricing page without a
+   `?code=` link, so no launch code applies), and check the webhook, the plan and the trial
+   reminder. Then cancel in **Manage billing**, or refund yourself from the dashboard if the
+   balance covers it. For 48 hours, watch the logs for `billing.webhook_invalid`,
+   `billing.provider_failed`, `billing.unsigned_subscription`,
    `billing.second_live_subscription`, `billing.reused_trial_refund_failed`,
    `billing.orphan_subscription_cancelled`, `billing.orphan_cancel_failed`,
    `billing.trial_not_detected`, `billing.plan_change_payment_failed` and

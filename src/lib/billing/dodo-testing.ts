@@ -40,6 +40,20 @@ export type FakeDodoPayment = {
 };
 export type FakeDodoRefund = { id: string; payment: string; reason: string | null };
 export type FakeDodoCheckout = { id: string; body: Record<string, unknown> };
+// Shaped like GET /discounts/code/{code}; expired or used-up codes answer 422 as Dodo's do.
+export type FakeDodoDiscount = {
+  code: string;
+  type?: "percentage" | "flat";
+  amount: number;
+  subscription_cycles?: number | null;
+  starts_at?: string | null;
+  expires_at?: string | null;
+  usage_limit?: number | null;
+  times_used?: number;
+  restricted_to?: string[];
+  customer_eligibility?: "any" | "first_time" | "existing" | "specific";
+  currency_options?: { currency: string; max_amount_possible?: number | null }[];
+};
 export type FakeDodoCall = {
   method: string;
   path: string;
@@ -57,6 +71,7 @@ export type FakeDodo = {
   payments: FakeDodoPayment[];
   refunds: FakeDodoRefund[];
   checkouts: FakeDodoCheckout[];
+  discounts: FakeDodoDiscount[];
   calls: FakeDodoCall[];
   failNext: (
     route: string,
@@ -152,6 +167,7 @@ export function installFakeDodo(): FakeDodo {
     payments: [],
     refunds: [],
     checkouts: [],
+    discounts: [],
     calls: [],
     failNext: (route, status, times = 1, code, message) =>
       failures.set(route, { status, left: times, code, message }),
@@ -260,6 +276,27 @@ export function installFakeDodo(): FakeDodo {
       return json({
         session_id: id,
         checkout_url: `https://test.checkout.dodopayments.com/session/${id}`,
+      });
+    }
+    const discountCode = /^GET \/discounts\/code\/([^/]+)$/.exec(route);
+    if (discountCode) {
+      const code = decodeURIComponent(discountCode[1]!).toUpperCase();
+      const found = fake.discounts.find((candidate) => candidate.code.toUpperCase() === code);
+      if (!found) return dodoError(404, "NOT_FOUND", "Discount code not found");
+      const expired = found.expires_at != null && Date.parse(found.expires_at) <= Date.now();
+      const usedUp = found.usage_limit != null && (found.times_used ?? 0) >= found.usage_limit;
+      if (expired || usedUp) return dodoError(422, "DISCOUNT_CODE_EXPIRED");
+      return json({
+        discount_id: `dsc_${found.code.padStart(21, "0")}`,
+        business_id: "bus_fake",
+        type: "percentage",
+        restricted_to: [],
+        times_used: 0,
+        customer_eligibility: "any",
+        created_at: AT,
+        preserve_on_plan_change: false,
+        metadata: {},
+        ...found,
       });
     }
     if (route === "GET /payments") {

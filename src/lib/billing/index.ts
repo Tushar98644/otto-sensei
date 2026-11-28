@@ -8,6 +8,7 @@ import {
   type PaidPlanId,
 } from "@/config/plans";
 import { isTopupAmount } from "@/config/topup";
+import { captureServerEvent } from "@/lib/analytics/server";
 import type { AccountBilling, SessionUser } from "@/lib/auth/types";
 import { env } from "@/lib/env";
 import { log } from "@/lib/log";
@@ -20,6 +21,7 @@ import {
   isTopupPayment,
   listLiveSubscriptions,
   portalUrl,
+  type CheckoutInput,
 } from "./dodo";
 import { internalStatus, isDodoId } from "./dodo-status";
 import {
@@ -41,6 +43,7 @@ import {
 } from "./intervals";
 import { mockCancel, mockSubscribe } from "./mock";
 import { billingMode } from "./mode";
+import { lookupPromo, promoCovers } from "./promo";
 import { isTrialEligible } from "./trial";
 import { processWebhook } from "./webhook";
 
@@ -77,6 +80,7 @@ export async function createCheckoutUrl(
   plan: PaidPlanId = "pro",
   interval: BillingInterval = "month",
   next: string | null = null,
+  promoCode: string | null = null,
 ): Promise<string> {
   const mode = billingMode();
   if (mode === "disabled") throw new BillingError("unavailable", "Billing is not configured");
@@ -130,7 +134,7 @@ export async function createCheckoutUrl(
   const product = trial ? trialProductId() : productId(plan, interval);
   if (!product)
     throw new BillingError("unavailable", `No ${plan} product is set for "${interval}"`);
-  const { url } = await createCheckout({
+  const input: CheckoutInput = {
     userId: user.id,
     email: user.email,
     customerId: record?.billingCustomerId ?? null,
@@ -139,8 +143,24 @@ export async function createCheckoutUrl(
     interval,
     trial,
     next,
-  });
-  return url;
+  };
+  const promo = await lookupPromo(promoCode);
+  return checkoutWithPromo(input, promo && promoCovers(promo, product) ? promo.code : null);
+}
+
+// A code Dodo turns down (a cart under its minimum, say) never blocks the sale: the checkout opens without it.
+async function checkoutWithPromo(input: CheckoutInput, code: string | null): Promise<string> {
+  if (!code) return (await createCheckout(input)).url;
+  try {
+    const { url } = await createCheckout({ ...input, promoCode: code });
+    const { plan, interval, trial } = input;
+    captureServerEvent(input.userId, "promo_applied", { code, plan, interval, trial });
+    return url;
+  } catch (error) {
+    if (!(error instanceof BillingError) || error.code !== "refused") throw error;
+    log.warn("billing.promo_refused", { code, providerCode: error.details.providerCode });
+    return (await createCheckout(input)).url;
+  }
 }
 
 // The amount is checked here and stored with the account before Dodo hears of it; the webhook credits only that.

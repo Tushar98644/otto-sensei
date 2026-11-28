@@ -5,6 +5,7 @@ import { fail, ok } from "@/lib/api/respond";
 import { CheckoutRequestSchema, type UrlResponse } from "@/lib/api/types";
 import { getCurrentUser } from "@/lib/auth/session";
 import { createCheckoutUrl } from "@/lib/billing";
+import { promoCodeFromCookies } from "@/lib/billing/promo-code";
 import { readJson } from "@/lib/http";
 import { billingFailure, limitBillingLinks } from "../shared";
 import { withApiLocale } from "@/lib/api/localize";
@@ -19,7 +20,8 @@ export const POST = withApiLocale(async function POST(req: Request) {
     if (limited) return limited;
     const choice = await requestedChoice(req);
     if (!choice) return fail("bad_request", "Pick a plan and how often you'd like to pay.", 400);
-    const url = await createCheckoutUrl(user, choice.plan, choice.interval, choice.next);
+    const promo = promoCodeFromCookies(req.headers.get("cookie"));
+    const url = await createCheckoutUrl(user, choice.plan, choice.interval, choice.next, promo);
     captureServerEvent(user.id, "checkout_started", {
       plan: choice.plan,
       interval: choice.interval,

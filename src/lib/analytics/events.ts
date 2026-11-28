@@ -37,7 +37,9 @@ export type ServerEventProps = {
   // The first page this browser opens signed in, once its visitor id is linked to the account.
   signed_in: { plan: PlanId };
   checkout_started: { plan: PaidPlanId; interval: BillingInterval };
-  checkout_completed: { plan: "pro" | "max"; trial?: boolean; usd?: number };
+  // A launch code Dodo accepted onto a checkout; checkout_completed carries it once paid.
+  promo_applied: { code: string; plan: PaidPlanId; interval: BillingInterval; trial: boolean };
+  checkout_completed: { plan: "pro" | "max"; trial?: boolean; usd?: number; promo?: string };
   credit_checkout_started: { usd: number };
   credit_added: { usd: number };
   // From the Dodo webhook; usd is before tax for charges and as Dodo reports it for refunds and disputes.

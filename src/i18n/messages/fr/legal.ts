@@ -150,6 +150,8 @@ export default {
           "<b>Un cookie d'appareil</b> contient un identifiant aléatoire qui limite les imports et vérifications gratuits par appareil. Il n'est lié ni à ton nom ni à ton e-mail, et dure un an.",
         invite:
           "<b>Un cookie d'invitation</b> conserve le code d'invitation d'un ami pendant 30 jours après l'ouverture de son lien, pour que l'invitation compte même si tu t'inscris plus tard. Il est supprimé une fois l'invitation réglée.",
+        promo:
+          "<b>Un cookie de code promo</b> conserve un code de réduction pendant {promoDays} jours après l'ouverture d'un lien qui en contient un, pour qu'il s'applique à ton paiement. Il ne contient que le code.",
         language:
           "<b>Un cookie de langue</b> mémorise la langue que tu as choisie pour l'application. Il ne contient que ce choix et dure un an.",
         localStorage:

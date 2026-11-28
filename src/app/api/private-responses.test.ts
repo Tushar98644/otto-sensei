@@ -17,6 +17,7 @@ const PUBLIC = new Set([
   "./jobs/cities/route.ts",
   "./auth/expired/route.ts",
   "./billing/return/route.ts",
+  "./billing/promo/route.ts",
   "./notifications/unsubscribe/route.ts",
 ]);
 
