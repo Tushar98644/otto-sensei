@@ -2,7 +2,7 @@
 
 The Spanish text for the store's **Español** listing (neutral Latin American Spanish, tú). The name and summary come from `extension/_locales/es/messages.json`, so the store shows them on its own; paste the description by hand. Category, links and images are the same as the [English listing](extension-store-listing.md). Not yet reviewed by a native speaker.
 
-**Name:** Otto para Chrome
+**Name:** Otto: compara tu currículum con cada oferta
 
 **Summary** (132 characters at most): Mira cómo tu currículum coincide con una oferta de empleo y si puedes tomar el puesto, en la misma página donde la lees.
 

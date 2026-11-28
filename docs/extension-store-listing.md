@@ -1,10 +1,12 @@
 # Chrome Web Store listing (draft)
 
-**Name:** Otto for Chrome
+**Name:** Otto: Resume Match for Job Posts
+
+The name says what Otto does with free features only: no "autofill" (Fill with Otto is Pro), no site names (see the 2026-11-24 rejection below) and no keyword lists. It replaced "Otto for Chrome" in 0.2.4, which named no task, so store search rarely showed it. Keep it: every rename goes back through review. Otto for Chrome stays the product's name on the site.
 
 **Summary** (132 characters at most): See how your resume matches a job post, and whether you can take the job, right on the page where you read it.
 
-**Category:** Productivity › Workflow & Planning. **Language:** English. Translated listings: [Spanish](extension-store-listing.es.md), [Portuguese–Brazil](extension-store-listing.pt-BR.md), [French](extension-store-listing.fr.md), [German](extension-store-listing.de.md); the name and summary in each come from `extension/_locales`.
+**Category:** Productivity › Workflow & Planning. **Language:** English. Translated listings: [Spanish](extension-store-listing.es.md), [Portuguese–Brazil](extension-store-listing.pt-BR.md), [French](extension-store-listing.fr.md), [German](extension-store-listing.de.md); the name and summary in each come from `extension/_locales`. The same text fills the Microsoft Edge Add-ons listing.
 
 **Homepage:** https://www.ottosensei.com · **Support:** https://www.ottosensei.com (support email in the footer) · **Privacy policy:** https://www.ottosensei.com/privacy
 

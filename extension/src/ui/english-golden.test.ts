@@ -147,6 +147,7 @@ function view(overrides: Partial<MatchView> = {}): MatchView {
     resumeId: "r1",
     access: { badge: true, save: true, tailor: true, letter: false, fill: true },
     saved: false,
+    askRating: false,
     busy: null,
     error: null,
     form: null,
@@ -169,6 +170,7 @@ function renderAll() {
     ],
     match: modes.map((mode) => render(view(), mode)),
     saved: render(view({ saved: true, error: null }), "card"),
+    rate: render(view({ saved: true, askRating: true }), "card"),
     failed: render(view({ error: "Something went wrong." }), "card"),
     busy: render(view({ busy: "save", access: { ...view().access, tailor: false } }), "card"),
     allFound: render(

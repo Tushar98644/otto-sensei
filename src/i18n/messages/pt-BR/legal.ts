@@ -113,15 +113,15 @@ export default {
       },
     },
     chrome: {
-      title: "Otto para Chrome",
+      title: "Extensão do Otto para navegador",
       intro:
-        "A extensão do Chrome mostra a compatibilidade do seu currículo com uma vaga na própria página onde você a lê. Ela funciona assim:",
+        "A extensão do Otto para Chrome e Edge mostra a compatibilidade do seu currículo com uma vaga na própria página onde você a lê. Ela funciona assim:",
       items: {
         reads:
           "<b>O que ela lê:</b> o título, a empresa, o local e o texto de uma vaga. Ela só roda em vagas no LinkedIn, Naukri, Indeed, Greenhouse, Lever, Ashby, Workday, SmartRecruiters e Workable, e em qualquer outra página só quando você aperta o botão dela na barra de ferramentas. Ela não lê outras páginas nem seu histórico de navegação, e nunca envia uma candidatura por você.",
         fill: "<b>Preencher com o Otto (Pro):</b> quando você aperta esse botão num formulário de candidatura do Greenhouse, Lever, Ashby ou Workday, a extensão busca na sua conta seu nome, e-mail, telefone, localização, links, histórico profissional, formação e respostas salvas, coloca tudo nesse formulário e anexa o PDF do seu currículo; ela não guarda esses dados. Ela nunca responde a perguntas de autoidentificação ou de consentimento e nunca envia o formulário. O Redigir com o Otto envia para nós essa pergunta e a vaga. Depois que você envia um formulário que ela preencheu, ela adiciona a candidatura ao seu quadro com o link, o cargo e a empresa da vaga.",
         device:
-          "<b>A compatibilidade é calculada no seu dispositivo.</b> A extensão guarda uma cópia do que a verificação precisa no armazenamento do Chrome para extensões: o texto dos seus currículos sem nome, e-mail, telefone e links, seu perfil profissional, onde você está procurando trabalho e quais vagas você salvou. Ela atualiza essa cópia a cada poucas horas. Verificar uma vaga não envia nada para nós.",
+          "<b>A compatibilidade é calculada no seu dispositivo.</b> A extensão guarda uma cópia do que a verificação precisa no armazenamento do navegador para extensões: o texto dos seus currículos sem nome, e-mail, telefone e links, seu perfil profissional, onde você está procurando trabalho e quais vagas você salvou. Ela atualiza essa cópia a cada poucas horas. Verificar uma vaga não envia nada para nós.",
         save: "<b>Salvar:</b> quando você aperta Salvar, a extensão nos envia o link, o cargo, a empresa, o local e o texto dessa vaga. Guardamos esses dados com a sua conta, para que a vaga espere no seu quadro e o Otto ainda consiga ler o anúncio se ele sair do ar.",
         tailor:
           "<b>Personalizar e Carta</b> abrem o {brand} numa nova aba com essa vaga salva e funcionam como os recursos de IA acima.",
@@ -198,9 +198,9 @@ export default {
           "Dados da conta, backups de currículos, candidaturas registradas, preparação para entrevistas, seu perfil profissional e seu estilo de escrita: até você excluí-los ou excluir sua conta.",
         shareLinks: "Links de compartilhamento: até você desativar o link ou excluir sua conta.",
         savedJobs: "Vagas salvas: até você removê-las, ou 30 dias depois que a vaga for encerrada.",
-        chromeJobs: "Vagas salvas pelo Otto para Chrome: até você removê-las ou excluir sua conta.",
+        chromeJobs: "Vagas salvas pela extensão do Otto: até você removê-las ou excluir sua conta.",
         chromeKey:
-          "A chave da extensão do Chrome: até você desconectá-la, ou 90 dias depois do último uso.",
+          "A chave da extensão do Otto: até você desconectá-la, ou 90 dias depois do último uso.",
         reminders: "Avisos de lembrete: 90 dias depois de lidos, um ano se nunca forem lidos.",
         recaps:
           "Os dias em que você abriu o app e seus resumos semanais: cerca de 10 semanas, ou até você excluir sua conta.",
@@ -223,7 +223,7 @@ export default {
         resumes:
           "Exclua qualquer currículo no estúdio quando quiser. O backup dele é apagado na hora; a cópia neste navegador fica em Excluídos recentemente por 30 dias, ou até você sair da conta ou esvaziar essa lista.",
         account:
-          "Exclua sua conta na <link>página da sua conta</link>. Isso remove na hora seu e-mail, registro de login, backups de currículos, candidaturas registradas e as preparações delas, perfil profissional, estilo de escrita, cartas e mensagens, vagas salvas, a conexão da extensão do Chrome, links de compartilhamento, lembretes e escolhas de e-mail, registros de convite, feedback e registros de uso, e desconecta você em todos os dispositivos. Excluir sua conta cancela na hora seu plano pago ou seu teste, e você não será cobrado de novo. Só a impressão digital do teste mencionada acima permanece.",
+          "Exclua sua conta na <link>página da sua conta</link>. Isso remove na hora seu e-mail, registro de login, backups de currículos, candidaturas registradas e as preparações delas, perfil profissional, estilo de escrita, cartas e mensagens, vagas salvas, a conexão da extensão do Otto, links de compartilhamento, lembretes e escolhas de e-mail, registros de convite, feedback e registros de uso, e desconecta você em todos os dispositivos. Excluir sua conta cancela na hora seu plano pago ou seu teste, e você não será cobrado de novo. Só a impressão digital do teste mencionada acima permanece.",
         data: "Peça uma cópia dos seus dados, ou que eles sejam corrigidos ou excluídos, enviando um e-mail para <link>{email}</link>. Você também pode fazer uma reclamação à autoridade local de proteção de dados.",
       },
     },

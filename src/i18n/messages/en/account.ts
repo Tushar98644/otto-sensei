@@ -398,8 +398,8 @@ export default {
     soonStore: "Coming soon to the Chrome Web Store.",
     add: "Add to Chrome",
     connect: {
-      meta: "Connect Otto for Chrome",
-      title: "Connect Otto for Chrome",
+      meta: "Connect the Otto extension",
+      title: "Connect the Otto extension",
       doneTitle: "Otto is on your job hunt",
       intro:
         "One tap links the extension to your account, so the badge can check posts against your resume.",
@@ -408,7 +408,7 @@ export default {
       checkingAccount: "Checking your account",
       looking: "Looking for the extension",
       connecting: "Connecting",
-      missing: "Otto for Chrome isn't in this browser yet",
+      missing: "The Otto extension isn't in this browser yet",
       added: "I've added it",
       missingStore:
         "Add the extension to Chrome, then come back to this tab. If you just added it, reload this page.",

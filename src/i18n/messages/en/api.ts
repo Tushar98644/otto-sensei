@@ -35,7 +35,7 @@ export default {
     reminder: "Sign in to change this reminder.",
     reminders: "Sign in to change your reminders.",
     style: "Sign in to change your writing style.",
-    extension: "Sign in to connect Otto for Chrome.",
+    extension: "Sign in to connect the Otto extension.",
     github: "Sign in to connect your GitHub account.",
     deleteAccount: "Sign in to delete your account.",
     export: "Sign in to download your data.",

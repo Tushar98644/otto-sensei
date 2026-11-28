@@ -37,7 +37,7 @@ export default {
     reminder: "Melde dich an, um diese Erinnerung zu ändern.",
     reminders: "Melde dich an, um deine Erinnerungen zu ändern.",
     style: "Melde dich an, um deinen Schreibstil zu ändern.",
-    extension: "Melde dich an, um Otto für Chrome zu verbinden.",
+    extension: "Melde dich an, um die Otto-Erweiterung zu verbinden.",
     github: "Melde dich an, um dein GitHub-Konto zu verbinden.",
     deleteAccount: "Melde dich an, um dein Konto zu löschen.",
     export: "Melde dich an, um deine Daten herunterzuladen.",

@@ -37,7 +37,7 @@ export default {
     reminder: "Connecte-toi pour modifier ce rappel.",
     reminders: "Connecte-toi pour modifier tes rappels.",
     style: "Connecte-toi pour modifier ton style d'écriture.",
-    extension: "Connecte-toi pour connecter Otto pour Chrome.",
+    extension: "Connecte-toi pour connecter l'extension Otto.",
     github: "Connecte-toi pour connecter ton compte GitHub.",
     deleteAccount: "Connecte-toi pour supprimer ton compte.",
     export: "Connecte-toi pour télécharger tes données.",

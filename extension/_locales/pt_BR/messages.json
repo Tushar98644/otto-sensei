@@ -3,7 +3,10 @@
     "message": "pt-BR"
   },
   "extName": {
-    "message": "Otto para Chrome"
+    "message": "Otto: compare seu currículo com cada vaga"
+  },
+  "panelLabel": {
+    "message": "Otto"
   },
   "extDescription": {
     "message": "Veja como seu currículo combina com uma vaga e se você pode aceitar o emprego, na própria página onde você a lê."
@@ -174,11 +177,17 @@
   "savedLine": {
     "message": "Na coluna Para se candidatar do seu quadro."
   },
+  "rateAsk": {
+    "message": "Gostou do Otto?"
+  },
+  "rateLink": {
+    "message": "Avalie na Chrome Web Store"
+  },
   "openIt": {
     "message": "Abrir"
   },
   "savedAnswersRegion": {
-    "message": "Otto para Chrome: suas respostas salvas"
+    "message": "Otto: suas respostas salvas"
   },
   "savedAnswersMeta": {
     "message": "suas respostas salvas"

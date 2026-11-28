@@ -1,8 +1,8 @@
-// bun extension/build.ts [dev|prod]: writes extension/dist/<target>/, and the Web Store zip for prod.
+// bun extension/build.ts [dev|prod]: writes extension/dist/<target>/, and the Chrome and Edge store zips for prod.
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import JSZip from "jszip";
-import { manifest, ORIGINS, type BuildTarget } from "./manifest";
+import { edgeManifest, manifest, ORIGINS, type BuildTarget } from "./manifest";
 
 type BuildOutput = { path: string; size: number };
 type BunBuild = (options: Record<string, unknown>) => Promise<{
@@ -68,15 +68,26 @@ async function build(target: BuildTarget): Promise<string> {
   return out;
 }
 
-async function zip(dir: string): Promise<void> {
+type Store = "chrome" | "edge";
+
+// The same package for both stores; Edge's copy carries its own manifest.
+async function zip(dir: string, store: Store): Promise<void> {
   const archive = new JSZip();
   const files = readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)))
     .sort();
-  for (const file of files) archive.file(file, readFileSync(path.join(dir, file)));
+  for (const file of files) {
+    const content = readFileSync(path.join(dir, file));
+    archive.file(
+      file,
+      store === "edge" && file === "manifest.json"
+        ? `${JSON.stringify(edgeManifest(JSON.parse(content.toString("utf8")) as object), null, 2)}\n`
+        : content,
+    );
+  }
   const bytes = await archive.generateAsync({ type: "uint8array", compression: "DEFLATE" });
-  const name = path.join(ROOT, "dist", `otto-for-chrome-${VERSION}.zip`);
+  const name = path.join(ROOT, "dist", `otto-for-${store}-${VERSION}.zip`);
   writeFileSync(name, bytes);
   console.log(`zip: ${name} (${(bytes.length / 1024).toFixed(1)} KB)`);
 }
@@ -85,5 +96,8 @@ const asked = process.argv[2];
 const targets: BuildTarget[] = asked === "dev" || asked === "prod" ? [asked] : ["dev", "prod"];
 for (const target of targets) {
   const dir = await build(target);
-  if (target === "prod") await zip(dir);
+  if (target === "prod") {
+    await zip(dir, "chrome");
+    await zip(dir, "edge");
+  }
 }

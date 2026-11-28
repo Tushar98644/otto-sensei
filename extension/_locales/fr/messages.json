@@ -3,7 +3,10 @@
     "message": "fr"
   },
   "extName": {
-    "message": "Otto pour Chrome"
+    "message": "Otto : compare ton CV à chaque offre"
+  },
+  "panelLabel": {
+    "message": "Otto"
   },
   "extDescription": {
     "message": "Vois comment ton CV correspond à une offre d'emploi, et si tu peux prendre le poste, sur la page même où tu la lis."
@@ -174,11 +177,17 @@
   "savedLine": {
     "message": "Dans la colonne À postuler de ton tableau."
   },
+  "rateAsk": {
+    "message": "Otto te plaît ?"
+  },
+  "rateLink": {
+    "message": "Note-le sur le Chrome Web Store"
+  },
   "openIt": {
     "message": "L'ouvrir"
   },
   "savedAnswersRegion": {
-    "message": "Otto pour Chrome : tes réponses enregistrées"
+    "message": "Otto : tes réponses enregistrées"
   },
   "savedAnswersMeta": {
     "message": "tes réponses enregistrées"

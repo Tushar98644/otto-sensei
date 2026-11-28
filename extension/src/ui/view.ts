@@ -27,6 +27,8 @@ export type MatchView = {
   resumeId: string | null;
   access: ExtensionAccess;
   saved: boolean;
+  // Asks once for a store rating, after the third save; nothing is offered for one.
+  askRating: boolean;
   busy: Busy;
   error: string | null;
   // On an application form Otto can fill.
@@ -211,6 +213,10 @@ function details(view: MatchView): string {
   </div>`;
 }
 
+function rateLine(): string {
+  return `<p class="rate-line">${t("rateAsk")} <button class="link-btn" data-action="rate">${t("rateLink")}</button><button class="icon-btn" data-action="rate-dismiss" aria-label="${t("close")}">${icon("x")}</button></p>`;
+}
+
 function matchCard(view: MatchView, mode: Mode): string {
   const open = mode === "panel";
   const resume = view.resumes.find((item) => item.id === view.resumeId);
@@ -221,9 +227,9 @@ function matchCard(view: MatchView, mode: Mode): string {
   const status = view.error
     ? `<p class="note error" role="alert">${esc(view.error)}</p>`
     : view.saved
-      ? `<p class="saved-line">${t("savedLine")} <button class="link-btn" data-action="board">${t("openIt")}</button></p>`
+      ? `<p class="saved-line">${t("savedLine")} <button class="link-btn" data-action="board">${t("openIt")}</button></p>${view.askRating ? rateLine() : ""}`
       : "";
-  return `<section class="card${open ? " open" : ""}" role="region" aria-label="${t("extName")}">
+  return `<section class="card${open ? " open" : ""}" role="region" aria-label="${t("panelLabel")}">
     ${head(meta, mode)}
     <div class="body">
       <div><p class="role">${esc(view.post.title)}</p>${where(view.post)}</div>
@@ -239,7 +245,7 @@ function matchCard(view: MatchView, mode: Mode): string {
 }
 
 function simpleCard(meta: string, message: string, buttons: string, extra = ""): string {
-  return `<section class="card" role="region" aria-label="${t("extName")}">
+  return `<section class="card" role="region" aria-label="${t("panelLabel")}">
     ${head(meta, "card")}
     <div class="body"><p class="message">${message}</p>${extra}<div class="actions">${buttons}</div></div>
   </section>`;

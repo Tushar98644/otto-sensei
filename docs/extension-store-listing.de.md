@@ -2,7 +2,7 @@
 
 The text for the store's **Deutsch** listing (du). The name and summary come from `extension/_locales/de/messages.json`, so the store shows them on its own; paste the description by hand. Category, links and images are the same as the [English listing](extension-store-listing.md). Not yet reviewed by a native speaker.
 
-**Name:** Otto für Chrome
+**Name:** Otto: Lebenslauf mit Jobanzeigen abgleichen
 
 **Summary** (132 characters at most): Sieh direkt auf der Seite der Stellenanzeige, wie gut dein Lebenslauf passt und ob du die Stelle annehmen kannst.
 

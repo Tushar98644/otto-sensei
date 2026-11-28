@@ -20,7 +20,8 @@ import { badgeMatch, type BadgeMatch } from "./match";
 import { isTabMessage, type Request, type SaveReply, type State } from "./messages";
 import type { Page } from "./page/dom";
 import { postFromSelection, readDeclaredPost, readPost, type JobPost } from "./page/post";
-import { chosenResume, readStored, writeStored } from "./storage";
+import { asksForRating } from "./rate";
+import { chosenResume, countSave, readStored, writeStored } from "./storage";
 import { mountUi, type UiAction } from "./ui/mount";
 import type { Busy, Mode, View } from "./ui/view";
 
@@ -29,6 +30,8 @@ const SCAN_DEBOUNCE_MS = 400;
 const SCAN_GAP_MS = 1_500;
 const URL_POLL_MS = 800;
 const SETTLE_MS = 500;
+// Keys only the badge's own look reads: a change to them needs no fresh state.
+const UI_KEYS: ReadonlySet<string> = new Set(["collapsed", "saveCount"]);
 
 function send<T>(request: Request): Promise<T> {
   return chrome.runtime.sendMessage(request) as Promise<T>;
@@ -150,6 +153,8 @@ function start() {
   let busy: Busy = null;
   let error: string | null = null;
   let selectError: string | null = null;
+  // The rating line, on the post whose save asked for it, until the person answers or moves on.
+  let askRating = false;
   let cached: { id: string; match: BadgeMatch } | null = null;
   let settled = false;
   let lastUrl = location.href;
@@ -187,6 +192,7 @@ function start() {
       resumeId: resume.id,
       access: profile.access,
       saved: savedRef() !== null,
+      askRating,
       busy,
       error,
       form:
@@ -225,6 +231,7 @@ function start() {
     post = next;
     key = null;
     error = null;
+    askRating = false;
     draw();
     if (next) {
       void postKey(next.url).then((value) => {
@@ -287,6 +294,12 @@ function start() {
       return null;
     }
     key = reply.post.key;
+    const savedPost = post;
+    void countSave().then((count) => {
+      if (!asksForRating(count, navigator.userAgent) || post !== savedPost) return;
+      askRating = true;
+      draw();
+    });
     return reply.post.id;
   }
 
@@ -381,6 +394,13 @@ function start() {
         if (chosen) adopt(chosen);
         return draw();
       }
+      case "rate":
+        askRating = false;
+        void send({ type: "rate" });
+        return draw();
+      case "rate-dismiss":
+        askRating = false;
+        return draw();
       case "close":
         summoned = false;
         post = null;
@@ -405,7 +425,7 @@ function start() {
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
-    if ("collapsed" in changes && Object.keys(changes).length === 1) return;
+    if (Object.keys(changes).every((name) => UI_KEYS.has(name))) return;
     void loadState();
   });
 

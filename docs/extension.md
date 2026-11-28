@@ -7,14 +7,14 @@ On a Greenhouse, Lever, Ashby or Workday application form, **Fill with Otto** (P
 ## Build
 
 ```bash
-bun run extension:build        # extension/dist/dev, extension/dist/prod and the store zip
+bun run extension:build        # extension/dist/dev, extension/dist/prod and the store zips
 bun extension/build.ts dev     # only the dev build
-bun extension/build.ts prod    # only the store build and its zip
+bun extension/build.ts prod    # only the store build and its Chrome and Edge zips
 bun run extension:icons        # redraws extension/store/icons from src/app/icon.svg (commit the PNGs)
 ```
 
 - **Dev** (`extension/dist/dev`) talks to `http://localhost:3314` (or `OTTO_DEV_ORIGIN=http://localhost:<port>`), keeps a source map and opens its shadow root so browser tests can reach the badge. Its manifest carries a public `key`, which pins the id to `noofbknlfdjpiihgeghjeoalkjlfafeb`; the dev server lets that id call `/api/extension/*`.
-- **Store** (`extension/dist/prod`, zipped to `extension/dist/otto-for-chrome-<version>.zip`) talks to `https://www.ottosensei.com`, is minified and keeps its shadow root closed. The version comes from `extension/version.json`.
+- **Store** (`extension/dist/prod`, zipped to `extension/dist/otto-for-chrome-<version>.zip` and `extension/dist/otto-for-edge-<version>.zip`) talks to `https://www.ottosensei.com`, is minified and keeps its shadow root closed. The version comes from `extension/version.json`.
 
 The build is Bun's own bundler: three IIFE bundles (`background.js`, `content.js`, `bridge.js`), with the app's pure modules from `extension/src/lib` bundled in. Next never compiles `extension/` (the root `tsconfig.json` excludes it and `.vercelignore` leaves it out of deploys).
 
@@ -37,6 +37,24 @@ The extension speaks the browser's language when Otto has it: English, Spanish, 
 3. Fill the listing from `extension-store-listing.md`, the privacy tab from `extension-store-privacy.md` (single purpose, permission justifications, data use) and the images from `extension/store/icons/` plus screenshots at 1280×800.
 4. After the first upload the dashboard shows the extension's id. Add it to `STORE_EXTENSION_IDS` in `src/lib/extension/route.ts` (or set `OTTO_EXTENSION_IDS` in Vercel, comma-separated) and deploy, or the API refuses the published extension. Then submit for review.
 5. Optional: copy the dashboard's public key (Package → View public key) into the dev manifest's `key` in `extension/manifest.ts`, so unpacked builds share the store id.
+
+## Publish to Microsoft Edge Add-ons
+
+Edge runs the same Manifest V3 package. `edgeManifest()` in `extension/manifest.ts` drops the keys that tie a package to Chrome (`key`, `update_url`); the store build has neither, so both zips hold the same files.
+
+1. In [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview), create a new extension (first time) or a new package, and upload `extension/dist/otto-for-edge-<version>.zip`.
+2. Fill the listing from the same `extension-store-listing*.md` files and the privacy answers from `extension-store-privacy.md`; the images are the same.
+3. After the first upload Partner Center shows the extension's id. Add it to `STORE_EXTENSION_IDS` in `src/lib/extension/route.ts` (or `OTTO_EXTENSION_IDS` in Vercel) and deploy before submitting, or the API refuses the Edge build.
+
+Edge's [developer policies](https://learn.microsoft.com/en-us/legal/microsoft-edge/extensions/developer-policies) say an extension must not reference other browsers (1.1.2), and its privacy policy should mostly speak of Edge (1.5.2). So what Edge shows names no browser: the badge says "Otto" (`panelLabel`, `savedAnswersRegion`; `extension/src/i18n.test.ts` checks every locale), the connect page says "Connect the Otto extension", and the privacy page's extension section covers Chrome and Edge. The only browser name left in `_locales` is the rating link ("Rate it on the Chrome Web Store"), which Edge never shows. Before submitting:
+
+- Build the zips fresh with `bun run extension:build`. A zip built before 2026-11-28 still says "Otto for Chrome".
+- Use screenshots with no "Chrome" in them. Retake any taken before 2026-11-28 that shows the connect page's old title, "Connect Otto for Chrome".
+- If certification still objects, the rating link is the next string to make neutral.
+
+## Store rating
+
+`saveCount` in `chrome.storage.local` counts the jobs saved from the badge, on the device only. The save that brings it to 3 shows one quiet line under "Saved": "Like Otto? Rate it on the Chrome Web Store", which opens `CHROME_STORE_URL/reviews` (`src/lib/extension/store.ts`) from the worker, and a close button. It goes away when the person answers, closes it or moves to another post, and never comes back. Nothing is offered for a rating. Edge shows no line until it has its own listing.
 
 ## What runs where
 

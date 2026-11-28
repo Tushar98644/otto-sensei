@@ -9,6 +9,7 @@ export type Stored = {
   profileAt: number | null;
   resumeId: string | null;
   collapsed: boolean;
+  saveCount: number;
 };
 
 const KEYS: (keyof Stored)[] = [
@@ -18,6 +19,7 @@ const KEYS: (keyof Stored)[] = [
   "profileAt",
   "resumeId",
   "collapsed",
+  "saveCount",
 ];
 
 export async function readStored(): Promise<Stored> {
@@ -29,11 +31,20 @@ export async function readStored(): Promise<Stored> {
     profileAt: typeof raw.profileAt === "number" ? raw.profileAt : null,
     resumeId: typeof raw.resumeId === "string" ? raw.resumeId : null,
     collapsed: raw.collapsed === true,
+    saveCount: typeof raw.saveCount === "number" ? raw.saveCount : 0,
   };
 }
 
 export function writeStored(patch: Partial<Stored>): Promise<void> {
   return chrome.storage.local.set(patch);
+}
+
+// One more job saved from the badge; the new total, which never leaves the device.
+export async function countSave(): Promise<number> {
+  const { saveCount } = await chrome.storage.local.get("saveCount");
+  const next = (typeof saveCount === "number" ? saveCount : 0) + 1;
+  await chrome.storage.local.set({ saveCount: next });
+  return next;
 }
 
 export function clearAccount(): Promise<void> {

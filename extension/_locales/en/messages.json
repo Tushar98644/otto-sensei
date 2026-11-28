@@ -4,8 +4,12 @@
     "description": "The language these messages are in, for plurals and names."
   },
   "extName": {
-    "message": "Otto for Chrome",
-    "description": "The extension's name in the Chrome Web Store and the toolbar."
+    "message": "Otto: Resume Match for Job Posts",
+    "description": "The extension's name in the store and the toolbar: Otto, then what it does with free features only. At most 45 characters."
+  },
+  "panelLabel": {
+    "message": "Otto",
+    "description": "The badge's name for screen readers."
   },
   "extDescription": {
     "message": "See how your resume matches a job post, and whether you can take the job, right on the page where you read it.",
@@ -188,11 +192,19 @@
     "message": "In To apply on your board.",
     "description": "To apply is a column of the applications board."
   },
+  "rateAsk": {
+    "message": "Like Otto?",
+    "description": "Shown once, after the third saved job, before the store rating link."
+  },
+  "rateLink": {
+    "message": "Rate it on the Chrome Web Store",
+    "description": "Opens the extension's reviews page in the store. Nothing is offered for a rating."
+  },
   "openIt": {
     "message": "Open it"
   },
   "savedAnswersRegion": {
-    "message": "Otto for Chrome: your saved answers"
+    "message": "Otto: your saved answers"
   },
   "savedAnswersMeta": {
     "message": "your saved answers"

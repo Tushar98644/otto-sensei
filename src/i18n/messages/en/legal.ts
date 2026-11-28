@@ -110,15 +110,15 @@ export default {
       },
     },
     chrome: {
-      title: "Otto for Chrome",
+      title: "Otto browser extension",
       intro:
-        "The Chrome extension shows how your resume matches a job post on the page where you read it. It works like this:",
+        "The Otto extension for Chrome and Edge shows how your resume matches a job post on the page where you read it. It works like this:",
       items: {
         reads:
           "<b>What it reads:</b> the title, company, location and text of a job post. It runs only on job posts on LinkedIn, Naukri, Indeed, Greenhouse, Lever, Ashby, Workday, SmartRecruiters and Workable, and on any other page only when you press its toolbar button. It doesn't read other pages or your browsing history, and it never sends an application for you.",
         fill: "<b>Fill with Otto (Pro):</b> when you press it on a Greenhouse, Lever, Ashby or Workday application form, the extension fetches your name, email, phone, location, links, work history, education and saved answers from your account, puts them into that form and attaches your resume's PDF; it doesn't keep them. It never answers self-identification or consent questions and never sends the form. Draft with Otto sends that question and the job post to us. After you send a form it filled, it adds the application to your board with the job's link, title and company.",
         device:
-          "<b>The match runs on your device.</b> The extension keeps a copy of what the match needs in Chrome's storage for extensions: the text of your resumes without your name, email, phone and links, your work profile, where you're looking for work, and which jobs you saved. It refreshes that copy every few hours. Checking a post sends nothing to us.",
+          "<b>The match runs on your device.</b> The extension keeps a copy of what the match needs in the browser's storage for extensions: the text of your resumes without your name, email, phone and links, your work profile, where you're looking for work, and which jobs you saved. It refreshes that copy every few hours. Checking a post sends nothing to us.",
         save: "<b>Save:</b> when you press Save, the extension sends us that job's link, title, company, location and post text. We keep them with your account, so the job waits on your board and Otto can still read the post if it's taken down.",
         tailor:
           "<b>Tailor and Letter</b> open {brand} in a new tab with that saved post, and work like the AI features above.",
@@ -196,9 +196,9 @@ export default {
         shareLinks: "Share links: until you turn the link off or delete your account.",
         savedJobs: "Saved jobs: until you remove them, or 30 days after the job closes.",
         chromeJobs:
-          "Jobs saved from Otto for Chrome: until you remove them or delete your account.",
+          "Jobs saved from the Otto extension: until you remove them or delete your account.",
         chromeKey:
-          "The Chrome extension's key: until you disconnect it, or 90 days after its last use.",
+          "The Otto extension's key: until you disconnect it, or 90 days after its last use.",
         reminders: "Reminder notes: 90 days once read, a year if never read.",
         recaps:
           "The days you opened the app and your weekly recaps: about 10 weeks, or until you delete your account.",
@@ -221,7 +221,7 @@ export default {
         resumes:
           "Delete any resume in the studio whenever you like. Its backup goes right away; the copy in this browser waits in Recently deleted for 30 days, or until you sign out or empty it.",
         account:
-          "Delete your account from your <link>account page</link>. This removes your email, sign-in record, resume backups, logged applications and their prep, work profile, writing style, letters and messages, saved jobs, the Chrome extension's connection, share links, reminders and email choices, invite records, feedback and usage records right away, and signs you out on every device. Deleting your account cancels your paid plan or trial right away, and you won't be charged again. Only the trial fingerprint above stays.",
+          "Delete your account from your <link>account page</link>. This removes your email, sign-in record, resume backups, logged applications and their prep, work profile, writing style, letters and messages, saved jobs, the Otto extension's connection, share links, reminders and email choices, invite records, feedback and usage records right away, and signs you out on every device. Deleting your account cancels your paid plan or trial right away, and you won't be charged again. Only the trial fingerprint above stays.",
         data: "Ask us for a copy of your data, or to correct or delete it, by emailing <link>{email}</link>. You can also complain to your local data protection authority.",
       },
     },
