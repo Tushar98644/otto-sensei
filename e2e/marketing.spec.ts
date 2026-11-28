@@ -311,6 +311,28 @@ test.describe("navigation", () => {
   });
 });
 
+test.describe("resume bullet checker", () => {
+  test("checks pasted lines without sending them anywhere", async ({ page }) => {
+    // One made-up word that URL encoding leaves alone, so a request carrying the line shows it.
+    const marker = "Quillmarsh";
+    await page.goto("/resume-bullet-checker");
+    const carried: string[] = [];
+    page.on("request", (request) => {
+      if (`${request.url()} ${request.postData() ?? ""}`.includes(marker)) {
+        carried.push(`${request.method()} ${request.url()}`);
+      }
+    });
+    await page
+      .getByRole("textbox", { name: "Your resume lines" })
+      .fill(`Responsible for the ${marker} blog`);
+    await page.getByRole("button", { name: "Check my lines" }).click();
+    await expect(page.getByRole("region", { name: "What Otto found" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Let Otto fix it" })).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    expect(carried).toEqual([]);
+  });
+});
+
 test.describe("on a 390px phone", () => {
   test.use({ viewport: PHONE });
 

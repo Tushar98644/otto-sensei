@@ -27,7 +27,11 @@ function number(value: number, locale: Locale): string {
 }
 
 // An issue's message in the UI's language; issues without an id keep their English message.
-export function issueText(issue: LintIssue, messages: LintMessages, locale: Locale): string {
+export function issueText(
+  issue: LintIssue,
+  messages: Pick<LintMessages, "quote" | "issues">,
+  locale: Locale,
+): string {
   const id = issue.messageId;
   if (!id) return issue.message;
   const params = issue.params ?? {};

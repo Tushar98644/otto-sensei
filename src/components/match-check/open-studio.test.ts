@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { roomForResume } from "@/components/account/pro-tools";
+import { CHAR_LIMITS } from "@/components/studio/editor/limits";
 import { setTailorDraft, type TailorDraft } from "@/components/studio/tailor/session";
 import { clearHandedUpload, handedUpload } from "@/components/studio/upload/upload-handoff";
 import { track } from "@/lib/analytics/client";
 import { useStudioStore } from "@/lib/store/resume-store";
-import { openStudioWith, openStudioWithFile } from "./open-studio";
+import { openStudioWith, openStudioWithFile, openStudioWithLines } from "./open-studio";
 import { sampleTexts } from "./sample";
 
 vi.mock("@/components/account/pro-tools", () => ({ roomForResume: vi.fn() }));
@@ -95,5 +96,41 @@ describe("openStudioWith", () => {
     expect(store().order).toHaveLength(0);
     expect(store().step).toBe("upload");
     expect(setTailorDraft).not.toHaveBeenCalled();
+  });
+});
+
+describe("openStudioWithLines", () => {
+  const lines = ["Responsible for the company blog", "Helped with the website redesign"];
+
+  it("opens Fix with the checked lines as one job's bullets and no invented details", async () => {
+    expect(await openStudioWithLines(lines)).toBe(true);
+    const resume = store().resumes[store().activeId ?? ""];
+    expect(resume?.experience).toHaveLength(1);
+    expect(resume?.experience[0]?.bullets.map((bullet) => bullet.text)).toEqual(lines);
+    expect(resume?.experience[0]).toMatchObject({
+      company: "",
+      title: "",
+      startDate: "",
+      endDate: "",
+    });
+    expect(resume?.basics.name).toBe("");
+    expect(store().step).toBe("fix");
+    expect(setTailorDraft).not.toHaveBeenCalled();
+    expect(track).toHaveBeenCalledExactlyOnceWith("resume_imported", { source: "paste" });
+  });
+
+  it("keeps each line within the studio's bullet length", async () => {
+    expect(await openStudioWithLines(["x".repeat(CHAR_LIMITS.bullet + 50)])).toBe(true);
+    const resume = store().resumes[store().activeId ?? ""];
+    expect(resume?.experience[0]?.bullets[0]?.text).toHaveLength(CHAR_LIMITS.bullet);
+  });
+
+  it("changes nothing when there is no room for another resume", async () => {
+    vi.mocked(roomForResume).mockResolvedValue(false);
+    const retry = vi.fn();
+    expect(await openStudioWithLines(lines, retry)).toBe(false);
+    expect(roomForResume).toHaveBeenCalledWith(retry);
+    expect(store().order).toHaveLength(0);
+    expect(store().step).toBe("upload");
   });
 });

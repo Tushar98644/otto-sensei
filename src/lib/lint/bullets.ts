@@ -238,6 +238,16 @@ function entryGroups(refs: ReturnType<typeof listBullets>): EntryLine[][] {
   return [...groups.values()];
 }
 
+// A line's own issues, then the ones it gets from the lines beside it.
+function withEntryIssues(
+  issues: readonly LintIssue[],
+  repeated: boolean,
+  pattern: LintIssue | undefined,
+): LintIssue[] {
+  const duplicate = makeIssue("duplicate", SEVERITY.duplicate, DUPLICATE, null);
+  return [...issues, ...(repeated ? [duplicate] : []), ...(pattern ? [pattern] : [])];
+}
+
 export function lintResume(resume: Resume): ResumeLint {
   const lang = resumeLang(resume);
   const contexts = lintContexts(resume);
@@ -255,13 +265,7 @@ export function lintResume(resume: Resume): ResumeLint {
   const totals = { bullets: 0, withIssues: 0, withNumbers: 0, highSeverity: 0 };
   const entries: [string, LintIssue[]][] = [];
   lines.forEach((line, index) => {
-    const duplicate = makeIssue("duplicate", SEVERITY.duplicate, DUPLICATE, null);
-    const pattern = punctuation.get(line.id);
-    const issues = [
-      ...line.issues,
-      ...(duplicates.has(index) ? [duplicate] : []),
-      ...(pattern ? [pattern] : []),
-    ];
+    const issues = withEntryIssues(line.issues, duplicates.has(index), punctuation.get(line.id));
     entries.push([line.id, issues]);
     if (!line.hasContent) return;
     totals.bullets += 1;
@@ -271,6 +275,17 @@ export function lintResume(resume: Resume): ResumeLint {
   });
   // fromEntries defines own properties, so an id like "__proto__" can't touch the prototype.
   return { byBullet: Object.fromEntries(entries), totals };
+}
+
+// Pasted lines read as one entry's: each line's own checks, plus repeats and full stops across them.
+export function lintLines(texts: readonly string[], context: LintContext = WORK): LintIssue[][] {
+  const lines = texts.map((text) => analyzeOnce(text, context));
+  const duplicates = findDuplicates(lines.map((line) => line.words));
+  const entry = texts.map((text, index) => ({ id: String(index), text }));
+  const punctuation = punctuationIssues(entry, context.lang);
+  return lines.map((line, index) =>
+    withEntryIssues(line.issues, duplicates.has(index), punctuation.get(String(index))),
+  );
 }
 
 export function lintSummary(summary: string, lang: ContentLang = "en"): LintIssue[] {
