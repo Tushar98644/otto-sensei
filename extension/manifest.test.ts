@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { JOB_MATCHES, manifest } from "./manifest";
+import { EDGE_DROPPED_KEYS, edgeManifest, JOB_MATCHES, manifest } from "./manifest";
 
 describe("the extension's manifest", () => {
   it("asks for storage, activeTab and scripting, the job sites and Otto, and nothing broader", () => {
@@ -17,6 +17,14 @@ describe("the extension's manifest", () => {
     ]);
     const frames = manifest("prod", "1").content_scripts.find((script) => "all_frames" in script);
     expect(frames?.matches.every((match) => match.includes("greenhouse"))).toBe(true);
+  });
+
+  it("ships to Edge as the same store package, without Chrome-only keys", () => {
+    const prod = manifest("prod", "1.2.3");
+    expect(edgeManifest(prod)).toEqual(prod);
+    const dev = edgeManifest({ ...manifest("dev", "1"), update_url: "https://example.com/u" });
+    for (const name of EDGE_DROPPED_KEYS) expect(dev).not.toHaveProperty(name);
+    expect(dev.permissions).toEqual(prod.permissions);
   });
 
   it("points the dev build at the local server with its pinned id", () => {

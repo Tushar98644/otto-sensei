@@ -3,6 +3,9 @@
     "message": "de"
   },
   "extName": {
+    "message": "Otto: Lebenslauf mit Jobanzeigen abgleichen"
+  },
+  "panelLabel": {
     "message": "Otto für Chrome"
   },
   "extDescription": {
@@ -173,6 +176,12 @@
   },
   "savedLine": {
     "message": "In der Spalte Zu bewerben auf deinem Board."
+  },
+  "rateAsk": {
+    "message": "Gefällt dir Otto?"
+  },
+  "rateLink": {
+    "message": "Bewerte ihn im Chrome Web Store"
   },
   "openIt": {
     "message": "Öffnen"

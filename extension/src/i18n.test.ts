@@ -108,6 +108,16 @@ describe("the extension's _locales", () => {
     }
   });
 
+  it("names Otto and a free feature in every language, never a Pro one or a site", () => {
+    for (const folder of FOLDERS) {
+      const name = read(folder).extName!.message;
+      expect(name, folder).toMatch(/^Otto ?: /);
+      expect(name, folder).not.toMatch(
+        /fill|rempli|ausf|rellen|preench|tailor|letter|lettre|carta|anschreiben|chrome|linkedin|indeed|workday/i,
+      );
+    }
+  });
+
   it("names its language, so counts and country names follow the words", () => {
     expect(
       Object.fromEntries(FOLDERS.map((folder) => [folder, read(folder).lang!.message])),
@@ -195,6 +205,31 @@ describe("t", () => {
         render({ kind: "connect", siteName: "LinkedIn" }, "card"),
         render({ kind: "no-resume", siteName: "LinkedIn" }, "card"),
         render({ kind: "select", siteName: "LinkedIn", error: t("selectMore") }, "card"),
+        render(
+          {
+            kind: "match",
+            post: {
+              site: "linkedin",
+              url: "u",
+              title: "Dev",
+              company: "Acme",
+              location: "",
+              text: "Go",
+              source: "page",
+            },
+            match: { skills: null, eligibility: { tone: "none", text: "", findings: [] } },
+            siteName: "LinkedIn",
+            resumes: [],
+            resumeId: null,
+            access: { badge: true, save: true, tailor: false, letter: false, fill: false },
+            saved: true,
+            askRating: true,
+            busy: null,
+            error: null,
+            form: null,
+          },
+          "card",
+        ),
         toastHtml({
           kind: "applied",
           id: "a",

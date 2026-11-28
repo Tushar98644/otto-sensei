@@ -2,7 +2,7 @@
 
 The text for the store's **Français** listing (tu). The name and summary come from `extension/_locales/fr/messages.json`, so the store shows them on its own; paste the description by hand. Category, links and images are the same as the [English listing](extension-store-listing.md). Not yet reviewed by a native speaker.
 
-**Name:** Otto pour Chrome
+**Name:** Otto : compare ton CV à chaque offre
 
 **Summary** (132 characters at most): Vois comment ton CV correspond à une offre d'emploi, et si tu peux prendre le poste, sur la page même où tu la lis.
 

@@ -101,6 +101,8 @@ a:hover { text-decoration-color: var(--ink); }
 .note { font-size: 12px; line-height: 17px; color: var(--muted); text-wrap: pretty; }
 .note.error { color: var(--fail-ink); }
 .saved-line { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.rate-line { display: flex; align-items: center; gap: 6px; margin-top: -8px; font-size: 12px; color: var(--muted); }
+.rate-line .icon-btn { width: 24px; height: 24px; margin-left: auto; }
 
 .details { flex: 1; min-height: 0; border-top: 1px solid var(--border); overflow: auto; padding: 14px 16px 4px; display: flex; flex-direction: column; gap: 16px; overscroll-behavior: contain; }
 .eyebrow { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--subtle); margin-bottom: 4px; }

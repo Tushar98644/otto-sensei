@@ -3,6 +3,9 @@
     "message": "fr"
   },
   "extName": {
+    "message": "Otto : compare ton CV à chaque offre"
+  },
+  "panelLabel": {
     "message": "Otto pour Chrome"
   },
   "extDescription": {
@@ -173,6 +176,12 @@
   },
   "savedLine": {
     "message": "Dans la colonne À postuler de ton tableau."
+  },
+  "rateAsk": {
+    "message": "Otto te plaît ?"
+  },
+  "rateLink": {
+    "message": "Note-le sur le Chrome Web Store"
   },
   "openIt": {
     "message": "L'ouvrir"

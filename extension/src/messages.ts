@@ -29,6 +29,7 @@ export type Request =
   | { type: "connect"; token: string; expiresAt: number }
   | { type: "save"; post: SavePostBody }
   | { type: "open"; path: string }
+  | { type: "rate" }
   | { type: "pick-resume"; id: string }
   | { type: "refresh" }
   | { type: "disconnect" }

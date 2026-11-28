@@ -27,6 +27,7 @@ import type {
   SaveReply,
   State,
 } from "./messages";
+import { reviewsUrl } from "./rate";
 import { clearAccount, readStored, writeStored } from "./storage";
 
 type Called<T> = { ok: true; data: T } | Failure;
@@ -210,6 +211,13 @@ function open(path: string, sender: MessageSender): void {
   });
 }
 
+// The store's own reviews page, never an address from the page.
+function openReviews(sender: MessageSender): void {
+  const url = reviewsUrl(navigator.userAgent);
+  if (!url) return;
+  void chrome.tabs.create({ url, ...(sender.tab?.id ? { openerTabId: sender.tab.id } : {}) });
+}
+
 async function fillData(resumeId: string | null, url: string): Promise<FillReply> {
   const query = new URLSearchParams({ url });
   if (resumeId) query.set("resume", resumeId);
@@ -344,6 +352,9 @@ async function handle(message: Request, sender: MessageSender): Promise<unknown>
       return save(message.post);
     case "open":
       open(message.path, sender);
+      return { ok: true };
+    case "rate":
+      openReviews(sender);
       return { ok: true };
     case "pick-resume":
       await writeStored({ resumeId: message.id });

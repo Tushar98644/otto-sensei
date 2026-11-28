@@ -26,6 +26,16 @@ export const JOB_MATCHES = [
   "https://apply.workable.com/*",
 ] as const;
 
+// Keys that tie a package to Chrome's id or update server; Edge Add-ons takes the package without them.
+export const EDGE_DROPPED_KEYS = ["key", "update_url"] as const;
+
+export function edgeManifest<T extends object>(chromeManifest: T): T {
+  const dropped: readonly string[] = EDGE_DROPPED_KEYS;
+  return Object.fromEntries(
+    Object.entries(chromeManifest).filter(([name]) => !dropped.includes(name)),
+  ) as T;
+}
+
 export function manifest(target: BuildTarget, version: string, origin = ORIGINS[target]) {
   return {
     manifest_version: 3,

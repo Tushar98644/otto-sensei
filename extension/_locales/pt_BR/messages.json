@@ -3,6 +3,9 @@
     "message": "pt-BR"
   },
   "extName": {
+    "message": "Otto: compare seu currículo com cada vaga"
+  },
+  "panelLabel": {
     "message": "Otto para Chrome"
   },
   "extDescription": {
@@ -173,6 +176,12 @@
   },
   "savedLine": {
     "message": "Na coluna Para se candidatar do seu quadro."
+  },
+  "rateAsk": {
+    "message": "Gostou do Otto?"
+  },
+  "rateLink": {
+    "message": "Avalie na Chrome Web Store"
   },
   "openIt": {
     "message": "Abrir"
