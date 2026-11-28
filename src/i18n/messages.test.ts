@@ -313,6 +313,8 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "filters.remoteMode",
     "filters.hybrid",
     "levels.senior",
+    "families.design",
+    "families.marketing",
     "groups.eu",
     "card.level",
     "majorGroups.11",

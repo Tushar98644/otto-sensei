@@ -22,6 +22,7 @@ import home from "./home";
 import interview from "./interview";
 import jobForm from "./job-form";
 import jobMatch from "./job-match";
+import jobPostChecker from "./job-post-checker";
 import jobs from "./jobs";
 import jobsShared from "./jobs-shared";
 import legal from "./legal";
@@ -82,6 +83,7 @@ const en = {
   interview,
   jobForm,
   jobMatch,
+  jobPostChecker,
   jobs,
   jobsShared,
   legal,

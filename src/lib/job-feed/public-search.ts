@@ -39,7 +39,7 @@ export type PublicJobFilters = { q: string; remote?: boolean };
 export type PublicJobPage = { limit: number; offset: number };
 
 // Himalayas' terms bar passing its jobs to other search engines.
-const HIDDEN_SOURCE = "himalayas";
+export const HIDDEN_SOURCE = "himalayas";
 
 export function ottoJobUrl(id: string): string {
   const query = new URLSearchParams({
