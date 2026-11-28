@@ -113,15 +113,15 @@ export default {
       },
     },
     chrome: {
-      title: "Otto para Chrome",
+      title: "Extensión de Otto para el navegador",
       intro:
-        "La extensión de Chrome muestra qué tan compatible es tu currículum con una oferta de empleo en la página donde la lees. Funciona así:",
+        "La extensión de Otto para Chrome y Edge muestra qué tan compatible es tu currículum con una oferta de empleo en la página donde la lees. Funciona así:",
       items: {
         reads:
           "<b>Qué lee:</b> el título, la empresa, la ubicación y el texto de una oferta de empleo. Solo se ejecuta en ofertas de empleo de LinkedIn, Naukri, Indeed, Greenhouse, Lever, Ashby, Workday, SmartRecruiters y Workable, y en cualquier otra página solo cuando presionas su botón en la barra de herramientas. No lee otras páginas ni tu historial de navegación, y nunca envía una postulación por ti.",
         fill: "<b>Llenar con Otto (Pro):</b> cuando lo presionas en un formulario de postulación de Greenhouse, Lever, Ashby o Workday, la extensión obtiene de tu cuenta tu nombre, correo, teléfono, ubicación, enlaces, historial laboral, educación y respuestas guardadas, los pone en ese formulario y adjunta el PDF de tu currículum; no los conserva. Nunca responde preguntas de autoidentificación ni de consentimiento y nunca envía el formulario. Redactar con Otto nos envía esa pregunta y la oferta de empleo. Después de que envías un formulario que llenó, agrega la postulación a tu tablero con el enlace, el título y la empresa del empleo.",
         device:
-          "<b>La comparación se hace en tu dispositivo.</b> La extensión guarda una copia de lo que necesita la comparación en el almacenamiento de Chrome para extensiones: el texto de tus currículums sin tu nombre, correo, teléfono ni enlaces, tu perfil laboral, dónde buscas trabajo y qué empleos guardaste. Actualiza esa copia cada pocas horas. Revisar una oferta no nos envía nada.",
+          "<b>La comparación se hace en tu dispositivo.</b> La extensión guarda una copia de lo que necesita la comparación en el almacenamiento del navegador para extensiones: el texto de tus currículums sin tu nombre, correo, teléfono ni enlaces, tu perfil laboral, dónde buscas trabajo y qué empleos guardaste. Actualiza esa copia cada pocas horas. Revisar una oferta no nos envía nada.",
         save: "<b>Guardar:</b> cuando presionas Guardar, la extensión nos envía el enlace, el título, la empresa, la ubicación y el texto de la oferta de ese empleo. Los guardamos con tu cuenta, para que el empleo te espere en tu tablero y Otto pueda seguir leyendo la oferta si la retiran.",
         tailor:
           "<b>Adaptar y Carta</b> abren {brand} en una pestaña nueva con esa oferta guardada, y funcionan como las funciones de IA de arriba.",
@@ -198,9 +198,9 @@ export default {
         savedJobs:
           "Empleos guardados: hasta que los quites, o 30 días después de que cierre el empleo.",
         chromeJobs:
-          "Empleos guardados desde Otto para Chrome: hasta que los quites o elimines tu cuenta.",
+          "Empleos guardados desde la extensión de Otto: hasta que los quites o elimines tu cuenta.",
         chromeKey:
-          "La clave de la extensión de Chrome: hasta que la desconectes, o 90 días después de su último uso.",
+          "La clave de la extensión de Otto: hasta que la desconectes, o 90 días después de su último uso.",
         reminders: "Notas de recordatorio: 90 días una vez leídas, un año si nunca se leen.",
         recaps:
           "Los días en que abriste la app y tus resúmenes semanales: unas 10 semanas, o hasta que elimines tu cuenta.",
@@ -223,7 +223,7 @@ export default {
         resumes:
           "Elimina cualquier currículum en el estudio cuando quieras. Su respaldo se borra de inmediato; la copia en este navegador espera en Eliminados recientemente durante 30 días, o hasta que cierres sesión o vacíes esa sección.",
         account:
-          "Elimina tu cuenta desde la <link>página de tu cuenta</link>. Esto borra de inmediato tu correo, tu registro de inicio de sesión, los respaldos de currículums, las postulaciones registradas y su preparación, tu perfil laboral, tu estilo de escritura, cartas y mensajes, empleos guardados, la conexión de la extensión de Chrome, enlaces para compartir, recordatorios y preferencias de correo, registros de invitaciones, comentarios y registros de uso, y cierra tu sesión en todos los dispositivos. Eliminar tu cuenta cancela de inmediato tu plan de pago o tu prueba, y no se te volverá a cobrar. Solo queda la huella de prueba mencionada arriba.",
+          "Elimina tu cuenta desde la <link>página de tu cuenta</link>. Esto borra de inmediato tu correo, tu registro de inicio de sesión, los respaldos de currículums, las postulaciones registradas y su preparación, tu perfil laboral, tu estilo de escritura, cartas y mensajes, empleos guardados, la conexión de la extensión de Otto, enlaces para compartir, recordatorios y preferencias de correo, registros de invitaciones, comentarios y registros de uso, y cierra tu sesión en todos los dispositivos. Eliminar tu cuenta cancela de inmediato tu plan de pago o tu prueba, y no se te volverá a cobrar. Solo queda la huella de prueba mencionada arriba.",
         data: "Pídenos una copia de tus datos, o que los corrijamos o eliminemos, escribiendo a <link>{email}</link>. También puedes presentar una queja ante tu autoridad local de protección de datos.",
       },
     },

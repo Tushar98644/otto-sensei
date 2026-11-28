@@ -15,7 +15,7 @@ import { HOUR_MS } from "@/lib/time";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SIGN_IN = "Sign in to connect Otto for Chrome.";
+const SIGN_IN = "Sign in to connect the Otto extension.";
 const CONNECTS_PER_HOUR = 20;
 
 export async function GET(): Promise<Response> {

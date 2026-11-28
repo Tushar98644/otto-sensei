@@ -113,15 +113,15 @@ export default {
       },
     },
     chrome: {
-      title: "Otto pour Chrome",
+      title: "Extension de navigateur Otto",
       intro:
-        "L'extension Chrome montre comment ton CV correspond à une offre d'emploi, sur la page où tu la lis. Voici comment elle fonctionne :",
+        "L'extension Otto pour Chrome et Edge montre comment ton CV correspond à une offre d'emploi, sur la page où tu la lis. Voici comment elle fonctionne :",
       items: {
         reads:
           "<b>Ce qu'elle lit :</b> l'intitulé, l'entreprise, le lieu et le texte d'une offre d'emploi. Elle ne fonctionne que sur les offres d'emploi de LinkedIn, Naukri, Indeed, Greenhouse, Lever, Ashby, Workday, SmartRecruiters et Workable, et sur toute autre page uniquement quand tu appuies sur son bouton dans la barre d'outils. Elle ne lit pas les autres pages ni ton historique de navigation, et n'envoie jamais de candidature à ta place.",
         fill: "<b>Remplir avec Otto (Pro) :</b> quand tu appuies dessus sur un formulaire de candidature Greenhouse, Lever, Ashby ou Workday, l'extension récupère depuis ton compte ton nom, ton e-mail, ton téléphone, ton lieu de résidence, tes liens, ton parcours professionnel, ta formation et tes réponses enregistrées, les insère dans ce formulaire et joint le PDF de ton CV ; elle ne les conserve pas. Elle ne répond jamais aux questions d'auto-identification ou de consentement et n'envoie jamais le formulaire. Rédiger avec Otto nous envoie la question concernée et l'offre d'emploi. Après l'envoi d'un formulaire qu'elle a rempli, elle ajoute la candidature à ton tableau avec le lien, l'intitulé et l'entreprise de l'offre.",
         device:
-          "<b>La comparaison se fait sur ton appareil.</b> L'extension garde une copie de ce dont la comparaison a besoin dans l'espace de stockage de Chrome réservé aux extensions : le texte de tes CV sans ton nom, ton e-mail, ton téléphone et tes liens, ton profil professionnel, les lieux où tu cherches du travail et les offres que tu as enregistrées. Elle actualise cette copie toutes les quelques heures. Vérifier une offre ne nous envoie rien.",
+          "<b>La comparaison se fait sur ton appareil.</b> L'extension garde une copie de ce dont la comparaison a besoin dans l'espace de stockage du navigateur réservé aux extensions : le texte de tes CV sans ton nom, ton e-mail, ton téléphone et tes liens, ton profil professionnel, les lieux où tu cherches du travail et les offres que tu as enregistrées. Elle actualise cette copie toutes les quelques heures. Vérifier une offre ne nous envoie rien.",
         save: "<b>Enregistrer :</b> quand tu appuies sur Enregistrer, l'extension nous envoie le lien, l'intitulé, l'entreprise, le lieu et le texte de cette offre. Nous les gardons avec ton compte, pour que l'offre t'attende sur ton tableau et qu'Otto puisse encore lire l'annonce si elle est retirée.",
         tailor:
           "<b>Adapter et Lettre</b> ouvrent {brand} dans un nouvel onglet avec l'offre enregistrée, et fonctionnent comme les fonctions d'IA décrites plus haut.",
@@ -199,9 +199,9 @@ export default {
         savedJobs:
           "Offres enregistrées : jusqu'à ce que tu les retires, ou 30 jours après la clôture de l'offre.",
         chromeJobs:
-          "Offres enregistrées depuis Otto pour Chrome : jusqu'à ce que tu les retires ou supprimes ton compte.",
+          "Offres enregistrées depuis l'extension Otto : jusqu'à ce que tu les retires ou supprimes ton compte.",
         chromeKey:
-          "La clé de l'extension Chrome : jusqu'à ce que tu la déconnectes, ou 90 jours après sa dernière utilisation.",
+          "La clé de l'extension Otto : jusqu'à ce que tu la déconnectes, ou 90 jours après sa dernière utilisation.",
         reminders:
           "Notifications de rappel : 90 jours une fois lues, un an si elles ne sont jamais lues.",
         recaps:
@@ -226,7 +226,7 @@ export default {
         resumes:
           "Supprime n'importe quel CV dans le studio quand tu veux. Sa sauvegarde disparaît immédiatement ; la copie dans ce navigateur attend dans Supprimés récemment pendant 30 jours, ou jusqu'à ce que tu te déconnectes ou vides cette liste.",
         account:
-          "Supprime ton compte depuis la <link>page de ton compte</link>. Cela supprime immédiatement ton e-mail, ta trace de connexion, tes sauvegardes de CV, tes candidatures enregistrées et leurs préparations, ton profil professionnel, ton style d'écriture, tes lettres et messages, tes offres enregistrées, la connexion de l'extension Chrome, tes liens de partage, tes rappels et tes choix d'e-mails, tes données d'invitation, tes retours et tes données d'utilisation, et te déconnecte sur tous tes appareils. Supprimer ton compte annule immédiatement ton forfait payant ou ton essai, et on ne te prélèvera plus rien. Seule l'empreinte d'essai mentionnée plus haut est conservée.",
+          "Supprime ton compte depuis la <link>page de ton compte</link>. Cela supprime immédiatement ton e-mail, ta trace de connexion, tes sauvegardes de CV, tes candidatures enregistrées et leurs préparations, ton profil professionnel, ton style d'écriture, tes lettres et messages, tes offres enregistrées, la connexion de l'extension Otto, tes liens de partage, tes rappels et tes choix d'e-mails, tes données d'invitation, tes retours et tes données d'utilisation, et te déconnecte sur tous tes appareils. Supprimer ton compte annule immédiatement ton forfait payant ou ton essai, et on ne te prélèvera plus rien. Seule l'empreinte d'essai mentionnée plus haut est conservée.",
         data: "Demande-nous une copie de tes données, ou leur correction ou suppression, en écrivant à <link>{email}</link>. Tu peux aussi déposer une plainte auprès de l'autorité de protection des données de ton pays.",
       },
     },

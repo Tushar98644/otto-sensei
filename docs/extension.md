@@ -46,6 +46,12 @@ Edge runs the same Manifest V3 package. `edgeManifest()` in `extension/manifest.
 2. Fill the listing from the same `extension-store-listing*.md` files and the privacy answers from `extension-store-privacy.md`; the images are the same.
 3. After the first upload Partner Center shows the extension's id. Add it to `STORE_EXTENSION_IDS` in `src/lib/extension/route.ts` (or `OTTO_EXTENSION_IDS` in Vercel) and deploy before submitting, or the API refuses the Edge build.
 
+Edge's [developer policies](https://learn.microsoft.com/en-us/legal/microsoft-edge/extensions/developer-policies) say an extension must not reference other browsers (1.1.2), and its privacy policy should mostly speak of Edge (1.5.2). So what Edge shows names no browser: the badge says "Otto" (`panelLabel`, `savedAnswersRegion`; `extension/src/i18n.test.ts` checks every locale), the connect page says "Connect the Otto extension", and the privacy page's extension section covers Chrome and Edge. The only browser name left in `_locales` is the rating link ("Rate it on the Chrome Web Store"), which Edge never shows. Before submitting:
+
+- Build the zips fresh with `bun run extension:build`. A zip built before 2026-11-28 still says "Otto for Chrome".
+- Use screenshots with no "Chrome" in them. Retake any taken before 2026-11-28 that shows the connect page's old title, "Connect Otto for Chrome".
+- If certification still objects, the rating link is the next string to make neutral.
+
 ## Store rating
 
 `saveCount` in `chrome.storage.local` counts the jobs saved from the badge, on the device only. The save that brings it to 3 shows one quiet line under "Saved": "Like Otto? Rate it on the Chrome Web Store", which opens `CHROME_STORE_URL/reviews` (`src/lib/extension/store.ts`) from the worker, and a close button. It goes away when the person answers, closes it or moves to another post, and never comes back. Nothing is offered for a rating. Edge shows no line until it has its own listing.

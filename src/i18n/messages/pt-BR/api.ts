@@ -36,7 +36,7 @@ export default {
     reminder: "Entre para mudar este lembrete.",
     reminders: "Entre para mudar seus lembretes.",
     style: "Entre para mudar seu estilo de escrita.",
-    extension: "Entre para conectar o Otto para Chrome.",
+    extension: "Entre para conectar a extensão do Otto.",
     github: "Entre para conectar sua conta do GitHub.",
     deleteAccount: "Entre para excluir sua conta.",
     export: "Entre para baixar seus dados.",

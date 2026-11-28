@@ -6,7 +6,7 @@
     "message": "Otto: compara tu currículum con cada oferta"
   },
   "panelLabel": {
-    "message": "Otto para Chrome"
+    "message": "Otto"
   },
   "extDescription": {
     "message": "Mira cómo tu currículum coincide con una oferta de empleo y si puedes tomar el puesto, en la misma página donde la lees."
@@ -187,7 +187,7 @@
     "message": "Abrir"
   },
   "savedAnswersRegion": {
-    "message": "Otto para Chrome: tus respuestas guardadas"
+    "message": "Otto: tus respuestas guardadas"
   },
   "savedAnswersMeta": {
     "message": "tus respuestas guardadas"

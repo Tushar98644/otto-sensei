@@ -50,7 +50,7 @@ export function extensionPreflight(req: Request): Response {
 
 export type ExtensionLimit = { name: string; limit: number; windowMs: number };
 
-export const SIGNED_OUT = "Connect Otto for Chrome to your account again.";
+export const SIGNED_OUT = "Connect the Otto extension to your account again.";
 
 // Bearer only, never cookies: a page the person visits can't borrow their session here.
 export async function extensionRoute(

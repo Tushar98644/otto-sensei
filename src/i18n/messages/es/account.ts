@@ -419,8 +419,8 @@ export default {
     soonStore: "Muy pronto en Chrome Web Store.",
     add: "Agregar a Chrome",
     connect: {
-      meta: "Conecta Otto para Chrome",
-      title: "Conecta Otto para Chrome",
+      meta: "Conecta la extensión de Otto",
+      title: "Conecta la extensión de Otto",
       doneTitle: "Otto ya está en tu búsqueda de empleo",
       intro:
         "Un toque vincula la extensión a tu cuenta, para que la insignia compare las ofertas con tu currículum.",
@@ -429,7 +429,7 @@ export default {
       checkingAccount: "Revisando tu cuenta",
       looking: "Buscando la extensión",
       connecting: "Conectando",
-      missing: "Otto para Chrome todavía no está en este navegador",
+      missing: "La extensión de Otto todavía no está en este navegador",
       added: "Ya la agregué",
       missingStore:
         "Agrega la extensión a Chrome y vuelve a esta pestaña. Si acabas de agregarla, recarga esta página.",

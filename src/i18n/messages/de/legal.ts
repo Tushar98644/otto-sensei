@@ -113,15 +113,15 @@ export default {
       },
     },
     chrome: {
-      title: "Otto für Chrome",
+      title: "Otto-Browsererweiterung",
       intro:
-        "Die Chrome-Erweiterung zeigt auf der Seite, auf der du eine Stellenanzeige liest, wie dein Lebenslauf zu ihr passt. So funktioniert sie:",
+        "Die Otto-Erweiterung für Chrome und Edge zeigt auf der Seite, auf der du eine Stellenanzeige liest, wie dein Lebenslauf zu ihr passt. So funktioniert sie:",
       items: {
         reads:
           "<b>Was sie liest:</b> Titel, Unternehmen, Ort und Text einer Stellenanzeige. Sie läuft nur auf Stellenanzeigen bei LinkedIn, Naukri, Indeed, Greenhouse, Lever, Ashby, Workday, SmartRecruiters und Workable und auf anderen Seiten nur, wenn du ihre Schaltfläche in der Symbolleiste drückst. Sie liest keine anderen Seiten und nicht deinen Browserverlauf und verschickt nie eine Bewerbung für dich.",
         fill: "<b>„Mit Otto ausfüllen“ (Pro):</b> Wenn du es in einem Bewerbungsformular von Greenhouse, Lever, Ashby oder Workday drückst, holt die Erweiterung deinen Namen, deine E-Mail, Telefonnummer, deinen Ort, Links, Berufserfahrung, Ausbildung und gespeicherten Antworten aus deinem Konto, trägt sie in dieses Formular ein und hängt das PDF deines Lebenslaufs an; sie behält sie nicht. Sie beantwortet nie Fragen zur Selbstauskunft oder Einwilligung und schickt das Formular nie ab. „Mit Otto entwerfen“ sendet die jeweilige Frage und die Stellenanzeige an uns. Nachdem du ein Formular abgeschickt hast, das sie ausgefüllt hat, fügt sie die Bewerbung mit Link, Titel und Unternehmen des Jobs deinem Board hinzu.",
         device:
-          "<b>Der Abgleich läuft auf deinem Gerät.</b> Die Erweiterung speichert eine Kopie dessen, was der Abgleich braucht, im Erweiterungsspeicher von Chrome: den Text deiner Lebensläufe ohne deinen Namen, deine E-Mail, Telefonnummer und Links, dein Arbeitsprofil, wo du Arbeit suchst und welche Jobs du gespeichert hast. Sie aktualisiert diese Kopie alle paar Stunden. Das Prüfen einer Anzeige sendet nichts an uns.",
+          "<b>Der Abgleich läuft auf deinem Gerät.</b> Die Erweiterung speichert eine Kopie dessen, was der Abgleich braucht, im Erweiterungsspeicher des Browsers: den Text deiner Lebensläufe ohne deinen Namen, deine E-Mail, Telefonnummer und Links, dein Arbeitsprofil, wo du Arbeit suchst und welche Jobs du gespeichert hast. Sie aktualisiert diese Kopie alle paar Stunden. Das Prüfen einer Anzeige sendet nichts an uns.",
         save: "<b>Speichern:</b> Wenn du auf „Speichern“ drückst, sendet die Erweiterung uns Link, Titel, Unternehmen, Ort und Anzeigentext dieses Jobs. Wir speichern sie mit deinem Konto, damit der Job auf deinem Board wartet und Otto die Anzeige noch lesen kann, falls sie entfernt wird.",
         tailor:
           "<b>„Anpassen“ und „Anschreiben“</b> öffnen {brand} in einem neuen Tab mit dieser gespeicherten Anzeige und funktionieren wie die oben genannten KI-Funktionen.",
@@ -198,9 +198,9 @@ export default {
         savedJobs:
           "Gespeicherte Jobs: bis du sie entfernst oder 30 Tage, nachdem der Job geschlossen wurde.",
         chromeJobs:
-          "Jobs, die mit Otto für Chrome gespeichert wurden: bis du sie entfernst oder dein Konto löschst.",
+          "Jobs, die mit der Otto-Erweiterung gespeichert wurden: bis du sie entfernst oder dein Konto löschst.",
         chromeKey:
-          "Der Schlüssel der Chrome-Erweiterung: bis du sie trennst oder 90 Tage nach seiner letzten Nutzung.",
+          "Der Schlüssel der Otto-Erweiterung: bis du sie trennst oder 90 Tage nach seiner letzten Nutzung.",
         reminders:
           "Erinnerungsbenachrichtigungen: 90 Tage nach dem Lesen, ein Jahr, wenn sie nie gelesen werden.",
         recaps:
@@ -224,7 +224,7 @@ export default {
         resumes:
           "Lösche jeden Lebenslauf im Studio, wann immer du willst. Sein Backup wird sofort entfernt; die Kopie in diesem Browser wartet 30 Tage unter „Zuletzt gelöscht“, oder bis du dich abmeldest oder den Ordner leerst.",
         account:
-          "Lösche dein Konto auf deiner <link>Kontoseite</link>. Dadurch werden deine E-Mail, dein Anmeldeeintrag, deine Lebenslauf-Backups, eingetragene Bewerbungen und ihre Vorbereitung, dein Arbeitsprofil, dein Schreibstil, Anschreiben und Nachrichten, gespeicherte Jobs, die Verbindung der Chrome-Erweiterung, Freigabelinks, Erinnerungen und E-Mail-Einstellungen, Einladungseinträge, Feedback und Nutzungseinträge sofort entfernt, und du wirst auf allen Geräten abgemeldet. Das Löschen deines Kontos kündigt deinen bezahlten Tarif oder deine Testphase sofort, und dir wird nichts mehr berechnet. Nur der oben genannte Testphasen-Fingerabdruck bleibt.",
+          "Lösche dein Konto auf deiner <link>Kontoseite</link>. Dadurch werden deine E-Mail, dein Anmeldeeintrag, deine Lebenslauf-Backups, eingetragene Bewerbungen und ihre Vorbereitung, dein Arbeitsprofil, dein Schreibstil, Anschreiben und Nachrichten, gespeicherte Jobs, die Verbindung der Otto-Erweiterung, Freigabelinks, Erinnerungen und E-Mail-Einstellungen, Einladungseinträge, Feedback und Nutzungseinträge sofort entfernt, und du wirst auf allen Geräten abgemeldet. Das Löschen deines Kontos kündigt deinen bezahlten Tarif oder deine Testphase sofort, und dir wird nichts mehr berechnet. Nur der oben genannte Testphasen-Fingerabdruck bleibt.",
         data: "Bitte uns per E-Mail an <link>{email}</link> um eine Kopie deiner Daten oder darum, sie zu berichtigen oder zu löschen. Du kannst dich auch bei deiner örtlichen Datenschutzbehörde beschweren.",
       },
     },

@@ -26,10 +26,11 @@ const TRANSLATED = FOLDERS.filter((folder) => folder !== "en");
 
 // Messages that read the same as English in that language.
 const SAME: Record<string, ReadonlySet<string>> = {
-  es: new Set(["miniLabel", "quote", "verdictOk", "groupEmea", "groupApac", "no"]),
-  pt_BR: new Set(["miniLabel", "quote", "verdictOk", "groupEmea", "groupApac"]),
-  fr: new Set(["verdictOk", "groupEurope", "groupEmea", "groupApac", "placeEurope"]),
+  es: new Set(["panelLabel", "miniLabel", "quote", "verdictOk", "groupEmea", "groupApac", "no"]),
+  pt_BR: new Set(["panelLabel", "miniLabel", "quote", "verdictOk", "groupEmea", "groupApac"]),
+  fr: new Set(["panelLabel", "verdictOk", "groupEurope", "groupEmea", "groupApac", "placeEurope"]),
   de: new Set([
+    "panelLabel",
     "miniLabel",
     "verdictOk",
     "groupEu",
@@ -115,6 +116,18 @@ describe("the extension's _locales", () => {
       expect(name, folder).not.toMatch(
         /fill|rempli|ausf|rellen|preench|tailor|letter|lettre|carta|anschreiben|chrome|linkedin|indeed|workday/i,
       );
+    }
+  });
+
+  // Edge Add-ons refuses a package that names another browser; the rating link shows in Chrome only.
+  it("names no browser in anything Edge can show", () => {
+    for (const folder of FOLDERS) {
+      for (const [key, entry] of Object.entries(read(folder))) {
+        if (key === "rateLink") continue;
+        expect(entry.message, `${folder}.${key}`).not.toMatch(
+          /\b(chrome|edge|firefox|safari|brave|opera)\b/i,
+        );
+      }
     }
   });
 

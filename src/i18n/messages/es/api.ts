@@ -36,7 +36,7 @@ export default {
     reminder: "Inicia sesión para cambiar este recordatorio.",
     reminders: "Inicia sesión para cambiar tus recordatorios.",
     style: "Inicia sesión para cambiar tu estilo de escritura.",
-    extension: "Inicia sesión para conectar Otto para Chrome.",
+    extension: "Inicia sesión para conectar la extensión de Otto.",
     github: "Inicia sesión para conectar tu cuenta de GitHub.",
     deleteAccount: "Inicia sesión para eliminar tu cuenta.",
     export: "Inicia sesión para descargar tus datos.",

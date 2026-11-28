@@ -6,7 +6,7 @@
     "message": "Otto: compare seu currículo com cada vaga"
   },
   "panelLabel": {
-    "message": "Otto para Chrome"
+    "message": "Otto"
   },
   "extDescription": {
     "message": "Veja como seu currículo combina com uma vaga e se você pode aceitar o emprego, na própria página onde você a lê."
@@ -187,7 +187,7 @@
     "message": "Abrir"
   },
   "savedAnswersRegion": {
-    "message": "Otto para Chrome: suas respostas salvas"
+    "message": "Otto: suas respostas salvas"
   },
   "savedAnswersMeta": {
     "message": "suas respostas salvas"
