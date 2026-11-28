@@ -33,7 +33,7 @@ export default {
       },
       drafts: {
         title: "Des brouillons que tu vérifies",
-        text: "Choisis jusqu'à {repos} dépôts et {pulls} pull requests à la fois. Otto rédige des lignes de projet à partir du README, des sujets et des langages de chaque dépôt, et tu les modifies avant de les ajouter.",
+        text: "Choisis jusqu'à {repos} dépôts et {pulls} pull requests à la fois. Otto rédige des lignes de projet à partir du README, des sujets et des langages de chaque dépôt. Tu gardes les projets que tu veux, puis tu modifies leurs lignes une fois ajoutées.",
       },
       numbers: {
         title: "Tes chiffres GitHub, si tu veux",
@@ -46,10 +46,10 @@ export default {
     },
   },
   designs: {
-    title: "Deux des {count} modèles, de haut en bas",
+    title: "{shown} des {count} modèles",
     intro:
-      "Affichés avec un contenu d'exemple. Le tien se remplit à partir de ton CV et de ton GitHub, et tu peux changer de modèle quand tu veux.",
-    alt: "Le modèle de portfolio {name} en entier, rempli avec un contenu d'exemple",
+      "Le haut de chaque modèle, avec un contenu d'exemple. Le tien se remplit à partir de ton CV et de ton GitHub, et tu peux changer de modèle quand tu veux.",
+    alt: "Le haut du modèle de portfolio {name}, avec un contenu d'exemple",
     items: {
       paper:
         "Dessiné à la main, avec des cartes à l'encre et des soulignements ondulés. Avec GitHub connecté, tes dépôts publics ont leur propre section, avec leurs étoiles.",

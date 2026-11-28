@@ -8,7 +8,7 @@ import {
 } from "@/components/portfolio/portfolio-shot-data";
 import { PORTFOLIO_TEMPLATE_INFO } from "@/lib/portfolio/templates";
 
-// The whole screenshot, top to bottom, unlike the home page's panning frame.
+// The full saved picture (the top of each design), unlike the home page's panning frame.
 export function DesignShot({
   id,
   alt,

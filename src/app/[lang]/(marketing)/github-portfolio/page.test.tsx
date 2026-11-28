@@ -91,7 +91,7 @@ describe("the GitHub to portfolio page", () => {
     expect(page).toContain(prices.cancelAnytime);
   });
 
-  it("shows two real designs whole, from the saved shots", async () => {
+  it("shows the top of each chosen design, from the saved shots", async () => {
     const shots = images(await render());
     expect(shots).toHaveLength(GITHUB_PORTFOLIO_DESIGNS.length);
     GITHUB_PORTFOLIO_DESIGNS.forEach((id, index) => {
@@ -99,7 +99,7 @@ describe("the GitHub to portfolio page", () => {
       expect(tag).toContain(`/portfolio-shots/${id}-`);
       expect(tag).toContain(`width="${SHOT_WIDTH}"`);
       expect(tag).toContain(`height="${SHOT_HEIGHTS[id]}"`);
-      expect(tag).toContain(`alt="The whole ${PORTFOLIO_TEMPLATE_INFO[id].name} portfolio design`);
+      expect(tag).toContain(`alt="The top of the ${PORTFOLIO_TEMPLATE_INFO[id].name} portfolio design, with sample content"`);
       expect(tag).not.toContain("scroll-pan");
     });
   });
@@ -125,7 +125,7 @@ describe("githubPortfolioCopy", () => {
   it("fills every count from config, in the page's language", () => {
     const copy = githubPortfolioCopy(t, format, prices, false);
     expect(copy.designsTitle).toBe(
-      `Two of the ${PORTFOLIO_TEMPLATE_IDS.length} designs, top to bottom`,
+      `${GITHUB_PORTFOLIO_DESIGNS.length} of the ${PORTFOLIO_TEMPLATE_IDS.length} designs`,
     );
     const drafts = copy.reads.find((note) => note.title === t.reads.items.drafts.title);
     expect(drafts?.text).toContain(

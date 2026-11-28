@@ -33,7 +33,7 @@ export default {
       },
       drafts: {
         title: "Entwürfe, die du prüfst",
-        text: "Wähl bis zu {repos} Repos und {pulls} Pull Requests auf einmal. Otto entwirft Projektzeilen aus README, Topics und Sprachen jedes Repos, und du bearbeitest sie, bevor sie hinzukommen.",
+        text: "Wähl bis zu {repos} Repos und {pulls} Pull Requests auf einmal. Otto entwirft Projektzeilen aus README, Topics und Sprachen jedes Repos. Du behältst die Projekte, die du willst, und bearbeitest ihre Zeilen, sobald sie hinzugefügt sind.",
       },
       numbers: {
         title: "Deine GitHub-Zahlen, wenn du willst",
@@ -46,10 +46,10 @@ export default {
     },
   },
   designs: {
-    title: "Zwei der {count} Designs, von oben bis unten",
+    title: "{shown} der {count} Designs",
     intro:
-      "Mit Beispielinhalt gezeigt. Deins füllt sich aus deinem Lebenslauf und deinem GitHub, und du kannst das Design jederzeit wechseln.",
-    alt: "Das ganze Portfolio-Design {name}, mit Beispielinhalt gefüllt",
+      "Der obere Teil jedes Designs, mit Beispielinhalt. Deins füllt sich aus deinem Lebenslauf und deinem GitHub, und du kannst das Design jederzeit wechseln.",
+    alt: "Der obere Teil des Portfolio-Designs {name}, mit Beispielinhalt",
     items: {
       paper:
         "Von Hand gezeichnet, mit getuschten Karten und welligen Unterstreichungen. Mit verbundenem GitHub bekommen deine öffentlichen Repos einen eigenen Abschnitt, samt Sternen.",

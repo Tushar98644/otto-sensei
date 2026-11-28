@@ -33,7 +33,7 @@ export default {
       },
       drafts: {
         title: "Borradores que tú revisas",
-        text: "Elige hasta {repos} repos y {pulls} pull requests a la vez. Otto redacta líneas de proyecto con el README, los temas y los lenguajes de cada repo, y tú las editas antes de añadirlas.",
+        text: "Elige hasta {repos} repos y {pulls} pull requests a la vez. Otto redacta líneas de proyecto con el README, los temas y los lenguajes de cada repo. Te quedas con los proyectos que quieras y luego editas sus líneas una vez añadidas.",
       },
       numbers: {
         title: "Tus números de GitHub, si los quieres",
@@ -46,10 +46,10 @@ export default {
     },
   },
   designs: {
-    title: "Dos de los {count} diseños, de arriba abajo",
+    title: "{shown} de los {count} diseños",
     intro:
-      "Se muestran con contenido de ejemplo. El tuyo se llena con tu currículum y tu GitHub, y puedes cambiar de diseño cuando quieras.",
-    alt: "El diseño de portafolio {name} completo, con contenido de ejemplo",
+      "La parte de arriba de cada diseño, con contenido de ejemplo. El tuyo se llena con tu currículum y tu GitHub, y puedes cambiar de diseño cuando quieras.",
+    alt: "La parte de arriba del diseño de portafolio {name}, con contenido de ejemplo",
     items: {
       paper:
         "Dibujado a mano, con tarjetas entintadas y subrayados ondulados. Con GitHub conectado, tus repos públicos tienen su propia sección, con sus estrellas.",

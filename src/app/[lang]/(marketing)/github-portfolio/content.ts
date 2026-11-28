@@ -73,7 +73,10 @@ export function githubPortfolioCopy(
       repos: format.number(GITHUB_PICK_LIMITS.repos),
       pulls: format.number(GITHUB_PICK_LIMITS.pulls),
     }),
-    designsTitle: fmt(t.designs.title, { count: format.number(PORTFOLIO_TEMPLATE_IDS.length) }),
+    designsTitle: fmt(t.designs.title, {
+      shown: format.number(GITHUB_PORTFOLIO_DESIGNS.length),
+      count: format.number(PORTFOLIO_TEMPLATE_IDS.length),
+    }),
     steps: notes(t.steps.items),
     faq,
   };

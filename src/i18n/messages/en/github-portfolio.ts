@@ -30,7 +30,7 @@ export default {
       },
       drafts: {
         title: "Drafts you check",
-        text: "Pick up to {repos} repos and {pulls} pull requests at a time. Otto drafts project lines from each repo's README, topics and languages, and you edit them before they're added.",
+        text: "Pick up to {repos} repos and {pulls} pull requests at a time. Otto drafts project lines from each repo's README, topics and languages. You keep the projects you want, then edit their lines once they're added.",
       },
       numbers: {
         title: "Your GitHub numbers, if you want them",
@@ -43,10 +43,10 @@ export default {
     },
   },
   designs: {
-    title: "Two of the {count} designs, top to bottom",
+    title: "{shown} of the {count} designs",
     intro:
-      "Shown with sample content. Yours fills in from your resume and your GitHub, and you can switch designs any time.",
-    alt: "The whole {name} portfolio design, filled in with sample content",
+      "The top of each design, with sample content. Yours fills in from your resume and your GitHub, and you can switch designs any time.",
+    alt: "The top of the {name} portfolio design, with sample content",
     items: {
       paper:
         "Drawn by hand, with inked cards and wavy underlines. With GitHub connected, your public repos get a section of their own, with their stars.",
