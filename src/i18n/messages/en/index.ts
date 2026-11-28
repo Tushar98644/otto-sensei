@@ -15,6 +15,7 @@ import emails from "./emails";
 import fileChecks from "./file-checks";
 import formats from "./formats";
 import github from "./github";
+import githubPortfolio from "./github-portfolio";
 import home from "./home";
 import interview from "./interview";
 import jobForm from "./job-form";
@@ -70,6 +71,7 @@ const en = {
   fileChecks,
   formats,
   github,
+  githubPortfolio,
   home,
   interview,
   jobForm,
