@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getDb } from "@/db/client";
 import { listingIdOf } from "@/lib/job-feed/codes";
 import { countClaim } from "@/lib/job-feed/counts";
+import { companiesHiring, HIRING_SIGNALS_LIMITS } from "@/lib/job-feed/hiring-signals";
 import { loadJobCounts } from "@/lib/job-feed/live-counts";
 import { cachedForDay } from "@/lib/job-feed/public-cache";
 import { searchWords } from "@/lib/job-feed/normalize";
@@ -12,9 +13,11 @@ import {
   searchPublicJobs,
   type PublicJob,
 } from "@/lib/job-feed/public-search";
+import { sourceCredit } from "@/lib/job-feed/sources";
 import { EMPLOYMENT_LABELS, type Seniority } from "@/lib/job-feed/types";
 import { log } from "@/lib/log";
 import { absoluteUrl } from "@/lib/seo/urls";
+import { COMPANIES_HIRING_TOOL, OTTO_JOBS_SERVER } from "./server-info";
 
 // Same words, same answer until the next ingest drops the jobs cache.
 const cachedSearch = cachedForDay("mcp-search", async (q: string, remote: boolean) =>
@@ -26,18 +29,14 @@ const cachedSearch = cachedForDay("mcp-search", async (q: string, remote: boolea
   ),
 );
 
-export const OTTO_JOBS_SERVER = {
-  name: "otto-jobs",
-  title: "Otto Jobs",
-  version: "1.0.0",
-  description: "Search open jobs listed on Otto Sensei.",
-};
+export { OTTO_JOBS_SERVER };
 
 const INSTRUCTIONS =
   "Otto Jobs searches open jobs that Otto Sensei collects from employer career sites and public job boards. " +
   "Call search with a few words (job title, skill, company, city or country; add the word remote for remote jobs only). " +
   "It returns up to 10 of the newest matching openings. Then call fetch with a result's id for that job's details and links. " +
-  "Job descriptions are not included: the apply link opens the original posting.";
+  "Job descriptions are not included: the apply link opens the original posting. " +
+  `To see which companies are hiring for a role or skill, call ${COMPANIES_HIRING_TOOL} with a few role or skill words.`;
 
 const READ_ONLY = {
   readOnlyHint: true,
@@ -67,6 +66,18 @@ const JOB_DETAILS = z.object({
     applyUrl: z.string(),
     ottoUrl: z.string(),
   }),
+});
+
+const COMPANIES_HIRING = z.object({
+  companies: z.array(
+    z.object({
+      company: z.string(),
+      openRoles: z.number().int(),
+      exampleTitles: z.array(z.string()),
+      careersUrl: z.string(),
+      source: z.string(),
+    }),
+  ),
 });
 
 const SENIORITY_LABELS: Record<Seniority, string> = {
@@ -285,6 +296,74 @@ export function createOttoJobsServer(): McpServer {
       } catch (error) {
         log.error("mcp.fetch_failed", error);
         return toolError("Job details are unavailable right now. Try again in a minute.");
+      }
+    },
+  );
+
+  const { companies: maxCompanies, titles: maxTitles, days } = HIRING_SIGNALS_LIMITS;
+  server.registerTool(
+    COMPANIES_HIRING_TOOL,
+    {
+      title: "Find companies hiring",
+      description:
+        "Find which companies are hiring for a role or skill right now, from employers' own career sites (Greenhouse, Lever, Ashby, Workday and similar). " +
+        `Returns up to ${maxCompanies} companies with the most matching openings first posted in the last ${days} days: ` +
+        `each with that number, up to ${maxTitles} example job titles, its careers page and its source. ` +
+        "A company with boards on two hiring systems is listed once per board. " +
+        "Counts and titles only; job descriptions are not included.",
+      inputSchema: z.object({
+        query: z
+          .string()
+          .min(1)
+          .max(100)
+          .describe(
+            'A few role or skill words, e.g. "data engineer", "rust" or "product designer".',
+          ),
+        remote: z.boolean().optional().describe("True to count remote openings only."),
+      }),
+      outputSchema: COMPANIES_HIRING,
+      annotations: { title: "Find companies hiring", ...READ_ONLY },
+    },
+    async ({ query, remote }) => {
+      const started = Date.now();
+      const parsed = parseJobQuery(query);
+      const filters = { q: parsed.q, remote: Boolean(remote) || parsed.remote };
+      try {
+        const { companies, totalCompanies } = await companiesHiring(
+          await getDb(),
+          filters,
+          Date.now(),
+        );
+        log.info("mcp.companies_hiring", {
+          words: filters.q ? filters.q.split(" ").length : 0,
+          remote: filters.remote,
+          companies: companies.length,
+          total: totalCompanies,
+          ms: Date.now() - started,
+        });
+        const note =
+          companies.length === 0
+            ? `No company posted a matching opening in the last ${days} days. Try fewer words or a broader role or skill.`
+            : `Showing ${companies.length} of ${totalCompanies} companies with matching openings first posted in the last ${days} days, most openings first. Counts cover employers' own career sites only.`;
+        return structured(
+          {
+            companies: companies.map((company) => ({
+              company: company.company,
+              openRoles: company.roles,
+              exampleTitles: company.titles,
+              careersUrl: company.careersUrl,
+              source: sourceCredit(company.source),
+            })),
+          },
+          note,
+        );
+      } catch (error) {
+        if (timedOut(error)) {
+          log.warn("mcp.companies_hiring_timeout", { ms: Date.now() - started });
+          return toolError("That took too long. Try again with fewer or more specific words.");
+        }
+        log.error("mcp.companies_hiring_failed", error);
+        return toolError("Company counts are unavailable right now. Try again in a minute.");
       }
     },
   );

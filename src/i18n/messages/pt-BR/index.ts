@@ -18,6 +18,7 @@ import fileChecks from "./file-checks";
 import formats from "./formats";
 import freeTools from "./free-tools";
 import github from "./github";
+import hiringSignals from "./hiring-signals";
 import home from "./home";
 import interview from "./interview";
 import jobForm from "./job-form";
@@ -77,6 +78,7 @@ const ptBR: Translations = {
   formats,
   freeTools,
   github,
+  hiringSignals,
   home,
   interview,
   jobForm,
