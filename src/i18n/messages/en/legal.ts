@@ -147,6 +147,8 @@ export default {
           "<b>A device cookie</b> holds a random id that limits free uploads and checks per device. It isn't linked to your name or email, and it lasts a year.",
         invite:
           "<b>An invite cookie</b> holds a friend's invite code for 30 days after you open their link, so the invite still counts if you sign up later. It's removed once the invite is settled.",
+        promo:
+          "<b>A launch-code cookie</b> holds a discount code for {promoDays} days after you open a link with one, so the code can go on your checkout. It holds only the code.",
         language:
           "<b>A language cookie</b> remembers which language you chose for the app. It holds only that choice and lasts a year.",
         localStorage:

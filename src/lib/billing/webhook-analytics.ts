@@ -86,14 +86,18 @@ function withUsd(change: PlanChange, cents: number | null) {
 
 export function trackCheckout(
   userId: string,
-  choice: { plan: PaidPlanId; interval: BillingInterval; trial: boolean },
+  choice: { plan: PaidPlanId; interval: BillingInterval; trial: boolean; promo?: string },
   data: unknown,
 ): void {
-  const { plan, interval, trial } = choice;
+  const { plan, interval, trial, promo } = choice;
   const cents = preTaxCents(data);
-  const paid =
-    cents === null ? (trial ? PRO_TRIAL.priceUsd : PRICES_USD[plan][interval]) : cents / 100;
-  captureServerEvent(userId, "checkout_completed", { plan, trial, usd: paid }, { set: { plan } });
+  // With a code the list price isn't what was paid, so a missing amount stays missing.
+  const listed = promo ? undefined : trial ? PRO_TRIAL.priceUsd : PRICES_USD[plan][interval];
+  const paid = cents === null ? listed : cents / 100;
+  const props = { plan, trial, ...(paid === undefined ? {} : { usd: paid }) };
+  captureServerEvent(userId, "checkout_completed", promo ? { ...props, promo } : props, {
+    set: { plan },
+  });
 }
 
 function renewalOf(

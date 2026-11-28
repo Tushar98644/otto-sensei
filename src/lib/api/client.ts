@@ -140,6 +140,7 @@ import type {
   MeResponse,
   OutreachRequestBody,
   OutreachResponse,
+  PromoResponse,
   ReferralClaimResponse,
   ReferralSummaryResponse,
   RequestCodeResponse,
@@ -460,6 +461,8 @@ export const api = {
   feedback: (body: FeedbackRequestBody) => request<EmptyOk>("/api/feedback", postJson(body)),
   referrals: () => request<ReferralSummaryResponse>("/api/referrals", { cache: "no-store" }),
   claimReferral: () => request<ReferralClaimResponse>("/api/referrals/claim", postJson({})),
+  promo: (code: string) =>
+    request<PromoResponse>(`/api/billing/promo?code=${encodeURIComponent(code)}`),
   portal: () => request<UrlResponse>("/api/billing/portal", { method: "POST" }),
   topup: (body: TopupRequestBody) => request<UrlResponse>("/api/billing/topup", postJson(body)),
   credit: () => request<CreditActivityResponse>("/api/billing/credit", { cache: "no-store" }),

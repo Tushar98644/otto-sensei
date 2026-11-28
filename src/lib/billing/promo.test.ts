@@ -1,0 +1,346 @@
+import { NextRequest, NextResponse } from "next/server";
+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
+import { resetEnvForTests } from "@/lib/env";
+import { createCheckout, getDiscountByCode } from "./dodo";
+import { dodoId, installFakeDodo, type FakeDodo } from "./dodo-testing";
+import { lookupPromo, promoCovers, promoOffer, resetPromoCacheForTests, type Promo } from "./promo";
+import {
+  keepPromoCode,
+  parsePromoCode,
+  PROMO_COOKIE,
+  PROMO_COOKIE_MAX_AGE_S,
+  promoCodeFromCookies,
+} from "./promo-code";
+
+const PRO_MONTH = dodoId("pdt", "promonth");
+const PRO_TRIAL = dodoId("pdt", "protrial");
+const MAX_MONTH = dodoId("pdt", "maxmonth");
+const MAX_YEAR = dodoId("pdt", "maxyear");
+const NOW = Date.parse("2026-12-01T12:00:00.000Z");
+const MINUTE = 60_000;
+
+const DODO = {
+  DODO_API_KEY: "dodo_test_apikey_for_promo_tests",
+  DODO_ENVIRONMENT: undefined,
+  DODO_WEBHOOK_SECRET: `whsec_${Buffer.from("otto-promo-test-webhook-key").toString("base64")}`,
+  BILLING_SIGNING_SECRET: "billing_signing_secret_for_promo_tests",
+  NEXT_PUBLIC_APP_URL: "https://otto.example",
+  DODO_PRO_MONTHLY_PRODUCT_ID: PRO_MONTH,
+  DODO_PRO_YEARLY_PRODUCT_ID: undefined,
+  DODO_PRO_TRIAL_PRODUCT_ID: PRO_TRIAL,
+  DODO_MAX_MONTHLY_PRODUCT_ID: MAX_MONTH,
+  DODO_MAX_YEARLY_PRODUCT_ID: MAX_YEAR,
+};
+
+let dodo: FakeDodo;
+let warn: MockInstance;
+
+function useEnv(values: Record<string, string | undefined>) {
+  for (const [name, value] of Object.entries(values)) vi.stubEnv(name, value);
+  resetEnvForTests();
+}
+
+const promo = (overrides: Partial<Promo> = {}): Promo => ({
+  code: "LAUNCH",
+  off: { kind: "percent", percent: 50, capCents: null },
+  cycles: 3,
+  startsAt: null,
+  expiresAt: null,
+  productIds: [],
+  customers: "any",
+  ...overrides,
+});
+
+beforeEach(() => {
+  useEnv(DODO);
+  dodo = installFakeDodo();
+  resetPromoCacheForTests();
+  vi.spyOn(console, "info").mockImplementation(() => undefined);
+  vi.spyOn(console, "error").mockImplementation(() => undefined);
+  warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  resetEnvForTests();
+});
+
+describe("parsePromoCode", () => {
+  it("uppercases letters and digits, 3 to 32 of them", () => {
+    expect(parsePromoCode("producthunt")).toBe("PRODUCTHUNT");
+    expect(parsePromoCode("  Reddit50 ")).toBe("REDDIT50");
+    expect(parsePromoCode("ABC")).toBe("ABC");
+    expect(parsePromoCode("A".repeat(32))).toBe("A".repeat(32));
+  });
+
+  it("refuses anything else", () => {
+    for (const value of [
+      "AB",
+      "A".repeat(33),
+      "PRODUCT-HUNT",
+      "50% OFF",
+      "ÜBER",
+      "",
+      null,
+      undefined,
+      42,
+      ["LAUNCH"],
+    ]) {
+      expect(parsePromoCode(value)).toBeNull();
+    }
+  });
+});
+
+describe("promoCodeFromCookies", () => {
+  it("reads the promo cookie from a Cookie header or document.cookie", () => {
+    expect(promoCodeFromCookies(`otto_did=x; ${PROMO_COOKIE}=LAUNCH; other=1`)).toBe("LAUNCH");
+    expect(promoCodeFromCookies(`${PROMO_COOKIE}=launch`)).toBe("LAUNCH");
+  });
+
+  it("ignores a missing or bad cookie and lookalike names", () => {
+    expect(promoCodeFromCookies(null)).toBeNull();
+    expect(promoCodeFromCookies("")).toBeNull();
+    expect(promoCodeFromCookies(`${PROMO_COOKIE}=no-way`)).toBeNull();
+    expect(promoCodeFromCookies(`x${PROMO_COOKIE}=LAUNCH`)).toBeNull();
+  });
+});
+
+describe("keepPromoCode", () => {
+  const keep = (url: string) => keepPromoCode(new NextRequest(url), NextResponse.next());
+
+  it("remembers a ?code= link's code for 14 days without changing the address", () => {
+    const res = keep("https://otto.test/pricing?code=producthunt");
+    expect(res.headers.get("location")).toBeNull();
+    expect(res.cookies.get(PROMO_COOKIE)).toMatchObject({
+      value: "PRODUCTHUNT",
+      path: "/",
+      sameSite: "lax",
+      secure: true,
+      maxAge: PROMO_COOKIE_MAX_AGE_S,
+    });
+    expect(PROMO_COOKIE_MAX_AGE_S).toBe(14 * 24 * 60 * 60);
+  });
+
+  it("leaves sign-in callbacks, bad codes and plain visits alone", () => {
+    for (const url of [
+      "https://otto.test/auth/callback?code=ABCDEF123456",
+      "https://otto.test/pricing?code=not-a-code",
+      "https://otto.test/pricing",
+    ]) {
+      expect(keep(url).cookies.get(PROMO_COOKIE)).toBeUndefined();
+    }
+  });
+});
+
+describe("lookupPromo", () => {
+  it("turns Dodo's percentage code into a promo, from basis points", async () => {
+    dodo.discounts.push({
+      code: "PRODUCTHUNT",
+      type: "percentage",
+      amount: 5000,
+      subscription_cycles: 3,
+      expires_at: "2026-12-12T23:59:00.000Z",
+      usage_limit: 100,
+      times_used: 7,
+      restricted_to: [PRO_MONTH, PRO_TRIAL],
+      customer_eligibility: "first_time",
+    });
+    expect(await lookupPromo("producthunt", NOW)).toEqual({
+      code: "PRODUCTHUNT",
+      off: { kind: "percent", percent: 50, capCents: null },
+      cycles: 3,
+      startsAt: null,
+      expiresAt: "2026-12-12T23:59:00.000Z",
+      productIds: [PRO_MONTH, PRO_TRIAL],
+      customers: "new",
+    });
+    expect(dodo.callsTo("GET /discounts/code/PRODUCTHUNT")).toHaveLength(1);
+  });
+
+  it("is null for a code Dodo doesn't know, or one it says is expired or used up", async () => {
+    dodo.discounts.push(
+      { code: "OLD", amount: 1000, expires_at: "2020-01-01T00:00:00.000Z" },
+      { code: "GONE", amount: 1000, usage_limit: 5, times_used: 5 },
+    );
+    expect(await lookupPromo("NOPE", NOW)).toBeNull();
+    expect(await lookupPromo("OLD", NOW)).toBeNull();
+    expect(await lookupPromo("GONE", NOW)).toBeNull();
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it("is null for a code not started yet or only for named customers", async () => {
+    dodo.discounts.push(
+      { code: "LATER", amount: 1000, starts_at: "2027-01-01T00:00:00.000Z" },
+      { code: "VIP", amount: 1000, customer_eligibility: "specific" },
+    );
+    expect(await lookupPromo("LATER", NOW)).toBeNull();
+    expect(await lookupPromo("VIP", NOW)).toBeNull();
+  });
+
+  it("reads a flat code's dollars from its USD option, and a percentage's cap", async () => {
+    dodo.discounts.push(
+      { code: "PLAINFLAT", type: "flat", amount: 1000 },
+      {
+        code: "FIVEOFF",
+        type: "flat",
+        amount: 0,
+        currency_options: [
+          { currency: "EUR", max_amount_possible: 450 },
+          { currency: "USD", max_amount_possible: 500 },
+        ],
+      },
+      {
+        code: "EUROONLY",
+        type: "flat",
+        amount: 0,
+        currency_options: [{ currency: "EUR", max_amount_possible: 450 }],
+      },
+      {
+        code: "CAPPED",
+        type: "percentage",
+        amount: 2500,
+        currency_options: [{ currency: "USD", max_amount_possible: 1000 }],
+      },
+    );
+    expect((await lookupPromo("PLAINFLAT", NOW))?.off).toEqual({ kind: "amount", cents: 1000 });
+    expect((await lookupPromo("FIVEOFF", NOW))?.off).toEqual({ kind: "amount", cents: 500 });
+    expect((await lookupPromo("EUROONLY", NOW))?.off).toBeNull();
+    expect((await lookupPromo("CAPPED", NOW))?.off).toEqual({
+      kind: "percent",
+      percent: 25,
+      capCents: 1000,
+    });
+  });
+
+  it("keeps Dodo's answer for 5 minutes, then asks again", async () => {
+    dodo.discounts.push({ code: "LAUNCH", amount: 2000 });
+    await lookupPromo("LAUNCH", NOW);
+    await lookupPromo("launch", NOW + 4 * MINUTE);
+    expect(dodo.callsTo("GET /discounts/code/")).toHaveLength(1);
+    await lookupPromo("LAUNCH", NOW + 5 * MINUTE);
+    expect(dodo.callsTo("GET /discounts/code/")).toHaveLength(2);
+  });
+
+  it("keeps an unknown code's answer too, so retries don't reach Dodo", async () => {
+    await lookupPromo("NOPE", NOW);
+    await lookupPromo("NOPE", NOW + MINUTE);
+    expect(dodo.callsTo("GET /discounts/code/")).toHaveLength(1);
+  });
+
+  it("drops a remembered code once its expiry passes", async () => {
+    dodo.discounts.push({ code: "SOON", amount: 2000, expires_at: "2026-12-01T12:02:00.000Z" });
+    expect(await lookupPromo("SOON", NOW)).not.toBeNull();
+    expect(await lookupPromo("SOON", NOW + 3 * MINUTE)).toBeNull();
+    expect(dodo.callsTo("GET /discounts/code/")).toHaveLength(1);
+  });
+
+  it("is null, with a warning and nothing remembered, when Dodo fails", async () => {
+    dodo.discounts.push({ code: "LAUNCH", amount: 2000 });
+    dodo.failNext("GET /discounts/code/LAUNCH", 500, 3);
+    expect(await lookupPromo("LAUNCH", NOW)).toBeNull();
+    expect(warn).toHaveBeenCalled();
+    expect(await lookupPromo("LAUNCH", NOW)).not.toBeNull();
+  });
+
+  it("asks Dodo nothing for a bad code or without Dodo billing", async () => {
+    expect(await lookupPromo("no way", NOW)).toBeNull();
+    useEnv({ DODO_API_KEY: undefined });
+    dodo.discounts.push({ code: "LAUNCH", amount: 2000 });
+    expect(await lookupPromo("LAUNCH", NOW)).toBeNull();
+    expect(dodo.calls).toHaveLength(0);
+  });
+});
+
+describe("getDiscountByCode", () => {
+  it("asks for the code itself, escaped", async () => {
+    await getDiscountByCode("LAUNCH");
+    expect(dodo.calls[0]?.path).toBe("/discounts/code/LAUNCH");
+  });
+
+  it("throws on a failure that isn't about the code", async () => {
+    dodo.failNext("GET /discounts/code/LAUNCH", 401, 1);
+    await expect(getDiscountByCode("LAUNCH")).rejects.toMatchObject({ code: "refused" });
+  });
+});
+
+describe("promoCovers", () => {
+  it("covers every product without a restriction, else only the listed ones", () => {
+    expect(promoCovers(promo(), MAX_YEAR)).toBe(true);
+    expect(promoCovers(promo({ productIds: [PRO_MONTH] }), PRO_MONTH)).toBe(true);
+    expect(promoCovers(promo({ productIds: [PRO_MONTH] }), PRO_TRIAL)).toBe(false);
+  });
+});
+
+describe("promoOffer", () => {
+  it("names every plan on sale, and the trial, for an unrestricted code", () => {
+    expect(promoOffer(promo())).toEqual({
+      code: "LAUNCH",
+      off: { kind: "percent", percent: 50, capCents: null },
+      cycles: 3,
+      interval: null,
+      plans: ["pro", "max"],
+      trial: true,
+      expiresAt: null,
+      customers: "any",
+    });
+  });
+
+  it("names the plans and billing period of the products it is restricted to", () => {
+    const offer = promoOffer(promo({ productIds: [PRO_MONTH, MAX_MONTH] }));
+    expect(offer).toMatchObject({ plans: ["pro", "max"], interval: "month", trial: false });
+    expect(promoOffer(promo({ productIds: [MAX_YEAR] }))).toMatchObject({
+      plans: ["max"],
+      interval: "year",
+      trial: null,
+    });
+    expect(promoOffer(promo({ productIds: [PRO_TRIAL] }))).toMatchObject({
+      plans: ["pro"],
+      interval: "month",
+      trial: true,
+    });
+  });
+
+  it("says nothing about the trial when none is on sale", () => {
+    useEnv({ DODO_PRO_TRIAL_PRODUCT_ID: undefined });
+    expect(promoOffer(promo())?.trial).toBeNull();
+  });
+
+  it("is null when the code covers nothing on sale, or its saving can't be put in dollars", () => {
+    expect(promoOffer(promo({ productIds: [dodoId("pdt", "elsewhere")] }))).toBeNull();
+    expect(promoOffer(promo({ off: null }))).toBeNull();
+  });
+});
+
+describe("createCheckout with a launch code", () => {
+  const checkout = (promoCode?: string) =>
+    createCheckout({
+      userId: "u1",
+      email: "ada@example.com",
+      customerId: null,
+      productId: PRO_TRIAL,
+      plan: "pro",
+      interval: "month",
+      trial: true,
+      ...(promoCode === undefined ? {} : { promoCode }),
+    });
+  const body = () => dodo.checkouts[0]!.body;
+
+  it("applies the code up front and names it in the metadata, with the code box still off", async () => {
+    await checkout("LAUNCH");
+    expect(body().discount_codes).toEqual(["LAUNCH"]);
+    expect(body().discount_code).toBeUndefined();
+    expect(body().metadata).toMatchObject({ promo: "LAUNCH", trial: "true" });
+    expect(body().feature_flags).toMatchObject({ allow_discount_code: false });
+  });
+
+  it("sends no code when none was given, or one that isn't a code", async () => {
+    await checkout();
+    await checkout("not a code");
+    for (const sent of dodo.checkouts) {
+      expect(sent.body).not.toHaveProperty("discount_codes");
+      expect(sent.body.metadata).not.toHaveProperty("promo");
+    }
+  });
+});

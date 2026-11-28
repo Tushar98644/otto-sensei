@@ -7,7 +7,7 @@ export const FRAME_NAMESPACES = ["common", "site"] as const satisfies readonly N
 // Each public page (and the pages under it) with the namespaces it reads; src/i18n/publish.ts publishes it in a locale once all are translated.
 export const PAGE_NAMESPACES = {
   "/": ["home", "pricing"],
-  "/pricing": ["pricing"],
+  "/pricing": ["pricing", "promo"],
   "/job-match": ["jobMatch", "matchCheck"],
   "/resume-builder": ["product", "pricing"],
   "/cover-letter-generator": ["product"],

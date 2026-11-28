@@ -12,6 +12,7 @@ import {
   type DodoSubscription,
 } from "./dodo-status";
 import { BillingError, type BillingRefusalReason } from "./errors";
+import { parsePromoCode, PROMO_METADATA_KEY } from "./promo-code";
 
 type DodoEnvironment = Env["DODO_ENVIRONMENT"];
 
@@ -79,7 +80,15 @@ export function dodoKeyMatchesEnvironment(key: string, environment: DodoEnvironm
 }
 
 type Operation =
-  "checkout" | "portal" | "cancel" | "lookup" | "change_plan" | "refund" | "history" | "invoice";
+  | "checkout"
+  | "portal"
+  | "cancel"
+  | "lookup"
+  | "change_plan"
+  | "refund"
+  | "history"
+  | "invoice"
+  | "promo";
 
 const Page = <T extends z.ZodType>(item: T) => z.object({ items: z.array(item) });
 
@@ -124,6 +133,22 @@ const TopupCheckoutResponse = CheckoutResponse.extend({
   session_id: z.string().min(1).max(200).nullish().catch(undefined),
 });
 const PortalResponse = z.object({ link: z.string().nullish() });
+const DiscountResponse = z.object({
+  code: z.string(),
+  type: z.string(),
+  amount: z.number().int(),
+  subscription_cycles: z.number().int().nullish(),
+  starts_at: z.string().nullish(),
+  expires_at: z.string().nullish(),
+  usage_limit: z.number().int().nullish(),
+  times_used: z.number().int().nullish(),
+  restricted_to: z.array(z.string()).nullish(),
+  customer_eligibility: z.string().nullish(),
+  currency_options: z
+    .array(z.object({ currency: z.string(), max_amount_possible: z.number().int().nullish() }))
+    .nullish(),
+});
+export type DodoDiscount = z.infer<typeof DiscountResponse>;
 const Anything = z.unknown();
 const ErrorBody = z.object({ code: z.unknown() });
 
@@ -474,6 +499,7 @@ export type CheckoutInput = {
   trial: boolean;
   next?: string | null;
   replacesSubscriptionId?: string;
+  promoCode?: string;
 };
 
 export async function createCheckout(input: CheckoutInput): Promise<{ url: string }> {
@@ -482,6 +508,7 @@ export async function createCheckout(input: CheckoutInput): Promise<{ url: strin
   assertProductId(input.productId);
   const replaces = input.replacesSubscriptionId;
   if (replaces !== undefined && !isDodoId("sub", replaces)) throw notASubscription("checkout");
+  const promo = parsePromoCode(input.promoCode);
   const session = await request(
     "checkout",
     {
@@ -495,6 +522,8 @@ export async function createCheckout(input: CheckoutInput): Promise<{ url: strin
         customer: isDodoId("cus", input.customerId)
           ? { customer_id: input.customerId }
           : { email: normalizeEmail(input.email) },
+        // Applied up front; with allow_discount_code off the buyer still can't type or remove one.
+        ...(promo ? { discount_codes: [promo] } : {}),
         metadata: {
           user_id: input.userId,
           user_sig: signBillingId(input.userId, secret),
@@ -504,6 +533,7 @@ export async function createCheckout(input: CheckoutInput): Promise<{ url: strin
           ...(replaces
             ? { [REPLACES_METADATA_KEY]: replaces, replaces_sig: signBillingId(replaces, secret) }
             : {}),
+          ...(promo ? { [PROMO_METADATA_KEY]: promo } : {}),
         },
         return_url: checkoutReturnUrl(input.plan, input.trial, input.next ?? null),
         cancel_url: `${appUrl()}/account?checkout=cancelled`,
@@ -528,6 +558,20 @@ export async function createCheckout(input: CheckoutInput): Promise<{ url: strin
     });
   }
   return { url };
+}
+
+// Dodo answers 404 for an unknown code and 422 for one expired or used up.
+export async function getDiscountByCode(code: string): Promise<DodoDiscount | null> {
+  try {
+    return await send(
+      { method: "GET", path: `/discounts/code/${segment(code)}` },
+      DiscountResponse,
+    );
+  } catch (error) {
+    const status = error instanceof DodoFailure ? error.info.status : undefined;
+    if (status === 404 || status === 422) return null;
+    throw providerFailure("promo", error);
+  }
 }
 
 export type TopupCheckoutInput = {

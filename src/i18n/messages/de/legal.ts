@@ -150,6 +150,8 @@ export default {
           "<b>Ein Geräte-Cookie</b> enthält eine zufällige ID, die kostenlose Uploads und Prüfungen pro Gerät begrenzt. Es ist nicht mit deinem Namen oder deiner E-Mail verknüpft und gilt ein Jahr.",
         invite:
           "<b>Ein Einladungs-Cookie</b> speichert den Einladungscode einer befreundeten Person 30 Tage lang, nachdem du ihren Link geöffnet hast, damit die Einladung auch zählt, wenn du dich später registrierst. Es wird entfernt, sobald die Einladung abgeschlossen ist.",
+        promo:
+          "<b>Ein Rabattcode-Cookie</b> speichert einen Rabattcode {promoDays} Tage lang, nachdem du einen Link mit Code geöffnet hast, damit er beim Bezahlen gilt. Es enthält nur den Code.",
         language:
           "<b>Ein Sprach-Cookie</b> merkt sich, welche Sprache du für die App gewählt hast. Es enthält nur diese Wahl und gilt ein Jahr.",
         localStorage:

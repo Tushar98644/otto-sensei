@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Otto } from "@/components/mascot/otto";
 import { OttoNote } from "@/components/mascot/otto-note";
+import { PromoNote } from "@/components/pricing/promo-note";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
 import { PAID_PLANS } from "@/config/plans";
@@ -33,6 +34,7 @@ export default async function PricingPage() {
   await requirePublished(ROUTES.pricing);
   const t = await getMessages("pricing");
   const common = await getMessages("common");
+  const promo = await getMessages("promo");
   const { brand } = common;
   const locale = await getLocale();
   const format = await getFormat();
@@ -61,6 +63,7 @@ export default async function PricingPage() {
           {page.title} <em className={cn("block", displayItalic.className)}>{page.titleEm}</em>
         </h1>
         <p className="mt-6 max-w-xl text-lg/7 text-pretty text-muted sm:text-xl/8">{page.intro}</p>
+        <PromoNote t={promo} locale={locale} className="mt-6 max-w-xl" />
       </div>
 
       <PricingPlans

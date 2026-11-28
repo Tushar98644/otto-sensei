@@ -52,6 +52,7 @@ import {
   type TakeBack,
 } from "./credit";
 import { TOPUP_METADATA_KEY } from "./credit-types";
+import { parsePromoCode, PROMO_METADATA_KEY } from "./promo-code";
 import {
   changeForCharge,
   chargeForChange,
@@ -260,14 +261,21 @@ function warnIfTrialMissed(
   });
 }
 
-type CheckoutChoice = { plan: PaidPlanId; interval: BillingInterval; trial: boolean };
+type CheckoutChoice = {
+  plan: PaidPlanId;
+  interval: BillingInterval;
+  trial: boolean;
+  promo?: string;
+};
 
 // Subscription payments carry no product, so the plan comes from the metadata our checkout set.
 function checkoutChoice(metadata: DodoPayment["metadata"]): CheckoutChoice | null {
   const plan = PAID_PLANS.find((candidate) => candidate === metadata?.plan);
   const interval = BILLING_INTERVALS.find((candidate) => candidate === metadata?.interval);
   if (!plan || !interval) return null;
-  return { plan, interval, trial: metadata?.trial === true || metadata?.trial === "true" };
+  const trial = metadata?.trial === true || metadata?.trial === "true";
+  const promo = parsePromoCode(metadata?.[PROMO_METADATA_KEY]);
+  return { plan, interval, trial, ...(promo ? { promo } : {}) };
 }
 
 async function recordPayment(

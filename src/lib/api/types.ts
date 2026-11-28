@@ -26,6 +26,7 @@ import type { ApplicationThread } from "@/lib/applications/thread";
 import type { ScreeningQuestion } from "@/lib/ats/types";
 import type { AuthMode, SessionUser } from "@/lib/auth/types";
 import type { CreditEntry } from "@/lib/billing/credit-types";
+import type { PromoOffer } from "@/lib/billing/promo-code";
 import type { BillingMode } from "@/lib/billing/types";
 import type { ReferralClaimOutcome, ReferralSummary } from "@/lib/referrals/referrals";
 import type { RecruiterReport } from "@/lib/checks/types";
@@ -283,6 +284,7 @@ export type DraftResponse = { ok: true; resume: Resume; usedAI: boolean };
 export type EmptyOk = { ok: true };
 
 export type UrlResponse = { ok: true; url: string };
+export type PromoResponse = { ok: true; promo: PromoOffer | null };
 export const CheckoutRequestSchema = z.object({
   plan: z.enum(PAID_PLANS).default("pro"),
   interval: z.enum(BILLING_INTERVALS).default("month"),

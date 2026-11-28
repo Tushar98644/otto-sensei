@@ -10,6 +10,7 @@ import {
   type LocaleRoute,
 } from "@/i18n/routing";
 import { DEV_SESSION_COOKIE, devAuthActive } from "@/lib/auth/dev-mode";
+import { keepPromoCode } from "@/lib/billing/promo-code";
 import { isWithin, requestedPathWithin, setRequestPath } from "@/lib/request-path";
 import { isAuthCookie } from "@/lib/supabase/cookies";
 import {
@@ -21,8 +22,12 @@ import {
 
 export const DASHBOARD_PATH = "/dashboard";
 
-// The redirect trusts the JWT only; /dashboard verifies it and clears dead cookies (no loop).
 export async function proxy(request: NextRequest) {
+  return keepPromoCode(request, await routeRequest(request));
+}
+
+// The redirect trusts the JWT only; /dashboard verifies it and clears dead cookies (no loop).
+async function routeRequest(request: NextRequest) {
   // Locale first; everything after it sees the path the visitor sees, without a locale prefix.
   const route = routeLocale(request.nextUrl.pathname, request.cookies.get(LOCALE_COOKIE)?.value);
   if (route.action === "redirect") return localeRedirect(request, route);

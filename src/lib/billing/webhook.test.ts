@@ -940,6 +940,37 @@ describe("checkout_completed analytics", () => {
     ]);
   });
 
+  it("names the launch code the checkout carried, and never guesses its price", async () => {
+    const user = await createUser();
+    const paid = paymentEvent("payment.succeeded", {
+      total_amount: 750,
+      tax: 0,
+      metadata: {
+        user_id: user.id,
+        ...choice({ plan: "pro", interval: "month", promo: "launch" }),
+      },
+    });
+    expect(await deliver(paid)).toEqual(APPLIED);
+    const unread = paymentEvent("payment.succeeded", {
+      payment_id: dodoId("pay", "promo2"),
+      subscription_id: sub(3),
+      currency: "EUR",
+      metadata: { user_id: user.id, ...choice({ promo: "REDDIT" }) },
+    });
+    expect(await deliver(unread)).toEqual(APPLIED);
+    const bad = paymentEvent("payment.succeeded", {
+      payment_id: dodoId("pay", "promo3"),
+      subscription_id: sub(4),
+      metadata: { user_id: user.id, ...choice({ promo: "not a code" }) },
+    });
+    expect(await deliver(bad)).toEqual(APPLIED);
+    expect(captured.mock.calls.map(([, , props]) => props)).toEqual([
+      { plan: "pro", trial: false, usd: 7.5, promo: "LAUNCH" },
+      { plan: "max", trial: false, promo: "REDDIT" },
+      { plan: "max", trial: false, usd: 1 },
+    ]);
+  });
+
   it("ignores renewals, other products, payments without a subscription and strangers", async () => {
     const user = await createUser();
     const mine = { user_id: user.id, ...choice() };

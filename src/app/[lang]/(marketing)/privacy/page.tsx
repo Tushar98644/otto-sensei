@@ -8,6 +8,7 @@ import type { Localize } from "@/i18n/pages";
 import { getLocalize, localizedMetadata, requirePublished } from "@/i18n/publish";
 import { rich } from "@/i18n/rich";
 import { getFormat, getMessages } from "@/i18n/server";
+import { PROMO_COOKIE_DAYS } from "@/lib/billing/promo-code";
 import {
   Bullets,
   LegalPage,
@@ -39,6 +40,7 @@ function privacySections(t: LegalMessages, href: Localize): LegalSection[] {
     merchant: MERCHANT.name,
     email: BRAND.supportEmail,
     disclosure: fmt(t.disclosure, { merchant: MERCHANT.name }),
+    promoDays: PROMO_COOKIE_DAYS,
   };
   const merchantPrivacy = (chunk: string) => <a href={MERCHANT.privacyUrl}>{chunk}</a>;
   const mail = (chunk: string) => <a href={MAILTO}>{chunk}</a>;

@@ -150,6 +150,8 @@ export default {
           "<b>Um cookie de dispositivo</b> guarda um id aleatório que limita envios e verificações grátis por dispositivo. Ele não está vinculado ao seu nome nem ao seu e-mail, e dura um ano.",
         invite:
           "<b>Um cookie de convite</b> guarda o código de convite de um amigo por 30 dias depois que você abre o link dele, para que o convite ainda conte se você se cadastrar mais tarde. Ele é removido assim que o convite é resolvido.",
+        promo:
+          "<b>Um cookie de código de desconto</b> guarda um código por {promoDays} dias depois que você abre um link com ele, para que ele valha no pagamento. Ele guarda só o código.",
         language:
           "<b>Um cookie de idioma</b> lembra qual idioma você escolheu para o app. Ele guarda só essa escolha e dura um ano.",
         localStorage:

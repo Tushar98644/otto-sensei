@@ -184,6 +184,16 @@ describe("proxy", () => {
     expect(res.headers.get("x-middleware-request-cookie")).toContain(`${COOKIE}=fresh`);
   });
 
+  it("keeps a ?code= link's launch code for checkout, on the same address", async () => {
+    const res = await proxy(visit("/pricing?code=producthunt"));
+    expect(res.headers.get("location")).toBeNull();
+    expect(res.cookies.get("otto_promo")?.value).toBe("PRODUCTHUNT");
+    const home = await proxy(visit("/?code=REDDIT", `${COOKIE}=token`));
+    expect(home.headers.get("location")).toBe("https://otto.test/dashboard");
+    expect(home.cookies.get("otto_promo")?.value).toBe("REDDIT");
+    expect((await proxy(visit("/pricing"))).cookies.get("otto_promo")).toBeUndefined();
+  });
+
   it("runs on pages, but not on assets, API routes or public portfolios, which never need it", () => {
     const runsOn = (url: string) => unstable_doesMiddlewareMatch({ config, url });
     for (const url of [
