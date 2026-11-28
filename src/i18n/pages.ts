@@ -17,6 +17,7 @@ export const PAGE_NAMESPACES = {
   "/job-application-tracker": ["product"],
   "/interview-prep": ["product"],
   "/portfolio-website-builder": ["product"],
+  "/github-portfolio": ["githubPortfolio", "pricing"],
   "/resume-bullet-checker": ["bulletChecker", "lint", "studioEditor"],
   // The sign-in form itself is the app's (src/components/account), translated with it.
   "/login": ["login", "account", "signIn"],
