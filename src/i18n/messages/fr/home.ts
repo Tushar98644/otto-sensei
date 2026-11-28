@@ -13,8 +13,8 @@ export default {
     continueWith: "Continuer avec {title}",
   },
   hero: {
-    title: "Ton CV,",
-    titleEm: "tel que <b>le logiciel le lit</b>",
+    title: "Toute ta recherche d'emploi,",
+    titleEm: "au <b>même endroit</b>.",
     lead: "Corrige les problèmes avec l'aide d'Otto, puis découvre {count} offres ouvertes classées pour toi.",
     leadNoCount:
       "Corrige les problèmes avec l'aide d'Otto, puis découvre des offres ouvertes classées pour toi.",

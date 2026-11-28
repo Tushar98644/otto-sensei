@@ -10,9 +10,9 @@ export default {
     continueWith: "Continue with {title}",
   },
   hero: {
-    title: "Your resume,",
+    title: "Your whole job hunt,",
     // <b> is the words Otto's squiggle underlines.
-    titleEm: "as <b>software reads it</b>",
+    titleEm: "in <b>one place</b>.",
     lead: "Fix the problems with Otto's help, then see {count} open jobs ranked for you.",
     leadNoCount: "Fix the problems with Otto's help, then see open jobs ranked for you.",
     screenAlt:

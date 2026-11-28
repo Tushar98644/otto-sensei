@@ -100,7 +100,7 @@ describe("the hero", () => {
     const html = renderToStaticMarkup(
       <Hero {...HOME} jobCounts={{ open: 112_345, matchable: 0 }} />,
     );
-    expect(text(html)).toContain("Your resume, as software reads it");
+    expect(text(html)).toContain("Your whole job hunt, in one place.");
     expect(text(html)).toContain("then see 112,000+ open jobs ranked for you.");
     expect(html).not.toMatch(/Free to start|<ul/);
     expect(html.match(/<em /g)).toHaveLength(1);
