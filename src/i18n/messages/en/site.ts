@@ -21,6 +21,7 @@ export default {
     links: {
       resumeBuilder: "Resume builder",
       jobMatch: "Job match check",
+      freeTools: "Free tools",
       coverLetters: "Cover letters",
       applicationTracker: "Application tracker",
       interviewPrep: "Interview prep",

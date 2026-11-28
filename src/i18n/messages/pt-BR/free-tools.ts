@@ -1,0 +1,106 @@
+import type { Messages } from "..";
+import type { Translation } from "../../types";
+
+// The free tools hub, in Brazilian Portuguese; button names in Claude and ChatGPT stay as those apps show them.
+export default {
+  meta: {
+    title: "Ferramentas grátis para procurar emprego, sem conta",
+    description:
+      "Ferramentas grátis para sua busca de emprego, sem conta: verifique seu currículo e suas linhas, compare com uma vaga e use modelos e exemplos grátis.",
+  },
+  crumb: "Ferramentas grátis",
+  eyebrow: "Sem conta, sem cartão",
+  title: "Ferramentas grátis para",
+  titleEm: "sua busca de emprego",
+  intro:
+    "Verifique seu currículo, teste as linhas dele e compare com uma vaga. As ferramentas desta página funcionam sem conta e sem cartão.",
+  seekersTitle: "Para quem procura emprego",
+  hiringTitle: "Para fundadores e times de recrutamento",
+  comesWith: "Incluído no {pro}",
+  tools: {
+    resumeChecker: {
+      name: "Verificador de currículo",
+      text: "Envie seu currículo para ver o texto que o software de recrutamento lê dele, com um motivo claro para cada problema.",
+    },
+    bulletChecker: {
+      name: "Verificador de linhas do currículo",
+      text: "Cole as linhas do seu currículo para ver quais começam fracas, não têm número ou resultado, ou são longas demais.",
+    },
+    jobMatch: {
+      name: "Verificação de compatibilidade",
+      text: "Cole seu currículo e uma vaga, ou o link dela, para ver quais habilidades da vaga seu currículo mostra.",
+    },
+    resumeTemplates: {
+      name: "Modelos de currículo",
+      text: "{freeFormats} baixam grátis em PDF, sem conta. Os outros {proCount} formatos vêm com o {pro}.",
+    },
+    resumeExamples: {
+      name: "Exemplos de currículo",
+      text: "{count} exemplos completos de currículo por cargo, cada um com linhas mais fortes, habilidades e erros comuns.",
+    },
+    githubPortfolio: {
+      name: "Do GitHub ao portfólio",
+      text: "O Otto escreve linhas de projeto a partir dos seus repositórios públicos para um site de portfólio no seu próprio link. Precisa de conta.",
+    },
+    jobPostChecker: {
+      name: "Verificador de vagas",
+      text: "Cole uma vaga para ver como a experiência e as habilidades que ela pede se comparam com vagas abertas parecidas.",
+    },
+    hiringSignals: {
+      name: "Sinais de contratação",
+      text: "Veja quais empresas estão contratando agora para um cargo ou uma habilidade, contado nas próprias páginas de carreira delas.",
+    },
+  },
+  chrome: {
+    title: "Otto para Chrome",
+    intro: "O Otto compara as vagas com seu currículo, na mesma página onde você as lê.",
+    free: "Grátis: o selo do Otto em cada vaga, a compatibilidade de habilidades, a checagem da permissão de trabalho e Salvar no seu quadro.",
+    pro: "Com {pro} e {max}: Adaptar, Carta e Preencher com o Otto, que preenche formulários de candidatura com seu currículo.",
+    submit: "O Otto nunca aperta Enviar. Você confere cada formulário e envia.",
+    account: "Precisa de uma conta grátis do {brand}.",
+    cta: "Adicionar ao Chrome",
+    soon: "Em breve na Chrome Web Store.",
+    newTab: "(abre em uma nova aba)",
+    summary:
+      "Uma extensão do Chrome que compara as vagas com seu currículo, na própria página. O selo, a compatibilidade, a checagem da permissão de trabalho e Salvar são grátis; Adaptar, Carta e Preencher com o Otto vêm com {pro} e {max}.",
+  },
+  mcp: {
+    title: "Otto Jobs no Claude e no ChatGPT",
+    intro:
+      "O Otto Jobs é um conector grátis e só de leitura para assistentes de IA. Peça vagas abertas com suas palavras, e cada resposta leva à vaga original. Sem login.",
+    url: "URL do servidor",
+    claude: {
+      one: "Abra Configurações, depois Connectors, e escolha “Add custom connector”.",
+      two: "Cole a URL do servidor e deixe a autenticação vazia.",
+      three: "Em um chat, ative pelo menu +, em Connectors.",
+      team: "Nos planos Team ou Enterprise, quem adiciona é um Owner.",
+    },
+    claudeCode: "No Claude Code, rode:",
+    chatgpt: {
+      one: "Abra chatgpt.com/plugins, escolha + e depois “Add custom MCP server”.",
+      two: "Cole a URL do servidor e escolha sem autenticação.",
+      three: "Escolha “Create as a plugin”.",
+      plans: "O ChatGPT não diz quais planos permitem servidores próprios.",
+    },
+    never:
+      "Ele nunca mostra descrições de vagas: cada resultado cita a fonte e leva à vaga original.",
+  },
+  faqTitle: "Perguntas",
+  faq: {
+    account: {
+      question: "Preciso de conta para usar essas ferramentas?",
+      answer:
+        "Não. As ferramentas desta página funcionam sem conta e sem cartão. O Otto para Chrome precisa de uma conta grátis, e o portfólio do GitHub vem com o {pro}.",
+    },
+    score: {
+      question: "As ferramentas dão uma nota ao meu currículo?",
+      answer:
+        "Não. Cada verificação dá um motivo claro em vez de uma nota de 0 a 100, e nenhuma pode prometer uma entrevista.",
+    },
+    mcp: {
+      question: "O que o Otto Jobs faz no Claude ou no ChatGPT?",
+      answer:
+        "Ele busca as vagas abertas no Otto por cargo, habilidade, empresa ou lugar, e traz as mais novas com links para as vagas originais. É só de leitura e não precisa de login.",
+    },
+  },
+} satisfies Translation<Messages["freeTools"]>;

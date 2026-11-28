@@ -24,6 +24,7 @@ export default {
     links: {
       resumeBuilder: "Lebenslauf erstellen",
       jobMatch: "Job-Abgleich",
+      freeTools: "Kostenlose Tools",
       coverLetters: "Anschreiben",
       applicationTracker: "Bewerbungstracker",
       interviewPrep: "Interviewvorbereitung",

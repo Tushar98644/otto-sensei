@@ -3,6 +3,7 @@ import { ROUTES } from "@/components/site/routes";
 import { BRAND } from "@/config/brand";
 import type { Format } from "@/i18n/intl";
 import { FREE_TEMPLATES, PLANS, PRO_TRIAL } from "@/config/plans";
+import { pageKey } from "@/i18n/pages";
 import { planPrice, trialPrice } from "@/lib/billing/prices";
 import { TEMPLATE_INFO } from "@/lib/pdf/templates";
 import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
@@ -19,6 +20,7 @@ import {
 import { COMPETITORS, COMPETITORS_CHECKED, type Competitor, compareTitle } from "./compare";
 import { ROLE_EXAMPLES, type RoleExample, latestExampleUpdate } from "./examples";
 import {
+  FREE_TOOLS_UPDATED,
   PRODUCT_PAGES_UPDATED,
   SEO_PAGES_UPDATED,
   SEO_PATHS,
@@ -178,6 +180,66 @@ export const TOOL_PAGES: readonly SeoPage[] = [
   PORTFOLIO_PAGE,
 ];
 
+export const FREE_TOOLS_PAGE: SeoPage = {
+  path: SEO_PATHS.freeTools,
+  title: "Free job search tools, no account needed",
+  description:
+    "Free tools for your job hunt, with no account: check your resume and its lines, match it to a job post, and get free resume templates and examples.",
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+export const RESUME_CHECKER_PAGE: SeoPage = {
+  path: SEO_PATHS.resumeChecker,
+  title: "Free resume checker, no sign-in",
+  description:
+    "Upload your resume to see the text hiring software reads from it, with a plain reason for each problem and how to fix it. Free, with no sign-in.",
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+export const BULLET_CHECKER_PAGE: SeoPage = {
+  path: SEO_PATHS.bulletChecker,
+  title: "Free resume bullet point checker",
+  description:
+    "Paste your resume bullet points to see which start weak, lack a number or a result, or run too long, with a tip for each. Free, in your browser.",
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+export const JOB_POST_CHECKER_PAGE: SeoPage = {
+  path: SEO_PATHS.jobPostChecker,
+  title: "Free job post checker for hiring teams",
+  description:
+    "Paste a job post to see how the years of experience it asks for compare with similar open jobs, and which common skills it leaves out. Free, no sign-in.",
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+export const HIRING_SIGNALS_PAGE: SeoPage = {
+  path: SEO_PATHS.hiringSignals,
+  ...fitTitle("Hiring signals: which companies are hiring now"),
+  description:
+    "See which companies are hiring for a role or skill right now, counted from their own careers pages, or ask Claude or ChatGPT through Otto Jobs. Free.",
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+export const GITHUB_PORTFOLIO_PAGE: SeoPage = {
+  path: SEO_PATHS.githubPortfolio,
+  title: "Turn your GitHub into a portfolio website",
+  description: `Pick your public GitHub repos and merged pull requests, ${BRAND.mascotName} drafts the project lines, and your portfolio site goes live at your own link. Comes with ${PLANS.pro.name}.`,
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+// A page another branch builds is listed only once src/i18n/pages.ts serves its path, so nothing links to a 404.
+export function isServed(page: Pick<SeoPage, "path">): boolean {
+  return pageKey(page.path) !== null;
+}
+
+// The free tool pages under the hub, in the order the hub and llms.txt list them.
+export const FREE_TOOL_PAGES: readonly SeoPage[] = [
+  RESUME_CHECKER_PAGE,
+  BULLET_CHECKER_PAGE,
+  JOB_POST_CHECKER_PAGE,
+  HIRING_SIGNALS_PAGE,
+];
+
 // The year a searcher sees in a title says the advice is current; it follows the examples' own dates.
 export const EXAMPLES_YEAR = latestExampleUpdate().slice(0, 4);
 
@@ -233,6 +295,9 @@ export function seoPages(): SeoPage[] {
   return [
     RESUME_BUILDER_PAGE,
     ...TOOL_PAGES,
+    ...[GITHUB_PORTFOLIO_PAGE].filter(isServed),
+    FREE_TOOLS_PAGE,
+    ...FREE_TOOL_PAGES.filter(isServed),
     RESUME_EXAMPLES_PAGE,
     ...ROLE_EXAMPLES.map(examplePage),
     RESUME_TEMPLATES_PAGE,

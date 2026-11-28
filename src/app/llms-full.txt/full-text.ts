@@ -23,11 +23,21 @@ import {
   ottoReasons,
 } from "@/lib/seo-pages/compare";
 import { ROLE_EXAMPLES, type RoleExample } from "@/lib/seo-pages/examples";
-import { LEGAL_LINKS, linkLine, productOverview } from "@/lib/seo-pages/llms";
+import { hubAnchor } from "@/lib/seo-pages/free-tools";
+import {
+  LEGAL_LINKS,
+  extensionNote,
+  freeToolLinks,
+  linkLine,
+  mcpNote,
+  productOverview,
+} from "@/lib/seo-pages/llms";
 import {
   ATS_INDEX_PAGE,
   COMPARE_INDEX_PAGE,
   COVER_LETTER_PAGE,
+  FREE_TOOLS_PAGE,
+  GITHUB_PORTFOLIO_PAGE,
   HOME_PAGE,
   INTERVIEW_PREP_PAGE,
   JOB_MATCH_PAGE,
@@ -44,6 +54,7 @@ import {
   comparePage,
   exampleHeadline,
   examplePage,
+  isServed,
 } from "@/lib/seo-pages/pages";
 import { SEO_PAGES_UPDATED } from "@/lib/seo-pages/paths";
 import { homeFaq } from "../[lang]/(marketing)/_components/faq";
@@ -58,6 +69,7 @@ import { priceCopy } from "../[lang]/(marketing)/_components/price-copy";
 import { planCopy } from "../[lang]/(marketing)/_components/plan-features";
 import { jobMatchFaq } from "../[lang]/(marketing)/job-match/faq";
 import { billingFaq } from "../[lang]/(marketing)/pricing/billing-faq";
+import { freeToolsFaq } from "../[lang]/(marketing)/free-tools/faq";
 import { builderContent } from "../[lang]/(marketing)/resume-builder/content";
 import { COMMON, TEMPLATES_FAQ } from "../[lang]/(marketing)/resume-templates/content";
 
@@ -187,6 +199,40 @@ function toolLines(base: string): string[] {
     "",
     ...faqLines(content.faq),
   ]);
+}
+
+// The hub, each tool on it with its own page, Otto for Chrome and the Otto Jobs connector.
+function freeToolsLines(base: string): string[] {
+  const t = englishMessages().freeTools;
+  const tools = freeToolLinks()
+    .slice(1)
+    .filter((tool) => tool.path !== JOB_MATCH_PAGE.path);
+  const portfolio = [GITHUB_PORTFOLIO_PAGE].filter(isServed);
+  return [
+    ...pageHeader("Free tools (no account)", FREE_TOOLS_PAGE.path, base),
+    t.intro,
+    "",
+    ...tools.flatMap((tool) => [
+      `### ${tool.title}`,
+      "",
+      `Page: ${absoluteUrl(tool.path, base)}`,
+      "",
+      tool.note,
+      "",
+    ]),
+    ...faqLines(freeToolsFaq(t.faq)).map((line) => line.replace(/^### /, "#### ")),
+    ...pageHeader("Otto for Chrome", hubAnchor("chrome"), base),
+    extensionNote(),
+    "",
+    ...pageHeader("Otto Jobs MCP", hubAnchor("mcp"), base),
+    mcpNote(base),
+    "",
+    ...portfolio.flatMap((page) => [
+      ...pageHeader(t.tools.githubPortfolio.name, page.path, base),
+      page.description,
+      "",
+    ]),
+  ];
 }
 
 function exampleLines(example: RoleExample, base: string): string[] {
@@ -336,6 +382,7 @@ export function llmsFullTxt(base: string, offer: BillingOffer): string {
     JOB_MATCH_PAGE.description,
     "",
     ...faqLines(jobMatchFaq(englishMessages().jobMatch.faq, formatFor("en"), (path) => path)),
+    ...freeToolsLines(base),
     ...builderLines(base),
     ...toolLines(base),
     ...examplesLines(base),

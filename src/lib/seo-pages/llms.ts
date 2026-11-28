@@ -1,17 +1,23 @@
 import { ROUTES } from "@/components/site/routes";
 import { BRAND } from "@/config/brand";
 import { FREE_JOB_MATCHES, FREE_TEMPLATES, PLANS } from "@/config/plans";
+import { fmt } from "@/i18n/format";
+import { englishMessages } from "@/i18n/messages";
 import { planPrice } from "@/lib/billing/prices";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { TEMPLATE_INFO } from "@/lib/pdf/templates";
 import { TEMPLATE_IDS } from "@/lib/resume/schema";
 import { absoluteUrl } from "@/lib/seo/urls";
 import { ATS_GUIDES, INDEXED_ATS_GUIDES } from "./ats";
 import { COMPETITORS } from "./compare";
 import { ROLE_EXAMPLES } from "./examples";
+import { claudeCodeCommand, hubAnchor, noAccountTools } from "./free-tools";
 import {
   ATS_INDEX_PAGE,
   COMPARE_INDEX_PAGE,
   COVER_LETTER_PAGE,
+  FREE_TOOLS_PAGE,
+  GITHUB_PORTFOLIO_PAGE,
   INTERVIEW_PREP_PAGE,
   PORTFOLIO_PAGE,
   RELATED,
@@ -22,8 +28,9 @@ import {
   atsGuidePage,
   comparePage,
   examplePage,
+  isServed,
 } from "./pages";
-import { SEO_PATHS } from "./paths";
+import { OTTO_JOBS_MCP_PATH, SEO_PATHS } from "./paths";
 
 export type Link = { title: string; path: string; note: string };
 
@@ -62,6 +69,48 @@ export function toolLinks(): Link[] {
   ].map(({ page, title }) => ({ title, path: page.path, note: page.description }));
 }
 
+// The hub, then each tool it lists that needs no account; templates and examples have their own lines.
+export function freeToolLinks(): Link[] {
+  const { tools } = englishMessages().freeTools;
+  const listed = new Set([RESUME_TEMPLATES_PAGE.path, RESUME_EXAMPLES_PAGE.path]);
+  return [
+    { title: "Free tools", path: FREE_TOOLS_PAGE.path, note: FREE_TOOLS_PAGE.description },
+    ...noAccountTools()
+      .filter((tool) => !listed.has(tool.page.path))
+      .map((tool) => ({
+        title: tools[tool.id].name,
+        path: tool.page.path,
+        note: tool.page.description,
+      })),
+  ];
+}
+
+// What the extension does, which parts are free, and where to get it.
+export function extensionNote(): string {
+  const { chrome } = englishMessages().freeTools;
+  const values = { pro: PLANS.pro.name, max: PLANS.max.name, brand: BRAND.name };
+  const install = CHROME_STORE_URL
+    ? `Install it from the Chrome Web Store: ${CHROME_STORE_URL}`
+    : chrome.soon;
+  return [fmt(chrome.summary, values), chrome.submit, fmt(chrome.account, values), install].join(
+    " ",
+  );
+}
+
+// The connector's address and how each client adds it, as docs/mcp.md writes them.
+export function mcpNote(base: string): string {
+  const { mcp } = englishMessages().freeTools;
+  const url = absoluteUrl(OTTO_JOBS_MCP_PATH, base);
+  return [
+    mcp.intro,
+    `Server URL: ${url} (Streamable HTTP, no authentication; always use www).`,
+    "Claude: Settings, Connectors, Add custom connector, then paste the URL.",
+    "ChatGPT: chatgpt.com/plugins, +, Add custom MCP server, no authentication.",
+    `Claude Code: ${claudeCodeCommand(url)}.`,
+    mcp.never,
+  ].join(" ");
+}
+
 export function llmsTxt(base: string): string {
   const main: Link[] = [
     { title: "Home", path: ROUTES.home, note: BRAND.description },
@@ -75,12 +124,12 @@ export function llmsTxt(base: string): string {
       path: RESUME_BUILDER_PAGE.path,
       note: RESUME_BUILDER_PAGE.description,
     },
-    {
-      title: "Job match check",
-      path: SEO_PATHS.jobMatch,
-      note: "A free check of which skills and tools in a job post a resume names.",
-    },
     ...toolLinks(),
+    ...[GITHUB_PORTFOLIO_PAGE].filter(isServed).map((page) => ({
+      title: englishMessages().freeTools.tools.githubPortfolio.name,
+      path: page.path,
+      note: page.description,
+    })),
     {
       title: "Resume templates",
       path: RESUME_TEMPLATES_PAGE.path,
@@ -125,6 +174,20 @@ export function llmsTxt(base: string): string {
     "",
     section("Main pages", main, base),
     "",
+    section("Free tools (no account)", freeToolLinks(), base),
+    "",
+    section(
+      "Otto for Chrome",
+      [{ title: "Otto for Chrome", path: hubAnchor("chrome"), note: extensionNote() }],
+      base,
+    ),
+    "",
+    section(
+      "Otto Jobs MCP",
+      [{ title: "Otto Jobs MCP server", path: hubAnchor("mcp"), note: mcpNote(base) }],
+      base,
+    ),
+    "",
     section("Resume examples", examples, base),
     "",
     section("ATS guides", guides, base),
@@ -148,6 +211,8 @@ export function productOverview(): string[] {
     `- Line fixes: Otto asks for real numbers and results, then rewrites a weak line, and the user approves every change. Free includes ${PLANS.free.limits.fix} a month.`,
     `- ${TEMPLATE_IDS.length} resume formats, each one column of real text. ${freeFormats} are free, and PDF downloads are free with no cap.`,
     `- Jobs: open jobs from companies' careers pages and public job feeds, read every day and matched to the user's resume. Free shows the ${FREE_JOB_MATCHES} closest matches.`,
+    `- Otto for Chrome: a browser extension that shows the match on the job post itself. The badge, the match, the work-rights check and Save are free; Tailor, Letter and Fill with Otto come with ${PLANS.pro.name} and ${PLANS.max.name}. Otto never presses Submit.`,
+    "- Otto Jobs: a free, read-only MCP connector, so Claude, ChatGPT and other assistants can search Otto's open jobs and link to the original posts.",
     "- Pro and Max: tailoring to a job, cover letters, outreach messages, answers to application questions, interview prep, every format, Word downloads, an application tracker with reminders, share links and a hosted portfolio site.",
     `- Sourced notes on ${ATS_GUIDES.length} hiring systems, such as Greenhouse, Workday and Taleo: how they read files, screen applicants and rank them with AI.`,
     "",

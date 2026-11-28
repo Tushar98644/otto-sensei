@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { BRAND } from "@/config/brand";
+import { BRAND, BRAND_PROFILES } from "@/config/brand";
 import { PRICES_USD } from "@/config/plans";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { createElement, Fragment } from "react";
 import {
+  browserExtensionJsonLd,
   faqJsonLd,
   freeToolJsonLd,
   homeJsonLd,
   jsonLdScript,
+  organizationProfiles,
   softwareJsonLd,
   websiteJsonLd,
 } from "./json-ld";
@@ -63,9 +66,48 @@ describe("websiteJsonLd", () => {
     });
   });
 
-  it("claims no social profiles, since none are configured", () => {
+  it("names only its own profiles: the LinkedIn company page and the Chrome Web Store listing", () => {
     const [, organization] = websiteJsonLd(BASE)["@graph"] as Record<string, unknown>[];
-    expect(organization).not.toHaveProperty("sameAs");
+    expect(organization?.sameAs).toEqual([
+      "https://www.linkedin.com/company/ottosensei",
+      ...(CHROME_STORE_URL ? [CHROME_STORE_URL] : []),
+    ]);
+    expect(organizationProfiles()).toEqual(BRAND_PROFILES.concat(CHROME_STORE_URL ?? []));
+    for (const url of organizationProfiles()) expect(url).toMatch(/^https:\/\/[^/]+\.\w+\//);
+  });
+});
+
+describe("browserExtensionJsonLd", () => {
+  const extension = {
+    name: "Otto for Chrome",
+    description: "Checks job posts. Fill with Otto comes with Pro.",
+    installUrl: "https://chromewebstore.google.com/detail/otto/abc",
+    path: "/free-tools",
+  };
+
+  it("files the extension as a free Chrome browser app, installed from its store page", () => {
+    expect(browserExtensionJsonLd(extension, BASE)).toEqual({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": `${BASE}/free-tools#chrome-extension`,
+      name: "Otto for Chrome",
+      description: extension.description,
+      applicationCategory: "BrowserApplication",
+      operatingSystem: "Chrome",
+      installUrl: extension.installUrl,
+      url: extension.installUrl,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: extension.installUrl },
+      publisher: { "@id": `${BASE}/#organization` },
+    });
+  });
+
+  it("claims no rating or review", () => {
+    const data = browserExtensionJsonLd(extension, BASE, "de");
+    expect(data.inLanguage).toBe("de");
+    expect(data).not.toHaveProperty("aggregateRating");
+    expect(data).not.toHaveProperty("review");
   });
 });
 

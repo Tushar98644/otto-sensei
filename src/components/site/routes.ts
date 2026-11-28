@@ -58,6 +58,7 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
     links: [
       { href: SEO_PATHS.resumeBuilder, key: "resumeBuilder" },
       { href: SEO_PATHS.jobMatch, key: "jobMatch" },
+      { href: SEO_PATHS.freeTools, key: "freeTools" },
       { href: SEO_PATHS.coverLetterGenerator, key: "coverLetters" },
       { href: SEO_PATHS.applicationTracker, key: "applicationTracker" },
       { href: SEO_PATHS.interviewPrep, key: "interviewPrep" },

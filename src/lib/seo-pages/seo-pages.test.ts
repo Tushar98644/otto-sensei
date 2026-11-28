@@ -33,10 +33,16 @@ import {
   competitorBySlug,
   ottoReasons,
 } from "./compare";
+import { pageKey } from "@/i18n/pages";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
+import { HUB_TOOLS, claudeCodeCommand, noAccountTools, servedHubTools } from "./free-tools";
 import { atsGuideJsonLd, breadcrumbJsonLd, compareJsonLd, templateListJsonLd } from "./json-ld";
 import { llmsTxt } from "./llms";
 import {
   COVER_LETTER_PAGE,
+  FREE_TOOLS_PAGE,
+  FREE_TOOL_PAGES,
+  GITHUB_PORTFOLIO_PAGE,
   HOME_PAGE,
   INTERVIEW_PREP_PAGE,
   JOB_MATCH_PAGE,
@@ -46,13 +52,22 @@ import {
   TRACKER_PAGE,
   atsGuidePage,
   comparePage,
+  isServed,
   pricingPage,
   seoPages,
 } from "./pages";
 import { ROLE_EXAMPLES } from "./examples";
-import { PRODUCT_PAGES_UPDATED, SEO_PAGES_UPDATED, SEO_PATHS } from "./paths";
+import {
+  FREE_TOOLS_UPDATED,
+  OTTO_JOBS_MCP_PATH,
+  PRODUCT_PAGES_UPDATED,
+  SEO_PAGES_UPDATED,
+  SEO_PATHS,
+} from "./paths";
 
 const BASE = "https://www.ottosensei.com";
+// The hub and the tool pages it lists, served on this branch or not.
+const HUB_PAGES = [FREE_TOOLS_PAGE, ...FREE_TOOL_PAGES, GITHUB_PORTFOLIO_PAGE];
 const LOCAL_ONLY =
   /₹|\blakh|\bcrore|mumbai|delhi|bengaluru|bangalore|chennai|hyderabad|pune|kolkata|diwali/i;
 const PROMISES =
@@ -351,7 +366,14 @@ describe("public SEO pages", () => {
 
   it("gives every page a title and description that fit a search result", () => {
     const thin = ATS_GUIDES.filter((guide) => !isIndexed(guide)).map(atsGuidePage);
-    const all = [HOME_PAGE, pricingPage(true), pricingPage(false), JOB_MATCH_PAGE, ...pages];
+    const all = [
+      HOME_PAGE,
+      pricingPage(true),
+      pricingPage(false),
+      JOB_MATCH_PAGE,
+      ...HUB_PAGES,
+      ...pages,
+    ];
     for (const page of [...all, ...thin]) {
       const title = fullTitle(page);
       const { min, max } = SEO_LIMITS.description;
@@ -363,6 +385,7 @@ describe("public SEO pages", () => {
     const days = [
       SEO_PAGES_UPDATED,
       PRODUCT_PAGES_UPDATED,
+      FREE_TOOLS_UPDATED,
       ...COMPETITORS.map((competitor) => competitor.checked),
       ...ROLE_EXAMPLES.map((example) => example.updated),
     ];
@@ -370,7 +393,13 @@ describe("public SEO pages", () => {
   });
 
   it("gives every page its own title and description", () => {
-    const all = [HOME_PAGE, pricingPage(true), JOB_MATCH_PAGE, ...ATS_GUIDES.map(atsGuidePage)];
+    const all = [
+      HOME_PAGE,
+      pricingPage(true),
+      JOB_MATCH_PAGE,
+      ...HUB_PAGES,
+      ...ATS_GUIDES.map(atsGuidePage),
+    ];
     const unique = [...new Map([...all, ...pages].map((page) => [page.path, page])).values()];
     expect(new Set(unique.map(fullTitle)).size).toBe(unique.length);
     expect(new Set(unique.map((page) => page.description)).size).toBe(unique.length);
@@ -410,6 +439,7 @@ describe("public SEO pages", () => {
     expect(product.map((link) => link.href)).toEqual([
       SEO_PATHS.resumeBuilder,
       SEO_PATHS.jobMatch,
+      SEO_PATHS.freeTools,
       ...TOOL_PAGES.map((page) => page.path),
       "/pricing",
     ]);
@@ -566,5 +596,98 @@ describe("llms.txt", () => {
     expect(text).toMatch(/No made-up score/);
     expect(text).toMatch(/doesn't charge to download a PDF/);
     expect(text).toMatch(/doesn't apply to jobs/);
+  });
+
+  it("lists the free tools, Otto for Chrome and Otto Jobs after the main pages", () => {
+    const order = [
+      "## Main pages",
+      "## Free tools (no account)",
+      "## Otto for Chrome",
+      "## Otto Jobs MCP",
+      "## Resume examples",
+    ].map((heading) => text.indexOf(`\n${heading}\n`));
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(links).toContain(`${BASE}${SEO_PATHS.freeTools}`);
+    expect(links).toContain(`${BASE}${SEO_PATHS.jobMatch}`);
+    expect(links).toContain(`${BASE}/free-tools#chrome`);
+    expect(links).toContain(`${BASE}/free-tools#mcp`);
+  });
+
+  it("says which parts of Otto for Chrome are Pro, that it never presses Submit, and where to get it", () => {
+    const chrome = text.slice(text.indexOf("## Otto for Chrome"), text.indexOf("## Otto Jobs MCP"));
+    expect(chrome).toMatch(/Tailor, Letter and Fill with Otto come with Pro and Max/);
+    expect(chrome).toContain("Otto never presses Submit.");
+    expect(chrome).toContain("Needs a free Otto Sensei account.");
+    if (CHROME_STORE_URL) expect(chrome).toContain(CHROME_STORE_URL);
+  });
+
+  it("gives the connector's www address and how Claude and ChatGPT add it", () => {
+    const mcp = text.slice(text.indexOf("## Otto Jobs MCP"), text.indexOf("## Resume examples"));
+    const url = `${BASE}${OTTO_JOBS_MCP_PATH}`;
+    expect(url).toBe("https://www.ottosensei.com/api/mcp");
+    expect(mcp).toContain(`Server URL: ${url}`);
+    expect(mcp).toContain("Add custom connector");
+    expect(mcp).toContain("Add custom MCP server");
+    expect(mcp).toContain(claudeCodeCommand(url));
+    expect(mcp).toMatch(/never shows job descriptions/);
+  });
+});
+
+describe("free tools hub", () => {
+  const NEW_ROUTES = [
+    "/free-tools",
+    "/resume-checker",
+    "/resume-bullet-checker",
+    "/job-post-checker",
+    "/hiring-signals",
+    "/github-portfolio",
+  ];
+
+  it("registers every new public route, each with its own page entry", () => {
+    expect(Object.values(SEO_PATHS)).toEqual(expect.arrayContaining(NEW_ROUTES));
+    expect(HUB_PAGES.map((page) => page.path).sort()).toEqual([...NEW_ROUTES].sort());
+    for (const page of HUB_PAGES) expect(page.lastModified, page.path).toBe(FREE_TOOLS_UPDATED);
+  });
+
+  it("lists a page in the sitemap and llms.txt only once src/i18n/pages.ts serves it", () => {
+    const paths = seoPages().map((page) => page.path);
+    const text = llmsTxt(BASE);
+    expect(isServed(FREE_TOOLS_PAGE)).toBe(true);
+    for (const page of HUB_PAGES) {
+      expect(isServed(page), page.path).toBe(pageKey(page.path) !== null);
+      expect(paths.includes(page.path), page.path).toBe(isServed(page));
+      expect(text.includes(`(${BASE}${page.path})`), page.path).toBe(isServed(page));
+    }
+  });
+
+  it("lists every tool once, in order, with only the GitHub portfolio marked Pro", () => {
+    const all = servedHubTools(() => true);
+    expect(all).toEqual(HUB_TOOLS);
+    expect(new Set(all.map((tool) => tool.page.path)).size).toBe(all.length);
+    expect(all.map((tool) => tool.id)).toEqual([
+      "resumeChecker",
+      "bulletChecker",
+      "jobMatch",
+      "resumeTemplates",
+      "resumeExamples",
+      "githubPortfolio",
+      "jobPostChecker",
+      "hiringSignals",
+    ]);
+    expect(all.filter((tool) => tool.pro).map((tool) => tool.page)).toEqual([
+      GITHUB_PORTFOLIO_PAGE,
+    ]);
+    expect(GITHUB_PORTFOLIO_PAGE.description).toMatch(/Comes with Pro\.$/);
+    expect(noAccountTools(() => true)).not.toContainEqual(
+      expect.objectContaining({ id: "githubPortfolio" }),
+    );
+    for (const tool of servedHubTools()) expect(isServed(tool.page), tool.id).toBe(true);
+  });
+
+  it("promises nothing and scores nothing", () => {
+    const copy = HUB_PAGES.flatMap((page) => [page.title, page.description]).join("\n");
+    expect(copy).not.toMatch(PROMISES);
+    expect(copy).not.toMatch(/ats score|\bscore\b|\d+\s*%/i);
   });
 });
