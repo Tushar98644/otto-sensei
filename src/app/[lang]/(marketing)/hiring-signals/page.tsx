@@ -8,7 +8,7 @@ import { fmt } from "@/i18n/format";
 import type { Format } from "@/i18n/intl";
 import type { Messages } from "@/i18n/messages";
 import { localizedPath } from "@/i18n/pages";
-import { getLocalize, localizedMetadata } from "@/i18n/publish";
+import { getLocalize, localizedMetadata, requirePublished } from "@/i18n/publish";
 import { rich } from "@/i18n/rich";
 import { getFormat, getLocale, getMessages } from "@/i18n/server";
 import { HIRING_SIGNALS_LIMITS } from "@/lib/job-feed/hiring-signals";
@@ -45,6 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HiringSignalsPage() {
+  await requirePublished(PATH);
   const [t, format, locale, href, examples] = await Promise.all([
     getMessages("hiringSignals"),
     getFormat(),

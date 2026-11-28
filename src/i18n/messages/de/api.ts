@@ -72,6 +72,7 @@ export default {
   failed: {
     language: "Die Sprache konnte nicht geändert werden. Bitte versuch es noch mal.",
     slug: "Diese Adresse konnte nicht geprüft werden. Bitte versuch es noch mal.",
+    promoCode: "Dieser Code konnte nicht geprüft werden. Bitte versuch es noch mal.",
     check: "Konnte nicht geprüft werden. Bitte versuch es noch mal.",
     extensionCheck: "Die Erweiterung konnte nicht geprüft werden. Bitte versuch es noch mal.",
     githubCheck: "Deine GitHub-Verbindung konnte nicht geprüft werden. Bitte versuch es noch mal.",

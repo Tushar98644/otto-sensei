@@ -11,6 +11,7 @@ export const PAGE_NAMESPACES = {
   "/job-match": ["jobMatch", "matchCheck"],
   "/free-tools": ["product", "freeTools"],
   "/job-post-checker": ["jobPostChecker"],
+  "/hiring-signals": ["hiringSignals"],
   "/resume-checker": ["resumeChecker", "studio", "fileChecks", "ui"],
   "/resume-builder": ["product", "pricing"],
   "/cover-letter-generator": ["product"],

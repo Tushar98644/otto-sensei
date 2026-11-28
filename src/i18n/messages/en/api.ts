@@ -70,6 +70,7 @@ export default {
   failed: {
     language: "Couldn't change the language. Please try again.",
     slug: "Couldn't check that address. Please try again.",
+    promoCode: "Couldn't check that code. Please try again.",
     check: "Couldn't check that. Please try again.",
     extensionCheck: "Couldn't check the extension. Please try again.",
     githubCheck: "Couldn't check your GitHub connection. Please try again.",

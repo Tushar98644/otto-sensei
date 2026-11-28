@@ -72,6 +72,7 @@ export default {
   failed: {
     language: "Impossible de changer la langue. Réessaie.",
     slug: "Impossible de vérifier cette adresse. Réessaie.",
+    promoCode: "Impossible de vérifier ce code. Réessaie.",
     check: "Impossible de vérifier. Réessaie.",
     extensionCheck: "Impossible de vérifier l'extension. Réessaie.",
     githubCheck: "Impossible de vérifier ta connexion GitHub. Réessaie.",

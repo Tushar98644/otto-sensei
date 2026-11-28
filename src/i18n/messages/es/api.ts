@@ -71,6 +71,7 @@ export default {
   failed: {
     language: "No se pudo cambiar el idioma. Inténtalo de nuevo.",
     slug: "No se pudo revisar esa dirección. Inténtalo de nuevo.",
+    promoCode: "No se pudo revisar ese código. Inténtalo de nuevo.",
     check: "No se pudo revisar. Inténtalo de nuevo.",
     extensionCheck: "No se pudo revisar la extensión. Inténtalo de nuevo.",
     githubCheck: "No se pudo revisar tu conexión con GitHub. Inténtalo de nuevo.",
