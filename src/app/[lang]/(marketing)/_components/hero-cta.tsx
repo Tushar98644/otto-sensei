@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { HERO_CTA_ID } from "@/components/site/hero-cta-in-view";
 import { ROUTES } from "@/components/site/routes";
 import { TextLink } from "@/components/site/text-link";
@@ -20,9 +22,27 @@ export type HeroCtaCopy = {
 export function HeroCta({ copy }: { copy: HeroCtaCopy }) {
   const savedTitle = useSavedResumeTitle();
   return (
-    <div className="mt-8 flex w-full flex-col items-center">
-      <PrimaryCta copy={copy.cta} id={HERO_CTA_ID} savedTitle={savedTitle} />
-      <p className="mt-3 text-sm text-subtle">
+    <div className="mt-7 sm:mt-9">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <PrimaryCta copy={copy.cta} id={HERO_CTA_ID} savedTitle={savedTitle} />
+        <p className="text-[0.9375rem]/[1.375rem] text-muted sm:text-base/6">
+          {rich(copy.jobPost, {
+            link: (chunk) => (
+              <Link
+                href={copy.jobMatch}
+                className="group inline-flex items-center gap-1.5 font-medium text-primary decoration-1 underline-offset-4 hover:underline"
+              >
+                {chunk}
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                />
+              </Link>
+            ),
+          })}
+        </p>
+      </div>
+      <p className="mt-3 text-[0.8125rem]/[1.125rem] text-subtle sm:mt-4 sm:text-sm">
         {savedTitle
           ? rich(copy.another, {
               link: (chunk) => (
@@ -39,11 +59,6 @@ export function HeroCta({ copy }: { copy: HeroCtaCopy }) {
               ),
             })
           : copy.noSignup}
-      </p>
-      <p className="mt-1 text-sm text-subtle">
-        {rich(copy.jobPost, {
-          link: (chunk) => <TextLink href={copy.jobMatch}>{chunk}</TextLink>,
-        })}
       </p>
     </div>
   );

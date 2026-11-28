@@ -41,6 +41,7 @@ const OUTSIDE_LANG = new Set([
   "fonts",
   "formats",
   "guides",
+  "home",
   "portfolio-shots",
   "portfolio-templates",
 ]);

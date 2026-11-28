@@ -1,7 +1,6 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { buttonClasses } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/utils";
 
@@ -89,49 +88,35 @@ export function SectionHeader({
   );
 }
 
-// A ghost key whose label lines up with the text above: -ml-4.25 takes back its px-4 and 1px border.
-export function SectionLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link href={href} className={buttonClasses({ variant: "ghost", className: "mt-6 -ml-4.25" })}>
-      {children}
-      <ArrowRight />
-    </Link>
-  );
-}
-
-export type MomentCaptionProps = {
-  title: ReactNode;
+export type ArrowLinkProps = {
+  href: string;
   children: ReactNode;
-  titleAs?: "h3" | "p";
-  titleId?: string;
-  otto?: ReactNode;
+  // For a link that leaves the site: the words a screen reader hears after it, like "(opens in a new tab)".
+  newTab?: string;
+  className?: string;
 };
 
-export function MomentCaption({
-  title,
-  children,
-  titleAs: Title = "p",
-  titleId,
-  otto,
-}: MomentCaptionProps) {
-  const name = (
-    <Title id={titleId} className="text-lg/7 font-medium tracking-tight text-ink">
-      {title}
-    </Title>
+// A text link with an arrow, padded to a 44px tap target without moving the text around it.
+export function ArrowLink({ href, children, newTab, className }: ArrowLinkProps) {
+  const classes = cn(
+    "group -my-2.5 inline-flex items-center gap-1.5 py-2.5 text-base/6 font-medium text-primary decoration-1 underline-offset-4 hover:underline",
+    className,
   );
+  const arrow =
+    "size-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none";
+  if (newTab) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {children}
+        <ArrowUpRight aria-hidden className={arrow} />
+        <span className="sr-only">{newTab}</span>
+      </a>
+    );
+  }
   return (
-    <div className="mt-6 grid gap-2 sm:grid-cols-2 sm:gap-8">
-      {otto ? (
-        <div className="flex items-center gap-3">
-          <span aria-hidden className="shrink-0">
-            {otto}
-          </span>
-          {name}
-        </div>
-      ) : (
-        name
-      )}
-      <p className="text-base/7 text-muted">{children}</p>
-    </div>
+    <Link href={href} className={classes}>
+      {children}
+      <ArrowRight aria-hidden className={arrow} />
+    </Link>
   );
 }

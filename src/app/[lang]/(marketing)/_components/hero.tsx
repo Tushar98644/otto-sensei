@@ -1,50 +1,23 @@
-import {
-  FileText,
-  Globe,
-  Inbox,
-  MessagesSquare,
-  Puzzle,
-  Search,
-  type LucideIcon,
-} from "lucide-react";
 import { Squiggle } from "@/components/doodles/doodles";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Otto } from "@/components/mascot/otto";
+import { formatBytes } from "@/components/ui/file-check";
+import { UPLOAD_LIMITS } from "@/config/plans";
 import { fmt } from "@/i18n/format";
 import type { Localize } from "@/i18n/pages";
 import { rich } from "@/i18n/rich";
-import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { countClaimWith, type JobCounts } from "@/lib/job-feed/counts";
 import { SEO_PATHS } from "@/lib/seo-pages/paths";
 import { cn } from "@/lib/utils";
 import { displayItalic } from "./display-italic";
 import { HeroCta, type HeroCtaCopy } from "./hero-cta";
-import { HeroDemo } from "./hero-demo";
 import type { HomeMessages, HomeProps } from "./home-copy";
+import { FRAME, HOME_STILLS, PLATE, Shot } from "./home-media";
+import { HomeDropCue } from "./home-upload";
 import { PAUSE_OFFSCREEN } from "./section";
 
 export function heroCtaCopy(t: HomeMessages, href: Localize): HeroCtaCopy {
   const { noSignup, another, jobPost } = t.hero;
   return { cta: t.cta, noSignup, another, jobPost, jobMatch: href(SEO_PATHS.jobMatch) };
-}
-
-type HeroFeature = { href: string; label: string; icon: LucideIcon };
-
-export function heroFeatures(
-  t: HomeMessages["hero"]["features"],
-  open: string | null,
-): HeroFeature[] {
-  return [
-    { href: "#how", label: t.checker, icon: FileText },
-    { href: "#jobs", label: open ? fmt(t.jobs, { count: open }) : t.jobsNoCount, icon: Search },
-    { href: "#email-tracking", label: t.emailTracking, icon: Inbox },
-    { href: "#interview-prep", label: t.interviewPrep, icon: MessagesSquare },
-    { href: "#portfolio", label: t.portfolio, icon: Globe },
-    {
-      href: "#chrome-extension",
-      label: CHROME_STORE_URL ? t.extension : t.extensionSoon,
-      icon: Puzzle,
-    },
-  ];
 }
 
 export function Hero({ t, format, href, jobCounts }: HomeProps & { jobCounts: JobCounts }) {
@@ -56,12 +29,11 @@ export function Hero({ t, format, href, jobCounts }: HomeProps & { jobCounts: Jo
       data-pause=""
       className={cn("overflow-x-clip", PAUSE_OFFSCREEN)}
     >
-      <div className="container-page pt-12">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <Eyebrow>{hero.eyebrow}</Eyebrow>
+      <div className="container-page pt-10 sm:pt-14 lg:pt-18 xl:pt-24">
+        <div className="max-w-190">
           <h1
             id="hero-title"
-            className="mt-4 font-display text-5xl/none font-normal tracking-tight text-ink sm:text-7xl/none lg:text-8xl/none"
+            className="font-display text-[2.625rem]/[2.75rem] font-normal tracking-[-0.015em] text-balance text-ink sm:text-[3.5rem]/[3.625rem] lg:text-[4rem]/[4rem] lg:tracking-[-0.02em] xl:text-display-1"
           >
             {hero.title}{" "}
             <em className={cn("block", displayItalic.className)}>
@@ -75,29 +47,39 @@ export function Hero({ t, format, href, jobCounts }: HomeProps & { jobCounts: Jo
               })}
             </em>
           </h1>
-          <p className="mx-auto mt-8 max-w-2xl text-lg/7 text-balance text-muted sm:text-xl/8">
-            <span className="sm:block">{hero.lead.check}</span>{" "}
-            <span className="sm:block">{hero.lead.track}</span>
+          <p className="mt-5 max-w-140 text-lg/7 text-pretty text-muted sm:mt-7 sm:text-lead">
+            {open ? fmt(hero.lead, { count: open }) : hero.leadNoCount}
           </p>
-          <ul
-            aria-label={hero.featuresLabel}
-            className="mt-6 flex max-w-2xl flex-wrap justify-center gap-2"
-          >
-            {heroFeatures(hero.features, open).map((feature) => (
-              <li key={feature.label}>
-                <a
-                  href={feature.href}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border-control bg-surface px-3 text-sm text-ink shadow-control transition-colors hover:bg-surface-hover"
-                >
-                  <feature.icon aria-hidden className="size-3.5 text-muted" />
-                  {feature.label}
-                </a>
-              </li>
-            ))}
-          </ul>
           <HeroCta copy={heroCtaCopy(t, href)} />
         </div>
-        <HeroDemo t={t} className="mt-10" />
+        <figure className={cn(PLATE, "relative mt-22 sm:mt-24 lg:mt-14 xl:mt-18")}>
+          <div
+            aria-hidden
+            className="absolute right-4 bottom-full -mb-px h-16 w-28 sm:right-8 sm:h-20 sm:w-36 lg:h-25 lg:w-44 xl:right-14 xl:h-31 xl:w-56"
+          >
+            <Otto
+              pose="peek"
+              size={224}
+              className="absolute inset-x-0 top-0 h-auto w-full motion-safe:animate-otto-peek"
+            />
+          </div>
+          <div className={FRAME}>
+            <Shot
+              still={HOME_STILLS.hero}
+              alt={hero.screenAlt}
+              sizes="(min-width: 1280px) 1008px, (min-width: 1024px) 896px, calc(100vw - 80px)"
+              phone={{ still: HOME_STILLS.heroPhone, sizes: "calc(100vw - 56px)" }}
+              eager
+              className="aspect-390/844 sm:aspect-16/10"
+            />
+          </div>
+          <HomeDropCue
+            copy={{
+              drop: t.upload.drop,
+              formats: fmt(t.upload.formats, { size: formatBytes(UPLOAD_LIMITS.maxBytes) }),
+            }}
+          />
+        </figure>
       </div>
     </section>
   );
