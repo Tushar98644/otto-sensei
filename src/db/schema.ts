@@ -416,11 +416,16 @@ export const listings = pgTable(
     post: text("post").notNull().default(""),
     // The GeoNames id of the first city its location names (src/lib/geo), 0 for none.
     city: integer("city").notNull().default(0),
+    // The words of its title, company, place, skills and its copies' places (normalize.ts, searchText).
+    search: text("search").notNull().default(""),
   },
   (t) => [
     index("listings_copies_idx")
       .on(t.board, t.grp)
       .where(sql`(flags & 16) <> 0`),
+    index("listings_search_idx")
+      .using("gin", sql`${t.search} extensions.gin_trgm_ops`)
+      .where(sql`(flags & 18) = 0`),
     index("listings_valid_idx")
       .on(t.valid)
       .where(sql`valid > 0`),

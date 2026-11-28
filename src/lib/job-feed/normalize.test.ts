@@ -8,6 +8,7 @@ import {
   groupKey,
   isFillerTitle,
   normalizeJob,
+  searchText,
   searchWords,
 } from "./normalize";
 import { parseGreenhouse, parseHimalayas, workdayBoard } from "./parsers";
@@ -142,6 +143,14 @@ describe("normalizeJob", () => {
 
   it("folds accents and punctuation for search", () => {
     expect(searchWords("Café-Bar / Zürich (Node.js)")).toBe("cafe bar zurich node js");
+  });
+
+  it("keeps a job's search words once each, sorted, each after a space", () => {
+    expect(searchText(["Senior Engineer", "Acme", "Zürich, Switzerland", "Node.js", "Zürich"])).toBe(
+      " acme engineer js node senior switzerland zurich ",
+    );
+    expect(searchText(["İstanbul", "ÉCOLE"])).toBe(" ecole istanbul ");
+    expect(searchText(["", " – "])).toBe("  ");
   });
 });
 

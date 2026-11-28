@@ -5,6 +5,7 @@ import { resetBilling } from "@/lib/billing/billing-reset";
 import type { Db } from "./client";
 import { LOCAL_ONLY_DDL } from "./local-schema";
 import { readMigrations } from "./migration-files";
+import { PGLITE_EXTENSIONS } from "./pglite-extensions";
 import { MIGRATIONS_TIMEOUT_MS } from "./test-template";
 import * as schema from "./schema";
 
@@ -182,7 +183,7 @@ describe("reset Dodo test billing migration", () => {
 
   // The script works on today's tables, where the trial rows live on user_settings and billing_log.
   it("leaves the accounts, usage and trial records as reset-billing --go-live --apply does today", async () => {
-    const client = new PGlite();
+    const client = new PGlite({ extensions: PGLITE_EXTENSIONS });
     clients.push(client);
     await client.exec(LOCAL_ONLY_DDL);
     for (const migration of readMigrations()) await client.exec(migration.sql);

@@ -225,6 +225,33 @@ describe("migrate", () => {
     ]);
   });
 
+  it("runs a -- no-transaction DO block that commits a batch at a time", async () => {
+    const sql = await database();
+    const files = migrations({
+      "20260101000000_things.sql":
+        "create table public.things (id int primary key, done boolean not null default false);\n" +
+        "insert into public.things select generate_series(1, 5);",
+      "20260102000000_fill.sql": `-- no-transaction
+do $$
+declare
+  after int := 0;
+  upto int;
+begin
+  loop
+    select max(id) into upto from (select id from public.things where id > after order by id limit 2) batch;
+    exit when upto is null;
+    update public.things set done = true where id > after and id <= upto;
+    after := upto;
+    commit;
+  end loop;
+end $$;`,
+    });
+    expect(await migrate(sql, files, quiet)).toBe(2);
+    expect([
+      ...(await sql`select count(*)::int as n from public.things where done`),
+    ]).toEqual([{ n: 5 }]);
+  });
+
   it("keeps a -- no-transaction file to one statement and off the transaction pooler", async () => {
     const sql = await database();
     const table = migrations({

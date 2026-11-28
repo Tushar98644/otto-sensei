@@ -1,6 +1,7 @@
-import { and, eq, gt, inArray, max, sql, type SQL } from "drizzle-orm";
+import { createHash } from "node:crypto";
+import { and, eq, gt, inArray, isNotNull, max, sql, type SQL } from "drizzle-orm";
 import type { Db } from "@/db/client";
-import { companyVisa, jobBoards, jobCountsRow, listings, titles } from "@/db/schema";
+import { companyVisa, jobBoards, jobCountsRow, listings, skills, titles } from "@/db/schema";
 import { postFacts } from "@/lib/eligibility/facts";
 import type { ContentLang } from "@/lib/i18n/languages";
 import { log } from "@/lib/log";
@@ -20,6 +21,7 @@ import { buildCompanies, hiringSince, writeCompanies, type CompanyMember } from 
 import { jobCity } from "./job-city";
 import { jobPlaces } from "./job-places";
 import { KIND, PAST_KIND_WEIGHT } from "./match";
+import { searchText } from "./normalize";
 import { occupationOf, readTitle } from "./occupations";
 import type { RoleGate } from "./role-gate";
 import { familyFits } from "./roles";
@@ -260,6 +262,7 @@ type Member = {
   grp: number;
   posted: number;
   remote: boolean;
+  location: string;
   places: string;
   flags: number;
   occ: number;
@@ -291,10 +294,26 @@ async function buildMatchIndex(
       title: titles.text,
       titleOcc: titles.occ,
       titleSim: titles.sim,
+      skills: listings.skills,
+      // A hash tells whether the stored search words changed, at about a third of the read.
+      searchHash: sql<string>`md5(${listings.search})`,
     })
     .from(listings)
     .innerJoin(titles, eq(titles.id, listings.title))
     .where(shownConditions(now));
+  const boardCompany = new Map(
+    (await db.select({ id: jobBoards.id, company: jobBoards.company }).from(jobBoards)).map(
+      (board) => [board.id, board.company],
+    ),
+  );
+  const skillName = new Map(
+    (
+      await db
+        .select({ sid: skills.sid, skill: skills.skill })
+        .from(skills)
+        .where(isNotNull(skills.sid))
+    ).map((row) => [row.sid, row.skill]),
+  );
 
   // Read again from the title, so a change to the title rules reaches every stored job.
   const kinds = new Map<string, { occ: number; family: number }>();
@@ -307,6 +326,8 @@ async function buildMatchIndex(
     location: string;
     company: string;
     newest: number;
+    words: string[];
+    searchHash: string;
   })[] = [];
   for (const row of rows) {
     const title = row.titleText || row.title;
@@ -324,6 +345,7 @@ async function buildMatchIndex(
       grp: row.grp,
       posted: row.posted,
       remote: (row.flags & FLAG.remote) !== 0,
+      location: row.location,
       places: row.places,
       flags: row.flags,
       occ: row.occ,
@@ -339,6 +361,13 @@ async function buildMatchIndex(
       location: row.location,
       company: row.company,
       newest: Math.min(row.posted, row.seen),
+      words: [
+        title,
+        row.company || (boardCompany.get(row.board) ?? ""),
+        row.location,
+        ...row.skills.flatMap((sid) => skillName.get(sid) ?? []),
+      ],
+      searchHash: row.searchHash,
     });
     const key = `${row.board}:${row.grp}`;
     const list = groups.get(key);
@@ -347,7 +376,7 @@ async function buildMatchIndex(
   }
 
   // The newest copy leads its opening and carries every copy's places; the rest are found through it.
-  const next = new Map<number, { flags: number; oplaces: string }>();
+  const next = new Map<number, { flags: number; oplaces: string; copyPlaces: string[] }>();
   for (const list of groups.values()) {
     list.sort((a, b) => b.posted - a.posted || b.id - a.id);
     const [lead] = list;
@@ -359,8 +388,10 @@ async function buildMatchIndex(
     next.set(lead.id, {
       flags: FLAG.lead | (remote ? FLAG.openingRemote : 0) | (list.length > 1 ? FLAG.hasCopies : 0),
       oplaces: union === lead.places ? "" : union,
+      copyPlaces: list.slice(1).map((member) => member.location),
     });
-    for (const copy of list.slice(1)) next.set(copy.id, { flags: FLAG.copy, oplaces: "" });
+    for (const copy of list.slice(1))
+      next.set(copy.id, { flags: FLAG.copy, oplaces: "", copyPlaces: [] });
   }
 
   type Write = {
@@ -370,19 +401,23 @@ async function buildMatchIndex(
     family: number;
     oplaces: string;
     city: number;
+    search: string;
   };
   const writes: Write[] = [];
   const members: CompanyMember[] = [];
   for (const row of fresh) {
-    const target = next.get(row.id) ?? { flags: 0, oplaces: "" };
+    const target = next.get(row.id) ?? { flags: 0, oplaces: "", copyPlaces: [] };
     const flags = (row.flags & ~REBUILD_FLAGS) | target.flags;
+    // An opening is found by its copies' places too (public-search.ts).
+    const search = searchText([...row.words, ...target.copyPlaces]);
     // The city is read here too, so a job stored before cities (or before a better reading) gets one once.
     if (
       flags !== row.flags ||
       row.kindOcc !== row.occ ||
       row.kindFamily !== row.family ||
       target.oplaces !== row.oplaces ||
-      row.readCity !== row.city
+      row.readCity !== row.city ||
+      createHash("md5").update(search).digest("hex") !== row.searchHash
     )
       writes.push({
         id: row.id,
@@ -391,6 +426,7 @@ async function buildMatchIndex(
         family: row.kindFamily,
         oplaces: target.oplaces,
         city: row.readCity,
+        search,
       });
     members.push({
       board: row.board,
@@ -413,15 +449,16 @@ async function buildMatchIndex(
         family: sql`v.family`,
         oplaces: sql`v.oplaces`,
         city: sql`v.city`,
+        search: sql`v.search`,
       })
       .from(
         sql`(values ${sql.join(
           part.map(
             (row) =>
-              sql`(${row.id}::bigint, ${row.flags}::smallint, ${row.occ}::integer, ${row.family}::smallint, ${row.oplaces}::text, ${row.city}::integer)`,
+              sql`(${row.id}::bigint, ${row.flags}::smallint, ${row.occ}::integer, ${row.family}::smallint, ${row.oplaces}::text, ${row.city}::integer, ${row.search}::text)`,
           ),
           sql`, `,
-        )}) as v(id, flags, occ, family, oplaces, city)`,
+        )}) as v(id, flags, occ, family, oplaces, city, search)`,
       )
       .where(sql`${listings.id} = v.id`);
   }

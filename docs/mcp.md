@@ -49,6 +49,7 @@ Otto Jobs is a public, read-only [MCP](https://modelcontextprotocol.io) server. 
   - If the limiter's database write fails, the call goes through.
 - **Search limits:**
   - One SQL query per search, with an 8-second `statement_timeout`; answers are cached per query until the next job ingest.
+  - The query reads each job's stored search words (`listings.search`) through a trigram index, `listings_search_idx`, so it costs about the matches, not all 150,000 jobs: 3 to 70 ms per query on a synthetic copy of that size, against 0.5 to 2.3 s for the old scan.
   - At most 10 results; the code also caps paging at 100 skipped.
   - Request bodies over 64 KB are refused.
 - **HTTP behaviour:**

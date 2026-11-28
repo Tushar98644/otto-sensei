@@ -513,7 +513,8 @@ export async function runJobsIngest(
   const say = options.progress ?? (() => {});
   const visa = options.visa === false ? -1 : await refreshVisaIfDue(db, deadline);
   say(`visa registers: ${visa < 0 ? "not due" : `${visa} companies`}`);
-  totals.closed += await syncBoards(db, seeds);
+  const synced = await syncBoards(db, seeds);
+  totals.closed += synced.dropped;
   const dedupe = await openDedupeKeys(db);
   say(`boards synced, ${dedupe.size} open jobs keyed`);
   const company = new Map(seeds.map((seed) => [`${seed.ats}:${seed.token}`, seed.company]));
@@ -630,6 +631,7 @@ export async function runJobsIngest(
   // A call that added, changed and closed nothing leaves the weights, the index and cached Matches pages as they are.
   const changed =
     visa > 0 ||
+    synced.changed > 0 ||
     totals.added + totals.updated + totals.closed > 0 ||
     tidy.expired + tidy.aged + tidy.trimmed > 0 ||
     (await readStoredCounts(db)) === null;
