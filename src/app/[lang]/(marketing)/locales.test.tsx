@@ -12,7 +12,7 @@ import PricingPage, { generateMetadata as pricingMetadata } from "./pricing/page
 
 vi.mock("next/font/google", () => {
   const font = () => () => ({ className: "face", variable: "", style: { fontFamily: "serif" } });
-  return { Inter: font(), EB_Garamond: font() };
+  return { Inter: font(), EB_Garamond: font(), Geist_Mono: font() };
 });
 vi.mock("@/lib/job-feed/live-counts", () => ({ loadJobCounts: async () => JOB_COUNTS_FALLBACK }));
 vi.mock("@/lib/analytics/analytics", () => ({ Analytics: () => null }));

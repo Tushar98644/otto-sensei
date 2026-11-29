@@ -25,14 +25,22 @@ function draws(file: string, component: string): boolean {
   return readFileSync(path.join(APP, file), "utf8").includes(`<${component} />`);
 }
 
+// SiteFrame (src/components/site-v2) draws SiteV2Fonts around the public pages.
+function bringsFonts(file: string): boolean {
+  return (
+    draws(file, "SiteFonts") ||
+    draws(file, "HomeFonts") ||
+    readFileSync(path.join(APP, file), "utf8").includes("<SiteFrame>")
+  );
+}
+
 // The nearest layout below the root that brings the app's fonts, or the screen itself.
 function fontSource(file: string): string | null {
-  if (draws(file, "SiteFonts") || draws(file, "HomeFonts") || draws(file, "NotFoundFonts"))
-    return file;
+  if (bringsFonts(file) || draws(file, "NotFoundFonts")) return file;
   for (let dir = path.dirname(file); dir !== "."; dir = path.dirname(dir)) {
     const layout = path.join(dir, "layout.tsx");
     try {
-      if (draws(layout, "SiteFonts") || draws(layout, "HomeFonts")) return layout;
+      if (bringsFonts(layout)) return layout;
     } catch {
       continue;
     }

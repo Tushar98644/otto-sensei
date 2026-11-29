@@ -1,10 +1,2 @@
-import { EB_Garamond } from "next/font/google";
-
-// Only these headings (all weight 400) set a phrase in italic, so only their pages preload this face: the static 400 file, half the variable one's size.
-export const displayItalic = EB_Garamond({
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  display: "swap",
-  fallback: ["ui-serif", "Georgia", "serif"],
-});
+// A heading's stressed phrase: site-v2.css draws .display-em as the home hero's green line, so no extra font loads.
+export const displayItalic = { className: "display-em" } as const;

@@ -1,8 +1,8 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { buttonClasses } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { cn } from "@/lib/utils";
 
 // Below the fold: the browser skips laying out and painting it until it nears the screen.
@@ -59,8 +59,9 @@ export type SectionHeaderProps = {
   className?: string;
 };
 
+// The kit's section heading (kit.module.css .h2) as utilities, so a page's own classes still win.
 export const SECTION_TITLE_CLASSES =
-  "font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13";
+  "text-[32px]/[1.08] font-semibold tracking-[-0.03em] text-balance text-ink sm:text-5xl/[1.05]";
 
 export function SectionHeader({
   id,
@@ -78,23 +79,20 @@ export function SectionHeader({
         className,
       )}
     >
-      {eyebrow ? <Eyebrow className="mb-4">{eyebrow}</Eyebrow> : null}
+      {eyebrow ? <p className={cn(k.eyebrow, "mb-6")}>{eyebrow}</p> : null}
       <h2 id={id} className={SECTION_TITLE_CLASSES}>
         {title}
       </h2>
-      {children ? (
-        <p className="mt-4 max-w-prose text-lg/7 text-muted sm:text-xl/8">{children}</p>
-      ) : null}
+      {children ? <p className={cn(k.lead, "mt-5 max-w-prose")}>{children}</p> : null}
     </div>
   );
 }
 
-// A ghost key whose label lines up with the text above: -ml-4.25 takes back its px-4 and 1px border.
 export function SectionLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className={buttonClasses({ variant: "ghost", className: "mt-6 -ml-4.25" })}>
+    <Link href={href} className={siteButton({ variant: "ghost", className: "mt-8 self-start" })}>
       {children}
-      <ArrowRight />
+      <Icon name="arrow" />
     </Link>
   );
 }
@@ -115,7 +113,7 @@ export function MomentCaption({
   otto,
 }: MomentCaptionProps) {
   const name = (
-    <Title id={titleId} className="text-lg/7 font-medium tracking-tight text-ink">
+    <Title id={titleId} className="text-lg/7 font-semibold tracking-[-0.015em] text-ink">
       {title}
     </Title>
   );
@@ -131,7 +129,7 @@ export function MomentCaption({
       ) : (
         name
       )}
-      <p className="text-base/7 text-muted">{children}</p>
+      <p className="text-[15px]/[1.6] text-muted">{children}</p>
     </div>
   );
 }

@@ -12,7 +12,7 @@ import FreeToolsPage, { generateMetadata } from "./page";
 
 vi.mock("next/font/google", () => {
   const font = () => () => ({ className: "face", variable: "", style: { fontFamily: "serif" } });
-  return { Inter: font(), EB_Garamond: font() };
+  return { Inter: font(), EB_Garamond: font(), Geist_Mono: font() };
 });
 
 const t = englishMessages().freeTools;

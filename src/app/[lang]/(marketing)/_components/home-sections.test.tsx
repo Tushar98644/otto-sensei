@@ -36,9 +36,6 @@ import { SectionLink } from "./section";
 import { homeJsonLdLocale } from "./website-json-ld";
 import { WontDo } from "./wont-do";
 
-vi.mock("next/font/google", () => ({
-  EB_Garamond: () => ({ className: "face-italic", variable: "", style: {} }),
-}));
 vi.mock("next/navigation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/navigation")>()),
   usePathname: vi.fn(() => "/"),
@@ -199,10 +196,9 @@ describe("the pricing teaser", () => {
 });
 
 describe("the home page's sections", () => {
-  it("line up each ghost link's label with the text above it", () => {
+  it("draw each section link as the kit's ghost key, with its arrow", () => {
     const html = renderToStaticMarkup(<SectionLink href="/pricing">See pricing</SectionLink>);
-    expect(html).toContain("-ml-4.25");
-    expect(html).not.toContain("-ml-5");
+    expect(html).toMatch(/<a class="[^"]*btnGhost[^"]*" href="\/pricing">See pricing<svg /);
   });
 
   it("tell in step 5 that every format reads top to bottom", () => {

@@ -1,10 +1,10 @@
-import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { IntentLink } from "@/components/site/intent-link";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
-import { buttonClasses } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import type { Localize } from "@/i18n/pages";
 import { appUrl } from "@/lib/env";
 import { type Crumb, breadcrumbJsonLd } from "@/lib/seo-pages/json-ld";
@@ -14,9 +14,12 @@ import { cn } from "@/lib/utils";
 
 export const PAGE_CLASSES = "container-page pt-8 pb-24 sm:pt-12 sm:pb-32";
 export const H2_CLASSES =
-  "font-display text-3xl/9 font-normal tracking-tight text-balance text-ink sm:text-4xl/10";
+  "text-[28px]/[1.1] font-semibold tracking-[-0.03em] text-balance text-ink sm:text-4xl/[1.08]";
 export const LINK_CLASSES =
-  "rounded-sm font-medium text-ink underline decoration-border-strong underline-offset-4 transition-colors hover:decoration-ink";
+  "rounded-sm font-medium text-ink underline decoration-(--line-2) underline-offset-4 transition-colors hover:decoration-ink";
+// The kit's page title (kit.module.css .h1) as utilities, so a page's own classes still win.
+export const H1_CLASSES =
+  "text-[40px]/[1.04] font-semibold tracking-[-0.04em] text-balance text-ink sm:text-6xl/[1.03]";
 
 // Labels default to English for the guides (P5); translated pages pass their own, and their links through href().
 export function Breadcrumbs({
@@ -32,24 +35,19 @@ export function Breadcrumbs({
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs, appUrl(), language)} />
       <nav aria-label={label}>
-        <ol className="flex flex-wrap items-center gap-x-1 gap-y-1 text-sm/6 text-subtle">
+        <ol className={k.crumbs}>
           {crumbs.map((crumb, index) => {
             const current = index === crumbs.length - 1;
             return (
-              <li key={crumb.path} className="flex items-center gap-1">
+              <li key={crumb.path}>
                 {current ? (
-                  <span aria-current="page" className="text-muted">
-                    {crumb.name}
-                  </span>
+                  <span aria-current="page">{crumb.name}</span>
                 ) : (
                   <>
-                    <IntentLink
-                      href={crumb.path}
-                      className="inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-ink sm:min-h-8"
-                    >
+                    <IntentLink href={crumb.path} className="max-sm:min-h-11">
                       {crumb.name}
                     </IntentLink>
-                    <ChevronRight aria-hidden className="size-3.5 shrink-0" />
+                    <Icon name="chev" className={k.iSm} />
                   </>
                 )}
               </li>
@@ -70,15 +68,11 @@ export type PageIntroProps = {
 
 export function PageIntro({ eyebrow, title, children, className }: PageIntroProps) {
   return (
-    <header className={cn("mt-8 flex max-w-3xl flex-col sm:mt-12", className)}>
-      <Eyebrow className="mb-4">{eyebrow}</Eyebrow>
-      <h1 className="font-display text-5xl/none font-normal tracking-tight text-balance text-ink sm:text-6xl/none">
-        {title}
-      </h1>
+    <header className={cn("mt-10 flex max-w-3xl flex-col sm:mt-16", className)}>
+      <p className={cn(k.eyebrow, "mb-6")}>{eyebrow}</p>
+      <h1 className={H1_CLASSES}>{title}</h1>
       {children ? (
-        <div className="mt-6 flex max-w-2xl flex-col gap-3 text-lg/7 text-pretty text-muted sm:text-xl/8">
-          {children}
-        </div>
+        <div className={cn(k.lead, "mt-6 flex max-w-2xl flex-col gap-3")}>{children}</div>
       ) : null}
     </header>
   );
@@ -101,7 +95,7 @@ export function ExternalLink({
       className={cn(LINK_CLASSES, "inline-flex items-center gap-0.5 font-normal")}
     >
       {children}
-      <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
+      <Icon name="arrowUpRight" className={k.iSm} />
       <span className="sr-only">{` ${newTab}`}</span>
     </a>
   );
@@ -123,12 +117,12 @@ export function CheckCta({
   return (
     <section
       aria-labelledby="check-cta-title"
-      className={cn("rounded-3xl bg-surface-muted px-6 py-12 sm:px-12 sm:py-16", className)}
+      className={cn(k.cta, k.ctaStart, "px-6 py-12 sm:px-12 sm:py-16", className)}
     >
       <h2 id="check-cta-title" className={H2_CLASSES}>
         {title}
       </h2>
-      <p className="mt-4 max-w-prose text-base/7 text-pretty text-muted">{children}</p>
+      <p className={cn(k.body, "mt-4 max-w-prose text-base/7")}>{children}</p>
       <CheckButtons className="mt-8" labels={labels} href={href} />
     </section>
   );
@@ -150,18 +144,14 @@ export function CheckButtons({
     <div className={cn("flex flex-col gap-3 sm:flex-row sm:items-center", className)}>
       <IntentLink
         href={href(SEO_PATHS.jobMatch)}
-        className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}
+        className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}
       >
         {labels.match}
-        <ArrowRight />
+        <Icon name="arrow" />
       </IntentLink>
       <IntentLink
         href={href(ROUTES.studio)}
-        className={buttonClasses({
-          variant: "secondary",
-          size: "lg",
-          className: "w-full sm:w-auto",
-        })}
+        className={siteButton({ variant: "ghost", size: "lg", className: "w-full sm:w-auto" })}
       >
         {labels.check}
       </IntentLink>
@@ -183,7 +173,7 @@ export function RelatedLinks({
       <h2 id="related-title" className={H2_CLASSES}>
         {title}
       </h2>
-      <ul role="list" className="mt-8 divide-y divide-border border-y border-border">
+      <ul role="list" className={cn(k.rows, "mt-8")}>
         {links.map((link) => (
           <li key={link.href}>
             <IntentLink
@@ -191,12 +181,15 @@ export function RelatedLinks({
               className="group flex min-h-16 items-center justify-between gap-6 rounded-lg py-5"
             >
               <span className="flex flex-col gap-1">
-                <span className="text-lg/7 font-medium tracking-tight text-ink underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-border-strong">
+                <span className="text-[17px]/7 font-semibold tracking-[-0.015em] text-ink underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-(--line-2)">
                   {link.title}
                 </span>
-                <span className="text-base/7 text-pretty text-muted">{link.text}</span>
+                <span className="text-[15px]/[1.6] text-pretty text-muted">{link.text}</span>
               </span>
-              <ArrowRight aria-hidden className="size-5 shrink-0 text-muted" />
+              <Icon
+                name="arrow"
+                className="size-5 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+              />
             </IntentLink>
           </li>
         ))}

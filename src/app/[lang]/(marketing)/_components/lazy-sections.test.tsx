@@ -1,5 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { formatFor } from "@/i18n/intl";
 import { englishMessages } from "@/i18n/messages";
 import { JOB_COUNTS_FALLBACK } from "@/lib/job-feed/counts";
@@ -16,10 +16,6 @@ import { priceCopy } from "./price-copy";
 import { PricingTeaser } from "./pricing-teaser";
 import { Section } from "./section";
 import { WontDo } from "./wont-do";
-
-vi.mock("next/font/google", () => ({
-  EB_Garamond: () => ({ className: "face-italic", variable: "", style: {} }),
-}));
 
 const EN = englishMessages();
 const HOME = { t: EN.home, format: formatFor("en"), href: (path: string) => path };

@@ -1,10 +1,11 @@
-import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Otto, type OttoPose } from "@/components/mascot/otto";
 import { IntentLink } from "@/components/site/intent-link";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
-import { buttonClasses } from "@/components/ui/button";
+import { siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { fmt } from "@/i18n/format";
 import type { Localize } from "@/i18n/pages";
 import { faqJsonLd } from "@/lib/seo/json-ld";
@@ -21,7 +22,6 @@ import {
 import { type FaqItem, FaqList, faqEntries } from "./faq-list";
 import { type Note, NoteRows } from "./note-rows";
 import { PLAN_NAMES, type ProductMessages } from "./product-copy";
-import { SECTION_TITLE_CLASSES } from "./section";
 
 // The words a product page shares with llms-full.txt.
 export type FeatureContent = {
@@ -62,23 +62,19 @@ function Actions({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <IntentLink
           href={href(action.href)}
-          className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}
+          className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}
         >
           {action.label}
-          <ArrowRight />
+          <Icon name="arrow" />
         </IntentLink>
         <IntentLink
           href={href(ROUTES.pricing)}
-          className={buttonClasses({
-            variant: "secondary",
-            size: "lg",
-            className: "w-full sm:w-auto",
-          })}
+          className={siteButton({ variant: "ghost", size: "lg", className: "w-full sm:w-auto" })}
         >
           {fmt(t.seePlan, { pro: PLAN_NAMES.pro })}
         </IntentLink>
       </div>
-      <p className="mt-3 text-sm/6 text-pretty text-subtle">{note}</p>
+      <p className="mt-4 text-sm/6 text-pretty text-subtle">{note}</p>
     </div>
   );
 }
@@ -90,22 +86,19 @@ function ClosingPanel({
   note,
 }: Pick<FeaturePageProps, "href" | "closing" | "action"> & { note: string }) {
   return (
-    <section
-      aria-labelledby="feature-end-title"
-      className="mt-24 flex flex-col items-center rounded-3xl bg-surface-muted px-6 py-16 text-center sm:mt-32 sm:py-24"
-    >
+    <section aria-labelledby="feature-end-title" className={cn(k.cta, "mt-24 sm:mt-32")}>
       <Otto pose={closing.pose} size={144} title={closing.art} className="size-28 sm:size-36" />
-      <h2 id="feature-end-title" className={cn("mt-8", SECTION_TITLE_CLASSES)}>
+      <h2 id="feature-end-title" className={cn(k.ctaTitle, "mt-8")}>
         {closing.title}
       </h2>
       <IntentLink
         href={href(action.href)}
-        className={buttonClasses({ size: "lg", className: "mt-8 w-full sm:w-auto" })}
+        className={siteButton({ size: "lg", className: "mt-10 w-full sm:w-auto" })}
       >
         {action.label}
-        <ArrowRight />
+        <Icon name="arrow" />
       </IntentLink>
-      <p className="mt-3 max-w-prose text-sm/6 text-pretty text-subtle">{note}</p>
+      <p className="mt-4 max-w-prose text-sm/6 text-pretty text-subtle">{note}</p>
     </section>
   );
 }
