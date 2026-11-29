@@ -98,6 +98,7 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "retro.kinds.minutes",
     "reader.styleParts.tones.natural",
     "reader.styleParts.tones.formal",
+    "tabs.short.chrome",
   ]),
   "pt-BR": new Set([
     "filters.km",
@@ -174,6 +175,8 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "reader.styleParts.tones.natural",
     "reader.styleParts.tones.formal",
     "sendItems.places.links",
+    "tabs.short.chrome",
+    "chrome.steps.links",
   ]),
   fr: new Set([
     "filters.km",
@@ -309,6 +312,9 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "result.places.certifications",
     "reasons.places.certifications",
     "versions.suggested",
+    "tabs.short.chrome",
+    "check.zones.dates",
+    "check.fields.dates.label",
   ]),
   de: new Set([
     "filters.km",
@@ -427,6 +433,16 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "sendItems.places.links",
     "reasons.outsidePlaces.other",
     "versions.suggested",
+    "tabs.short.chrome",
+    "jobs.northwind.place",
+    "jobs.adatum.place",
+    "check.zones.name",
+    "jobsView.chips.place",
+    "chrome.nav.teams",
+    "chrome.kicker",
+    "chrome.steps.links",
+    "check.sheet.name",
+    "jobs.filter",
   ]),
 };
 

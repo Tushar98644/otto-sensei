@@ -52,7 +52,7 @@ export default {
   match: { strong: "Strong match", good: "Good match" },
   today: {
     sr: "Sample Today screen in Otto: six things are ready, the top job matches for the resume, and a map of new jobs.",
-    date: "Tuesday · 1 December",
+    date: "Tuesday · December 1",
     hello: "Good morning, {name}",
     ready: "<b>6 things are ready.</b> Otto drafted each one. You check it, then send.",
     stats: {
