@@ -383,8 +383,9 @@ describe("resume templates page", () => {
     }
     expect(words).not.toMatch(/offers Pro first/i);
     expect(words).not.toMatch(/reads every one/i);
-    expect(html.match(/>Free</g)).toHaveLength(2);
-    expect(html.match(/>Pro</g)).toHaveLength(TEMPLATE_LIST.length - 2);
+    // The intro names the free formats; the cards carry no Free or Pro label.
+    expect(words).toMatch(/Classic and Compact are free to download/);
+    expect(html.match(/>(Free|Pro)</g)).toBeNull();
   });
 
   it("loads every preview lazily, since none is the page's largest paint", () => {

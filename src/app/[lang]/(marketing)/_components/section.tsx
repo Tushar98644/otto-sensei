@@ -165,7 +165,36 @@ export function FramedSection({
   );
 }
 
-// A free tool's centred page title; the stressed phrase takes its own line.
+// Hairline cells as a framed row's whole content: the frame draws the bottom rule and the right rail.
+export const FRAME_CELLS = "-mr-px border-y-0";
+
+// A title in one framed row, its hairline cells (a list with k.cells and FRAME_CELLS) in the next.
+export function FramedCells({
+  id,
+  title,
+  titleClassName = SECTION_TITLE_CLASSES,
+  children,
+}: {
+  id: string;
+  title: ReactNode;
+  titleClassName?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id}>
+      <div className={k.fr}>
+        <div className={k.gc}>
+          <h2 id={id} className={titleClassName}>
+            {title}
+          </h2>
+        </div>
+      </div>
+      <div className={k.fr}>{children}</div>
+    </section>
+  );
+}
+
+// A free tool's centred page title, kept short so the tool under it shows on the first screen.
 export function ToolHero({
   eyebrow,
   title,
@@ -178,20 +207,20 @@ export function ToolHero({
   children: ReactNode;
 }) {
   return (
-    <header className={cn("container-page", k.hero, k.heroCenter)}>
+    <header className={cn("container-page", k.hero, k.heroCenter, "py-12")}>
       <p className={k.eyebrow}>{eyebrow}</p>
       <h1 className={cn(k.h1, "max-w-4xl")}>
-        {title} <em className={cn("block", displayItalic.className)}>{titleEm}</em>
+        {title} <em className={displayItalic.className}>{titleEm}</em>
       </h1>
-      <p className={k.lead}>{children}</p>
+      <p className={cn(k.lead, "max-w-160")}>{children}</p>
     </header>
   );
 }
 
-// The tool itself, on the kit's dotted panel in a framed row.
+// The tool itself, on the kit's dotted panel in the first framed row under the hero.
 export function ToolStage({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={k.fr}>
+    <div className={cn(k.fr, k.top)}>
       <div className="px-3 py-6 sm:px-8 sm:py-10 lg:px-10">
         <div className={cn(k.pnl, "p-3 sm:p-6 lg:p-10")}>
           <div className={className}>{children}</div>

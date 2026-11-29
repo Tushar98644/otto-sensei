@@ -29,6 +29,8 @@ import {
   Breadcrumbs,
   ExternalLink,
   H2_CLASSES,
+  HERO_ACTIONS_CLASSES,
+  HERO_NOTE_CLASSES,
   INTRO_CLASSES,
   LINK_CLASSES,
   LinkCards,
@@ -107,25 +109,23 @@ export default async function ComparePage({ params }: Props) {
         <p>{fmt(page.intro, names)}</p>
       </PageIntro>
 
-      <section aria-labelledby="verdict-title" className="mt-10 max-w-3xl">
+      <section aria-labelledby="verdict-title" className={HERO_ACTIONS_CLASSES}>
         <h2 id="verdict-title" className="sr-only">
           {page.tryTitle}
         </h2>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <IntentLink
-            href={href(SEO_PATHS.jobMatch)}
-            className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}
-          >
-            {page.matchCheck}
-            <Icon name="arrow" />
-          </IntentLink>
-          <p className="text-sm/6 text-subtle">{page.noSignIn}</p>
-        </div>
+        <IntentLink
+          href={href(SEO_PATHS.jobMatch)}
+          className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}
+        >
+          {page.matchCheck}
+          <Icon name="arrow" />
+        </IntentLink>
+        <p className={HERO_NOTE_CLASSES}>{page.noSignIn}</p>
       </section>
 
       <Band />
 
-      <div className="flex max-w-5xl flex-col gap-24 sm:gap-32">
+      <div className="flex flex-col gap-24 sm:gap-32">
         <section aria-labelledby="reasons-title">
           <h2 id="reasons-title" className={H2_CLASSES}>
             {fmt(page.reasonsTitle, names)}

@@ -129,7 +129,10 @@ function SideCta({
   href: Localize;
 }) {
   return (
-    <section aria-labelledby="side-cta-title" className={cn(k.card, "mb-10 hidden p-6 lg:flex")}>
+    <section
+      aria-labelledby="side-cta-title"
+      className="mb-10 hidden flex-col border-y border-border py-6 lg:flex"
+    >
       <h2 id="side-cta-title" className={H3_CLASSES}>
         {fmt(t.sideTitle, { name })}
       </h2>

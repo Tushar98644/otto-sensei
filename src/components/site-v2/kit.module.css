@@ -297,6 +297,46 @@
     border-bottom: 1px solid var(--line);
   }
 
+  /* Hairline cells (c4 .grid): square cells split by 1px rules, no gaps; the page sets the columns */
+  .cells {
+    display: grid;
+    border-block: 1px solid var(--line);
+  }
+  .cells > * {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Drawn over the cell, so a hovered neighbour never covers a rule; the bottom rule sits on the next row's top */
+  .cells > *::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 -1px;
+    z-index: 1;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .cp {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 36px var(--px) 40px;
+  }
+  .cl {
+    outline: 0;
+    transition: background-color 0.2s var(--ez);
+  }
+  .cl:hover {
+    background: var(--surface);
+  }
+  .cl:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+
   /* Cards: a bezel shell, its body, title, text and a link that covers the card */
   .card {
     position: relative;
@@ -679,6 +719,12 @@
     }
     .cb {
       padding: 18px 12px 12px;
+    }
+    .cells > *::after {
+      border-right: 0;
+    }
+    .cp {
+      padding-block: 28px 32px;
     }
     .cta {
       padding: 64px 24px;

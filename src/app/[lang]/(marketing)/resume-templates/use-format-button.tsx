@@ -102,7 +102,7 @@ export function PreviewFormatButton({
       onPointerEnter={preload}
       onFocus={preload}
       onClick={() => showPreview(id)}
-      className="block w-full cursor-zoom-in text-left outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-(--accent)"
+      className="block w-full cursor-zoom-in text-left outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-3 focus-visible:after:outline-(--accent)"
     >
       {children}
     </button>

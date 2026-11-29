@@ -48,7 +48,6 @@ export default async function JobMatchPage() {
         {t.intro}
       </ToolHero>
       <Frames>
-        <FrameGap top />
         <ToolStage>
           <JobMatchTool t={tool} locale={locale} />
         </ToolStage>

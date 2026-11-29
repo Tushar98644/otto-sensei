@@ -56,7 +56,6 @@ export default async function ResumeCheckerPage() {
         {intro}
       </ToolHero>
       <Frames>
-        <FrameGap top />
         <ToolStage>
           <MessagesFor namespaces={RESUME_CHECKER_TOOL_NAMESPACES}>
             <ResumeCheckerTool t={t.tool} />

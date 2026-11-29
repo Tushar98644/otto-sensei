@@ -21,7 +21,9 @@ import {
 import { absoluteUrl } from "@/lib/seo/urls";
 import { cn } from "@/lib/utils";
 import {
+  FRAME_CELLS,
   FrameGap,
+  FramedCells,
   FramedSection,
   Frames,
   SECTION_TITLE_CLASSES,
@@ -98,23 +100,18 @@ export default async function HiringSignalsPage() {
           </p>
         </FramedSection>
         <FrameGap />
-        <FramedSection labelledBy="hiring-how-title">
-          <h2 id="hiring-how-title" className={SECTION_TITLE_CLASSES}>
-            {t.how.title}
-          </h2>
-          <ul role="list" className="mt-10 grid gap-4 sm:grid-cols-3">
+        <FramedCells id="hiring-how-title" title={t.how.title}>
+          <ul role="list" className={cn(k.cells, FRAME_CELLS, "sm:grid-cols-3")}>
             {HOW_ITEMS.map((key) => (
-              <li key={key} className={k.card}>
-                <div className={k.cb}>
+              <li key={key}>
+                <div className={k.cp}>
                   <h3 className={k.ct}>{t.how.items[key].title}</h3>
-                  <p className={cn(k.cbd, "mt-3")}>
-                    {fmt(t.how.items[key].text, { days, titles: maxTitles })}
-                  </p>
+                  <p className={k.cbd}>{fmt(t.how.items[key].text, { days, titles: maxTitles })}</p>
                 </div>
               </li>
             ))}
           </ul>
-        </FramedSection>
+        </FramedCells>
         <FrameGap />
         <FramedSection labelledBy="hiring-use-title">
           <h2 id="hiring-use-title" className={SECTION_TITLE_CLASSES}>

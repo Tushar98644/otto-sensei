@@ -42,7 +42,10 @@ export function Band({ className }: { className?: string }) {
 
 export type LinkCard = { href: string; title: string; text?: string; meta?: string };
 
-// A grid of kit cards, each one link: the title with an arrow, its text, then an optional mono note.
+// Hairline cells from rail to rail across a page column (container-page or a framed row's cell).
+export const CELLS_BLEED = "-mx-(--px)";
+
+// A grid of hairline cells, each one link: the title with an arrow, its text, then an optional mono note.
 export function LinkCards({
   cards,
   className,
@@ -51,23 +54,22 @@ export function LinkCards({
   className?: string;
 }) {
   return (
-    <ul role="list" className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}>
+    <ul
+      role="list"
+      className={cn(k.cells, CELLS_BLEED, "sm:grid-cols-2 lg:grid-cols-3", className)}
+    >
       {cards.map((card) => (
-        <li key={card.href} className="flex">
-          <IntentLink href={card.href} className={cn(k.card, "group w-full")}>
-            <span className={cn(k.cb, "gap-2")}>
-              <span className="flex items-start justify-between gap-4">
-                <span className={cn(k.ct, "block")}>{card.title}</span>
-                <Icon
-                  name="arrow"
-                  className="mt-1 size-4 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
-                />
-              </span>
-              {card.text ? <span className={cn(k.cbd, "block")}>{card.text}</span> : null}
-              {card.meta ? (
-                <span className={cn(k.km, "mt-auto block pt-4")}>{card.meta}</span>
-              ) : null}
+        <li key={card.href}>
+          <IntentLink href={card.href} className={cn(k.cp, k.cl, "group")}>
+            <span className="flex items-start justify-between gap-4">
+              <span className={cn(k.ct, "block")}>{card.title}</span>
+              <Icon
+                name="arrow"
+                className="mt-1 size-4 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+              />
             </span>
+            {card.text ? <span className={cn(k.cbd, "block")}>{card.text}</span> : null}
+            {card.meta ? <span className={cn(k.km, "mt-auto block pt-4")}>{card.meta}</span> : null}
           </IntentLink>
         </li>
       ))}
@@ -89,7 +91,7 @@ export function Breadcrumbs({
     <>
       <JsonLd data={breadcrumbJsonLd(crumbs, appUrl(), language)} />
       <nav aria-label={label}>
-        <ol className={k.crumbs}>
+        <ol className={cn(k.crumbs, "justify-center")}>
           {crumbs.map((crumb, index) => {
             const current = index === crumbs.length - 1;
             return (
@@ -120,17 +122,29 @@ export type PageIntroProps = {
   className?: string;
 };
 
+// A page's centred title block, as on the home page; legal pages and long reads keep their own.
 export function PageIntro({ eyebrow, title, children, className }: PageIntroProps) {
   return (
-    <header className={cn("mt-10 flex max-w-3xl flex-col sm:mt-16", className)}>
+    <header
+      className={cn(
+        "mx-auto mt-10 flex max-w-4xl flex-col items-center text-center sm:mt-16",
+        className,
+      )}
+    >
       <p className={cn(k.eyebrow, "mb-6")}>{eyebrow}</p>
       <h1 className={H1_CLASSES}>{title}</h1>
       {children ? (
-        <div className={cn(k.lead, "mt-6 flex max-w-2xl flex-col gap-3")}>{children}</div>
+        <div className={cn(k.lead, "mt-6 flex max-w-160 flex-col gap-3")}>{children}</div>
       ) : null}
     </header>
   );
 }
+
+// A centred hero's buttons and small print, under PageIntro.
+export const HERO_ACTIONS_CLASSES = "mt-8 flex flex-col items-center gap-4 text-center";
+export const HERO_BUTTONS_CLASSES =
+  "flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-center";
+export const HERO_NOTE_CLASSES = "max-w-prose text-sm/6 text-pretty text-subtle";
 
 export function ExternalLink({
   href,

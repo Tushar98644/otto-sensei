@@ -181,3 +181,14 @@
   -webkit-box-decoration-break: clone;
   padding-bottom: 0.06em;
 }
+
+/* In a page title the phrase takes its own balanced line, as in the home hero; a phone wraps it as usual, minus a lone last word. */
+.site-v2 h1 .display-em {
+  display: block;
+  text-wrap: balance;
+}
+@media (width <= 640px) {
+  .site-v2 h1 .display-em {
+    text-wrap: pretty;
+  }
+}

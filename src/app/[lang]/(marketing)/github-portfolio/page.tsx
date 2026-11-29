@@ -21,7 +21,14 @@ import { faqEntries } from "../_components/faq-list";
 import { NoteRows } from "../_components/note-rows";
 import { priceCopy } from "../_components/price-copy";
 import { ClosingCta, FaqSection, FrameGap, FramedSection, Frames } from "../_components/section";
-import { Breadcrumbs, H2_CLASSES, PageIntro } from "../ats/_components/guide-parts";
+import {
+  Breadcrumbs,
+  H2_CLASSES,
+  HERO_ACTIONS_CLASSES,
+  HERO_BUTTONS_CLASSES,
+  HERO_NOTE_CLASSES,
+  PageIntro,
+} from "../ats/_components/guide-parts";
 import {
   GITHUB_PORTFOLIO_DESIGNS,
   GITHUB_PORTFOLIO_PATH,
@@ -41,32 +48,25 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-function Actions({
-  t,
-  href,
-  note,
-  className,
-}: {
-  t: GitHubPortfolioMessages;
-  href: Localize;
-  note: string;
-  className?: string;
-}) {
+function Actions({ t, href, note }: { t: GitHubPortfolioMessages; href: Localize; note: string }) {
   return (
-    <div className={className}>
-      <div className={k.ctas}>
-        <IntentLink href={href(PORTFOLIO_ROUTE)} className={siteButton({ size: "lg" })}>
+    <div className={HERO_ACTIONS_CLASSES}>
+      <div className={HERO_BUTTONS_CLASSES}>
+        <IntentLink
+          href={href(PORTFOLIO_ROUTE)}
+          className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}
+        >
           {t.action}
           <Icon name="arrow" />
         </IntentLink>
         <IntentLink
           href={href(ROUTES.pricing)}
-          className={siteButton({ variant: "ghost", size: "lg" })}
+          className={siteButton({ variant: "ghost", size: "lg", className: "w-full sm:w-auto" })}
         >
           {fmt(t.seePlan, { pro: PLANS.pro.name })}
         </IntentLink>
       </div>
-      <p className="mt-4 max-w-prose text-sm/6 text-pretty text-subtle">{note}</p>
+      <p className={HERO_NOTE_CLASSES}>{note}</p>
     </div>
   );
 }
@@ -104,7 +104,7 @@ export default async function GitHubPortfolioPage() {
         >
           <p>{t.intro}</p>
         </PageIntro>
-        <Actions t={t} href={href} note={copy.planNote} className="mt-10" />
+        <Actions t={t} href={href} note={copy.planNote} />
       </div>
 
       <Frames>

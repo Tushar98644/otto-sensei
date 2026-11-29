@@ -22,6 +22,7 @@ import { seoRelated, templatesMeta } from "../_components/seo-copy";
 import {
   Band,
   Breadcrumbs,
+  CELLS_BLEED,
   CheckCta,
   H2_CLASSES,
   H3_CLASSES,
@@ -105,26 +106,23 @@ export default async function ResumeTemplatesPage() {
           })}
         </p>
       </PageIntro>
-      <OttoNote live={false} message={t.tip} className="mt-8 max-w-2xl" />
+      <OttoNote live={false} message={t.tip} className="mx-auto mt-8 max-w-2xl" />
 
       <section aria-labelledby="formats-title" className="mt-12 sm:mt-16">
         <h2 id="formats-title" className="sr-only">
           {t.formatsTitle}
         </h2>
-        <ul role="list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {formats.map(({ info, pro }) => {
+        <ul role="list" className={cn(k.cells, CELLS_BLEED, "sm:grid-cols-2 lg:grid-cols-3")}>
+          {formats.map(({ info }) => {
             const titleId = `format-${info.id}`;
             return (
-              <li key={info.id} id={info.id} className="flex scroll-mt-24">
-                <article aria-labelledby={titleId} className={cn(k.card, "group w-full")}>
-                  <div className={cn(k.cb, "flex-none gap-2 pb-5")}>
-                    <p className={k.km}>{pro ? PLANS.pro.name : PLANS.free.name}</p>
-                    <h3 id={titleId} className={k.ct}>
-                      {info.name}
-                    </h3>
-                  </div>
+              <li key={info.id} id={info.id} className="scroll-mt-24">
+                <article aria-labelledby={titleId} className={cn(k.cp, "group")}>
+                  <h3 id={titleId} className={k.ct}>
+                    {info.name}
+                  </h3>
                   <PreviewFormatButton id={info.id} name={info.name} label={t.preview}>
-                    <span className={cn(k.pnl, "block h-56 overflow-hidden px-6 pt-6")}>
+                    <span className={cn(k.pnl, "mt-3 block h-56 overflow-hidden px-6 pt-6")}>
                       <FormatImage
                         info={info}
                         sizes={IMAGE_SIZES}
@@ -134,12 +132,12 @@ export default async function ResumeTemplatesPage() {
                       />
                     </span>
                   </PreviewFormatButton>
-                  <div className={cn(k.cb, "gap-2")}>
-                    <p className="text-[15px]/6 font-medium text-pretty text-ink">{info.bestFor}</p>
-                    <p className={k.cbd}>{info.description}</p>
-                    <div className="mt-auto flex pt-4">
-                      <UseFormatButton id={info.id} name={info.name} label={t.use} />
-                    </div>
+                  <p className="mt-3 text-[15px]/6 font-medium text-pretty text-ink">
+                    {info.bestFor}
+                  </p>
+                  <p className={k.cbd}>{info.description}</p>
+                  <div className="mt-auto flex pt-4">
+                    <UseFormatButton id={info.id} name={info.name} label={t.use} />
                   </div>
                 </article>
               </li>

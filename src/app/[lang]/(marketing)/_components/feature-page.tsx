@@ -16,6 +16,9 @@ import {
   Breadcrumbs,
   CheckCta,
   H2_CLASSES,
+  HERO_ACTIONS_CLASSES,
+  HERO_BUTTONS_CLASSES,
+  HERO_NOTE_CLASSES,
   PAGE_CLASSES,
   PageIntro,
   RelatedLinks,
@@ -56,11 +59,10 @@ function Actions({
   href,
   action,
   note,
-  className,
-}: Pick<FeaturePageProps, "t" | "href" | "action"> & { note: string; className?: string }) {
+}: Pick<FeaturePageProps, "t" | "href" | "action"> & { note: string }) {
   return (
-    <div className={className}>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+    <div className={HERO_ACTIONS_CLASSES}>
+      <div className={HERO_BUTTONS_CLASSES}>
         <IntentLink
           href={href(action.href)}
           className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}
@@ -75,7 +77,7 @@ function Actions({
           {fmt(t.seePlan, { pro: PLAN_NAMES.pro })}
         </IntentLink>
       </div>
-      <p className="mt-4 text-sm/6 text-pretty text-subtle">{note}</p>
+      <p className={HERO_NOTE_CLASSES}>{note}</p>
     </div>
   );
 }
@@ -133,7 +135,7 @@ export function FeaturePage({
       <PageIntro eyebrow={eyebrow} title={title}>
         <p>{content.intro}</p>
       </PageIntro>
-      <Actions t={t} href={href} action={action} note={planNote} className="mt-8" />
+      <Actions t={t} href={href} action={action} note={planNote} />
 
       <Band />
 

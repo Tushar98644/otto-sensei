@@ -36,6 +36,8 @@ import {
   Breadcrumbs,
   H2_CLASSES,
   H3_CLASSES,
+  HERO_ACTIONS_CLASSES,
+  HERO_NOTE_CLASSES,
   INTRO_CLASSES,
   PAGE_CLASSES,
   PageIntro,
@@ -212,9 +214,9 @@ export default async function ExamplePage({ params }: Props) {
       <PageIntro eyebrow={t.eyebrow} title={exampleHeadlineIn(all, example)}>
         <p>{example.intro}</p>
       </PageIntro>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+      <div className={HERO_ACTIONS_CLASSES}>
         <StartFromExample slug={example.slug} role={example.role} label={t.start} locale={locale} />
-        <p className="text-sm/6 text-subtle">{t.startNote}</p>
+        <p className={HERO_NOTE_CLASSES}>{t.startNote}</p>
       </div>
 
       <section aria-labelledby="example-title" className="mt-12 sm:mt-16">

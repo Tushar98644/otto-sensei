@@ -37,6 +37,8 @@ import {
   Band,
   Breadcrumbs,
   H2_CLASSES,
+  HERO_ACTIONS_CLASSES,
+  HERO_BUTTONS_CLASSES,
   INTRO_CLASSES,
   PAGE_CLASSES,
   PageIntro,
@@ -191,7 +193,7 @@ export default async function ResumeBuilderPage() {
       >
         <p>{page.intro}</p>
       </PageIntro>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className={cn(HERO_ACTIONS_CLASSES, HERO_BUTTONS_CLASSES)}>
         <IntentLink
           href={href(ROUTES.studio)}
           className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}

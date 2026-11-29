@@ -46,7 +46,6 @@ export default async function JobPostCheckerPage() {
         {t.intro}
       </ToolHero>
       <Frames className="pb-24 sm:pb-32">
-        <FrameGap top />
         <ToolStage>
           <JobPostCheckerTool
             words={{ tool: t.tool, families: t.families, levels: t.levels }}

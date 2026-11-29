@@ -32,8 +32,15 @@ import { cn } from "@/lib/utils";
 import { displayItalic } from "../_components/display-italic";
 import { faqEntries } from "../_components/faq-list";
 import { freeFormats } from "../_components/product-copy";
-import { FaqSection, FrameGap, FramedSection, Frames } from "../_components/section";
-import { Breadcrumbs, H2_CLASSES, PageIntro } from "../ats/_components/guide-parts";
+import {
+  FRAME_CELLS,
+  FaqSection,
+  FrameGap,
+  FramedCells,
+  FramedSection,
+  Frames,
+} from "../_components/section";
+import { Breadcrumbs, CELLS_BLEED, H2_CLASSES, PageIntro } from "../ats/_components/guide-parts";
 import { freeToolsFaq } from "./faq";
 
 const PATH = FREE_TOOLS_PAGE.path;
@@ -125,15 +132,15 @@ export default async function FreeToolsPage() {
 
       <Frames className="pb-24 sm:pb-32">
         <FrameGap top />
-        <ToolSection id="seekers" title={t.seekersTitle}>
+        <FramedCells id="seekers-title" title={t.seekersTitle} titleClassName={H2_CLASSES}>
           <ToolCards tools={seekers} t={t} text={text} href={href} />
-        </ToolSection>
+        </FramedCells>
         {hiring.length > 0 ? (
           <>
             <FrameGap />
-            <ToolSection id="hiring" title={t.hiringTitle}>
+            <FramedCells id="hiring-title" title={t.hiringTitle} titleClassName={H2_CLASSES}>
               <ToolCards tools={hiring} t={t} text={text} href={href} />
-            </ToolSection>
+            </FramedCells>
           </>
         ) : null}
         <FrameGap />
@@ -179,17 +186,6 @@ export default async function FreeToolsPage() {
   );
 }
 
-function ToolSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <FramedSection labelledBy={`${id}-title`}>
-      <h2 id={`${id}-title`} className={H2_CLASSES}>
-        {title}
-      </h2>
-      <div className="mt-8">{children}</div>
-    </FramedSection>
-  );
-}
-
 function ToolCards({
   tools,
   t,
@@ -202,23 +198,21 @@ function ToolCards({
   href: Localize;
 }) {
   return (
-    <ul role="list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul role="list" className={cn(k.cells, FRAME_CELLS, "sm:grid-cols-2 lg:grid-cols-3")}>
       {tools.map((tool) => (
-        <li key={tool.id} className="flex">
-          <IntentLink href={href(tool.page.path)} className={cn(k.card, "group w-full")}>
-            <span className={k.cb}>
-              <span className="flex items-start justify-between gap-3">
-                <span className={k.ct}>{t.tools[tool.id].name}</span>
-                <Icon
-                  name="arrow"
-                  className="mt-1 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
-                />
-              </span>
-              <span className={cn(k.cbd, "mt-2")}>{text(t.tools[tool.id].text)}</span>
-              {tool.pro ? (
-                <span className={cn(k.note, "mt-auto pt-4")}>{text(t.comesWith)}</span>
-              ) : null}
+        <li key={tool.id}>
+          <IntentLink href={href(tool.page.path)} className={cn(k.cp, k.cl, "group")}>
+            <span className="flex items-start justify-between gap-3">
+              <span className={k.ct}>{t.tools[tool.id].name}</span>
+              <Icon
+                name="arrow"
+                className="mt-1 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+              />
             </span>
+            <span className={k.cbd}>{text(t.tools[tool.id].text)}</span>
+            {tool.pro ? (
+              <span className={cn(k.note, "mt-auto pt-4")}>{text(t.comesWith)}</span>
+            ) : null}
           </IntentLink>
         </li>
       ))}
@@ -238,7 +232,7 @@ function McpSection({ t, serverUrl }: { t: FreeToolsMessages["mcp"]; serverUrl: 
         <p className={k.label}>{t.url}</p>
         <code className={CODE_CLASSES}>{serverUrl}</code>
       </div>
-      <div className="mt-8 grid gap-4 lg:grid-cols-2">
+      <div className={cn(k.cells, CELLS_BLEED, "mt-10 lg:grid-cols-2")}>
         <ClientSteps
           name="Claude"
           steps={[t.claude.one, t.claude.two, t.claude.three]}
@@ -270,8 +264,8 @@ function ClientSteps({
   children?: ReactNode;
 }) {
   return (
-    <div className={k.card}>
-      <div className={cn(k.cb, "min-w-0")}>
+    <div>
+      <div className={cn(k.cp, "min-w-0")}>
         <h3 className={k.h3}>{name}</h3>
         <ol className="mt-4 flex list-decimal flex-col gap-2 pl-5 text-[15px]/7 text-pretty text-muted marker:text-subtle">
           {steps.map((step) => (

@@ -86,7 +86,6 @@ export default async function BulletCheckerPage() {
         {t.intro}
       </ToolHero>
       <Frames>
-        <FrameGap top />
         <ToolStage className="mx-auto max-w-3xl">
           <BulletCheckerTool
             t={t.tool}
