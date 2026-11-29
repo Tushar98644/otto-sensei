@@ -19,7 +19,8 @@ const SOURCES = [
   "src/app/[lang]/not-found.tsx",
 ];
 
-const MARKERS = new Set(["group", "peer"]);
+// site-v2 is the page frame hook that site-v2.css styles, not a Tailwind class.
+const MARKERS = new Set(["group", "peer", "site-v2"]);
 
 function tsxFiles(entry: string): string[] {
   const full = path.join(root, entry);
