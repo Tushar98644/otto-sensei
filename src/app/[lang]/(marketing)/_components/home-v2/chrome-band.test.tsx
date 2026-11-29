@@ -23,7 +23,7 @@ describe("the Otto for Chrome band", () => {
 
   it("calls Fill with Otto a Pro and Max tool, as the extension's plan rules do", async () => {
     const html = renderToStaticMarkup(await ChromeBand());
-    expect(html.split(`>${PLANS.pro.name}</span>`)).toHaveLength(3);
+    expect(html.split(`>${PLANS.pro.name}</span>`)).toHaveLength(2);
     expect(html).not.toContain(">Free</span>");
     expect(text(html)).toContain(
       `Sample data. Fill with Otto is part of ${PLANS.pro.name} and ${PLANS.max.name}.`,

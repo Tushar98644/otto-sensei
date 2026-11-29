@@ -5,8 +5,8 @@ import type { Translation } from "../../types";
 export default {
   why: {
     tag: "Por que o Otto",
-    text: "<b>Você não deveria precisar de 12 abas e um PDF novo para cada vaga.</b> Abra o Otto, confira o que ele escreveu e clique em enviar. O currículo, os formulários, as mensagens de retorno e a preparação já estão num só lugar.",
-    who: "Otto, a lontra da sua busca por emprego. Fala pouco e está sempre escrevendo.",
+    text: "<b>Você não deveria precisar de uma dúzia de abas e um PDF novo para cada vaga.</b> Abra o Otto, confira o que ele escreveu e clique em enviar. O currículo, os formulários, as mensagens de retorno e a preparação já estão num só lugar.",
+    who: "Otto, a lontra da sua busca por emprego. Escreve os rascunhos e nunca clica em enviar.",
   },
   features: {
     eyebrow: "Um app para a busca inteira",
@@ -16,7 +16,6 @@ export default {
     seeAll: "Ver todas as ferramentas",
   },
   sample: "Exemplo",
-  free: "Grátis",
   time: "ter 14h30",
   check: {
     kicker: "Análise do currículo",
@@ -61,7 +60,6 @@ export default {
     tailored: "Personalizado para a {company}",
   },
   jobs: {
-    kicker: "Vagas",
     title: "Vagas ordenadas para o seu currículo.",
     count: "{count} vagas abertas, atualizadas em {date}.",
     countOnly: "{count} vagas abertas.",
@@ -92,7 +90,7 @@ export default {
     eyebrow: "Otto para Chrome",
     title: "O Otto preenche os formulários.",
     dim: "Você clica em Enviar.",
-    lead: "<b>O trabalho chato, feito antes de você sentar.</b> No Greenhouse, Lever, Ashby e Workday, o Otto preenche o formulário da vaga com seu currículo e suas respostas salvas.",
+    lead: "<b>Chega de copiar e colar.</b> No Greenhouse, Lever, Ashby e Workday, o Otto preenche o formulário da vaga com seu currículo e suas respostas salvas.",
     kicker: "Preenchimento de formulários",
     cardTitle: "Formulários preenchidos com seu currículo personalizado.",
     body: "<b>Tudo de que o Otto não tem certeza espera por você.</b> Ele compara a vaga com seu currículo na própria página e preenche o formulário quando você pede.",
@@ -137,11 +135,11 @@ export default {
   },
   more: {
     label: "Mais ferramentas",
-    caption: "Todas as telas desta página mostram dados de exemplo.",
+    caption: "Dados de exemplo. Essas quatro ferramentas fazem parte do {pro} e do {max}.",
   },
   inbox: {
     kicker: "E-mail → quadro",
-    title: "Encaminhe um e-mail de vaga. O quadro se atualiza sozinho.",
+    title: "Encaminhe um e-mail de vaga. O Otto atualiza seu quadro.",
     body: "<b>O Otto lê a resposta e atualiza a vaga.</b> As entrevistas vão para o seu calendário com um pacote de preparação.",
     link: "Ver o quadro",
     window: "Candidaturas",

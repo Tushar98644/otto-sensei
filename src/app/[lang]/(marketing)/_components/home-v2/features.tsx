@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { CheckResumeLink } from "./check-resume-link";
 import { HOME_ANCHORS, loadHomeContext } from "./context";
 import { BOLD, JobsMapSample, LineFixerSample, ResumeReadSample } from "./feature-visuals";
-import { Icon, type IconName } from "./icons";
+import { Icon } from "./icons";
 import s from "./tour.module.css";
 import ui from "./ui.module.css";
 
@@ -18,11 +18,8 @@ export type TourCardProps = {
   // Grid span and tint from the kit, as ui.s8 + ui.tMint.
   className: string;
   id?: string;
-  num: string;
-  icon: IconName;
-  kicker: string;
-  tag: string;
-  pro: boolean;
+  // Left out when the title already names the tool.
+  kicker?: string;
   title: ReactNode;
   body: ReactNode;
   link: ReactNode;
@@ -33,7 +30,7 @@ export type TourCardProps = {
   wordsFirst?: boolean;
 };
 
-// One feature card: a tinted panel with a sample screen, then the number, tag, title, words and link.
+// One feature card: a tinted panel with a sample screen, then the label, title, words and link.
 export function TourCard(props: TourCardProps) {
   const panel = (
     <div className={cn(ui.pnl, props.panelClassName)} aria-hidden="true">
@@ -43,15 +40,11 @@ export function TourCard(props: TourCardProps) {
   );
   const words = (
     <div className={ui.cb}>
-      <div className={ui.kh}>
-        <span className={ui.kb}>
-          <Icon name={props.icon} />
-        </span>
-        <span className={ui.km}>
-          {props.num} · {props.kicker}
-        </span>
-        <span className={cn(ui.tg, props.pro ? ui.pro : ui.free)}>{props.tag}</span>
-      </div>
+      {props.kicker ? (
+        <div className={ui.kh}>
+          <span className={ui.km}>{props.kicker}</span>
+        </div>
+      ) : null}
       <h3 className={ui.ct}>{props.title}</h3>
       <p className={ui.cbd}>{props.body}</p>
       {props.link}
@@ -96,10 +89,7 @@ export async function Features() {
     <section id={HOME_ANCHORS.features} className={ui.row} aria-labelledby={TITLE_ID}>
       <div className={ui.fr}>
         <div className={cn(ui.gc, ui.intro)}>
-          <span className={ui.eyebrow}>
-            <Icon name="spark" />
-            {features.eyebrow}
-          </span>
+          <span className={ui.eyebrow}>{features.eyebrow}</span>
           <h2 id={TITLE_ID} className={ui.h2}>
             {features.title} <span className={ui.dim}>{features.dim}</span>
           </h2>
@@ -115,11 +105,7 @@ export async function Features() {
           <TourCard
             className={cn(ui.s8, ui.tMint)}
             panelClassName={s.kRc}
-            num="01"
-            icon="scan"
             kicker={check.kicker}
-            tag={t.free}
-            pro={false}
             title={check.title}
             body={rich(check.body, BOLD)}
             link={
@@ -134,11 +120,7 @@ export async function Features() {
           />
           <TourCard
             className={cn(ui.s4, ui.solo, ui.tSand)}
-            num="02"
-            icon="wand"
             kicker={fixer.kicker}
-            tag={t.free}
-            pro={false}
             title={fixer.title}
             body={rich(fixer.body, BOLD, {
               freeFixes: format.plural(fixer.freeFixes, PLANS.free.limits.fix),
@@ -153,11 +135,6 @@ export async function Features() {
             className={cn(ui.s12, ui.hz, ui.tSky)}
             panelClassName={s.kMap}
             wordsFirst
-            num="03"
-            icon="pin"
-            kicker={jobs.kicker}
-            tag={t.free}
-            pro={false}
             title={jobs.title}
             body={
               <>

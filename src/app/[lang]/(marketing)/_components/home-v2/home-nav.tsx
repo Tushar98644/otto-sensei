@@ -15,6 +15,21 @@ import { Icon } from "./icons";
 import ui from "./ui.module.css";
 
 export const OTTO_ICON_SRC = "/brand/otto-sensei-icon-512.png";
+// Every icon up to this size asks for the same file, so the page fetches it once.
+const SMALL_ICON = 32;
+
+// Otto's round icon at a fixed size, as next/image props without its client runtime.
+export function ottoIconProps(size: number, loading: "eager" | "lazy" = "lazy") {
+  const asked = Math.max(size, SMALL_ICON);
+  const { props } = getImageProps({
+    src: OTTO_ICON_SRC,
+    alt: "",
+    width: asked,
+    height: asked,
+    loading,
+  });
+  return { ...props, width: size, height: size };
+}
 
 // The otter app icon at a fixed size, as a plain <img> (no image runtime on the page).
 export function OttoIcon({
@@ -26,15 +41,8 @@ export function OttoIcon({
   alt?: string;
   eager?: boolean;
 }) {
-  const { props } = getImageProps({
-    src: OTTO_ICON_SRC,
-    alt,
-    width: size,
-    height: size,
-    loading: eager ? "eager" : "lazy",
-  });
   // eslint-disable-next-line @next/next/no-img-element -- next/image's own props, without its client runtime
-  return <img {...props} alt={alt} />;
+  return <img {...ottoIconProps(size, eager ? "eager" : "lazy")} alt={alt} />;
 }
 
 export function HomeBrand({ href }: { href: string }) {

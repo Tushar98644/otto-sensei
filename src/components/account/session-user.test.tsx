@@ -9,6 +9,10 @@ vi.mock("@/lib/api/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/client")>()),
   api,
 }));
+vi.mock("@/lib/api/account", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/account")>()),
+  accountApi: api,
+}));
 
 const { SessionUserProvider, useSessionUserId } = await import("./session-user");
 const { signedInUserId } = await import("./use-me");

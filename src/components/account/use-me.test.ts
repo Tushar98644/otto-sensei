@@ -4,9 +4,9 @@ import type { SessionUser } from "@/lib/auth/types";
 import type { Me } from "./use-me";
 
 const api = vi.hoisted(() => ({ me: vi.fn() }));
-vi.mock("@/lib/api/client", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/api/client")>()),
-  api,
+vi.mock("@/lib/api/account", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/account")>()),
+  accountApi: api,
 }));
 
 const jar = vi.hoisted(() => ({ values: new Map<string, string>(), written: [] as string[] }));

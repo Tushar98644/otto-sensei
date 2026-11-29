@@ -6,8 +6,8 @@ export default {
   },
   day: {
     eyebrow: "A day with Otto",
-    title: "Open Otto in the morning.",
-    dim: "The next steps are already drafted.",
+    title: "Wake up to jobs that fit.",
+    dim: "Each next step, drafted for you to check.",
     lead: "<b>One short list each day.</b> Otto finds the jobs that fit you and drafts the next steps. You check each draft, change what you like, then send.",
     sample: "Sample day",
     // The company names come from close-sample.ts.

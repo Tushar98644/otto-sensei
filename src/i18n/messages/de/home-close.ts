@@ -8,8 +8,8 @@ export default {
   },
   day: {
     eyebrow: "Ein Tag mit Otto",
-    title: "Öffne Otto am Morgen.",
-    dim: "Die nächsten Schritte sind schon entworfen.",
+    title: "Morgens warten Jobs, die passen.",
+    dim: "Jeder nächste Schritt, entworfen, damit du ihn prüfst.",
     lead: "<b>Jeden Tag eine kurze Liste.</b> Otto findet die Jobs, die zu dir passen, und entwirft die nächsten Schritte. Du prüfst jeden Entwurf, änderst, was du willst, und schickst ihn ab.",
     sample: "Beispieltag",
     steps: {

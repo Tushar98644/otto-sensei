@@ -29,7 +29,8 @@ const text = (html: string) =>
     .replace(/&#x27;|&apos;/g, "'")
     .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ");
-const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map(([, href]) => href);
+const hrefs = (html: string) =>
+  [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([, href]) => href);
 const count = (html: string, needle: string) => html.split(needle).length - 1;
 const render = async (section: () => Promise<ReactElement>) =>
   renderToStaticMarkup(await section());
@@ -75,13 +76,15 @@ describe("the Every step cards", () => {
     expect(planIncludes("free", "tailor")).toBe(false);
   });
 
-  it("tag the three first steps Free and keep the anchors other pages link to", async () => {
+  it("head each card with its label alone and keep the anchors other pages link to", async () => {
     const html = await render(Features);
     expect(html).toContain('id="how"');
     expect(html).toContain('id="jobs"');
     expect(count(html, "<h3")).toBe(3);
-    expect(count(html, ">Free</span>")).toBe(3);
-    expect(html).not.toContain(">Pro</span>");
+    expect(html).not.toMatch(/>(Free|Pro)<\/span>/);
+    expect(html).not.toMatch(/\b0\d · /);
+    expect(text(html)).toContain("Resume check See your resume the way hiring software reads it.");
+    expect(text(html)).not.toContain("Jobs Jobs ranked");
   });
 
   it("link each card to a real page, with the resume check on the upload flow", async () => {
@@ -114,16 +117,18 @@ describe("the Every step cards", () => {
 });
 
 describe("the more-tools cards", () => {
-  it("tag every tool Pro, as the plan rules do", async () => {
+  it("say every tool is part of Pro and Max, as the plan rules do", async () => {
     const html = await render(MoreTools);
-    expect(count(html, ">Pro</span>")).toBe(4);
-    expect(html).not.toContain(">Free</span>");
+    expect(text(html)).toContain(
+      `Sample data. These four tools are part of ${PLANS.pro.name} and ${PLANS.max.name}.`,
+    );
+    expect(html).not.toMatch(/>(Free|Pro)<\/span>/);
     expect(canTrackFromEmail("free")).toBe(false);
     expect(planIncludes("free", "letter")).toBe(false);
     expect(hasProTools("free")).toBe(false);
   });
 
-  it("name the row for screen readers, link each tool and say the screens are samples", async () => {
+  it("name the row for screen readers and link each tool", async () => {
     const html = await render(MoreTools);
     expect(html).toMatch(/<h2[^>]*class="sr-only"[^>]*>More tools<\/h2>/);
     expect(hrefs(html)).toEqual([
@@ -132,7 +137,6 @@ describe("the more-tools cards", () => {
       SEO_PATHS.interviewPrep,
       SEO_PATHS.portfolioBuilder,
     ]);
-    expect(text(html)).toContain("All screens on this page show sample data.");
   });
 });
 
@@ -140,7 +144,7 @@ describe("Why Otto", () => {
   it("is a titled statement with Otto's icon beside his name", async () => {
     const html = await render(WhyOtto);
     expect(html).toMatch(/<h2[^>]*>.*Why Otto<\/h2>/);
-    expect(text(html)).toContain("You shouldn't need 12 tabs and a new PDF for every job.");
+    expect(text(html)).toContain("You shouldn't need a dozen tabs and a new PDF for every job.");
     const icon = /<img[^>]*otto-sensei-icon[^>]*>/.exec(html)?.[0];
     expect(icon).toContain('alt=""');
   });

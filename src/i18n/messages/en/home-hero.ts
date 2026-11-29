@@ -2,10 +2,10 @@
 export default {
   announce: {
     tag: "New",
-    text: "<b>Today</b> · your morning, drafted by Otto",
+    text: "<b>Today</b> · your next steps on one screen",
   },
   title: { line1: "Your whole job hunt,", line2: "in one place." },
-  sub: "Otto checks your resume, ranks jobs for you and drafts each next step. <b>You check, then send.</b>",
+  sub: "Otto checks your resume, ranks jobs for you and drafts each next step. <b>You review, then send.</b>",
   cta: {
     check: "Check my resume",
     continueWith: "Continue with {title}",
@@ -170,7 +170,7 @@ export default {
   },
   proof: {
     region: "Open jobs and where Otto works",
-    label: "Open jobs, ranked for your resume",
+    label: "Open jobs Otto can rank for you",
     count: "{count} open jobs",
     source: "From our job list",
     updated: "· updated {date}",

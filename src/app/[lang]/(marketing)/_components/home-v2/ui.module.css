@@ -34,6 +34,12 @@
   height: 11px;
   stroke-width: 2.4;
 }
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
 
 /* Buttons */
 .btn {
@@ -338,10 +344,6 @@
   font: 500 11.5px/1 var(--mono);
   white-space: nowrap;
 }
-.tg.free {
-  background: var(--neu-bg);
-  color: var(--ink-2);
-}
 .tile {
   width: 28px;
   height: 28px;
@@ -544,6 +546,10 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+/* A card with no label opens on its title. */
+.cb > .ct:first-child {
+  margin-top: 0;
 }
 .s4 .ct {
   font-size: 18px;

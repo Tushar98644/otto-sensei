@@ -9,10 +9,10 @@ import s from "./band.module.css";
 import { ChromeBandReveal } from "./chrome-band-reveal";
 import { HOME_ANCHORS } from "./context";
 import { BOLD } from "./feature-visuals";
+import { ottoIconProps } from "./home-nav";
 import { Icon } from "./icons";
 import { TOUR_SAMPLE } from "./tour-sample";
 import ui from "./ui.module.css";
-import { ottoIconProps } from "./why-otto";
 
 type Band = Messages["homeTour"]["band"];
 
@@ -154,10 +154,7 @@ export async function ChromeBand() {
     <section id={HOME_ANCHORS.chrome} className={s.band} aria-labelledby={TITLE_ID}>
       <div className={ui.fr}>
         <div className={cn(ui.gc, ui.intro)}>
-          <span className={ui.eyebrow}>
-            <Icon name="puzzle" />
-            {band.eyebrow}
-          </span>
+          <span className={ui.eyebrow}>{band.eyebrow}</span>
           <h2 id={TITLE_ID} className={cn(ui.h2, s.title)}>
             {band.title} <span className={cn(ui.dim, s.dim)}>{band.dim}</span>
           </h2>
@@ -167,11 +164,7 @@ export async function ChromeBand() {
       <div className={cn(ui.fr, s.split)}>
         <div className={cn(ui.gc, s.words)}>
           <div className={ui.kh}>
-            <span className={cn(ui.kb, s.kb)}>
-              <Icon name="puzzle" />
-            </span>
-            <span className={ui.km}>04 · {band.kicker}</span>
-            <span className={cn(ui.tg, ui.pro)}>{PLANS.pro.name}</span>
+            <span className={ui.km}>{band.kicker}</span>
           </div>
           <h3 className={cn(ui.ct, s.ct)}>{band.cardTitle}</h3>
           <p className={ui.cbd}>{rich(band.body, BOLD)}</p>

@@ -2,7 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { HERO_CTA_ID } from "@/components/site/hero-cta-in-view";
+import { HERO_CTA_ID } from "@/components/site/hero-cta-id";
 import { ROUTES } from "@/components/site/routes";
 import { TextLink } from "@/components/site/text-link";
 import { rich } from "@/i18n/rich";

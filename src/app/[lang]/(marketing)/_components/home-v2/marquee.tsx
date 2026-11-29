@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { rich } from "@/i18n/rich";
 import { BrandGlyph, BrandSymbols, BRANDS } from "./brand-glyphs";
 import type { HeroMessages } from "./hero-panes";
+import { MarqueeBelt } from "./marquee-belt";
 import s from "./proof.module.css";
 import ui from "./ui.module.css";
 
@@ -31,7 +32,7 @@ function Track({ copy, hidden = false }: { copy: MarqueeCopy; hidden?: boolean }
   );
 }
 
-// Pure CSS: two copies of the list slide left forever; reduced motion shows one still grid.
+// Two copies of the list slide left forever, paused off screen; reduced motion shows one still grid.
 export function Marquee({ copy }: { copy: MarqueeCopy }) {
   return (
     <div className={ui.fr}>
@@ -44,10 +45,10 @@ export function Marquee({ copy }: { copy: MarqueeCopy }) {
       </div>
       <div className={s.mq}>
         <BrandSymbols />
-        <div className={s.belt}>
+        <MarqueeBelt className={s.belt} offClassName={s.off}>
           <Track copy={copy} />
           <Track copy={copy} hidden />
-        </div>
+        </MarqueeBelt>
       </div>
     </div>
   );

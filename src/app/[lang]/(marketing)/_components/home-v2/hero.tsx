@@ -1,4 +1,4 @@
-import { HERO_CTA_ID } from "@/components/site/hero-cta-in-view";
+import { HERO_CTA_ID } from "@/components/site/hero-cta-id";
 import { rich } from "@/i18n/rich";
 import { getMessages } from "@/i18n/server";
 import { cn } from "@/lib/utils";

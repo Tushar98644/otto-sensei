@@ -2,8 +2,8 @@
 export default {
   why: {
     tag: "Why Otto",
-    text: "<b>You shouldn't need 12 tabs and a new PDF for every job.</b> Open Otto, check what it drafted, press send. The resume, the forms, the follow-ups and the prep are already in one place.",
-    who: "Otto, your job-hunt otter. Small, quiet, always drafting.",
+    text: "<b>You shouldn't need a dozen tabs and a new PDF for every job.</b> Open Otto, check what it drafted, press send. The resume, the forms, the follow-ups and the prep are already in one place.",
+    who: "Otto, your job-hunt otter. Drafts the work, never hits send.",
   },
   features: {
     eyebrow: "One app for the whole hunt",
@@ -14,8 +14,6 @@ export default {
   },
   // The corner label on each illustration.
   sample: "Sample",
-  // The tag on a card whose tool is free.
-  free: "Free",
   // A sample interview time on the board and the prep pack.
   time: "Tue 2:30 pm",
   check: {
@@ -59,7 +57,6 @@ export default {
     tailored: "Tailored for {company}",
   },
   jobs: {
-    kicker: "Jobs",
     title: "Jobs ranked for your resume.",
     count: "{count} open jobs, updated {date}.",
     countOnly: "{count} open jobs.",
@@ -90,7 +87,7 @@ export default {
     eyebrow: "Otto for Chrome",
     title: "Otto fills the forms.",
     dim: "You press Submit.",
-    lead: "<b>The busywork, done before you sit down.</b> On Greenhouse, Lever, Ashby and Workday, Otto fills the job form from your resume and saved answers.",
+    lead: "<b>Skip the copy and paste.</b> On Greenhouse, Lever, Ashby and Workday, Otto fills the job form from your resume and saved answers.",
     kicker: "Form filler",
     cardTitle: "Forms filled from your tailored resume.",
     body: "<b>Anything Otto isn't sure about waits for you.</b> It checks the job against your resume on the page, then fills the form when you ask.",
@@ -135,11 +132,11 @@ export default {
   },
   more: {
     label: "More tools",
-    caption: "All screens on this page show sample data.",
+    caption: "Sample data. These four tools are part of {pro} and {max}.",
   },
   inbox: {
     kicker: "Inbox → board",
-    title: "Forward a job email. The board moves itself.",
+    title: "Forward a job email. Otto updates your board.",
     body: "<b>Otto reads the reply and updates the job.</b> Interviews land in your calendar with a prep pack.",
     link: "See the board",
     window: "Applications",

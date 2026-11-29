@@ -14,6 +14,10 @@ vi.mock("@/lib/api/client", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/api/client")>()),
   api: { me: mocks.me },
 }));
+vi.mock("@/lib/api/account", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/api/account")>()),
+  accountApi: { me: mocks.me },
+}));
 vi.mock("@/components/account/upgrade-prompt", () => ({
   openUpgradePrompt: mocks.openUpgradePrompt,
   openFeaturePrompt: mocks.openFeaturePrompt,

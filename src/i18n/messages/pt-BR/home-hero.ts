@@ -5,7 +5,7 @@ import type { Translation } from "../../types";
 export default {
   announce: {
     tag: "Novo",
-    text: "<b>Hoje</b> · sua manhã, preparada pelo Otto",
+    text: "<b>Hoje</b> · seus próximos passos numa só tela",
   },
   title: { line1: "Toda a sua busca de emprego,", line2: "em um só lugar." },
   sub: "O Otto revisa seu currículo, ranqueia vagas para você e prepara cada próximo passo. <b>Você confere e envia.</b>",
@@ -204,7 +204,7 @@ export default {
   },
   proof: {
     region: "Vagas abertas e onde o Otto funciona",
-    label: "Vagas abertas, ranqueadas para o seu currículo",
+    label: "Vagas abertas que o Otto pode ranquear para você",
     count: "{count} vagas abertas",
     source: "Da nossa lista de vagas",
     updated: "· atualizada em {date}",

@@ -5,10 +5,10 @@ import type { Translation } from "../../types";
 export default {
   announce: {
     tag: "Nouveau",
-    text: "<b>Aujourd'hui</b> · ta matinée, préparée par Otto",
+    text: "<b>Aujourd'hui</b> · tes prochaines étapes sur un seul écran",
   },
   title: { line1: "Toute ta recherche d'emploi,", line2: "au même endroit." },
-  sub: "Otto vérifie ton CV, classe les offres pour toi et prépare chaque étape suivante. <b>Tu vérifies, puis tu envoies.</b>",
+  sub: "Otto vérifie ton CV, classe les offres pour toi et prépare chaque étape suivante. <b>Tu relis, puis tu envoies.</b>",
   cta: {
     check: "Vérifier mon CV",
     continueWith: "Continuer avec {title}",
@@ -201,7 +201,7 @@ export default {
   },
   proof: {
     region: "Offres ouvertes et où Otto fonctionne",
-    label: "Offres ouvertes, classées selon ton CV",
+    label: "Offres ouvertes qu'Otto peut classer pour toi",
     count: "{count} offres ouvertes",
     source: "Depuis notre liste d'offres",
     updated: "· mise à jour le {date}",

@@ -155,7 +155,8 @@
   animation: mq 62s linear infinite;
 }
 .mq:hover .belt,
-.mq:focus-within .belt {
+.mq:focus-within .belt,
+.belt.off {
   animation-play-state: paused;
 }
 @keyframes mq {

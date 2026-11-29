@@ -123,11 +123,26 @@ const SHAPES = {
 
 export type IconName = keyof typeof SHAPES;
 
+const symbolId = (name: IconName) => `hi-${name}`;
+
+// Each shape once, in the home layout, so every Icon on the page can point at it.
+export function IconSymbols() {
+  return (
+    <svg aria-hidden="true" focusable="false" className={ui.sprite}>
+      {(Object.keys(SHAPES) as IconName[]).map((name) => (
+        <symbol key={name} id={symbolId(name)} viewBox="0 0 24 24">
+          {SHAPES[name]}
+        </symbol>
+      ))}
+    </svg>
+  );
+}
+
 // The mockup's 24px line icons; size and stroke come from ui.i (or add ui.iSm, ui.iXs).
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className={cn(ui.i, className)}>
-      {SHAPES[name]}
+      <use href={`#${symbolId(name)}`} />
     </svg>
   );
 }
