@@ -1,9 +1,10 @@
 "use client";
 
-import { ScanSearch, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { SiteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
@@ -151,10 +152,10 @@ export function JobPostCheckerTool({
           />
         </Field>
         <div className="sm:mt-2">
-          <Button type="submit" size="lg" loading={checking} className="w-full sm:w-auto">
-            <ScanSearch />
+          <SiteButton type="submit" size="lg" loading={checking} className="w-full sm:w-auto">
             {t.submit}
-          </Button>
+            <Icon name="arrow" />
+          </SiteButton>
         </div>
       </form>
       {failure ? <Alert variant="error">{t.errors[failure]}</Alert> : null}

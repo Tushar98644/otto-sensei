@@ -104,7 +104,7 @@ describe("BulletCheckerTool", () => {
     expect(html).toContain("Try example lines");
     expect(html).toContain("These lines are from a job I&#x27;ve left");
     expect(html).toContain("Check my lines");
-    expect(html.match(/from-primary-top/g)).toHaveLength(1);
+    expect(html.match(/btnPri/g)).toHaveLength(1);
     expect(html).not.toContain("What Otto found");
   });
 

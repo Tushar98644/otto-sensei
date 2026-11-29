@@ -30,9 +30,9 @@ function YearsCard({
   format: Format;
 }) {
   return (
-    <Card className="ring-1 ring-ink/5">
+    <Card className="shadow-(--sh-1) ring-1 ring-(--line)">
       <CardHeader>
-        <CardTitle>{t.title}</CardTitle>
+        <CardTitle className="font-semibold tracking-[-0.015em]">{t.title}</CardTitle>
         <CardDescription className="text-base/7 text-ink">
           {asked === null ? t.none : format.plural(t.asked, asked)}
         </CardDescription>
@@ -112,9 +112,9 @@ function SkillsCard({
   const missing = skills.filter((skill) => !skill.named);
   const named = skills.filter((skill) => skill.named);
   return (
-    <Card className="ring-1 ring-ink/5">
+    <Card className="shadow-(--sh-1) ring-1 ring-(--line)">
       <CardHeader>
-        <CardTitle>{t.title}</CardTitle>
+        <CardTitle className="font-semibold tracking-[-0.015em]">{t.title}</CardTitle>
         <CardDescription>{skills.length > 0 ? t.intro : t.none}</CardDescription>
       </CardHeader>
       {skills.length > 0 ? (

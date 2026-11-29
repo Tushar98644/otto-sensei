@@ -1,15 +1,16 @@
 "use client";
 
-import { ArrowRight, FileUp, RotateCcw, ShieldCheck } from "lucide-react";
+import { FileUp, RotateCcw, ShieldCheck } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type Ref } from "react";
 import { RecruiterReportView, ReportCounts } from "@/components/checks/recruiter-report";
 import { checkResumeFile } from "@/components/match-check/resume-upload";
 import { ROUTES } from "@/components/site/routes";
+import { SiteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
 import { UPLOAD_ACCEPT } from "@/components/studio/upload/upload-handoff";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
 import { Dropzone } from "@/components/ui/dropzone";
 import { formatBytes } from "@/components/ui/file-check";
 import { Spinner } from "@/components/ui/spinner";
@@ -110,10 +111,10 @@ export function ResumeCheckerView({
           <h2 className="min-w-0 font-sans text-lg font-semibold break-words text-ink">
             {fmt(t.report.title, { name: state.file.name })}
           </h2>
-          <Button variant="secondary" size="sm" onClick={onReset}>
+          <SiteButton variant="ghost" size="sm" onClick={onReset}>
             <RotateCcw />
             {t.report.again}
-          </Button>
+          </SiteButton>
         </div>
         <ReportCounts counts={state.report.counts} />
         <RecruiterReportView report={state.report} />
@@ -203,21 +204,21 @@ function BuilderCta({ file, t }: { file: File; t: CheckerWords["builder"] }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl bg-surface-muted p-4 sm:p-6">
-      <p className="text-base/6 font-semibold text-ink">{t.title}</p>
+    <div className="flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-(--sh-1) ring-1 ring-(--line) sm:p-6">
+      <p className="text-[17px]/6 font-semibold tracking-[-0.015em] text-ink">{t.title}</p>
       <p className="max-w-prose text-sm/6 text-muted">
         {fmt(t.body, { fixes: format.number(PLANS.free.limits.fix) })}
       </p>
-      <Button
+      <SiteButton
         loading={opening}
-        className="self-start"
+        className="mt-1 self-start"
         onPointerEnter={prepare}
         onFocus={prepare}
         onClick={() => void open()}
       >
         {t.cta}
-        <ArrowRight />
-      </Button>
+        <Icon name="arrow" />
+      </SiteButton>
       {failed ? (
         <p role="alert" className="text-sm font-medium text-fail-ink">
           {t.failed}

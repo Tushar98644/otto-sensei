@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { SiteButton } from "@/components/site-v2/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { Messages } from "@/i18n/messages";
@@ -103,9 +103,14 @@ export function WaitlistForm({
         />
       </Field>
       <div className="flex flex-col gap-3">
-        <Button type="submit" size="lg" loading={status === "sending"} className="sm:self-start">
+        <SiteButton
+          type="submit"
+          size="lg"
+          loading={status === "sending"}
+          className="sm:self-start"
+        >
           {t.submit}
-        </Button>
+        </SiteButton>
         <p
           role="status"
           aria-live="polite"

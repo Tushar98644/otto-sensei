@@ -92,7 +92,7 @@ describe("the resume bullet checker page", () => {
 
   it("keeps the check the only primary action and sends the studio link through the page", async () => {
     const html = renderToStaticMarkup(await BulletCheckerPage());
-    expect(html.match(/from-primary-top/g)).toHaveLength(1);
+    expect(html.match(/btnPri/g)).toHaveLength(1);
     expect(html).toMatch(/<a[^>]*href="\/studio"[^>]*>Open the studio/);
   });
 
