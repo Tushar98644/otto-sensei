@@ -1,6 +1,4 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import { IntentLink } from "@/components/site/intent-link";
 import { ROUTES } from "@/components/site/routes";
 import { BRAND } from "@/config/brand";
 import { fmt } from "@/i18n/format";
@@ -13,9 +11,11 @@ import { COMPARE_INDEX_PAGE, calendarMonthIn } from "@/lib/seo-pages/pages";
 import { comparePath } from "@/lib/seo-pages/paths";
 import { compareIndexMeta, compareTitleIn, seoRelated } from "../_components/seo-copy";
 import {
+  Band,
   Breadcrumbs,
   CheckCta,
   H2_CLASSES,
+  LinkCards,
   PAGE_CLASSES,
   PageIntro,
   RelatedLinks,
@@ -56,39 +56,27 @@ export default async function CompareIndexPage() {
         </p>
       </PageIntro>
 
-      <PipelineStrip t={t.pipeline} className="mt-16 sm:mt-24" />
+      <Band className="mt-12 sm:mt-16" />
+
+      <PipelineStrip t={t.pipeline} />
 
       <section aria-labelledby="comparisons-title" className="mt-24 sm:mt-32">
         <h2 id="comparisons-title" className={H2_CLASSES}>
           {fmt(t.index.listTitle, { brand: BRAND.name })}
         </h2>
-        <ul role="list" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {competitors.map((competitor) => (
-            <li key={competitor.slug}>
-              <IntentLink
-                href={href(comparePath(competitor.slug))}
-                className="group flex h-full flex-col gap-3 rounded-3xl bg-surface p-6 shadow-card transition-colors hover:bg-surface-hover"
-              >
-                <span className="flex items-center justify-between gap-3">
-                  <span className="text-lg/7 font-medium tracking-tight text-ink">
-                    {compareTitleIn(t, competitor)}
-                  </span>
-                  <ArrowRight
-                    aria-hidden
-                    className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5"
-                  />
-                </span>
-                <span className="text-sm/6 text-pretty text-muted">
-                  {ottoReasons(competitor)[0]?.text}
-                </span>
-              </IntentLink>
-            </li>
-          ))}
-        </ul>
+        <LinkCards
+          className="mt-10"
+          cards={competitors.map((competitor) => ({
+            href: href(comparePath(competitor.slug)),
+            title: compareTitleIn(t, competitor),
+            text: ottoReasons(competitor)[0]?.text,
+          }))}
+        />
       </section>
 
+      <Band />
+
       <CheckCta
-        className="mt-24 sm:mt-32"
         title={fmt(t.index.cta, { brand: BRAND.name })}
         labels={product.common.checkButtons}
         href={href}

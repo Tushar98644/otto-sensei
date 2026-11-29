@@ -25,6 +25,7 @@ import {
   seoRelated,
 } from "../_components/seo-copy";
 import {
+  Band,
   Breadcrumbs,
   CheckCta,
   H2_CLASSES,
@@ -106,7 +107,9 @@ export default async function ResumeExamplesPage() {
         <ExampleCards examples={examples} href={href} />
       </section>
 
-      <section aria-labelledby="how-made-title" className="mt-24 sm:mt-32">
+      <Band />
+
+      <section aria-labelledby="how-made-title">
         <h2 id="how-made-title" className={H2_CLASSES}>
           {t.index.howTitle}
         </h2>

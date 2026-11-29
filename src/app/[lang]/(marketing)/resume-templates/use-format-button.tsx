@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { preloadFormatPreview } from "@/components/formats/format-image";
 import { FormatPreviewDialog } from "@/components/formats/format-preview-dialog";
 import { ROUTES } from "@/components/site/routes";
-import { Button } from "@/components/ui/button";
+import { SiteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
 import type { TemplateInfo } from "@/lib/pdf/templates";
 import type { TemplateId } from "@/lib/resume/schema";
 import { fmt } from "@/i18n/format";
@@ -62,8 +62,8 @@ export type UseFormatButtonProps = {
 export function UseFormatButton({ id, name, label = "Use this format" }: UseFormatButtonProps) {
   const { opening, prepare, open } = useOpenFormat();
   return (
-    <Button
-      variant="secondary"
+    <SiteButton
+      variant="ghost"
       size="sm"
       loading={opening === id}
       className="relative z-10 self-start"
@@ -73,8 +73,8 @@ export function UseFormatButton({ id, name, label = "Use this format" }: UseForm
     >
       {label}
       <span className="sr-only">: {name}</span>
-      <ArrowRight />
-    </Button>
+      <Icon name="arrow" />
+    </SiteButton>
   );
 }
 
@@ -102,7 +102,7 @@ export function PreviewFormatButton({
       onPointerEnter={preload}
       onFocus={preload}
       onClick={() => showPreview(id)}
-      className="block w-full cursor-zoom-in text-left outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ink"
+      className="block w-full cursor-zoom-in text-left outline-none after:absolute after:inset-0 after:rounded-[20px] focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-(--accent)"
     >
       {children}
     </button>

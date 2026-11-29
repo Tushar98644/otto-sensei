@@ -1,10 +1,11 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IntentLink } from "@/components/site/intent-link";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
-import { buttonClasses } from "@/components/ui/button";
+import { siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { fmt } from "@/i18n/format";
 import type { Localize } from "@/i18n/pages";
 import { getLocalize, localizedMetadata } from "@/i18n/publish";
@@ -33,13 +34,17 @@ import { SEO_PAGES_UPDATED, SEO_PATHS, atsPath } from "@/lib/seo-pages/paths";
 import { cn } from "@/lib/utils";
 import { atsGuideMeta } from "../../_components/seo-copy";
 import {
+  Band,
   Breadcrumbs,
   CheckCta,
   ExternalLink,
   H2_CLASSES,
+  H3_CLASSES,
+  INTRO_CLASSES,
   LINK_CLASSES,
   PAGE_CLASSES,
   PageIntro,
+  TEXT_CLASSES,
 } from "../_components/guide-parts";
 import { JobLinkCheck } from "../_components/job-link-check";
 
@@ -79,8 +84,6 @@ const guidePaths = (href: Localize) =>
     string
   >;
 
-const SMALL_TITLE_CLASSES = "font-sans text-lg/7 font-medium tracking-tight text-ink";
-
 function NoteRow({
   note,
   sourceLabel,
@@ -94,12 +97,14 @@ function NoteRow({
 }) {
   return (
     <li className="flex flex-col gap-2 py-6">
-      <p className="text-base/7 text-pretty text-ink">{note.fact}</p>
-      <p className="text-base/7 text-pretty text-muted">
+      <p className="max-w-prose text-[17px]/7 font-medium tracking-[-0.01em] text-pretty text-ink">
+        {note.fact}
+      </p>
+      <p className={TEXT_CLASSES}>
         <span className="font-medium text-ink">{`${t.whatToDo} `}</span>
         {note.todo}
       </p>
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm/6 text-subtle">
+      <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]/6 text-subtle">
         {note.optIn ? <span>{t.optIn}</span> : null}
         <span>
           {`${t.source} `}
@@ -124,24 +129,21 @@ function SideCta({
   href: Localize;
 }) {
   return (
-    <section
-      aria-labelledby="side-cta-title"
-      className="mb-10 hidden rounded-2xl bg-surface-muted p-6 lg:block"
-    >
-      <h2 id="side-cta-title" className={SMALL_TITLE_CLASSES}>
+    <section aria-labelledby="side-cta-title" className={cn(k.card, "mb-10 hidden p-6 lg:flex")}>
+      <h2 id="side-cta-title" className={H3_CLASSES}>
         {fmt(t.sideTitle, { name })}
       </h2>
       <p className="mt-1 text-sm/6 text-pretty text-muted">{t.sideText}</p>
       <IntentLink
         href={href(SEO_PATHS.jobMatch)}
-        className={buttonClasses({ variant: "secondary", className: "mt-4 w-full" })}
+        className={siteButton({ className: "mt-5 w-full" })}
       >
         {buttons.match}
-        <ArrowRight />
+        <Icon name="arrow" />
       </IntentLink>
       <IntentLink
         href={href(ROUTES.studio)}
-        className={cn(LINK_CLASSES, "mt-2 inline-flex min-h-9 items-center text-sm/6")}
+        className={cn(LINK_CLASSES, "mt-3 inline-flex min-h-9 items-center self-start text-sm/6")}
       >
         {buttons.check}
       </IntentLink>
@@ -200,13 +202,15 @@ export default async function AtsGuidePage({ params }: Props) {
         </p>
       </PageIntro>
 
-      <div className="mt-12 grid gap-16 sm:mt-16 lg:grid-cols-3 lg:gap-12">
-        <div className="flex flex-col gap-16 lg:col-span-2">
-          <section aria-labelledby="spot-title" className="rounded-3xl bg-surface-muted p-6 sm:p-8">
-            <h2 id="spot-title" className={SMALL_TITLE_CLASSES}>
+      <Band className="mt-12 sm:mt-16" />
+
+      <div className="grid gap-16 lg:grid-cols-3 lg:gap-12">
+        <div className="flex flex-col gap-16 sm:gap-20 lg:col-span-2">
+          <section aria-labelledby="spot-title" className={cn(k.pnl, k.tMint, "p-6 sm:p-8")}>
+            <h2 id="spot-title" className={H3_CLASSES}>
               {fmt(page.spotTitle, { name: guide.name })}
             </h2>
-            <p className="mt-2 text-base/7 text-pretty text-muted">{guide.spot}</p>
+            <p className={cn(TEXT_CLASSES, "mt-2")}>{guide.spot}</p>
             <JobLinkCheck
               className="mt-6"
               system={guide.id}
@@ -222,7 +226,7 @@ export default async function AtsGuidePage({ params }: Props) {
               <h2 id="file-title" className={H2_CLASSES}>
                 {t.topics.titles.file}
               </h2>
-              <p className="mt-4 max-w-prose text-base/7 text-pretty text-muted">
+              <p className={INTRO_CLASSES}>
                 {rich(page.noFileNotes, { link: generalLink }, { name: guide.name })}
               </p>
             </section>
@@ -233,7 +237,7 @@ export default async function AtsGuidePage({ params }: Props) {
               <h2 id={`${section.topic}-title`} className={H2_CLASSES}>
                 {section.title}
               </h2>
-              <ul role="list" className="mt-6 divide-y divide-border border-y border-border">
+              <ul role="list" className={cn(k.rows, "mt-8")}>
                 {section.notes.map((note) => (
                   <NoteRow
                     key={note.fact}
@@ -251,17 +255,17 @@ export default async function AtsGuidePage({ params }: Props) {
             <h2 id="general-title" className={H2_CLASSES}>
               {page.generalTitle}
             </h2>
-            <p className="mt-4 max-w-prose text-base/7 text-pretty text-muted">
+            <p className={INTRO_CLASSES}>
               {fmt(page.generalIntro, {
                 name: guide.name,
                 count: format.number(ATS_GUIDES.length),
               })}
             </p>
-            <ul role="list" className="mt-6 divide-y divide-border border-y border-border">
+            <ul role="list" className={cn(k.rows, "mt-8")}>
               {generalAdvice(translation).map((tip) => (
                 <li key={tip.title} className="flex flex-col gap-1 py-6">
-                  <h3 className="text-lg/7 font-medium tracking-tight text-ink">{tip.title}</h3>
-                  <p className="max-w-prose text-base/7 text-pretty text-muted">{tip.text}</p>
+                  <h3 className={H3_CLASSES}>{tip.title}</h3>
+                  <p className={TEXT_CLASSES}>{tip.text}</p>
                 </li>
               ))}
             </ul>
@@ -275,13 +279,13 @@ export default async function AtsGuidePage({ params }: Props) {
             <h2 id="sources-title" className={H2_CLASSES}>
               {page.sourcesTitle}
             </h2>
-            <ul role="list" className="mt-6 flex flex-col gap-3 text-base/7">
+            <ul role="list" className={cn(k.rows, "mt-8")}>
               {sources.map((source) => (
-                <li key={source.url} className="flex flex-col">
+                <li key={source.url} className="flex flex-col gap-1 py-4 text-[15px]/6">
                   <ExternalLink href={source.url} newTab={seo.newTab}>
                     {source.label}
                   </ExternalLink>
-                  <span className="text-sm/6 text-pretty text-subtle">
+                  <span className="text-[13px]/5 text-pretty text-subtle">
                     {new URL(source.url).hostname}
                     {source.byTopic
                       ? null
@@ -295,7 +299,7 @@ export default async function AtsGuidePage({ params }: Props) {
 
         <aside aria-label={page.aside} className="lg:sticky lg:top-24 lg:self-start">
           <SideCta name={guide.name} t={page} buttons={product.common.checkButtons} href={href} />
-          <h2 id="more-title" className={SMALL_TITLE_CLASSES}>
+          <h2 id="more-title" className={k.km}>
             {page.moreTitle}
           </h2>
           <ul role="list" aria-labelledby="more-title" className="mt-3 grid grid-cols-2 gap-x-6">
@@ -303,7 +307,7 @@ export default async function AtsGuidePage({ params }: Props) {
               <li key={other.id}>
                 <IntentLink
                   href={href(atsPath(other.id))}
-                  className="inline-flex min-h-11 items-center rounded-sm text-base/6 text-muted transition-colors hover:text-ink lg:min-h-9"
+                  className="inline-flex min-h-11 items-center rounded-sm text-[15px]/6 text-muted transition-colors hover:text-ink lg:min-h-9"
                 >
                   {other.name}
                 </IntentLink>

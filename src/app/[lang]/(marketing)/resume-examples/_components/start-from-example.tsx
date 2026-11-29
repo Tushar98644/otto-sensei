@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { ROUTES } from "@/components/site/routes";
-import { Button } from "@/components/ui/button";
+import { SiteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
@@ -60,7 +60,7 @@ export function StartFromExample({
 
   return (
     <>
-      <Button
+      <SiteButton
         size="lg"
         loading={opening}
         className={cn("w-full sm:w-auto", className)}
@@ -70,8 +70,8 @@ export function StartFromExample({
       >
         {label}
         <span className="sr-only">: {role}</span>
-        <ArrowRight />
-      </Button>
+        <Icon name="arrow" />
+      </SiteButton>
       {upgrade ? <UpgradeHost /> : null}
     </>
   );
