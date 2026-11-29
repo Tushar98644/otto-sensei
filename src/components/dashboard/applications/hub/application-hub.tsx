@@ -31,6 +31,7 @@ import type { Writing } from "@/lib/writings/schema";
 import type { OutreachJob } from "../../jobs/outreach-saved";
 import { LazyOutreachDialog } from "../../jobs/lazy-outreach-dialog";
 import { LazyWriteDialog } from "../../letters/lazy-write-dialog";
+import { forgetWritings } from "../../letters/use-writings";
 import { LazyApplicationDialog } from "../lazy-application-dialog";
 import { defaultResume } from "../../letters/entries";
 import { useStudioActions } from "../../use-studio-actions";
@@ -459,6 +460,8 @@ export function ApplicationHub({
           onWritten={(written) => {
             setWriting((current) => current && { ...current, open: false });
             if (written.kind === "saved") {
+              // The Letters page shows a cached list; dropping it lets the new letter appear there.
+              forgetWritings();
               reload();
               toast({ title: hub.letterKept, variant: "success" });
             }

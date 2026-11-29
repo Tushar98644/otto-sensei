@@ -1,7 +1,13 @@
 import type { Locator, Page } from "@playwright/test";
 import { maxLine as maxLineIn } from "@/app/[lang]/(marketing)/account/_components/plan-copy";
 import { trialUpgradeCopy } from "@/components/account/trial-upgrade";
-import { PLANS, type BillingInterval, type PaidPlanId, type PlanId } from "@/config/plans";
+import {
+  PLANS,
+  PRO_TRIAL,
+  type BillingInterval,
+  type PaidPlanId,
+  type PlanId,
+} from "@/config/plans";
 import type { MeResponse, UrlResponse } from "@/lib/api/types";
 import {
   endsTrialSentence,
@@ -429,7 +435,9 @@ test.describe("account page", () => {
     await openAccount(page, "pro");
 
     const plan = planSummary(page);
-    await expect(plan.getByText("Trial · 3 days left", { exact: true })).toBeVisible();
+    await expect(
+      plan.getByText(`Trial · ${PRO_TRIAL.days} days left`, { exact: true }),
+    ).toBeVisible();
     await expect(plan.getByText(`from ${ends}`, { exact: true })).toBeVisible();
     await expect(
       plan.getByText(

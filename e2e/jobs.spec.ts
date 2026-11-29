@@ -1,5 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import type { Application, ApplicationResponse } from "@/lib/api/types";
+import { PRO_TRIAL } from "@/config/plans";
 import { expect, test } from "./fixtures";
 import { FEED_JOBS, fakeJobFeed } from "./fixtures/jobs-feed";
 import { sampleResume, seedResume, signIn, subscribe } from "./helpers";
@@ -157,7 +158,9 @@ test.describe("Jobs tab", () => {
     await expect(ottoLine(page, "I found 7 matching jobs.", "Here are the closest 5.")).toBeVisible(
       FIRST_LOAD,
     );
-    await expect(page.getByText("Your matches", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Your matches", exact: true }),
+    ).toBeVisible();
     await expect(page.getByText(/1,250 open jobs · checked 2 hours ago/)).toBeVisible();
     await expect(page.getByRole("article")).toHaveCount(5);
     for (const job of FEED_JOBS.slice(0, 5)) await expect(jobCard(page, job.title)).toBeVisible();
@@ -220,7 +223,9 @@ test.describe("Jobs tab", () => {
 
     await savedView.click();
     await expect(savedView).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByText("Saved jobs", { exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Saved jobs", exact: true }),
+    ).toBeVisible();
     await expect(
       ottoLine(page, "1 saved job.", "Closed ones stay here for 30 days."),
     ).toBeVisible();
@@ -508,13 +513,17 @@ test.describe("Free tracking limit", () => {
     await page.goto("/dashboard/applications");
 
     const main = page.getByRole("main");
+    // What's working repeats the button once the list is in; the page header's comes first.
+    const addApplication = main.getByRole("button", { name: "Add application" }).first();
     const limitNote = main.getByText("Free tracks 1 application. Pro tracks 1,000, Max 2,000.", {
       exact: true,
     });
     await expect(limitNote).toBeVisible(FIRST_LOAD);
-    await expect(main.getByRole("button", { name: "Try Pro for 3 days" })).toBeVisible();
+    await expect(
+      main.getByRole("button", { name: `Try Pro for ${PRO_TRIAL.days} days` }),
+    ).toBeVisible();
 
-    await main.getByRole("button", { name: "Add application" }).click();
+    await addApplication.click();
     const upgrade = upgradeDialog(page, TRACKER_LIMIT);
     await expect(upgrade).toBeVisible();
     await expect(page.getByRole("dialog", { name: "Add an application" })).toHaveCount(0);
@@ -534,7 +543,7 @@ test.describe("Free tracking limit", () => {
     await expect(page.getByText(/^1 application, 0 interviews so far\./)).toBeVisible(FIRST_LOAD);
     await expect(limitNote).toHaveCount(0);
 
-    await main.getByRole("button", { name: "Add application" }).click();
+    await addApplication.click();
     const dialog = page.getByRole("dialog", { name: "Add an application" });
     await dialog.getByLabel("Company").fill("Tidewater Systems");
     await dialog.getByRole("button", { name: "Add application" }).click();

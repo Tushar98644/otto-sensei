@@ -330,7 +330,9 @@ test("a Free account is offered Pro instead of the editor", async ({ page, user 
   ).toBeVisible();
   await expect(main.getByText(`/p/${person.slug}`)).toBeVisible();
   await expect(main.getByRole("button", { name: /^Try Pro/ })).toBeVisible();
-  await expect(main.getByRole("button", { name: "Preview Paper full page" }).first()).toBeVisible();
+  await expect(
+    main.getByRole("button", { name: "Preview Sketchbook full page" }).first(),
+  ).toBeVisible();
   await expect(page.getByRole("button", { name: /^Use this design/ })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Publish" })).toHaveCount(0);
 });

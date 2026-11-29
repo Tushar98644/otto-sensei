@@ -5,28 +5,54 @@ import { startSmoothScroll } from "./smooth-scroll";
 
 const read = (path: string) => readFileSync(fileURLToPath(new URL(path, import.meta.url)), "utf8");
 
+// Only what the click handler asks of a clicked element.
+class FakeElement {
+  constructor(private readonly link: boolean) {}
+  closest() {
+    return this.link ? this : null;
+  }
+}
+
+type Click = (event: { target: unknown }) => void;
+
 function browser({ reduce = false, coarse = false }: { reduce?: boolean; coarse?: boolean }) {
   const dataset: Record<string, string | undefined> = {};
+  const clicks = new Set<Click>();
   vi.stubGlobal("window", {
+    scrollY: 2492,
     matchMedia: (query: string) => ({
       matches: query.includes("reduce") ? reduce : query.includes("coarse") ? coarse : false,
     }),
   });
-  vi.stubGlobal("document", { documentElement: { dataset } });
-  return dataset;
+  vi.stubGlobal("document", {
+    documentElement: { dataset },
+    addEventListener: (_type: string, listener: Click) => clicks.add(listener),
+    removeEventListener: (_type: string, listener: Click) => clicks.delete(listener),
+  });
+  vi.stubGlobal("Element", FakeElement);
+  const click = (link: boolean) => {
+    for (const listener of clicks) listener({ target: new FakeElement(link) });
+  };
+  return { dataset, clicks, click };
 }
 
 function fakeLenis() {
   const made: unknown[] = [];
   const destroy = vi.fn();
+  const scrollTo = vi.fn();
+  const state = { isScrolling: false as false | "native" | "smooth" };
   class Lenis {
     constructor(options: unknown) {
       made.push(options);
     }
+    get isScrolling() {
+      return state.isScrolling;
+    }
     destroy = destroy;
+    scrollTo = scrollTo;
   }
   const load = vi.fn(async () => ({ default: Lenis }) as unknown as typeof import("lenis"));
-  return { load, made, destroy };
+  return { load, made, destroy, scrollTo, state };
 }
 
 afterEach(() => {
@@ -35,7 +61,7 @@ afterEach(() => {
 
 describe("startSmoothScroll", () => {
   it("never loads Lenis on a touch screen and smooths in-page links with CSS instead", () => {
-    const dataset = browser({ coarse: true });
+    const { dataset } = browser({ coarse: true });
     const { load } = fakeLenis();
     const stop = startSmoothScroll(load);
     expect(load).not.toHaveBeenCalled();
@@ -45,7 +71,7 @@ describe("startSmoothScroll", () => {
   });
 
   it("does nothing for people who ask for less motion", () => {
-    const dataset = browser({ reduce: true, coarse: true });
+    const { dataset } = browser({ reduce: true, coarse: true });
     const { load } = fakeLenis();
     startSmoothScroll(load)();
     expect(load).not.toHaveBeenCalled();
@@ -53,7 +79,7 @@ describe("startSmoothScroll", () => {
   });
 
   it("starts Lenis with smooth anchors for a mouse or trackpad, and stops it on the way out", async () => {
-    const dataset = browser({});
+    const { dataset, clicks } = browser({});
     const { load, made, destroy } = fakeLenis();
     const stop = startSmoothScroll(load);
     expect(load).toHaveBeenCalledOnce();
@@ -62,15 +88,34 @@ describe("startSmoothScroll", () => {
     expect(dataset.scrollBehavior).toBeUndefined();
     stop();
     expect(destroy).toHaveBeenCalledOnce();
+    expect(clicks.size).toBe(0);
+  });
+
+  it("takes the page's real scroll before Lenis aims at an in-page link", async () => {
+    const { click } = browser({});
+    const { load, made, scrollTo, state } = fakeLenis();
+    startSmoothScroll(load);
+    await vi.waitFor(() => expect(made).toHaveLength(1));
+
+    click(false);
+    expect(scrollTo).not.toHaveBeenCalled();
+    click(true);
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith(2492, { immediate: true });
+
+    // Mid-glide Lenis already knows where the page is.
+    state.isScrolling = "smooth";
+    click(true);
+    expect(scrollTo).toHaveBeenCalledOnce();
   });
 
   it("doesn't start Lenis when the page is left before it loads", async () => {
-    browser({});
+    const { clicks } = browser({});
     const { load, made } = fakeLenis();
     startSmoothScroll(load)();
     await Promise.resolve();
     await Promise.resolve();
     expect(made).toHaveLength(0);
+    expect(clicks.size).toBe(0);
   });
 });
 
