@@ -372,7 +372,7 @@ function EmptyState({ onAdd }: { onAdd: () => void }) {
   return (
     <section
       aria-labelledby="empty-applications"
-      className="flex flex-col items-center rounded-3xl bg-surface px-6 py-14 text-center sm:py-20"
+      className="flex flex-col items-center rounded-3xl bg-surface px-6 py-14 text-center sm:py-20 app:border app:border-border"
     >
       <Otto pose="point" size={128} />
       <h2 id="empty-applications" className="mt-6 font-sans text-lg/7 font-medium text-ink">
@@ -398,7 +398,7 @@ function LoadingState() {
       </span>
       <div aria-hidden className="flex flex-col">
         <Skeleton className="h-8 w-28 rounded-t-xl rounded-b-none" />
-        <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl rounded-tl-none bg-border">
+        <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[20px] rounded-tl-none border border-border bg-border">
           {[0, 1, 2].map((index) => (
             <div key={index} className="flex flex-col gap-2 bg-surface p-4 sm:p-6">
               <Skeleton className="h-5 w-20" />
@@ -407,7 +407,7 @@ function LoadingState() {
           ))}
         </div>
       </div>
-      <Skeleton aria-hidden className="h-64 rounded-2xl bg-surface" />
+      <Skeleton aria-hidden className="h-64 rounded-2xl bg-surface app:border app:border-border" />
     </div>
   );
 }

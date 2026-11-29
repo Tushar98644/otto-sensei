@@ -109,7 +109,7 @@ describe("Up next step views", () => {
       EN.dashboard,
       FORMAT_EN,
     );
-    expect(view).toMatchObject({ title: "Where you can work", eyebrow: "Setup" });
+    expect(view).toMatchObject({ title: "Where you can work" });
     expect(view.href).toMatch(/^\/dashboard\/account#/);
   });
 });

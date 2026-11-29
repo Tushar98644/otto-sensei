@@ -26,7 +26,7 @@ function NoResumes() {
   const words = useMessages("portfolio");
   const actions = useStudioActions();
   return (
-    <section className="flex flex-col items-center rounded-3xl bg-surface px-6 py-12 text-center sm:py-16">
+    <section className="flex flex-col items-center rounded-3xl bg-surface px-6 py-12 text-center sm:py-16 app:border app:border-border">
       <Otto pose="wave" size={128} title={words.start.waving} className="size-28 sm:size-32" />
       <h2 className="mt-6 font-sans text-lg/7 font-medium text-ink">{words.start.noResume}</h2>
       <p className="mt-2 max-w-md text-sm/6 text-pretty text-muted">{words.otto.noResumes}</p>
@@ -57,7 +57,7 @@ export function PortfolioStart({ candidates }: { candidates: readonly Resume[] }
   };
 
   return (
-    <section className="rounded-3xl bg-surface px-5 py-8 sm:px-8 sm:py-10">
+    <section className="rounded-3xl bg-surface px-5 py-8 sm:px-8 sm:py-10 app:border app:border-border">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <h2 className="font-sans text-2xl/8 font-medium tracking-tight text-ink">

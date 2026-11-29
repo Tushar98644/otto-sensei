@@ -49,7 +49,7 @@ import { prepAllowance, startsByItself, titleOnlyPost } from "./prep-start";
 const MIN_POST_CHARS = 80;
 const QUIET_LINK =
   "font-medium text-ink underline decoration-border-strong underline-offset-4 hover:decoration-ink";
-const TAB_HEADING = "font-sans text-xs/4 font-medium";
+const TAB_HEADING = "[font:inherit] tracking-[inherit]";
 
 export type PrepMade = { prep: InterviewPrep; saved: boolean; fromTitle: boolean };
 

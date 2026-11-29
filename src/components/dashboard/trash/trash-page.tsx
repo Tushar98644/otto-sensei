@@ -81,7 +81,10 @@ export function TrashPage() {
       </header>
 
       {!hydrated ? (
-        <div aria-busy className="flex flex-col gap-3 rounded-2xl bg-surface p-4 sm:p-6">
+        <div
+          aria-busy
+          className="flex flex-col gap-3 rounded-2xl bg-surface p-4 sm:p-6 app:border app:border-border"
+        >
           <span className="sr-only" role="status">
             {t.loading}
           </span>
@@ -89,11 +92,14 @@ export function TrashPage() {
           <Skeleton className="h-4 w-1/3" />
         </div>
       ) : entries.length === 0 ? (
-        <div className="rounded-2xl bg-surface p-6 sm:p-8">
+        <div className="rounded-2xl bg-surface p-6 sm:p-8 app:border app:border-border">
           <OttoNote live={false} message={t.none} />
         </div>
       ) : (
-        <section aria-label={t.list} className="rounded-2xl bg-surface px-4 sm:px-6">
+        <section
+          aria-label={t.list}
+          className="rounded-2xl bg-surface px-4 sm:px-6 app:border app:border-border"
+        >
           <ul className="divide-y divide-border">
             {entries.map((entry) => (
               <TrashRow

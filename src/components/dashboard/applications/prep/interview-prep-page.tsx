@@ -216,7 +216,10 @@ export function InterviewPrepPage({
             {t.page.loading}
           </span>
           <Skeleton aria-hidden className="h-8 w-40 rounded-t-xl rounded-b-none" />
-          <Skeleton aria-hidden className="h-64 rounded-2xl rounded-tl-none bg-surface" />
+          <Skeleton
+            aria-hidden
+            className="h-64 rounded-[20px] rounded-tl-none border border-border bg-surface"
+          />
         </div>
       ) : load.status === "missing" ? (
         <Alert

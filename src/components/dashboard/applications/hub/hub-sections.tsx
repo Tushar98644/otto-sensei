@@ -41,7 +41,10 @@ export function HubCard({
   return (
     <section
       id={id}
-      className={cn("flex scroll-mt-6 flex-col gap-4 rounded-2xl bg-surface p-4 sm:p-6", className)}
+      className={cn(
+        "flex scroll-mt-6 flex-col gap-4 rounded-2xl bg-surface p-4 sm:p-6 app:border app:border-border",
+        className,
+      )}
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 className="font-sans text-base/6 font-semibold text-ink">{title}</h2>

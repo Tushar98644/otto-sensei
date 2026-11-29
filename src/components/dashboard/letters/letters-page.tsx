@@ -631,10 +631,16 @@ function LoadingState() {
       <span className="sr-only" role="status">
         {page.loading}
       </span>
-      <Skeleton aria-hidden className="h-52 rounded-2xl bg-surface" />
+      <Skeleton aria-hidden className="h-52 rounded-2xl bg-surface app:border app:border-border" />
       <div className="grid gap-4 lg:grid-cols-2">
-        <Skeleton aria-hidden className="h-44 rounded-2xl bg-surface" />
-        <Skeleton aria-hidden className="h-44 rounded-2xl bg-surface max-lg:hidden" />
+        <Skeleton
+          aria-hidden
+          className="h-44 rounded-2xl bg-surface app:border app:border-border"
+        />
+        <Skeleton
+          aria-hidden
+          className="h-44 rounded-2xl bg-surface max-lg:hidden app:border app:border-border"
+        />
       </div>
     </div>
   );

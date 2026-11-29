@@ -32,6 +32,8 @@
 
 /* While a .site-v2 frame is open (the public pages, the app), so portaled dialogs and toasts match too. */
 @custom-variant v2 (:root:has(.site-v2) &);
+/* Only inside the signed-in app's site-v2 shell, not the studio or the public pages. */
+@custom-variant app (:root:has(.site-v2[data-app-shell]) &);
 
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

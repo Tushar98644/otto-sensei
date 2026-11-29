@@ -352,8 +352,6 @@ export default {
     tab: "What's working",
     applications: "Applications",
     counting: "Counting your applications…",
-    fromOwn: "From your own applications",
-    fromYour: { one: "From your {count} application", other: "From your {count} applications" },
     seeWhich: "See which resume gets you replies",
     notEnough: "Not enough to compare yet",
     findJob: "Find a job to tailor for",

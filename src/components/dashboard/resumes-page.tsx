@@ -117,7 +117,7 @@ export function ResumesPage() {
               start={narrowed ? null : <parts.AddResumeTile actions={actions} />}
             />
           ) : (
-            <div className="rounded-2xl bg-surface p-6 sm:p-8">
+            <div className="rounded-2xl bg-surface p-6 sm:p-8 app:border app:border-border">
               <OttoNote
                 live={false}
                 meta={`${library.filters[filter]} · ${format.plural(library.count, counts[filter])}`}
@@ -187,7 +187,7 @@ function EmptyLibrary({ actions }: { actions: StudioActions }) {
   return (
     <section
       aria-labelledby="empty-library"
-      className="flex flex-col items-center rounded-3xl bg-surface px-6 py-14 text-center sm:py-20"
+      className="flex flex-col items-center rounded-3xl bg-surface px-6 py-14 text-center sm:py-20 app:border app:border-border"
     >
       <Otto pose="read" size={128} />
       <h2 id="empty-library" className="mt-6 font-sans text-lg/7 font-medium text-ink">
@@ -218,7 +218,7 @@ function LoadingGrid() {
         {[0, 1, 2].map((index) => (
           <li key={index} className="flex flex-col">
             <Skeleton className="h-8 w-28 rounded-t-xl rounded-b-none" />
-            <div className="flex flex-col gap-3 rounded-2xl rounded-tl-none bg-surface p-2">
+            <div className="flex flex-col gap-3 rounded-[20px] rounded-tl-none border border-border bg-surface p-2">
               <div className={cn("rounded-xl bg-surface-muted", WELL_HEIGHT)} />
               <div className="flex flex-col gap-2 px-2 pt-2 pb-3">
                 <Skeleton className="h-5 w-2/3" />

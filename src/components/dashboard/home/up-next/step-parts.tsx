@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Button, buttonClasses } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { useMessages } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import { cn } from "@/lib/utils";
@@ -76,10 +75,11 @@ export function LeadStep({
       <LeadArt scene={view.scene} at={view.at} setup={setup} />
       <div className="flex min-w-0 flex-col items-start gap-4 px-2 pt-2 pb-2 sm:justify-center sm:px-4 sm:py-5 lg:px-6">
         <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <Eyebrow as="span">{view.eyebrow}</Eyebrow>
-            {view.badge ? <Pill tone={view.tone}>{view.badge}</Pill> : null}
-          </div>
+          {view.badge ? (
+            <span className="flex">
+              <Pill tone={view.tone}>{view.badge}</Pill>
+            </span>
+          ) : null}
           <h3 className="font-display text-2xl/8 font-normal tracking-tight text-pretty text-ink sm:text-3xl/9">
             <StepTarget
               view={view}

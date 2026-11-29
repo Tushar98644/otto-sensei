@@ -134,7 +134,7 @@ export function EmailTrackingPanel() {
 }
 
 const STRIP =
-  "flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-surface p-3 sm:flex-nowrap sm:p-4 motion-safe:animate-fade-in";
+  "flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl app:border app:border-border bg-surface p-3 sm:flex-nowrap sm:p-4 motion-safe:animate-fade-in";
 
 function Tile({ icon: Icon, live = false }: { icon: LucideIcon; live?: boolean }) {
   return (

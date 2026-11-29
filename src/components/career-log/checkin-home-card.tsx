@@ -41,7 +41,7 @@ export function CheckinHomeCard({ month }: { month: Month }) {
         ref={doneRef}
         tabIndex={-1}
         role="status"
-        className="rounded-2xl bg-surface px-4 py-4 text-sm/6 text-muted outline-none sm:px-6"
+        className="rounded-2xl bg-surface px-4 py-4 text-sm/6 text-muted outline-none sm:px-6 app:border app:border-border"
       >
         <span className="font-medium text-ink">
           {fmt(t.noted, { month: monthName(month, format) })}
@@ -68,7 +68,7 @@ export function CheckinHomeCard({ month }: { month: Month }) {
   return (
     <section
       aria-labelledby={titleId}
-      className="flex flex-col gap-4 rounded-2xl bg-surface p-2 motion-safe:animate-fade-in sm:flex-row sm:items-center sm:gap-6 sm:pr-6"
+      className="flex flex-col gap-4 rounded-2xl bg-surface p-2 motion-safe:animate-fade-in sm:flex-row sm:items-center sm:gap-6 sm:pr-6 app:border app:border-border"
     >
       <NotebookArt
         label={shortMonth(month, format)}

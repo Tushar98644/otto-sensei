@@ -361,11 +361,6 @@ export default {
     tab: "Lo que funciona",
     applications: "Postulaciones",
     counting: "Contando tus postulaciones…",
-    fromOwn: "A partir de tus propias postulaciones",
-    fromYour: {
-      one: "A partir de tu {count} postulación",
-      other: "A partir de tus {count} postulaciones",
-    },
     seeWhich: "Mira qué currículum te consigue respuestas",
     notEnough: "Todavía no hay suficiente para comparar",
     findJob: "Buscar una oferta para adaptar",

@@ -30,7 +30,7 @@ preload(interviewSections);
 
 type Sections = typeof import("./interview-sections");
 
-const TAB_HEADING = "font-sans text-xs/4 font-medium";
+const TAB_HEADING = "[font:inherit] tracking-[inherit]";
 
 function Tally({ value, forms }: { value: number; forms: { one: string; other: string } }) {
   const format = useFormat();
@@ -255,7 +255,10 @@ export function InterviewHome() {
           {otherPacks.length > 0 ? (
             <section aria-labelledby="packs-heading" className="flex flex-col gap-4">
               <div className="flex items-end justify-between gap-4">
-                <h2 id="packs-heading" className="font-sans text-lg/7 font-medium text-ink">
+                <h2
+                  id="packs-heading"
+                  className="font-sans text-xl/7 font-semibold tracking-[-0.015em] text-ink"
+                >
                   {first ? t.morePacks : t.yourPacks}
                 </h2>
                 <Tally value={otherPacks.length} forms={t.packs} />
@@ -298,7 +301,10 @@ function LoadingState() {
         {home.loading}
       </span>
       <Skeleton aria-hidden className="h-8 w-40 rounded-t-xl rounded-b-none" />
-      <Skeleton aria-hidden className="h-56 rounded-2xl rounded-tl-none bg-surface" />
+      <Skeleton
+        aria-hidden
+        className="h-56 rounded-[20px] rounded-tl-none border border-border bg-surface"
+      />
     </div>
   );
 }

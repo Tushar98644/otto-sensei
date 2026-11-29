@@ -65,7 +65,7 @@ describe("CompanyMark", () => {
     const html = renderToStaticMarkup(<CompanyMark name="Stripe" size="lg" />);
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain(">S</span>");
-    expect(html).toContain(`background-color:${companyTint("Stripe").bg}`);
+    expect(html).toContain(`--mark-bg:${companyTint("Stripe").bg}`);
   });
 
   it("falls back to a quiet building when there is no name", () => {

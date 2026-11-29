@@ -120,7 +120,7 @@ function SkillChips({
   if (shown.length === 0) return null;
   return (
     <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3">
-      <p className="shrink-0 text-xs/7 font-medium text-subtle sm:w-36">{label}</p>
+      <p className="shrink-0 text-xs/7 font-medium text-subtle">{label}</p>
       <ul className="flex flex-wrap gap-1.5">
         {shown.map((skill) => (
           <li

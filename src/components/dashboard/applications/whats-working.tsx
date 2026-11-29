@@ -11,7 +11,6 @@ import { Otto, type OttoPose } from "@/components/mascot/otto";
 import { ROUTES } from "@/components/site/routes";
 import { useNow } from "@/components/studio/use-now";
 import { Button, buttonClasses } from "@/components/ui/button";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { FolderCard } from "@/components/ui/folder-card";
 import { useFormat, useMessages } from "@/i18n/client";
 import { rich, type RichTags } from "@/i18n/rich";
@@ -109,7 +108,7 @@ export function WhatsWorking({
         </div>
       </div>
       {variant === "home" && counts.applications > 0 ? (
-        <p className="border-t border-border px-4 pt-3 pb-2 text-sm/5 text-subtle sm:px-6">
+        <p className="mt-3 border-t border-border pt-3 pb-1 text-sm/5 text-subtle">
           {[
             format.plural(t.count.applications, counts.applications),
             format.plural(t.count.interviews, counts.interviews),
@@ -140,9 +139,6 @@ function Findings({
   return (
     <>
       <div className="flex flex-col gap-2">
-        <Eyebrow>
-          {working.total === 0 ? words.fromOwn : format.plural(words.fromYour, working.total)}
-        </Eyebrow>
         {finding ? (
           <p className="font-display text-2xl/8 font-normal tracking-tight text-pretty text-ink sm:text-3xl/9">
             {rich(finding.lead, MARK)} {finding.rest}

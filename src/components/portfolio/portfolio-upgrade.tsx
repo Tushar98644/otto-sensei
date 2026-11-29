@@ -47,7 +47,7 @@ export function PortfolioUpgrade({
   const url = usePortfolioUrl(slug).replace(/^https?:\/\//, "") || portfolioPath(slug);
 
   return (
-    <section className="rounded-3xl bg-surface px-5 py-8 sm:px-8 sm:py-10">
+    <section className="rounded-3xl bg-surface px-5 py-8 sm:px-8 sm:py-10 app:border app:border-border">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
           <Eyebrow className="mb-3">{up.eyebrow}</Eyebrow>

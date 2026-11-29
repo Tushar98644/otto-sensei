@@ -331,8 +331,6 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "nav.jobs",
     "nav.portfolio",
     "rename.name",
-    "steps.interview",
-    "steps.jobs",
     "library.sorts.name",
     "page.title",
     "card.remote",

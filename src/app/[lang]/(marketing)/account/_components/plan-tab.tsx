@@ -49,7 +49,7 @@ export function PlanTab({ me, user }: { me: Me; user: SessionUser }) {
         <BillingHistoryCard state={history} />
       ) : null}
       {user.plan === "pro" && !ending ? (
-        <div className="flex flex-col gap-1 rounded-2xl bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6">
+        <div className="flex flex-col gap-1 rounded-2xl bg-surface px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 app:border app:border-border">
           <p className="text-sm/6 text-muted">{maxLine(words, format)}</p>
           <Link
             href={ROUTES.pricing}

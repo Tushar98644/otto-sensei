@@ -239,10 +239,10 @@ function LogSkeleton() {
         {t.loading}
       </span>
       <div aria-hidden className="grid gap-6 lg:grid-cols-2">
-        <Skeleton className="h-64 rounded-2xl bg-surface" />
-        <Skeleton className="h-64 rounded-2xl bg-surface" />
+        <Skeleton className="h-64 rounded-2xl bg-surface app:border app:border-border" />
+        <Skeleton className="h-64 rounded-2xl bg-surface app:border app:border-border" />
       </div>
-      <Skeleton aria-hidden className="h-72 rounded-2xl bg-surface" />
+      <Skeleton aria-hidden className="h-72 rounded-2xl bg-surface app:border app:border-border" />
     </div>
   );
 }

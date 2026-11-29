@@ -97,7 +97,7 @@ export function CareerLogOffer({ moment, hired = false, job }: CareerLogOfferPro
   return (
     <section
       aria-labelledby={titleId}
-      className="flex flex-col gap-4 rounded-2xl bg-surface p-4 motion-safe:animate-fade-in sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+      className="flex flex-col gap-4 rounded-2xl bg-surface p-4 motion-safe:animate-fade-in sm:flex-row sm:items-center sm:gap-6 sm:p-5 app:border app:border-border"
     >
       <div
         aria-hidden
@@ -140,7 +140,7 @@ function Done({
       ref={ref}
       tabIndex={-1}
       role="status"
-      className="rounded-2xl bg-surface px-4 py-4 text-sm/6 text-muted outline-none sm:px-6"
+      className="rounded-2xl bg-surface px-4 py-4 text-sm/6 text-muted outline-none sm:px-6 app:border app:border-border"
     >
       <span className="font-medium text-ink">{title}</span> {children}
     </p>

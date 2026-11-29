@@ -34,7 +34,7 @@ const NODE =
   "flex size-8 items-center justify-center rounded-full text-sm font-medium tabular-nums";
 const CHIP_NODE =
   "flex size-5 items-center justify-center rounded-full text-xs font-medium tabular-nums";
-const TAB_HEADING = "font-sans text-xs/4 font-medium";
+const TAB_HEADING = "[font:inherit] tracking-[inherit]";
 
 function roundId(group: PrepStop): string {
   return `prep-round-${group.round}`;
@@ -363,7 +363,9 @@ export function PrepPack({
               ) : null}
             </ol>
           ) : (
-            <p className="rounded-2xl bg-surface p-5 text-sm/6 text-muted">{t.pack.noQuestions}</p>
+            <p className="rounded-2xl bg-surface p-5 text-sm/6 text-muted app:border app:border-border">
+              {t.pack.noQuestions}
+            </p>
           )}
         </section>
 
@@ -396,7 +398,9 @@ export function PrepPack({
               ))}
             </div>
           ) : (
-            <p className="rounded-2xl bg-surface p-5 text-sm/6 text-muted">{t.pack.noStories}</p>
+            <p className="rounded-2xl bg-surface p-5 text-sm/6 text-muted app:border app:border-border">
+              {t.pack.noStories}
+            </p>
           )}
         </section>
       </div>

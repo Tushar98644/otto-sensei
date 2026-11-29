@@ -34,20 +34,20 @@ export function SkillGapsPanel() {
 
   return (
     <section aria-labelledby="skill-gaps-heading" className="flex flex-col gap-4">
-      <h2 id="skill-gaps-heading" className="font-sans text-lg/7 font-medium text-ink">
-        {gaps.heading}
-      </h2>
-      <FolderCard
-        tab={gaps.tab}
-        tabEnd={
-          report.jobs > 0 ? (
-            <span className="text-xs text-subtle tabular-nums">
-              {format.plural(t.gaps.fromJobs, report.jobs)}
-            </span>
-          ) : null
-        }
-        bodyClassName="px-4 py-0 sm:px-6"
-      >
+      <div className="flex items-baseline justify-between gap-3">
+        <h2
+          id="skill-gaps-heading"
+          className="font-sans text-xl/7 font-semibold tracking-[-0.015em] text-ink"
+        >
+          {gaps.heading}
+        </h2>
+        {report.jobs > 0 ? (
+          <span className="text-xs text-subtle tabular-nums">
+            {format.plural(t.gaps.fromJobs, report.jobs)}
+          </span>
+        ) : null}
+      </div>
+      <FolderCard bodyClassName="px-4 py-0 sm:px-6">
         {report.gaps.length > 0 ? (
           <ul className="divide-y divide-border">
             {report.gaps.map((gap) => {

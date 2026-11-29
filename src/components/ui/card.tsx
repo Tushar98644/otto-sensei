@@ -6,7 +6,7 @@ export function Card({ className, ...props }: ComponentProps<"div">) {
     <div
       {...props}
       className={cn(
-        "flex flex-col gap-4 rounded-2xl bg-surface p-4 text-ink sm:gap-5 sm:p-6",
+        "flex flex-col gap-4 rounded-2xl bg-surface p-4 text-ink sm:gap-5 sm:p-6 app:border app:border-border",
         className,
       )}
     />

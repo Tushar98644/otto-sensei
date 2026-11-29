@@ -1,4 +1,5 @@
 import { Building2 } from "lucide-react";
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 export type CompanyTint = { name: string; bg: string; ink: string };
@@ -82,8 +83,11 @@ export function CompanyMark({
     <span
       aria-hidden
       data-tint={tint.name}
-      className={cn(base, "font-display font-semibold")}
-      style={{ backgroundColor: tint.bg, color: tint.ink }}
+      className={cn(
+        base,
+        "bg-(--mark-bg) font-display font-semibold text-(--mark-ink) v2:bg-(--surface-3) v2:text-muted",
+      )}
+      style={{ "--mark-bg": tint.bg, "--mark-ink": tint.ink } as CSSProperties}
     >
       {initial}
     </span>

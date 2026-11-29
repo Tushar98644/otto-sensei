@@ -124,7 +124,7 @@ function Checkin({
 
       <section
         aria-label={fmt(t.note, { month: monthLabel(month, format) })}
-        className="flex flex-col gap-6 rounded-3xl bg-surface p-4 sm:p-8"
+        className="flex flex-col gap-6 rounded-3xl bg-surface p-4 sm:p-8 app:border app:border-border"
       >
         <div className="grid gap-4 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center sm:gap-6">
           <NotebookArt label={shortMonth(month, format)} className="h-32" />
@@ -202,7 +202,7 @@ function Done({
   return (
     <section
       aria-labelledby="checkin-done"
-      className="flex flex-col items-center rounded-3xl bg-surface px-6 py-12 text-center sm:py-16"
+      className="flex flex-col items-center rounded-3xl bg-surface px-6 py-12 text-center sm:py-16 app:border app:border-border"
     >
       <OttoCheer />
       <h1
@@ -239,7 +239,7 @@ function CheckinSkeleton() {
         <Skeleton className="h-12 w-80 max-w-full" />
         <Skeleton className="h-5 w-96 max-w-full" />
       </div>
-      <Skeleton aria-hidden className="h-112 rounded-3xl bg-surface" />
+      <Skeleton aria-hidden className="h-112 rounded-3xl bg-surface app:border app:border-border" />
     </div>
   );
 }

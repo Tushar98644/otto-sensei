@@ -3,6 +3,7 @@
 import {
   ArrowRight,
   BriefcaseBusiness,
+  ChevronRight,
   LayoutTemplate,
   ScanSearch,
   type LucideIcon,
@@ -83,18 +84,19 @@ export function ActionCards({
       <h2 id="actions-heading" className="sr-only">
         {home.quickActions}
       </h2>
-      <ul className="grid grid-cols-3 gap-2 md:hidden">
+      <ul className="divide-y divide-border overflow-hidden rounded-[20px] border border-border bg-surface shadow-[var(--sh-1)] md:hidden">
         {items.map((item) => (
           <li key={item.tab}>
             <ActionTarget
               target={item.target}
-              className="flex h-full min-h-20 w-full flex-col items-start justify-between gap-2 rounded-2xl border border-border bg-surface p-3 text-left text-sm/5 font-medium text-pretty text-ink shadow-[var(--sh-1)] transition-colors hover:border-border-control hover:bg-surface-hover"
+              className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left text-sm/5 font-medium text-ink -outline-offset-2 transition-colors hover:bg-surface-hover"
             >
-              <item.icon aria-hidden className="size-5 text-muted" />
-              <span>
+              <item.icon aria-hidden className="size-5 shrink-0 text-muted" />
+              <span className="min-w-0 flex-1">
                 {item.title}
                 {item.pro ? <ProMark className="ml-1.5 align-middle" /> : null}
               </span>
+              <ChevronRight aria-hidden className="size-4 shrink-0 text-subtle" />
             </ActionTarget>
           </li>
         ))}

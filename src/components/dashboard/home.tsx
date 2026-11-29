@@ -113,7 +113,10 @@ export function DashboardHome() {
           {loading || resumes.length > 0 ? (
             <section aria-labelledby="recent-heading" className="flex flex-col gap-5">
               <div className="flex items-baseline justify-between gap-3">
-                <h2 id="recent-heading" className="font-sans text-lg/7 font-medium text-ink">
+                <h2
+                  id="recent-heading"
+                  className="font-sans text-xl/7 font-semibold tracking-[-0.015em] text-ink"
+                >
                   {t.home.recent}
                 </h2>
                 {resumes.length > RECENT ? (
@@ -132,7 +135,10 @@ export function DashboardHome() {
               {loading || !parts ? (
                 <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3" aria-hidden>
                   {[0, 1, 2].map((index) => (
-                    <Skeleton key={index} className="h-80 rounded-2xl bg-surface" />
+                    <Skeleton
+                      key={index}
+                      className="h-80 rounded-2xl bg-surface app:border app:border-border"
+                    />
                   ))}
                 </div>
               ) : (

@@ -29,7 +29,6 @@ export type StepView = {
   scene: StepScene;
   icon: LucideIcon;
   tone: StepTone;
-  eyebrow: string;
   title: string;
   detail: string;
   cta: string;
@@ -99,7 +98,6 @@ export function stepView(
         scene: "interview",
         icon: CalendarClock,
         tone: "forest",
-        eyebrow: steps.interview,
         title: fmt(prepped ? steps.practiceFor : steps.prepareFor, {
           company: application.company,
         }),
@@ -117,7 +115,6 @@ export function stepView(
         scene: "follow_up",
         icon: BellRing,
         tone: "amber",
-        eyebrow: steps.followUp,
         badge: steps.due,
       } as const;
       if (step.due.length === 1 && first) {
@@ -154,7 +151,6 @@ export function stepView(
         scene: "fix",
         icon: PenLine,
         tone: "sepia",
-        eyebrow: steps.yourResume,
         title: format.plural(steps.fixLines, step.lines, { title: step.title }),
         detail: steps.fixDetail,
         cta: steps.fixFirst,
@@ -170,7 +166,6 @@ export function stepView(
         scene: "tailor",
         icon: BriefcaseBusiness,
         tone: "forest",
-        eyebrow: steps.tailoring,
         title: step.company
           ? fmt(steps.continueFor, { company: step.company })
           : steps.continueTailoring,
@@ -185,7 +180,6 @@ export function stepView(
         scene: "matches",
         icon: Search,
         tone: "green",
-        eyebrow: steps.jobs,
         title: format.plural(steps.seeMatches, step.strong),
         detail: steps.matchesDetail,
         badge: fmt(steps.newToday, { count: format.number(step.newToday) }),
@@ -199,7 +193,6 @@ export function stepView(
         scene: "setup",
         icon,
         tone: step.id === "weak_line" ? "sepia" : "mist",
-        eyebrow: steps.setup,
         title,
         detail,
         cta,

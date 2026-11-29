@@ -272,7 +272,7 @@ export function PracticeMode({ prep, target, storageKey, startAt, onClose }: Pra
                 {story ? (
                   <div className="flex flex-col gap-4">
                     <Eyebrow>{fmt(t.yourStory, { title: story.title })}</Eyebrow>
-                    <div className="flex flex-col gap-5 rounded-2xl bg-surface p-4 sm:p-6">
+                    <div className="flex flex-col gap-5 rounded-2xl bg-surface p-4 sm:p-6 app:border app:border-border">
                       <ResumeSlip line={story.line} place={story.place} />
                       <StarOutline story={story} />
                     </div>

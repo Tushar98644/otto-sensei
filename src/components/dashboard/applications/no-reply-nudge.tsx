@@ -41,7 +41,7 @@ export function NoReplyNudge({ stale }: { stale: readonly Application[] }) {
   }
 
   return (
-    <div className="rounded-2xl bg-surface p-5 sm:p-6">
+    <div className="rounded-2xl bg-surface p-5 sm:p-6 app:border app:border-border">
       <OttoNote
         live={false}
         meta={format.plural(nudge.waiting, stale.length, {

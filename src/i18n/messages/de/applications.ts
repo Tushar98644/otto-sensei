@@ -363,8 +363,6 @@ export default {
     tab: "Was funktioniert",
     applications: "Bewerbungen",
     counting: "Deine Bewerbungen werden gezählt…",
-    fromOwn: "Aus deinen eigenen Bewerbungen",
-    fromYour: { one: "Aus deiner {count} Bewerbung", other: "Aus deinen {count} Bewerbungen" },
     seeWhich: "Sieh, welcher Lebenslauf dir Antworten bringt",
     notEnough: "Noch nicht genug zum Vergleichen",
     findJob: "Eine Stelle zum Anpassen finden",

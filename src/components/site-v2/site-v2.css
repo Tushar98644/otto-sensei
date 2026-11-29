@@ -125,8 +125,9 @@
   text-rendering: optimizeLegibility;
 }
 
-/* The signed-in app's canvas sits a step darker than the public pages', so its white cards stand out. */
-.site-v2[data-app-shell] {
+/* The signed-in app's canvas, and the page behind it, sit a step darker than the public pages', so white cards stand out. */
+.site-v2[data-app-shell],
+:root:has(.site-v2[data-app-shell]) body {
   background: var(--bg-2);
 }
 

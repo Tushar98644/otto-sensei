@@ -360,11 +360,6 @@ export default {
     tab: "Ce qui marche",
     applications: "Candidatures",
     counting: "Je compte tes candidatures…",
-    fromOwn: "À partir de tes propres candidatures",
-    fromYour: {
-      one: "À partir de ta {count} candidature",
-      other: "À partir de tes {count} candidatures",
-    },
     seeWhich: "Vois quel CV t'apporte des réponses",
     notEnough: "Pas encore assez pour comparer",
     findJob: "Trouver une offre à cibler",

@@ -361,11 +361,6 @@ export default {
     tab: "O que está funcionando",
     applications: "Candidaturas",
     counting: "Contando suas candidaturas…",
-    fromOwn: "A partir das suas próprias candidaturas",
-    fromYour: {
-      one: "A partir da sua {count} candidatura",
-      other: "A partir das suas {count} candidaturas",
-    },
     seeWhich: "Veja qual currículo te traz respostas",
     notEnough: "Ainda não dá para comparar",
     findJob: "Encontrar uma vaga para personalizar",

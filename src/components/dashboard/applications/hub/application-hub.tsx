@@ -315,8 +315,8 @@ export function ApplicationHub({
           </span>
           <Skeleton aria-hidden className="h-12 w-72 max-w-full" />
           <div aria-hidden className="grid gap-6 lg:grid-cols-3">
-            <Skeleton className="h-72 rounded-2xl bg-surface lg:col-span-2" />
-            <Skeleton className="h-72 rounded-2xl bg-surface" />
+            <Skeleton className="h-72 rounded-2xl bg-surface lg:col-span-2 app:border app:border-border" />
+            <Skeleton className="h-72 rounded-2xl bg-surface app:border app:border-border" />
           </div>
         </div>
       ) : load.status === "missing" ? (
