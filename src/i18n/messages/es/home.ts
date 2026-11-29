@@ -24,6 +24,23 @@ export default {
     another: "O <link>revisa otro archivo</link>. Se lee y luego se borra.",
     jobPost: "¿Tienes una oferta de empleo? <link>Revisa tu compatibilidad</link>",
   },
+  resume: {
+    role: "Diseñadora de producto",
+    skills: { research: "Investigación de usuarios", prototyping: "Prototipado" },
+    languages: { english: "Inglés", spanish: "Español" },
+    jobs: {
+      senior: {
+        title: "Diseñadora de producto sénior",
+        dates: "2021 – hoy",
+        bullet: "Rediseñé el checkout. Los pedidos subieron un 18%.",
+      },
+      designer: {
+        title: "Diseñadora de producto",
+        dates: "2018 – 2021",
+        bullet: "Creé el sistema de diseño del equipo.",
+      },
+    },
+  },
   upload: {
     opening: "Abriendo {name} en el estudio.",
     oneFile: "Elige un solo archivo a la vez.",
@@ -37,69 +54,257 @@ export default {
     drop: "Suelta tu currículum para revisarlo",
     formats: "PDF o Word (.docx), hasta {size}",
   },
-  features: {
-    proIncluded: "Incluido en {pro} y {max}",
-    chrome: "Otto para Chrome",
-    chromeSoon: "Otto para Chrome, muy pronto",
+  how: {
+    eyebrow: "Cómo funciona",
+    title: "Del archivo viejo a un PDF limpio",
+    intro: "Cinco pasos. Puedes parar después de cualquiera.",
+    step: "Paso {number} · {name}",
+    steps: {
+      upload: {
+        name: "Subir",
+        caption: "Sube tu archivo PDF o Word, o empieza desde cero.",
+      },
+      recruiterView: {
+        name: "Vista del reclutador",
+        caption:
+          "Mira el texto que extrae el software de selección, con revisiones claras y el motivo de cada una.",
+      },
+      fix: {
+        name: "Corrige líneas con Otto",
+        caption:
+          "Otto te pide el dato que falta y luego escribe la línea a partir de tu respuesta. Escríbela o dila en voz alta. Nunca inventa cifras, y tú conservas, editas u omites cada sugerencia.",
+      },
+      tailor: {
+        name: "Adapta a un empleo",
+        caption: "Pega una oferta de empleo para ver qué palabras clave tienes y cuáles te faltan.",
+      },
+      download: {
+        name: "PDF gratis",
+        caption:
+          "Descarga gratis un PDF limpio y vuelve a revisarlo. Todos los formatos se leen de arriba abajo, con los títulos en su propia línea, en tamaño Carta o A4.",
+      },
+    },
+    upload: { meta: "PDF · 1 página", reading: "Leyendo tu archivo" },
+    checks: {
+      meta: { one: "{count} revisión", other: "{count} revisiones" },
+      items: {
+        columns: {
+          title: "Diseño a dos columnas",
+          detail: "Tus habilidades se mezclaron con tu historial laboral.",
+        },
+        icons: {
+          title: "Íconos en tu línea de contacto",
+          detail: "Se convierten en símbolos sueltos. Funcionan mejor las palabras simples.",
+        },
+        contact: {
+          title: "Correo y teléfono encontrados",
+          detail: "Los reclutadores pueden contactarte.",
+        },
+      },
+    },
+    fixer: {
+      addNumber: "Agrega una cifra",
+      before: "Antes: ",
+      line: "Responsable de gestionar las cuentas de redes sociales",
+      questions: "1 pregunta",
+      question: "¿Cuánto crecieron los seguidores?",
+      you: "Tú",
+      saidOutLoud: "Dicho en voz alta",
+      answer: "Se triplicaron en 6 meses. Publicaba videos cortos todos los días.",
+      looksGood: "Se ve bien",
+      after: "Después: ",
+      fixed:
+        "Multipliqué por 3 los seguidores en redes sociales en 6 meses publicando videos cortos a diario",
+      updated: "Línea actualizada",
+    },
+    tailor: {
+      jobPost: "Oferta de empleo",
+      jobTitle: "Diseñador de producto sénior",
+      onResume: "En tu currículum",
+      missing: "Falta",
+      onlyIfTrue: "· agrégala solo si es cierto",
+      terms: { accessibility: "Accesibilidad", abTesting: "Pruebas A/B" },
+    },
+    download: {
+      before: "Antes",
+      beforeText: "problemas en el archivo viejo",
+      after: "Después",
+      afterText: "problemas en tu nuevo PDF",
+    },
+  },
+  jobs: {
+    eyebrow: "Empleos · nuevos cada día",
+    title: "{count} vacantes abiertas, ordenadas según tu currículum",
+    titleNoCount: "Vacantes abiertas, ordenadas según tu currículum",
+    intro:
+      "Otto lee cada día las páginas de empleo de las empresas y te muestra solo empleos de tu área, los que mejor encajan primero, con un motivo claro para cada uno. Free muestra tus {free} mejores; Pro te compara con todos.",
+    caption:
+      "La página de Empleos real: un representante de ventas con una pasantía en marketing digital elige “Cualquier puesto de marketing”, y Otto ordena empleos de marketing de nivel inicial según el SEO, Google Ads y HubSpot de su currículum.",
+    points: {
+      matched: {
+        title: "Tu tipo de trabajo, comparado con tu currículum",
+        text: "Otto entiende qué significa cada título de puesto, así que un ingeniero de software ve ofertas de desarrollador backend, pero no de soporte ni de ventas. Cada empleo muestra lo que tu currículum tiene y lo que le falta.",
+      },
+      visa: {
+        title: "Visa y permiso de trabajo, verificados",
+        text: "En Pro, dile a Otto dónde puedes trabajar: las ofertas que dicen que no pueden contratarte quedan marcadas, y un interruptor las oculta. Las empresas que están en los registros públicos de patrocinadores H-1B de EE. UU. y del Reino Unido lo indican.",
+      },
+      role: {
+        title: "El puesto, el nivel y el lugar que buscas",
+        text: "Elige un puesto, un nivel y un lugar, o solo remoto. Para empezar, Otto los deduce de tu currículum.",
+      },
+      direct: {
+        title: "Directo de la empresa",
+        text: "Los empleos vienen de las páginas de empleo de las propias empresas y de fuentes públicas de empleo de EE. UU., el Reino Unido, Australia, Latinoamérica, Europa y más, leídas cada día. Cada uno enlaza a la oferta original.",
+      },
+    },
+    link: "Ver mis empleos compatibles",
+  },
+  emailTracking: {
+    eyebrow: "Seguimiento por correo · Pro",
+    title: "Tus postulaciones se actualizan solas",
+    intro:
+      "Los correos de los procesos de selección ya dicen en qué punto está cada postulación. Reenvíalos a Otto una vez, y tu tablero se mantiene al día sin que arrastres ni una sola tarjeta.",
+    caption:
+      "El tablero real mientras llegan tres correos: el agradecimiento de Northwind agrega el empleo, la invitación de Brightloop lo pasa a Entrevistas con la fecha, y la actualización de Acme lo cierra.",
+    points: {
+      setup: {
+        title: "Se configura una vez, en Gmail",
+        text: "Recibes tu propia dirección de Otto y un filtro de Gmail que le reenvía solo los correos de empleo. Tres pasos, unos minutos, con una prueba al final.",
+      },
+      board: {
+        title: "El tablero se mueve solo",
+        text: "Un agradecimiento agrega el empleo a Postulado, una invitación a entrevista o a prueba lo pasa a Entrevistas con la fecha, y las ofertas y los rechazos van a su lugar. Una tarjeta nunca retrocede.",
+      },
+      rules: {
+        title: "Leído con reglas, guardando lo mínimo",
+        text: "Otto lee cada correo con reglas fijas, sin IA, y guarda solo el dominio del remitente, el asunto y lo que encontró. El correo que no puede verificar te espera en una lista “Revisar esto”.",
+      },
+    },
+  },
+  interviewPrep: {
+    eyebrow: "Preparación para entrevistas · Pro",
+    title: "Qué te van a preguntar,",
+    titleEm: "y qué vas a responder.",
+    intro:
+      "Para cada entrevista, Otto lee la oferta de empleo y tu currículum y escribe una guía de preparación para ese empleo. Luego la practicas en voz alta, con Otto haciendo las preguntas.",
+    caption:
+      "Una guía real para una entrevista de diseñador de producto en Northwind: las preguntas probables, una historia del currículum, la ronda de oficio de diseño y el modo práctica.",
+    points: {
+      questions: {
+        title: "Preguntas probables, ronda por ronda",
+        text: "De la apertura al cierre, cada pregunta dice qué está evaluando el entrevistador, los puntos que debes tocar y la repregunta que puedes esperar. Luego vienen preguntas para que hagas tú.",
+      },
+      stories: {
+        title: "Historias a partir de tus propias líneas",
+        text: "Cada historia parte de una línea de tu currículum, contada como situación, tarea, acción y resultado. Lo que tu currículum no dice queda en blanco para que lo completes, nunca inventado.",
+      },
+      craft: {
+        title: "Una ronda sobre tu oficio, y luego práctica",
+        text: "Los puestos técnicos tienen una ronda técnica sobre tus proyectos, conceptos clave y diseño de sistemas. Diseñadores y gerentes de producto tienen una sobre su oficio. Luego Otto hace de entrevistador, una pregunta a la vez.",
+      },
+    },
+    also: {
+      title: "También en Otto",
+      letters: {
+        label: "Cartas",
+        text: "Cartas de presentación, mensajes de contacto y respuestas a preguntas de postulación, escritos solo a partir de tu currículum y la oferta de empleo.",
+      },
+      careerLog: {
+        label: "Bitácora profesional",
+        text: "Una nota de un minuto sobre tu trabajo cada mes, gratis en todos los planes. En Pro, Otto convierte las notas en líneas de currículum con tus propias cifras.",
+      },
+    },
+  },
+  extension: {
+    eyebrow: "Otto para Chrome",
+    eyebrowSoon: "Otto para Chrome · muy pronto",
+    title: "Postúlate más rápido, desde la oferta misma",
+    intro:
+      "Mira qué tan compatible eres antes de leer toda la oferta, guárdala en tu tablero con un clic y deja que Otto llene los formularios largos de postulación con tu currículum. Tú revisas cada respuesta y presionas Enviar.",
+    onPost: "En la oferta de empleo",
+    onForm: "En el formulario de postulación",
+    points: {
+      badge: {
+        title: "Una insignia de compatibilidad en la oferta",
+        text: "En LinkedIn, Naukri y las páginas de empleo de las empresas, la insignia de Otto muestra qué habilidades de la oferta tiene tu currículum y cuáles le faltan. La revisión se hace en tu navegador y nunca envía la oferta a ningún lado.",
+      },
+      save: {
+        title: "Guárdalo en tu tablero",
+        text: "Guardar pone el empleo en Por postular, en tu tablero de Postulaciones, con una copia de la oferta por si la retiran.",
+      },
+      tailor: {
+        title: "Adaptar y Carta desde la oferta",
+        text: "En {plans}, Adaptar abre Otto con tu currículum adaptado a ese empleo, y Carta, con una carta de presentación para él.",
+      },
+      fill: {
+        title: "Llenar con Otto en formularios de postulación",
+        text: "En {plans}, Otto llena formularios de Greenhouse, Lever, Ashby y Workday con tu currículum y tus respuestas guardadas. Tú lo revisas y presionas Enviar. Otto nunca llena preguntas de autoidentificación ni de consentimiento.",
+      },
+    },
+    post: {
+      label:
+        "Ejemplo: la insignia de Otto en la esquina de una oferta de {title}, con {found} de {total} habilidades encontradas y falta {missing}.",
+      title: "Diseñador de producto sénior",
+      where: "Remoto, Europa",
+      careers: "Empleos en {company}",
+      meta: "Oferta de empleo",
+      about: "Sobre el puesto",
+      bring: "Lo que aportarás",
+      found: "de <b>{total}</b> habilidades encontradas",
+      missing: "Falta: <b>{skill}</b>",
+      skill: "accesibilidad",
+      actions: { save: "Guardar", tailor: "Adaptar", letter: "Carta" },
+    },
+    form: {
+      label:
+        "Ejemplo: Llenar con Otto en el formulario de postulación de {company}, con {filled} campos llenos, el currículum adjunto, una respuesta redactada a “{question}” y la pregunta de género en blanco para ti.",
+      window: "{company} · Postularse",
+      meta: "Formulario de postulación",
+      heading: "Postúlate a este empleo",
+      fields: {
+        firstName: "Nombre",
+        lastName: "Apellido",
+        email: "Correo electrónico",
+        company: "Empresa actual",
+        portfolio: "Portafolio",
+      },
+      resume: "Currículum/CV",
+      question: "¿Por qué {company}?",
+      answer:
+        "Me gusta cómo {company} hace fáciles de leer los datos complejos, y aportaría ese mismo cuidado a su producto, desde la investigación hasta los prototipos.",
+      draft: "Redactar con Otto",
+      selfId: "Autoidentificación voluntaria",
+      gender: "Género",
+      select: "Seleccionar…",
+      submit: "Enviar postulación",
+      filled: "Se llenaron {count} campos y se adjuntó <b>{file}</b>.",
+      leftForYou:
+        "Pendiente para ti: 1 pregunta de autoidentificación o de consentimiento. Otto nunca responde esas.",
+      checkEvery:
+        "Revisa cada respuesta y luego presiona Enviar por tu cuenta. Otto nunca envía un formulario.",
+    },
+    addToChrome: "Agregar a Chrome",
     newTab: "(se abre en una pestaña nueva)",
-    check: {
-      title: "Las columnas pueden desordenar lo que lee el software",
-      text: "Sube un PDF o Word y mira el texto plano que extrae el software de selección, con el motivo de cada comprobación.",
-      see: "Lo que ves",
-      reads: "Lo que lee el software",
-      seeAlt:
-        "El currículum de Maya Chen a dos columnas en PDF: habilidades, idiomas y estudios a la izquierda, sus empleos a la derecha.",
-      readsAlt:
-        "El mismo currículum como lo lee el software de selección: las habilidades de la columna izquierda se mezclan con las líneas de sus empleos.",
-      link: "Cómo lee un currículum el software de selección",
+    comingSoon: "Muy pronto",
+    notInStore: "Todavía no está en Chrome Web Store.",
+  },
+  portfolio: {
+    eyebrow: "Portafolio · lo alojamos por ti",
+    title: "Un portafolio de verdad,",
+    titleEm: "en tu propio enlace.",
+    intro:
+      "No es tu currículum convertido en página web. Elige uno de {count} diseños y Otto lo llena con tus proyectos, experiencia, textos y enlaces. Nosotros lo alojamos, así que no tienes nada que configurar. {offer}",
+    offer: "Viene con Pro.",
+    offerTrial: "Viene con Pro, y puedes empezar con una prueba de {days} días.",
+    templates: {
+      paper:
+        "Dibujado a mano: tu nombre en marcador sobre un zorro junto al mar, tarjetas entintadas y subrayados ondulados, de día o de noche.",
+      gazette:
+        "Tu página como un periódico de 1926: una cabecera en letra gótica, tu titular, columnas con filetes y una cinta de noticias.",
+      reel: "Un título enorme que gira sobre una esfera 3D, y luego cada proyecto en el marco de un dispositivo.",
     },
-    lineFix: {
-      title: "Mejora frases débiles con tus propios datos",
-      text: "Otto te muestra qué falla en una frase y te pide el dato que falta. Luego la reescribe con tu respuesta, y tú la conservas, la editas o la omites.",
-      fact: "{fixes} mejoras al mes gratis con una cuenta",
-      answeredAlt:
-        "Otto pregunta a cuántos clientes atendía la persona; responde 'About 150 a day'.",
-      resultAlt:
-        "La versión de Otto con esa respuesta: 'Served about 150 customers daily, making every smoothie to order and keeping service fast through weekend rush periods'.",
-      link: "Pruébalo con tu currículum",
-    },
-    jobs: {
-      title: "{count} vacantes abiertas, ordenadas según tu currículum",
-      titleNoCount: "Vacantes abiertas, ordenadas según tu currículum",
-      text: "Otto lee cada día las páginas de empleo de las empresas y feeds públicos, y ordena las vacantes de tu campo. Una cuenta gratis muestra tus {free} mejores; Pro las muestra todas.",
-      link: "Ver mis empleos compatibles",
-    },
-    match: {
-      title: "Tu compatibilidad, en la misma oferta",
-      text: "En LinkedIn, Indeed y páginas de empleo, Otto muestra qué habilidades de la oferta tiene tu currículum y cuáles faltan. Es gratis con una cuenta, y la oferta nunca sale de tu navegador.",
-      alt: "Otto para Chrome junto a una oferta de Senior Product Designer en LinkedIn, con las habilidades que tiene el currículum y las que faltan.",
-      link: "Agregar a Chrome",
-    },
-    fill: {
-      title: "Formularios rellenados, no enviados",
-      text: "En Greenhouse, Lever, Ashby y Workday, Otto rellena tus datos con tu currículum y tus respuestas guardadas, y adjunta tu currículum. Tú revisas cada respuesta y pulsas Enviar.",
-      alt: "Un formulario de Greenhouse con los datos y el currículum de Maya Chen. El panel de Otto dice que rellenó 13 campos, dejó las preguntas de autoidentificación para ella y que revise cada respuesta antes de enviar.",
-    },
-    inbox: {
-      title: "Los correos de empleo mueven las tarjetas de tu tablero",
-      text: "Crea un filtro de Gmail que reenvíe a Otto los correos de empleo. Un agradecimiento añade el empleo, una invitación lo pasa a entrevistas y un rechazo lo cierra.",
-      alt: "El tablero de candidaturas de Maya Chen tras sus correos de empleo: Quill pasó a entrevistas con la fecha de la invitación y Northwind a rechazada.",
-      link: "Cómo funciona el seguimiento",
-    },
-    interview: {
-      title: "Un paquete de preparación para cada entrevista",
-      text: "Otto lee la oferta y tu currículum, y escribe las preguntas probables e historias a partir de tus propias líneas. Practica en voz alta, con Otto como entrevistador.",
-      link: "Más sobre la preparación de entrevistas",
-    },
-    portfolio: {
-      title: "Un portafolio web, no un currículum en una página",
-      text: "Elige uno de {count} diseños y Otto lo llena con tus proyectos, experiencia y enlaces. Lo alojamos en ottosensei.com/p/tu-nombre.",
-      paperAlt:
-        "El portafolio de Maya Chen con el diseño Paper: su nombre a rotulador sobre un zorro junto al mar.",
-      gazetteAlt:
-        "El mismo portafolio con el diseño Gazette, compuesto como un periódico antiguo: The Daily Chen.",
-      link: "Crear mi portafolio",
-    },
+    link: "Crear mi portafolio",
   },
   wontDo: {
     title: "Lo que Otto no hará",
@@ -124,6 +329,7 @@ export default {
     },
   },
   pricingTeaser: {
+    eyebrow: "Precios",
     title: "Gratis para lo básico.",
     titleEm: "Más cuando la búsqueda se intensifica.",
     free: "<b>{plan}:</b> revisa, corrige y descarga {resumes} en PDF, con {fixes} correcciones de línea de Otto al mes.",
@@ -185,5 +391,6 @@ export default {
   finalCta: {
     otto: "Otto, la nutria, leyendo un currículum",
     title: "Mira lo que ve el software.",
+    note: "Revisar y descargar PDF es gratis. Pro y Max suman más ayuda de Otto.",
   },
 } satisfies Translation<Messages["home"]>;

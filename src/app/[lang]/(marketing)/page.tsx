@@ -5,12 +5,17 @@ import { getFormat, getLocale, getMessages } from "@/i18n/server";
 import { TrackView } from "@/lib/analytics/track-view";
 import { loadJobCounts } from "@/lib/job-feed/live-counts";
 import { HOME_PAGE } from "@/lib/seo-pages/pages";
+import { EmailTrackingShowcase } from "./_components/email-tracking-showcase";
+import { ExtensionShowcase } from "./_components/extension-showcase";
 import { Faq, homeFaq } from "./_components/faq";
-import { FeatureRows } from "./_components/feature-rows";
 import { FinalCta } from "./_components/final-cta";
 import { Hero } from "./_components/hero";
 import { HomeUpload } from "./_components/home-upload";
+import { HowItWorks } from "./_components/how-it-works";
+import { InterviewPrepShowcase } from "./_components/interview-prep-showcase";
+import { JobsShowcase } from "./_components/jobs-showcase";
 import { LazySections } from "./_components/lazy-sections";
+import { PortfolioShowcase } from "./_components/portfolio-showcase";
 import { priceCopy } from "./_components/price-copy";
 import { PricingTeaser } from "./_components/pricing-teaser";
 import { homeJsonLdLocale, WebsiteJsonLd } from "./_components/website-json-ld";
@@ -52,7 +57,12 @@ export default async function HomePage() {
         copy={{ opening: t.upload.opening, oneFile: t.upload.oneFile, problems: t.upload.problems }}
       />
       <Hero {...home} jobCounts={jobCounts} />
-      <FeatureRows {...home} jobCounts={jobCounts} />
+      <HowItWorks {...home} />
+      <JobsShowcase {...home} jobCounts={jobCounts} />
+      <EmailTrackingShowcase {...home} />
+      <InterviewPrepShowcase {...home} />
+      <ExtensionShowcase {...home} />
+      <PortfolioShowcase {...home} />
       <WontDo {...home} />
       <PricingTeaser {...home} prices={prices} />
       <Faq t={t} items={faq} />

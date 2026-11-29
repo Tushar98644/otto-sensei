@@ -24,6 +24,23 @@ export default {
     another: "Oder <link>prüfe eine andere Datei</link>. Sie wird gelesen und dann gelöscht.",
     jobPost: "Du hast eine Stellenanzeige? <link>Prüfe, wie gut du passt</link>",
   },
+  resume: {
+    role: "Produktdesignerin",
+    skills: { research: "Nutzerforschung", prototyping: "Prototyping" },
+    languages: { english: "Englisch", spanish: "Spanisch" },
+    jobs: {
+      senior: {
+        title: "Senior-Produktdesignerin",
+        dates: "2021 – heute",
+        bullet: "Checkout neu gestaltet. 18 % mehr Bestellungen.",
+      },
+      designer: {
+        title: "Produktdesignerin",
+        dates: "2018 – 2021",
+        bullet: "Das Designsystem des Teams aufgebaut.",
+      },
+    },
+  },
   upload: {
     opening: "{name} wird im Studio geöffnet.",
     oneFile: "Wähle immer nur eine Datei.",
@@ -38,69 +55,258 @@ export default {
     drop: "Zieh deinen Lebenslauf hierher, um ihn zu prüfen",
     formats: "PDF oder Word (.docx), bis {size}",
   },
-  features: {
-    proIncluded: "Enthalten in {pro} und {max}",
-    chrome: "Otto für Chrome",
-    chromeSoon: "Otto für Chrome, bald verfügbar",
+  how: {
+    eyebrow: "So funktioniert’s",
+    title: "Von der alten Datei zum sauberen PDF",
+    intro: "Fünf Schritte. Du kannst nach jedem aufhören.",
+    step: "Schritt {number} · {name}",
+    steps: {
+      upload: {
+        name: "Hochladen",
+        caption: "Zieh deine PDF- oder Word-Datei hinein oder fang bei null an.",
+      },
+      recruiterView: {
+        name: "Recruiter-Ansicht",
+        caption:
+          "Sieh den Text, den Bewerbermanagementsysteme herausziehen, mit klaren Prüfungen und dem Grund für jede.",
+      },
+      fix: {
+        name: "Zeilen mit Otto verbessern",
+        caption:
+          "Otto fragt nach der fehlenden Angabe und schreibt die Zeile dann aus deiner Antwort. Tipp sie ein oder sprich sie. Er erfindet nie Zahlen, und du übernimmst, bearbeitest oder überspringst jeden Vorschlag.",
+      },
+      tailor: {
+        name: "An einen Job anpassen",
+        caption:
+          "Füge eine Stellenanzeige ein und sieh, welche Schlüsselwörter du hast und welche fehlen.",
+      },
+      download: {
+        name: "Kostenloses PDF",
+        caption:
+          "Lade kostenlos ein sauberes PDF herunter und prüfe es dann noch einmal. Jedes Format liest sich von oben nach unten, mit Überschriften in eigenen Zeilen, auf Letter oder A4.",
+      },
+    },
+    upload: { meta: "PDF · 1 Seite", reading: "Deine Datei wird gelesen" },
+    checks: {
+      meta: { one: "{count} Prüfung", other: "{count} Prüfungen" },
+      items: {
+        columns: {
+          title: "Zweispaltiges Layout",
+          detail: "Deine Fähigkeiten sind in deine Berufserfahrung gerutscht.",
+        },
+        icons: {
+          title: "Icons in deiner Kontaktzeile",
+          detail: "Sie werden zu wirren Zeichen. Einfache Wörter funktionieren besser.",
+        },
+        contact: {
+          title: "E-Mail und Telefon gefunden",
+          detail: "Recruiter können dich erreichen.",
+        },
+      },
+    },
+    fixer: {
+      addNumber: "Zahl ergänzen",
+      before: "Vorher: ",
+      line: "Verantwortlich für die Betreuung der Social-Media-Konten",
+      questions: "1 Frage",
+      question: "Wie stark sind die Follower gewachsen?",
+      you: "Du",
+      saidOutLoud: "Laut gesagt",
+      answer: "Sie haben sich in 6 Monaten verdreifacht. Ich habe jeden Tag kurze Videos gepostet.",
+      looksGood: "Sieht gut aus",
+      after: "Nachher: ",
+      fixed: "Social-Media-Follower in 6 Monaten verdreifacht, durch tägliche Kurzvideos",
+      updated: "Zeile aktualisiert",
+    },
+    tailor: {
+      jobPost: "Stellenanzeige",
+      jobTitle: "Senior Produktdesigner",
+      onResume: "In deinem Lebenslauf",
+      missing: "Fehlt",
+      onlyIfTrue: "· nur ergänzen, wenn es stimmt",
+      terms: { accessibility: "Barrierefreiheit", abTesting: "A/B-Tests" },
+    },
+    download: {
+      before: "Vorher",
+      beforeText: "Probleme in der alten Datei",
+      after: "Nachher",
+      afterText: "Probleme in deinem neuen PDF",
+    },
+  },
+  jobs: {
+    eyebrow: "Jobs · jeden Tag neu",
+    title: "{count} offene Jobs, sortiert nach deinem Lebenslauf",
+    titleNoCount: "Offene Jobs, sortiert nach deinem Lebenslauf",
+    intro:
+      "Otto liest jeden Tag die Karriereseiten von Unternehmen und zeigt dir nur Jobs in deinem Berufsfeld, die passendsten zuerst, jeweils mit einer klaren Begründung. Free zeigt deine besten {free}; Pro gleicht dich mit allen ab.",
+    caption:
+      "Die echte Jobs-Seite: Jemand aus dem Vertrieb mit einem Praktikum im digitalen Marketing wählt „Jede Marketing-Rolle“, und Otto sortiert Einstiegsjobs im Marketing nach SEO, Google Ads und HubSpot im Lebenslauf.",
+    points: {
+      matched: {
+        title: "Deine Art von Arbeit, passend zu deinem Lebenslauf",
+        text: "Otto versteht, was ein Jobtitel bedeutet. Als Software Engineer siehst du also Stellen als Backend Developer, aber keine aus Support oder Vertrieb. Jeder Job zeigt, was dein Lebenslauf hat und was ihm fehlt.",
+      },
+      visa: {
+        title: "Visum und Arbeitserlaubnis, geprüft",
+        text: "Bei Pro sagst du Otto, wo du arbeiten darfst: Stellen, die dich laut Anzeige nicht einstellen können, werden markiert, und ein Schalter blendet sie aus. Unternehmen auf den öffentlichen Sponsorenlisten für das US-H-1B-Visum und für Großbritannien sind entsprechend gekennzeichnet.",
+      },
+      role: {
+        title: "Die Rolle, das Level und der Ort, die du willst",
+        text: "Wähle eine Rolle, ein Level und einen Ort oder nur Remote. Zum Start leitet Otto sie aus deinem Lebenslauf ab.",
+      },
+      direct: {
+        title: "Direkt vom Unternehmen",
+        text: "Die Jobs kommen von den Karriereseiten der Unternehmen selbst und aus öffentlichen Job-Feeds in den USA, Großbritannien, Australien, Lateinamerika, Europa und mehr, jeden Tag neu gelesen. Jeder verlinkt auf die Originalanzeige.",
+      },
+    },
+    link: "Meine passenden Jobs finden",
+  },
+  emailTracking: {
+    eyebrow: "E-Mail-Tracking · Pro",
+    title: "Deine Bewerbungen aktualisieren sich selbst",
+    intro:
+      "Bewerbungsmails sagen schon, wo jede Bewerbung steht. Leite sie einmalig an Otto weiter, und dein Board bleibt aktuell, ohne dass du eine einzige Karte verschiebst.",
+    caption:
+      "Das echte Board, während drei E-Mails ankommen: Das Dankeschön von Northwind fügt den Job hinzu, die Einladung von Brightloop verschiebt ihn mit Termin nach „Interviews“, und das Update von Acme schließt ihn ab.",
+    points: {
+      setup: {
+        title: "Einmal einrichten, in Gmail",
+        text: "Du bekommst deine eigene Otto-Adresse und einen Gmail-Filter, der nur Jobmails dorthin weiterleitet. Drei Schritte, ein paar Minuten, mit einem Test am Ende.",
+      },
+      board: {
+        title: "Das Board bewegt sich von selbst",
+        text: "Ein Dankeschön legt den Job unter „Beworben“ ab, eine Einladung zum Interview oder Test verschiebt ihn mit Termin nach „Interviews“, und Angebote und Absagen landen, wo sie hingehören. Eine Karte wandert nie zurück.",
+      },
+      rules: {
+        title: "Nach Regeln gelesen, sparsam gespeichert",
+        text: "Otto liest jede E-Mail mit festen Regeln, ohne KI, und behält nur die Domain des Absenders, den Betreff und was er gefunden hat. Mails, die er nicht verifizieren kann, warten für dich in der Liste „Bitte prüfen“.",
+      },
+    },
+  },
+  interviewPrep: {
+    eyebrow: "Interviewvorbereitung · Pro",
+    title: "Wissen, was sie fragen werden,",
+    titleEm: "und was du antwortest.",
+    intro:
+      "Für jedes Interview liest Otto die Stellenanzeige und deinen Lebenslauf und schreibt ein Vorbereitungspaket für genau diesen Job. Dann übst du es laut, und Otto stellt die Fragen.",
+    caption:
+      "Ein echtes Vorbereitungspaket für ein Interview als Produktdesigner bei Northwind: die wahrscheinlichen Fragen, eine Geschichte aus dem Lebenslauf, die Runde zum Design-Handwerk und der Übungsmodus.",
+    points: {
+      questions: {
+        title: "Wahrscheinliche Fragen, Runde für Runde",
+        text: "Vom Einstieg bis zum Abschluss steht bei jeder Frage, was damit geprüft wird, welche Punkte du treffen solltest und welche Nachfrage zu erwarten ist. Danach kommen Fragen, die du selbst stellen kannst.",
+      },
+      stories: {
+        title: "Geschichten aus deinen eigenen Zeilen",
+        text: "Jede Geschichte beginnt bei einer Zeile in deinem Lebenslauf, erzählt als Situation, Aufgabe, Handlung und Ergebnis. Was dein Lebenslauf nicht sagt, bleibt eine Lücke, die du füllst, nie erfunden.",
+      },
+      craft: {
+        title: "Eine Runde zu deinem Fach, dann üben",
+        text: "Technische Rollen bekommen eine technische Runde zu deinen Projekten, Kernkonzepten und Systemdesign. Rollen in Design und Produktmanagement bekommen eine zu ihrem Handwerk. Dann führt Otto das Interview, eine Frage nach der anderen.",
+      },
+    },
+    also: {
+      title: "Außerdem in Otto",
+      letters: {
+        label: "Anschreiben",
+        text: "Anschreiben, Kontaktnachrichten und Antworten auf Bewerbungsfragen, nur aus deinem Lebenslauf und der Stellenanzeige geschrieben.",
+      },
+      careerLog: {
+        label: "Karrieretagebuch",
+        text: "Jeden Monat eine Notiz von einer Minute zu deiner Arbeit, kostenlos in jedem Tarif. Bei Pro macht Otto aus den Notizen Lebenslaufzeilen mit deinen eigenen Zahlen.",
+      },
+    },
+  },
+  extension: {
+    eyebrow: "Otto für Chrome",
+    eyebrowSoon: "Otto für Chrome · bald verfügbar",
+    title: "Schneller bewerben, direkt aus der Stellenanzeige",
+    intro:
+      "Sieh, wie gut du passt, bevor du die ganze Anzeige liest, speichere sie mit einem Klick auf deinem Board und lass Otto lange Bewerbungsformulare aus deinem Lebenslauf ausfüllen. Du prüfst jede Antwort und klickst selbst auf „Absenden“.",
+    onPost: "In der Stellenanzeige",
+    onForm: "Im Bewerbungsformular",
+    points: {
+      badge: {
+        title: "Deine Passung direkt in der Anzeige",
+        text: "Auf LinkedIn, Naukri und Karriereseiten von Unternehmen zeigt Ottos Badge, welche Fähigkeiten aus der Anzeige dein Lebenslauf hat und welche fehlen. Die Prüfung läuft in deinem Browser und schickt die Anzeige nirgendwohin.",
+      },
+      save: {
+        title: "Im Tracker speichern",
+        text: "„Speichern“ legt den Job unter „Zu bewerben“ auf deinem Bewerbungs-Board ab, mit einer Kopie der Anzeige, falls sie entfernt wird.",
+      },
+      tailor: {
+        title: "„Anpassen“ und „Anschreiben“ aus der Anzeige",
+        text: "Bei {plans} öffnet „Anpassen“ Otto mit deinem Lebenslauf, angepasst an diesen Job, und „Anschreiben“ mit einem Anschreiben dafür.",
+      },
+      fill: {
+        title: "„Mit Otto ausfüllen“ in Bewerbungsformularen",
+        text: "Bei {plans} füllt Otto Formulare von Greenhouse, Lever, Ashby und Workday aus deinem Lebenslauf und deinen gespeicherten Antworten aus. Du prüfst alles und klickst auf „Absenden“. Fragen zur Selbstauskunft oder Einwilligung füllt Otto nie aus.",
+      },
+    },
+    post: {
+      label:
+        "Beispiel: Ottos Badge in der Ecke einer Stellenanzeige als {title}, mit {found} von {total} gefundenen Fähigkeiten; {missing} fehlt.",
+      title: "Senior Produktdesigner (m/w/d)",
+      where: "Remote, Europa",
+      careers: "Karriere bei {company}",
+      meta: "Stellenanzeige",
+      about: "Über die Rolle",
+      bring: "Was du mitbringst",
+      found: "von <b>{total}</b> Fähigkeiten gefunden",
+      missing: "Fehlt: <b>{skill}</b>",
+      skill: "Barrierefreiheit",
+      actions: { save: "Speichern", tailor: "Anpassen", letter: "Anschreiben" },
+    },
+    form: {
+      label:
+        "Beispiel: „Mit Otto ausfüllen“ im Bewerbungsformular von {company}, mit {filled} ausgefüllten Feldern, dem angehängten Lebenslauf, einer entworfenen Antwort auf „{question}“ und der Frage zum Geschlecht, die für dich frei bleibt.",
+      window: "{company} · Bewerben",
+      meta: "Bewerbungsformular",
+      heading: "Auf diese Stelle bewerben",
+      fields: {
+        firstName: "Vorname",
+        lastName: "Nachname",
+        email: "E-Mail",
+        company: "Aktuelles Unternehmen",
+        portfolio: "Portfolio-Link",
+      },
+      resume: "Lebenslauf",
+      question: "Warum {company}?",
+      answer:
+        "Mir gefällt, wie {company} komplexe Daten leicht lesbar macht, und ich würde dieselbe Sorgfalt in das Produkt einbringen, von der Recherche bis zum Prototyp.",
+      draft: "Mit Otto entwerfen",
+      selfId: "Freiwillige Selbstauskunft",
+      gender: "Geschlecht",
+      select: "Auswählen…",
+      submit: "Bewerbung absenden",
+      filled: "{count} Felder ausgefüllt und <b>{file}</b> angehängt.",
+      leftForYou:
+        "Für dich offen: 1 Frage zur Selbstauskunft oder Einwilligung. Die beantwortet Otto nie.",
+      checkEvery:
+        "Prüfe jede Antwort und klicke dann selbst auf „Absenden“. Otto schickt nie ein Formular ab.",
+    },
+    addToChrome: "Zu Chrome hinzufügen",
     newTab: "(öffnet in neuem Tab)",
-    check: {
-      title: "Spalten können durcheinanderbringen, was Software liest",
-      text: "Lade eine PDF- oder Word-Datei hoch und sieh den reinen Text, den Bewerbungssoftware herausliest, mit einem Grund für jede Prüfung.",
-      see: "Was du siehst",
-      reads: "Was die Software liest",
-      seeAlt:
-        "Maya Chens zweispaltiger Lebenslauf als PDF: Skills, Sprachen und Ausbildung links, ihre Jobs rechts.",
-      readsAlt:
-        "Derselbe Lebenslauf, wie Bewerbungssoftware ihn liest: Die Skills der linken Spalte laufen in die Zeilen ihrer Jobs.",
-      link: "Wie Bewerbungssoftware einen Lebenslauf liest",
+    comingSoon: "Bald verfügbar",
+    notInStore: "Noch nicht im Chrome Web Store.",
+  },
+  portfolio: {
+    eyebrow: "Portfolio · für dich gehostet",
+    title: "Ein echtes Portfolio,",
+    titleEm: "online unter deinem eigenen Link.",
+    intro:
+      "Nicht einfach dein Lebenslauf als Webseite. Wähle eines von {count} Designs, und Otto füllt es mit deinen Projekten, deiner Arbeit, deinen Texten und Links. Wir hosten es, du musst also nichts einrichten. {offer}",
+    offer: "Es ist in Pro enthalten.",
+    offerTrial:
+      "Es ist in Pro enthalten, und du kannst mit einer {days}-tägigen Testphase starten.",
+    templates: {
+      paper:
+        "Von Hand gezeichnet: dein Name in Marker über einem Fuchs am Meer, getuschte Karten und wellige Unterstreichungen, bei Tag oder Nacht.",
+      gazette:
+        "Deine Seite als Zeitung von 1926: ein Titel in Frakturschrift, deine Schlagzeile, linierte Spalten und ein Nachrichtenticker.",
+      reel: "Ein riesiger, rotierender Titel über einer 3D-Kugel, dann jedes Projekt in einem Geräterahmen.",
     },
-    lineFix: {
-      title: "Schwache Zeilen mit deinen eigenen Fakten verbessern",
-      text: "Otto zeigt, was an einer Zeile schwach ist, und fragt nach dem fehlenden Fakt. Dann schreibt er sie aus deiner Antwort neu, und du behältst, bearbeitest oder überspringst sie.",
-      fact: "{fixes} Verbesserungen im Monat kostenlos mit einem Konto",
-      answeredAlt:
-        "Otto fragt, wie viele Kunden die Person bedient hat; die Antwort: 'About 150 a day'.",
-      resultAlt:
-        "Ottos Fassung der Zeile aus dieser Antwort: 'Served about 150 customers daily, making every smoothie to order and keeping service fast through weekend rush periods'.",
-      link: "Probier es mit deinem Lebenslauf",
-    },
-    jobs: {
-      title: "{count} offene Jobs, sortiert nach deinem Lebenslauf",
-      titleNoCount: "Offene Jobs, sortiert nach deinem Lebenslauf",
-      text: "Otto liest jeden Tag Karriereseiten von Unternehmen und öffentliche Job-Feeds und sortiert die Jobs aus deinem Berufsfeld. Ein kostenloses Konto zeigt deine besten {free}; Pro zeigt jeden Treffer.",
-      link: "Meine passenden Jobs finden",
-    },
-    match: {
-      title: "Deine Übereinstimmung, direkt auf der Stellenanzeige",
-      text: "Auf LinkedIn, Indeed und Karriereseiten zeigt Otto, welche Skills aus der Anzeige dein Lebenslauf hat und welche fehlen. Kostenlos mit einem Konto, und die Anzeige verlässt nie deinen Browser.",
-      alt: "Otto für Chrome neben einer Anzeige für Senior Product Designer auf LinkedIn, mit den Skills, die der Lebenslauf hat, und denen, die fehlen.",
-      link: "Zu Chrome hinzufügen",
-    },
-    fill: {
-      title: "Bewerbungsformulare ausgefüllt, nicht abgeschickt",
-      text: "Auf Greenhouse, Lever, Ashby und Workday trägt Otto deine Angaben aus Lebenslauf und gespeicherten Antworten ein und hängt deinen Lebenslauf an. Du prüfst jede Antwort und klickst selbst auf Absenden.",
-      alt: "Ein Greenhouse-Formular mit Maya Chens Angaben und Lebenslauf. Ottos Panel meldet 13 ausgefüllte Felder, lässt Fragen zur Selbstauskunft offen und bittet sie, jede Antwort zu prüfen und selbst abzusenden.",
-    },
-    inbox: {
-      title: "Job-E-Mails verschieben die Karten auf deinem Board",
-      text: "Richte einen Gmail-Filter ein, der Job-E-Mails an Otto weiterleitet. Ein Dankeschön fügt den Job hinzu, eine Einladung verschiebt ihn zu den Interviews, und eine Absage schließt ihn.",
-      alt: "Maya Chens Bewerbungs-Board nach ihren Job-E-Mails: Quill ist mit dem Termin aus der Einladung bei den Interviews, Northwind ist abgesagt.",
-      link: "So funktioniert der Tracker",
-    },
-    interview: {
-      title: "Ein Vorbereitungspaket für jedes Interview",
-      text: "Otto liest die Stellenanzeige und deinen Lebenslauf und schreibt dann die wahrscheinlichen Fragen und Geschichten aus deinen eigenen Zeilen. Übe laut, mit Otto als Interviewer.",
-      link: "Mehr zur Interviewvorbereitung",
-    },
-    portfolio: {
-      title: "Eine Portfolio-Website, keine Lebenslauf-Webseite",
-      text: "Wähle eins von {count} Designs, und Otto füllt es mit deinen Projekten, Stationen und Links. Wir hosten es unter ottosensei.com/p/dein-name.",
-      paperAlt:
-        "Maya Chens Portfolio im Design Paper: ihr Name in Marker über einem Fuchs am Meer.",
-      gazetteAlt:
-        "Dasselbe Portfolio im Design Gazette, gesetzt wie eine alte Zeitung: The Daily Chen.",
-      link: "Mein Portfolio erstellen",
-    },
+    link: "Mein Portfolio erstellen",
   },
   wontDo: {
     title: "Was Otto nicht tut",
@@ -127,6 +333,7 @@ export default {
     },
   },
   pricingTeaser: {
+    eyebrow: "Preise",
     title: "Die Grundlagen sind kostenlos.",
     titleEm: "Mehr, wenn die Jobsuche Fahrt aufnimmt.",
     free: "<b>{plan}:</b> Prüfe, verbessere und lade {resumes} als PDF herunter, mit {fixes} Zeilenkorrekturen pro Monat von Otto.",
@@ -188,5 +395,6 @@ export default {
   finalCta: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
     title: "Sieh, was die Software sieht.",
+    note: "Prüfen und PDFs sind kostenlos. Pro und Max bringen mehr Hilfe von Otto.",
   },
 } satisfies Translation<Messages["home"]>;

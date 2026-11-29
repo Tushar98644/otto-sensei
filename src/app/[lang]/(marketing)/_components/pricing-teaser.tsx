@@ -3,9 +3,11 @@ import { applicationLimit, PLANS, PRO_TRIAL, resumeLimit } from "@/config/plans"
 import { fmt } from "@/i18n/format";
 import { rich } from "@/i18n/rich";
 import { trialOffered } from "@/lib/billing/intervals";
+import { cn } from "@/lib/utils";
+import { displayItalic } from "./display-italic";
 import type { HomeProps } from "./home-copy";
 import type { PriceCopy } from "./price-copy";
-import { ArrowLink, Section, SectionHeader } from "./section";
+import { Section, SectionHeader, SectionLink } from "./section";
 
 const plan = (chunk: string) => <strong className="font-medium text-ink">{chunk}</strong>;
 
@@ -20,12 +22,17 @@ export function PricingTeaser({ t, format, href, prices }: HomeProps & { prices:
       labelledBy="pricing-teaser-title"
       lazySize="[contain-intrinsic-size:auto_430px] sm:[contain-intrinsic-size:auto_360px]"
     >
-      <SectionHeader id="pricing-teaser-title" title={`${words.title} ${words.titleEm}`} />
-      <ul
-        role="list"
-        className="mt-10 grid border-y border-border text-[1.0625rem]/7 text-muted sm:grid-cols-2"
-      >
-        <li className="py-6 sm:pr-10">
+      <SectionHeader
+        id="pricing-teaser-title"
+        eyebrow={words.eyebrow}
+        title={
+          <>
+            {words.title} <em className={cn("block", displayItalic.className)}>{words.titleEm}</em>
+          </>
+        }
+      />
+      <ul role="list" className="mt-8 flex max-w-prose flex-col gap-3 text-lg/7 text-muted">
+        <li>
           {rich(
             words.free,
             { b: plan },
@@ -36,7 +43,7 @@ export function PricingTeaser({ t, format, href, prices }: HomeProps & { prices:
             },
           )}
         </li>
-        <li className="border-t border-border py-6 sm:border-t-0 sm:border-l sm:pl-10">
+        <li>
           {rich(
             words.pro,
             { b: plan },
@@ -50,9 +57,7 @@ export function PricingTeaser({ t, format, href, prices }: HomeProps & { prices:
           )}
         </li>
       </ul>
-      <p className="mt-7">
-        <ArrowLink href={href(ROUTES.pricing)}>{words.link}</ArrowLink>
-      </p>
+      <SectionLink href={href(ROUTES.pricing)}>{words.link}</SectionLink>
     </Section>
   );
 }

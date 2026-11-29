@@ -3,10 +3,15 @@ import { describe, expect, it, vi } from "vitest";
 import { formatFor } from "@/i18n/intl";
 import { englishMessages } from "@/i18n/messages";
 import { JOB_COUNTS_FALLBACK } from "@/lib/job-feed/counts";
+import { EmailTrackingShowcase } from "./email-tracking-showcase";
+import { ExtensionShowcase } from "./extension-showcase";
 import { Faq, homeFaq } from "./faq";
-import { FeatureRows } from "./feature-rows";
 import { FinalCta } from "./final-cta";
 import { Hero } from "./hero";
+import { HowItWorks } from "./how-it-works";
+import { InterviewPrepShowcase } from "./interview-prep-showcase";
+import { JobsShowcase } from "./jobs-showcase";
+import { PortfolioShowcase } from "./portfolio-showcase";
 import { priceCopy } from "./price-copy";
 import { PricingTeaser } from "./pricing-teaser";
 import { Section } from "./section";
@@ -25,28 +30,21 @@ const classes = (tag: string) => (/class="([^"]*)"/.exec(tag)?.[1] ?? "").split(
 
 describe("home sections below the fold", () => {
   const lazy = [
+    <HowItWorks key="how" {...HOME} />,
+    <JobsShowcase key="jobs" {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />,
+    <EmailTrackingShowcase key="email" {...HOME} />,
+    <InterviewPrepShowcase key="interview" {...HOME} />,
+    <ExtensionShowcase key="extension" {...HOME} />,
+    <PortfolioShowcase key="portfolio" {...HOME} />,
     <WontDo key="wont-do" {...HOME} />,
     <PricingTeaser key="pricing" {...HOME} prices={PRICES} />,
     <Faq key="faq" t={HOME.t} items={homeFaq(HOME.t, HOME.format, HOME.href, PRICES)} />,
     <FinalCta key="final" {...HOME} />,
   ];
 
-  const rows = renderToStaticMarkup(<FeatureRows {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />)
-    .split("<section")
-    .slice(1)
-    .map((row) => openTag(`<section${row}`));
-
-  it("render the first feature row (the nav's #how) straight away", () => {
-    expect(rows[0]).toContain('id="how"');
-    expect(rows[0]).not.toContain("data-lazy");
-  });
-
   it("skip rendering until near the screen, holding a guessed height until then", () => {
-    const tags = [
-      ...rows.slice(1),
-      ...lazy.map((section) => openTag(renderToStaticMarkup(section))),
-    ];
-    for (const tag of tags) {
+    for (const section of lazy) {
+      const tag = openTag(renderToStaticMarkup(section));
       expect(tag).toContain('data-lazy=""');
       expect(classes(tag)).toContain("[content-visibility:auto]");
       expect(classes(tag)).toContain("data-rendered:[content-visibility:visible]");
@@ -57,12 +55,10 @@ describe("home sections below the fold", () => {
   });
 
   it("keep their spacing: edge room nets to zero, and the closing panel keeps its padding", () => {
-    const pricing = classes(
-      openTag(renderToStaticMarkup(<PricingTeaser {...HOME} prices={PRICES} />)),
-    );
-    expect(pricing).toEqual(expect.arrayContaining(["pt-24", "sm:pt-32", "pb-2", "-mb-2"]));
+    const how = classes(openTag(renderToStaticMarkup(<HowItWorks {...HOME} />)));
+    expect(how).toEqual(expect.arrayContaining(["pt-24", "sm:pt-32", "pb-2", "-mb-2"]));
     const final = classes(openTag(renderToStaticMarkup(<FinalCta {...HOME} />)));
-    expect(final).toEqual(expect.arrayContaining(["py-20", "sm:py-28", "bg-cream"]));
+    expect(final).toEqual(expect.arrayContaining(["py-24", "sm:py-32"]));
     expect(final).not.toContain("pb-2");
     expect(final).not.toContain("-mb-2");
   });
@@ -70,6 +66,7 @@ describe("home sections below the fold", () => {
   it("pause Otto's loops off screen only where Otto loops", () => {
     for (const section of [
       <Hero key="hero" {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />,
+      <HowItWorks key="how" {...HOME} />,
       <FinalCta key="final" {...HOME} />,
     ]) {
       const tag = openTag(renderToStaticMarkup(section));

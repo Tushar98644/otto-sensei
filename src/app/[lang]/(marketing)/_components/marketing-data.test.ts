@@ -20,6 +20,7 @@ import {
   quotaLine as quotaLineIn,
 } from "./plan-features";
 import { usd } from "./price-copy";
+import { demoChecks } from "./recruiter-demo-data";
 
 const EN = englishMessages().pricing;
 const FORMAT = formatFor("en");
@@ -147,5 +148,13 @@ describe("plan copy", () => {
     expect(formatUsd(0)).toBe("$0");
     expect(formatUsd(12.5)).toBe("$12.50");
     expect(formatUsd(PLANS.pro.priceUsd)).toBe(`$${PLANS.pro.priceUsd}`);
+  });
+});
+
+describe("recruiter demo", () => {
+  const DEMO_CHECKS = demoChecks(englishMessages().home.how.checks.items);
+
+  it("orders checks like a real report: fail, warn, pass", () => {
+    expect(DEMO_CHECKS.map((check) => check.status)).toEqual(["fail", "warn", "pass"]);
   });
 });

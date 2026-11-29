@@ -39,22 +39,29 @@ describe("Garamond's italic", () => {
     expect(styles(root)).toEqual(["normal"]);
   });
 
-  it("is declared once, and set only on the hero's italic line", async () => {
-    const [{ Hero }, { PricingTeaser }] = await Promise.all([
-      import("./hero"),
-      import("./pricing-teaser"),
-    ]);
+  it("is declared once, for the marketing headings, and set on each heading's italic phrase", async () => {
+    const [{ Hero }, { InterviewPrepShowcase }, { PortfolioShowcase }, { PricingTeaser }] =
+      await Promise.all([
+        import("./hero"),
+        import("./interview-prep-showcase"),
+        import("./portfolio-showcase"),
+        import("./pricing-teaser"),
+      ]);
     const italic = calls.filter((call) => styles(call).includes("italic"));
     expect(italic).toHaveLength(1);
     expect(styles(italic[0])).toEqual(["italic"]);
     const { home, pricing } = englishMessages();
     const props = { t: home, format: formatFor("en"), href: (path: string) => path };
-    const hero = ems(renderToStaticMarkup(<Hero {...props} jobCounts={JOB_COUNTS_FALLBACK} />));
-    expect(hero).toEqual(['<em class="block face-italic">']);
-    const teaser = renderToStaticMarkup(
-      <PricingTeaser {...props} prices={priceCopy(pricing, props.format)} />,
-    );
-    expect(ems(teaser)).toHaveLength(0);
+    for (const node of [
+      <Hero key="hero" {...props} jobCounts={JOB_COUNTS_FALLBACK} />,
+      <InterviewPrepShowcase key="interview" {...props} />,
+      <PortfolioShowcase key="portfolio" {...props} />,
+      <PricingTeaser key="pricing" {...props} prices={priceCopy(pricing, props.format)} />,
+    ]) {
+      const found = ems(renderToStaticMarkup(node));
+      expect(found).toHaveLength(1);
+      expect(found[0]).toBe('<em class="block face-italic">');
+    }
   });
 
   it("falls back to the same serifs as the rest of the heading while it loads", async () => {
