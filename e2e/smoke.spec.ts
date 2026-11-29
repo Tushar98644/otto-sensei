@@ -3,7 +3,9 @@ import { sampleResume, seedResume, signInWithForm } from "./helpers";
 
 test("the home page loads @mobile", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: /See your resume/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /^Your whole job hunt, in one place\.$/ }),
+  ).toBeVisible();
 });
 
 test("the pricing page loads", async ({ page }) => {

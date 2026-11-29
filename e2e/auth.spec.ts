@@ -166,7 +166,9 @@ test.describe("signing out", () => {
       page.getByRole("region", { name: "Notifications" }).getByText("You're signed out."),
     ).toBeVisible();
     await expect(page).toHaveURL((url) => url.pathname === "/", COMPILE);
-    await expect(page.getByRole("heading", { level: 1, name: /See your resume/ })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: /^Your whole job hunt, in one place\.$/ }),
+    ).toBeVisible();
     await expect(page.getByRole("banner").getByRole("link", { name: "Sign in" })).toBeVisible();
     await expect(page.getByRole("banner").getByRole("link", { name: "Dashboard" })).toHaveCount(0);
     expect(await signedInEmail(page)).toBeNull();

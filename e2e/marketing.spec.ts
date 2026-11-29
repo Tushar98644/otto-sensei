@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { BRAND } from "@/config/brand";
 import { expect, test } from "./fixtures";
 
 type PublicPage = { name: string; path: string; heading: string | RegExp };
@@ -51,6 +52,76 @@ const JOB_MATCH: PublicPage = {
   path: "/job-match",
   heading: "Does your resume match this job?",
 };
+const FREE_TOOLS: PublicPage = {
+  name: "free tools",
+  path: "/free-tools",
+  heading: "Free tools for your job hunt",
+};
+const INTERVIEW_PREP: PublicPage = {
+  name: "interview prep",
+  path: "/interview-prep",
+  heading: "AI interview prep built from your own resume.",
+};
+const RESUME_CHECKER: PublicPage = {
+  name: "resume checker",
+  path: "/resume-checker",
+  heading: "Free resume checker: see how hiring software reads your file",
+};
+const RESUME_EXAMPLES: PublicPage = {
+  name: "resume examples",
+  path: "/resume-examples",
+  heading: /^Resume examples for \d+ jobs\.$/,
+};
+const RESUME_BUILDER: PublicPage = {
+  name: "resume builder",
+  path: "/resume-builder",
+  heading: "A resume builder that shows what software reads.",
+};
+const COVER_LETTERS: PublicPage = {
+  name: "cover letter generator",
+  path: "/cover-letter-generator",
+  heading: "An AI cover letter generator that sticks to your facts.",
+};
+const APPLICATION_TRACKER: PublicPage = {
+  name: "application tracker",
+  path: "/job-application-tracker",
+  heading: "A job application tracker that keeps up with your inbox.",
+};
+const PORTFOLIO_BUILDER: PublicPage = {
+  name: "portfolio website builder",
+  path: "/portfolio-website-builder",
+  heading: "From resume to portfolio website, hosted at your own link.",
+};
+
+// A part of a page that an in-page link scrolls to, found by its heading.
+type PageSection = { path: string; hash: string; level: number; heading: RegExp };
+
+const HOW_IT_WORKS: PageSection = {
+  path: "/",
+  hash: "#how",
+  level: 2,
+  heading: /^Every step of the hunt\./,
+};
+const JOBS_SECTION: PageSection = {
+  path: "/",
+  hash: "#jobs",
+  level: 3,
+  heading: /^Jobs ranked for your resume\.$/,
+};
+const CHROME_SECTION: PageSection = {
+  path: "/",
+  hash: "#chrome",
+  level: 2,
+  heading: /^Otto fills the forms\./,
+};
+const CONNECTOR_SECTION: PageSection = {
+  path: "/free-tools",
+  hash: "#mcp",
+  level: 2,
+  heading: /^Otto Jobs in Claude and ChatGPT$/,
+};
+
+const NAV_LINKS = ["Product", "Jobs", "Free tools", "Pricing"];
 
 const PUBLIC_PAGES: readonly PublicPage[] = [
   HOME,
@@ -67,16 +138,30 @@ const PUBLIC_PAGES: readonly PublicPage[] = [
   JOB_MATCH,
 ];
 
-const FOOTER_LINKS: readonly { label: string; page: PublicPage }[] = [
-  { label: "Job match check", page: JOB_MATCH },
-  { label: "Pricing", page: PRICING },
-  { label: "Resume templates", page: TEMPLATES },
-  { label: "ATS guides", page: ATS_INDEX },
-  { label: "Comparisons", page: COMPARE_INDEX },
-  { label: "Privacy", page: PRIVACY },
-  { label: "Terms", page: TERMS },
-  { label: "Refunds", page: REFUNDS },
-  { label: "Acceptable use", page: ACCEPTABLE_USE },
+type FooterLink = { label: string; to: PublicPage | PageSection } | { label: string; mail: string };
+
+const FOOTER_LINKS: readonly FooterLink[] = [
+  { label: "Resume check", to: HOW_IT_WORKS },
+  { label: "Jobs and map", to: JOBS_SECTION },
+  { label: "Otto for Chrome", to: CHROME_SECTION },
+  { label: "Interview prep", to: INTERVIEW_PREP },
+  { label: "Pricing", to: PRICING },
+  { label: "Resume checker", to: RESUME_CHECKER },
+  { label: "Resume templates", to: TEMPLATES },
+  { label: "Resume examples", to: RESUME_EXAMPLES },
+  { label: "Job match check", to: JOB_MATCH },
+  { label: "Resume builder", to: RESUME_BUILDER },
+  { label: "Cover letters", to: COVER_LETTERS },
+  { label: "Application tracker", to: APPLICATION_TRACKER },
+  { label: "Portfolio website", to: PORTFOLIO_BUILDER },
+  { label: "ATS guides", to: ATS_INDEX },
+  { label: "Comparisons", to: COMPARE_INDEX },
+  { label: "Otto Jobs connector", to: CONNECTOR_SECTION },
+  { label: "Contact", mail: BRAND.supportEmail },
+  { label: "Privacy", to: PRIVACY },
+  { label: "Terms", to: TERMS },
+  { label: "Refunds", to: REFUNDS },
+  { label: "Acceptable use", to: ACCEPTABLE_USE },
 ];
 
 const PHONE = { width: 390, height: 844 };
@@ -123,12 +208,26 @@ function footerNav(page: Page) {
   return page.getByRole("contentinfo").getByRole("navigation", { name: "Footer" });
 }
 
-function sectionHeading(page: Page, name: string | RegExp) {
-  return page.getByRole("heading", { level: 2, name });
+async function expectAt(page: Page, { path, hash, level, heading }: PageSection) {
+  await expect(page).toHaveURL((url) => url.pathname === path && url.hash === hash);
+  // Lenis marks the page while it glides, so the heading is checked where the scroll ends.
+  await expect(page.locator("html")).not.toHaveClass(/\blenis-smooth\b/);
+  await expect(page.getByRole("heading", { level, name: heading })).toBeInViewport();
 }
 
-const HOW_IT_WORKS = "From old file to clean PDF";
-const JOBS_SECTION = /^(\d[\d,+]* )?open jobs Otto can rank for you$/i;
+async function expectArrived(page: Page, target: PublicPage | PageSection) {
+  if ("hash" in target) await expectAt(page, target);
+  else await expectOn(page, target);
+}
+
+// The menu button only toggles once the page has hydrated, so a click that came too early is tried again.
+async function openMenu(page: Page) {
+  const menu = page.getByRole("button", { name: "Menu" });
+  await expect(async () => {
+    if ((await menu.getAttribute("aria-expanded")) !== "true") await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true", { timeout: 1_000 });
+  }).toPass();
+}
 
 // A screen at a time, so every lazy image on the way starts loading.
 async function scrollToEnd(page: Page) {
@@ -199,18 +298,19 @@ test.describe("navigation", () => {
     const problems = watchForProblems(page, { navigates: true });
     await page.goto(TERMS.path);
     await expect(pageHeading(page, TERMS)).toBeVisible();
-    await expect(mainNav(page).getByRole("link")).toHaveText(["How it works", "Jobs", "Pricing"]);
+    await expect(mainNav(page).getByRole("link")).toHaveText(NAV_LINKS);
 
     await mainNav(page).getByRole("link", { name: "Pricing", exact: true }).click();
     await expectOn(page, PRICING);
 
-    await mainNav(page).getByRole("link", { name: "How it works", exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === "/" && url.hash === "#how");
-    await expect(sectionHeading(page, HOW_IT_WORKS)).toBeInViewport();
+    await mainNav(page).getByRole("link", { name: "Free tools", exact: true }).click();
+    await expectOn(page, FREE_TOOLS);
+
+    await mainNav(page).getByRole("link", { name: "Product", exact: true }).click();
+    await expectAt(page, HOW_IT_WORKS);
 
     await mainNav(page).getByRole("link", { name: "Jobs", exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === "/" && url.hash === "#jobs");
-    await expect(sectionHeading(page, JOBS_SECTION)).toBeInViewport();
+    await expectAt(page, JOBS_SECTION);
 
     await header(page).getByRole("link", { name: "Sign in", exact: true }).click();
     await expect(page).toHaveURL((url) => url.pathname === "/login");
@@ -240,9 +340,14 @@ test.describe("navigation", () => {
     await expect(footerNav(page).getByRole("link")).toHaveText(
       FOOTER_LINKS.map(({ label }) => label),
     );
-    for (const { label, page: target } of FOOTER_LINKS) {
-      await footerNav(page).getByRole("link", { name: label, exact: true }).click();
-      await expectOn(page, target);
+    for (const link of FOOTER_LINKS) {
+      const anchor = footerNav(page).getByRole("link", { name: link.label, exact: true });
+      if ("mail" in link) {
+        await expect(anchor).toHaveAttribute("href", `mailto:${link.mail}`);
+        continue;
+      }
+      await anchor.click();
+      await expectArrived(page, link.to);
     }
     expect(problems).toEqual([]);
   });
@@ -267,36 +372,36 @@ test.describe("navigation", () => {
     await expectOn(page, ATS_INDEX);
 
     await page.goto(COMPARE_INDEX.path);
-    const comparisons = page.getByRole("region", { name: "Comparisons" }).getByRole("link");
+    const comparisons = page
+      .getByRole("region", { name: "Otto Sensei vs the others" })
+      .getByRole("link");
     await expect(comparisons.first()).toBeVisible();
     for (const href of await comparisons.evaluateAll((links) =>
       links.map((link) => link.getAttribute("href") ?? ""),
     )) {
-      expect(href).toMatch(/^\/compare\/[a-z]+$/);
+      expect(href).toMatch(/^\/compare\/[a-z0-9]+(-[a-z0-9]+)*$/);
       expect((await page.request.get(href)).status(), href).toBe(200);
     }
     await comparisons.filter({ hasText: /^Otto Sensei vs Jobscan/ }).click();
     await expectOn(page, COMPARISON);
     await page
-      .getByRole("region", { name: "The short answer" })
+      .getByRole("region", { name: "Try it on your resume" })
       .getByRole("link", { name: "Run the free match check" })
       .click();
     await expectOn(page, JOB_MATCH);
     expect(problems).toEqual([]);
   });
 
-  test("signed in, the header offers the dashboard instead of the sales links", async ({
-    page,
-    user,
-  }) => {
+  test("signed in, the header offers the dashboard instead of Sign in", async ({ page, user }) => {
     expect(user.plan).toBe("free");
     const problems = watchForProblems(page, { navigates: true });
     await page.goto(TEMPLATES.path);
     await expect(pageHeading(page, TEMPLATES)).toBeVisible();
     const dashboard = header(page).getByRole("link", { name: "Dashboard", exact: true });
     await expect(dashboard).toBeVisible();
-    await expect(mainNav(page)).toHaveCount(0);
+    await expect(mainNav(page).getByRole("link")).toHaveText(NAV_LINKS);
     await expect(header(page).getByRole("link", { name: "Sign in", exact: true })).toHaveCount(0);
+    await expect(header(page).getByRole("link", { name: "Check my resume" })).toHaveCount(0);
     await expect(footerNav(page).getByRole("link")).toHaveCount(FOOTER_LINKS.length);
 
     await dashboard.click();
@@ -359,15 +464,11 @@ test.describe("on a 390px phone", () => {
     await expect(pageHeading(page, PRIVACY)).toBeVisible();
     await expect(mainNav(page)).toBeHidden();
     const menu = page.getByRole("button", { name: "Menu" });
-    // The menu button only toggles once the page has hydrated.
-    await page.waitForLoadState("networkidle");
 
-    await menu.click();
-    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await openMenu(page);
     await expect(mainNav(page).getByRole("link")).toHaveText([
-      "How it works",
-      "Jobs",
-      "Pricing",
+      ...NAV_LINKS,
+      "Check my resume",
       "Sign in",
     ]);
     await mainNav(page).getByRole("link", { name: "Pricing", exact: true }).click();
@@ -375,21 +476,19 @@ test.describe("on a 390px phone", () => {
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(mainNav(page)).toBeHidden();
 
-    await menu.click();
-    await mainNav(page).getByRole("link", { name: "How it works", exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === "/" && url.hash === "#how");
-    await expect(sectionHeading(page, HOW_IT_WORKS)).toBeInViewport();
+    await openMenu(page);
+    await mainNav(page).getByRole("link", { name: "Product", exact: true }).click();
+    await expectAt(page, HOW_IT_WORKS);
     await expect(mainNav(page)).toBeHidden();
 
     // A link to a section of the page already open doesn't navigate, so the menu has to close itself.
-    await menu.click();
+    await openMenu(page);
     await mainNav(page).getByRole("link", { name: "Jobs", exact: true }).click();
-    await expect(page).toHaveURL((url) => url.pathname === "/" && url.hash === "#jobs");
-    await expect(sectionHeading(page, JOBS_SECTION)).toBeInViewport();
+    await expectAt(page, JOBS_SECTION);
     await expect(menu).toHaveAttribute("aria-expanded", "false");
     await expect(mainNav(page)).toBeHidden();
 
-    await menu.click();
+    await openMenu(page);
     await mainNav(page).getByRole("link", { name: "Sign in", exact: true }).click();
     await expect(page).toHaveURL((url) => url.pathname === "/login");
     await expect(page.getByRole("heading", { level: 1, name: "Sign in" })).toBeVisible();
