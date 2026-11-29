@@ -6,6 +6,7 @@ import { nearestLimit } from "@/components/account/near-limit";
 import type { Me } from "@/components/account/use-me";
 import { OttoNote } from "@/components/mascot/otto-note";
 import { useOtto } from "@/components/mascot/use-otto";
+import { SiteButton } from "@/components/site-v2/button";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -67,7 +68,7 @@ function Meter({
     <div className="flex min-w-0 flex-col gap-2">
       <p className="text-sm font-medium text-ink">{label}</p>
       <p aria-hidden className="flex items-baseline gap-1.5">
-        <span className="font-display text-3xl/9 text-ink lining-nums tabular-nums">
+        <span className="text-3xl/9 font-semibold tracking-[-0.03em] text-ink lining-nums tabular-nums">
           {format.number(usage.used)}
         </span>
         <span className="text-sm text-muted tabular-nums">
@@ -150,8 +151,8 @@ export function UsageMeters({
         <p className="text-sm/6 text-muted">{fmt(words.proOnly, { pro: PLANS.pro.name })}</p>
       ) : usage ? (
         <div className="flex flex-col gap-4">
-          <Button
-            variant="ghost"
+          <SiteButton
+            variant="quiet"
             size="sm"
             aria-expanded={all}
             aria-controls="usage-rest"
@@ -160,7 +161,7 @@ export function UsageMeters({
           >
             {all ? words.hideRest : words.showRest}
             <ChevronDown className={cn("transition-transform", all && "rotate-180")} />
-          </Button>
+          </SiteButton>
           {all ? (
             <div id="usage-rest" className="flex flex-col gap-4">
               {REST.map((feature) => (

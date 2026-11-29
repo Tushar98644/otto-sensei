@@ -1,21 +1,36 @@
-import { Check } from "lucide-react";
+import { siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { IntentLink } from "@/components/site/intent-link";
 import { ROUTES } from "@/components/site/routes";
 import { TextLink } from "@/components/site/text-link";
-import { Badge } from "@/components/ui/badge";
-import { buttonClasses } from "@/components/ui/button";
 import { PLANS, type PlanId } from "@/config/plans";
 import { cn } from "@/lib/utils";
 import type { PricingMessages } from "./price-copy";
 import type { PlanBadge, PlanCta } from "./plan-ctas";
 import type { PlanCopy } from "./plan-features";
 
+// The home page's plan sheet: one raised panel whose 1px gaps draw the hairlines between plans.
 export function plansPanelClasses(count: number): string {
   return cn(
-    "grid gap-3 rounded-3xl bg-surface-muted p-3 sm:p-6",
+    "grid gap-px overflow-hidden rounded-3xl bg-(--line) shadow-[var(--ring),var(--sh-3)]",
     count >= 3 ? "lg:grid-cols-3" : "lg:grid-cols-2",
   );
 }
+
+const PILL = cn(
+  k.mono,
+  "inline-flex h-6 w-fit shrink-0 items-center rounded-full px-3 text-xs/none font-medium whitespace-nowrap",
+);
+
+const PILL_TONES: Record<PlanBadge["tone"], string> = {
+  ink: "bg-(--accent-soft) text-(--accent-ink) shadow-[inset_0_0_0_1px_var(--accent-line)]",
+  neutral: "bg-(--surface-3) text-(--ink-2) shadow-[inset_0_0_0_1px_var(--line)]",
+};
+
+// The lead plan's mint wash and the accent hairline along its top (home-v2 .plan.pro).
+const LEAD =
+  "bg-[radial-gradient(110%_55%_at_50%_0%,var(--mint),transparent_70%),var(--surface)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,var(--accent),transparent)]";
 
 export type PlanPrice = {
   amount: string;
@@ -56,51 +71,49 @@ export function PlanCard({
   return (
     <div
       className={cn(
-        "flex flex-col rounded-2xl bg-surface p-6 sm:p-8 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-0",
+        "relative flex flex-col bg-(--surface) p-6 sm:p-8 lg:row-span-4 lg:grid lg:grid-rows-subgrid lg:gap-0 xl:p-10",
+        badge?.tone === "ink" && LEAD,
         className,
       )}
     >
-      <div className="flex flex-wrap items-center gap-3">
-        <Heading className="font-display text-3xl/9 font-normal text-ink sm:text-4xl/10">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Heading className="text-xl/7 font-semibold tracking-[-0.02em] text-(--ink)">
           {plan.name}
         </Heading>
-        {badge ? <Badge variant={badge.tone}>{badge.label}</Badge> : null}
+        {badge ? <span className={cn(PILL, PILL_TONES[badge.tone])}>{badge.label}</span> : null}
       </div>
-      <p className="mt-2 text-base/7 text-muted">{copy.summary}</p>
-      <div className="mt-6">
-        <p className="flex flex-wrap items-baseline gap-x-1 gap-y-2">
+      <p className="mt-2 text-sm/6 text-pretty text-(--ink-2)">{copy.summary}</p>
+      <div className="mt-7">
+        <p className="flex flex-wrap items-baseline gap-2">
           {price.reference ? (
-            <s className="mr-1 text-base text-subtle lining-nums tabular-nums">
+            <s className="text-base text-(--ink-3) lining-nums tabular-nums">
               <span className="sr-only">{labels.referencePrice}</span>
               {price.reference}
             </s>
           ) : null}
-          <span className="text-2xl font-semibold text-ink lining-nums tabular-nums">
+          <span className="text-5xl/none font-semibold tracking-[-0.045em] text-(--ink) lining-nums tabular-nums">
             {price.amount}
           </span>
-          <span aria-hidden="true" className="text-base text-muted">
+          <span aria-hidden="true" className="text-sm text-(--ink-2)">
             {price.period}
           </span>
           <span className="sr-only">{price.spoken}</span>
           {price.badge ? (
-            <Badge variant="neutral" className="ml-1 self-center">
-              {price.badge}
-            </Badge>
+            <span className={cn(PILL, PILL_TONES.neutral, "self-center")}>{price.badge}</span>
           ) : null}
         </p>
         {cta ? (
           <IntentLink
             href={cta.href}
-            className={buttonClasses({
-              variant: cta.primary ? "primary" : "secondary",
-              size: "lg",
-              className: "mt-6 w-full",
+            className={siteButton({
+              variant: cta.primary ? "primary" : "ghost",
+              className: "mt-7 w-full",
             })}
           >
             {cta.label}
           </IntentLink>
         ) : manage ? (
-          <p className="mt-6 flex h-12 items-center justify-center text-base">
+          <p className="mt-7 flex h-10 items-center justify-center text-sm">
             <TextLink href={ROUTES.dashboardAccount}>{labels.manage}</TextLink>
           </p>
         ) : null}
@@ -108,26 +121,30 @@ export function PlanCard({
           <p
             key={line}
             className={cn(
-              "text-center text-sm text-subtle",
+              k.note,
+              "text-center text-pretty",
               index === 0 ? "mt-3" : "mt-1",
-              !cta && !manage && index === 0 && "mt-6",
+              !cta && !manage && index === 0 && "mt-7",
             )}
           >
             {line}
           </p>
         ))}
       </div>
-      <div className="mt-6 border-t border-border pt-6">
-        {copy.lead ? <p className="mb-3 text-base font-medium text-ink">{copy.lead}</p> : null}
-        <ul className="flex flex-col gap-3">
+      <div className="mt-8 border-t border-(--line) pt-7">
+        {copy.lead ? <p className="mb-4 text-sm/6 font-medium text-(--ink)">{copy.lead}</p> : null}
+        <ul className="flex flex-col gap-4">
           {copy.features.map((feature) => (
-            <li key={feature} className="flex items-start gap-3 text-base text-ink">
-              <Check className="mt-0.5 size-5 shrink-0 text-ink" aria-hidden />
+            <li key={feature} className="flex items-start gap-3 text-sm/[1.45] text-(--ink-2)">
+              <Icon
+                name="check"
+                className="mt-0.5 size-[15px] [stroke-width:2.2] text-(--accent)"
+              />
               <span>{feature}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm/6 text-muted tabular-nums">{copy.quota}</p>
+        <p className={cn(k.note, "mt-5 tabular-nums")}>{copy.quota}</p>
       </div>
     </div>
   );

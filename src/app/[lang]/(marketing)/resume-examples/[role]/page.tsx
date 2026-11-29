@@ -6,7 +6,7 @@ import { ResumeWeb } from "@/components/share/resume-web";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
 import { TextLink } from "@/components/site/text-link";
-import { Panel } from "@/components/ui/panel";
+import k from "@/components/site-v2/kit.module.css";
 import { PLANS } from "@/config/plans";
 import type { Locale } from "@/i18n/config";
 import { fmt } from "@/i18n/format";
@@ -30,14 +30,17 @@ import { examplePath } from "@/lib/seo-pages/paths";
 import { cn } from "@/lib/utils";
 import { FaqList, faqEntries } from "../../_components/faq-list";
 import { NoteRows } from "../../_components/note-rows";
-import { SECTION_TITLE_CLASSES } from "../../_components/section";
 import { exampleHeadlineIn, exampleMeta, seoRelated } from "../../_components/seo-copy";
 import {
+  Band,
   Breadcrumbs,
   H2_CLASSES,
+  H3_CLASSES,
+  INTRO_CLASSES,
   PAGE_CLASSES,
   PageIntro,
   RelatedLinks,
+  TEXT_CLASSES,
 } from "../../ats/_components/guide-parts";
 import { lineCheckNote } from "../_components/line-check";
 import { StartFromExample } from "../_components/start-from-example";
@@ -89,19 +92,17 @@ function Lines({
   lint: Messages["lint"];
 }) {
   return (
-    <section aria-labelledby="lines-title" className="mt-24 sm:mt-32">
+    <section aria-labelledby="lines-title">
       <h2 id="lines-title" className={H2_CLASSES}>
         {t.linesTitle}
       </h2>
-      <p className="mt-4 max-w-prose text-base/7 text-pretty text-muted">{t.linesIntro}</p>
-      <ul role="list" className="mt-8 divide-y divide-border border-y border-border">
+      <p className={INTRO_CLASSES}>{t.linesIntro}</p>
+      <ul role="list" className={cn(k.rows, "mt-8")}>
         {example.lines.map((line) => (
           <li key={line.weak} className="grid gap-6 py-8 sm:grid-cols-2 sm:gap-8">
             <div className="flex flex-col gap-4">
-              <p className="flex flex-col gap-1 text-base/7 text-pretty text-muted">
-                <span className="text-xs/4 font-medium tracking-widest text-subtle uppercase">
-                  {t.before}
-                </span>
+              <p className="flex flex-col gap-2 text-base/7 text-pretty text-muted">
+                <span className={k.km}>{t.before}</span>
                 {line.weak}
               </p>
               <OttoNote
@@ -111,10 +112,8 @@ function Lines({
                 message={lineCheckNote(line.weak, locale, lint)}
               />
             </div>
-            <p className="flex flex-col gap-1 text-base/7 text-pretty text-ink">
-              <span className="text-xs/4 font-medium tracking-widest text-subtle uppercase">
-                {t.after}
-              </span>
+            <p className="flex flex-col gap-2 text-base/7 text-pretty text-ink">
+              <span className={cn(k.km, "text-(--accent-ink)")}>{t.after}</span>
               {line.strong}
             </p>
           </li>
@@ -133,23 +132,17 @@ function Skills({ example, t, href }: { example: RoleExample; t: ExampleWords; h
       <h2 id="skills-title" className={H2_CLASSES}>
         {t.skillsTitle}
       </h2>
-      <p className="mt-4 max-w-prose text-base/7 text-pretty text-muted">
-        {rich(t.skillsIntro, { link: matchCheck })}
-      </p>
-      <dl className="mt-8 divide-y divide-border border-y border-border">
+      <p className={INTRO_CLASSES}>{rich(t.skillsIntro, { link: matchCheck })}</p>
+      <dl className={cn(k.rows, "mt-8")}>
         {example.skills.map((group) => (
           <div key={group.label} className="grid gap-2 py-6 sm:grid-cols-2 sm:gap-8">
-            <dt className="text-lg/7 font-medium tracking-tight text-ink">{group.label}</dt>
-            <dd className="max-w-prose text-base/7 text-pretty text-muted">
-              {group.items.join(", ")}
-            </dd>
+            <dt className={H3_CLASSES}>{group.label}</dt>
+            <dd className={TEXT_CLASSES}>{group.items.join(", ")}</dd>
           </div>
         ))}
         <div className="grid gap-2 py-6 sm:grid-cols-2 sm:gap-8">
-          <dt className="text-lg/7 font-medium tracking-tight text-ink">{t.titlesLabel}</dt>
-          <dd className="max-w-prose text-base/7 text-pretty text-muted">
-            {fmt(t.titles, { titles: example.titles.join(", ") })}
-          </dd>
+          <dt className={H3_CLASSES}>{t.titlesLabel}</dt>
+          <dd className={TEXT_CLASSES}>{fmt(t.titles, { titles: example.titles.join(", ") })}</dd>
         </div>
       </dl>
     </section>
@@ -169,23 +162,22 @@ function ClosingPanel({
 }) {
   const blank = (chunk: string) => <TextLink href={href(ROUTES.studio)}>{chunk}</TextLink>;
   return (
-    <section
-      aria-labelledby="example-end-title"
-      className="mt-24 flex flex-col items-center rounded-3xl bg-surface-muted px-6 py-16 text-center sm:mt-32 sm:py-24"
-    >
+    <section aria-labelledby="example-end-title" className={k.cta}>
       <Otto pose="point" size={144} title={t.otto} className="size-28 sm:size-36" />
-      <h2 id="example-end-title" className={cn("mt-8", SECTION_TITLE_CLASSES)}>
+      <h2 id="example-end-title" className={cn(k.ctaTitle, "mt-8")}>
         {t.closingTitle}
       </h2>
-      <p className="mt-4 max-w-prose text-base/7 text-pretty text-muted">{t.closingText}</p>
+      <p className={cn(k.lead, "mt-5 max-w-prose")}>{t.closingText}</p>
       <StartFromExample
         slug={example.slug}
         role={example.role}
         label={t.start}
         locale={locale}
-        className="mt-8"
+        className="mt-10"
       />
-      <p className="mt-3 text-sm text-subtle">{rich(t.blank, { link: blank })}</p>
+      <p className="mt-4 max-w-prose text-sm/6 text-pretty text-subtle">
+        {rich(t.blank, { link: blank })}
+      </p>
     </section>
   );
 }
@@ -229,18 +221,20 @@ export default async function ExamplePage({ params }: Props) {
         <h2 id="example-title" className="sr-only">
           {t.resumeTitle}
         </h2>
-        <Panel>
+        <div className={cn(k.pnl, "p-3 sm:p-6 lg:p-10")}>
           <ResumeWeb
             resume={resume}
             headingLevel={3}
             linked={false}
-            className="mx-auto max-w-3xl rounded-2xl bg-surface px-5 py-8 shadow-page sm:px-12 sm:py-12"
+            className="mx-auto max-w-3xl rounded-xl bg-surface px-5 py-8 shadow-page sm:px-12 sm:py-12"
           />
-          <p className="mx-auto mt-4 max-w-3xl px-1 text-sm/6 text-pretty text-subtle sm:px-0">
+          <p className="mx-auto mt-4 max-w-3xl px-1 text-sm/6 text-pretty text-muted sm:px-0">
             {example.person} {formatNote(example, t)}
           </p>
-        </Panel>
+        </div>
       </section>
+
+      <Band />
 
       <Lines example={example} t={t} locale={locale} lint={lint} />
       <Skills example={example} t={t} href={href} />
@@ -268,6 +262,8 @@ export default async function ExamplePage({ params }: Props) {
         </h2>
         <FaqList items={example.faq} className="lg:col-span-2" />
       </section>
+
+      <Band />
 
       <ClosingPanel example={example} t={t} href={href} locale={locale} />
 

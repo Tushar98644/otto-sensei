@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
@@ -9,14 +8,17 @@ import { loginHref } from "@/components/account/next-path";
 import { useMe } from "@/components/account/use-me";
 import { Otto } from "@/components/mascot/otto";
 import { OttoNote } from "@/components/mascot/otto-note";
+import { SiteButton, siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { ROUTES } from "@/components/site/routes";
 import { Alert } from "@/components/ui/alert";
-import { Button, buttonClasses } from "@/components/ui/button";
 import { LivePill } from "@/components/ui/live-pill";
 import { fmt } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages";
 import { api } from "@/lib/api/client";
 import { CHROME_STORE_URL } from "@/lib/extension/store";
+import { cn } from "@/lib/utils";
 import {
   PAGE_SOURCE,
   readExtensionMessage,
@@ -104,13 +106,9 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
   return (
     <div className="flex flex-col items-center gap-8 text-center">
       <Otto pose={done ? "cheer" : "wave"} size={132} settle lively={!done} />
-      <div className="flex flex-col items-center gap-3">
-        <h1 className="font-display text-4xl/10 font-normal tracking-tight text-balance text-ink sm:text-5xl/13">
-          {done ? words.doneTitle : words.title}
-        </h1>
-        <p className="max-w-md text-base/7 text-pretty text-muted">
-          {done ? words.doneIntro : words.intro}
-        </p>
+      <div className="flex flex-col items-center gap-4">
+        <h1 className={k.h2}>{done ? words.doneTitle : words.title}</h1>
+        <p className={cn(k.lead, "max-w-md")}>{done ? words.doneIntro : words.intro}</p>
       </div>
 
       <div aria-live="polite" className="flex w-full flex-col items-center gap-4">
@@ -126,9 +124,9 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
             title={words.missing}
             className="w-full max-w-md text-left"
             action={
-              <Button variant="secondary" size="sm" onClick={retry}>
+              <SiteButton variant="ghost" size="sm" onClick={retry}>
                 {words.added}
-              </Button>
+              </SiteButton>
             }
           >
             {CHROME_STORE_URL ? words.missingStore : words.missingSoon}
@@ -139,9 +137,9 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
             title={words.failed}
             className="w-full max-w-md text-left"
             action={
-              <Button variant="secondary" size="sm" onClick={retry}>
+              <SiteButton variant="ghost" size="sm" onClick={retry}>
                 {words.tryAgain}
-              </Button>
+              </SiteButton>
             }
           >
             {step.message}
@@ -154,7 +152,7 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
 
 function ConnectedCard({ words, email }: { words: ConnectWords; email: string }) {
   return (
-    <div className="flex w-full max-w-md flex-col gap-5 rounded-2xl bg-surface p-5 text-left shadow-card sm:p-6">
+    <div className={cn(k.card, "w-full max-w-md gap-5 p-5 text-left shadow-(--sh-2) sm:p-6")}>
       <LivePill className="self-start">{fmt(words.connectedAs, { email })}</LivePill>
       <OttoNote
         size="sm"
@@ -165,13 +163,13 @@ function ConnectedCard({ words, email }: { words: ConnectWords; email: string })
         })}
       />
       <div className="flex flex-wrap gap-2">
-        <Link href={ROUTES.dashboardApplications} className={buttonClasses({ size: "sm" })}>
+        <Link href={ROUTES.dashboardApplications} className={siteButton({ size: "sm" })}>
           {words.board}
-          <ArrowRight aria-hidden />
+          <Icon name="arrow" />
         </Link>
-        <Button variant="ghost" size="sm" onClick={() => window.close()}>
+        <SiteButton variant="quiet" size="sm" onClick={() => window.close()}>
           {words.close}
-        </Button>
+        </SiteButton>
       </div>
     </div>
   );

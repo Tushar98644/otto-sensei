@@ -1,9 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Otto, type OttoPose } from "@/components/mascot/otto";
+import { IntentLink } from "@/components/site/intent-link";
 import { siteButton } from "@/components/site-v2/button";
 import { Icon } from "@/components/site-v2/icons";
 import k from "@/components/site-v2/kit.module.css";
 import { cn } from "@/lib/utils";
+import { displayItalic } from "./display-italic";
+import { type FaqItem, FaqList } from "./faq-list";
 
 // Below the fold: the browser skips laying out and painting it until it nears the screen.
 export const LAZY_SECTION = "[content-visibility:auto] data-rendered:[content-visibility:visible]";
@@ -131,5 +135,132 @@ export function MomentCaption({
       )}
       <p className="text-[15px]/[1.6] text-muted">{children}</p>
     </div>
+  );
+}
+
+// The home page's square grid: framed rows between the side rails, with hatched gaps between them.
+export function Frames({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn(k.row, className)}>{children}</div>;
+}
+
+export function FrameGap({ top = false }: { top?: boolean }) {
+  return <div aria-hidden="true" className={cn(k.fr, k.gap, k.hatch, k.xr, top && k.top)} />;
+}
+
+export function FramedSection({
+  id,
+  labelledBy,
+  className,
+  children,
+}: {
+  id?: string;
+  labelledBy: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={labelledBy} className={k.fr}>
+      <div className={cn(k.gc, className)}>{children}</div>
+    </section>
+  );
+}
+
+// A free tool's centred page title; the stressed phrase takes its own line.
+export function ToolHero({
+  eyebrow,
+  title,
+  titleEm,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  titleEm: string;
+  children: ReactNode;
+}) {
+  return (
+    <header className={cn("container-page", k.hero, k.heroCenter)}>
+      <p className={k.eyebrow}>{eyebrow}</p>
+      <h1 className={cn(k.h1, "max-w-4xl")}>
+        {title} <em className={cn("block", displayItalic.className)}>{titleEm}</em>
+      </h1>
+      <p className={k.lead}>{children}</p>
+    </header>
+  );
+}
+
+// The tool itself, on the kit's dotted panel in a framed row.
+export function ToolStage({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={k.fr}>
+      <div className="px-3 py-6 sm:px-8 sm:py-10 lg:px-10">
+        <div className={cn(k.pnl, "p-3 sm:p-6 lg:p-10")}>
+          <div className={className}>{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Questions beside their title, as one framed row.
+export function FaqSection({
+  id,
+  title,
+  items,
+  titleClassName = SECTION_TITLE_CLASSES,
+}: {
+  id: string;
+  title: ReactNode;
+  items: readonly FaqItem[];
+  titleClassName?: string;
+}) {
+  return (
+    <FramedSection labelledBy={id} className="grid gap-10 lg:grid-cols-3 lg:gap-12">
+      <h2 id={id} className={titleClassName}>
+        {title}
+      </h2>
+      <FaqList items={items} className="lg:col-span-2" />
+    </FramedSection>
+  );
+}
+
+export type ClosingCtaProps = {
+  titleId: string;
+  title: ReactNode;
+  pose: OttoPose;
+  art: string;
+  href: string;
+  action: ReactNode;
+  note?: ReactNode;
+  // ghost when the page's own tool above is its main action.
+  variant?: "primary" | "ghost";
+};
+
+export function ClosingCta({
+  titleId,
+  title,
+  pose,
+  art,
+  href,
+  action,
+  note,
+  variant = "primary",
+}: ClosingCtaProps) {
+  return (
+    <section aria-labelledby={titleId} className="container-page py-24 sm:py-32">
+      <div className={k.cta}>
+        <Otto pose={pose} size={144} title={art} className="size-28 sm:size-36" />
+        <h2 id={titleId} className={cn(k.ctaTitle, "mt-8")}>
+          {title}
+        </h2>
+        <IntentLink
+          href={href}
+          className={siteButton({ variant, size: "lg", className: "mt-10 w-full sm:w-auto" })}
+        >
+          {action}
+          <Icon name="arrow" />
+        </IntentLink>
+        {note ? <p className="mt-4 max-w-prose text-sm/6 text-pretty text-muted">{note}</p> : null}
+      </div>
+    </section>
   );
 }

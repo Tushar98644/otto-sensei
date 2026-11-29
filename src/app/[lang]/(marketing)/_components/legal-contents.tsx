@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 export type ContentsEntry = { id: string; title: string };
 
-// A little below where a heading lands after a jump (scroll-mt-24), so the jumped-to section counts as read.
+// A little below where a heading lands after a jump (72px: site-v2 chrome.module.css), so the jumped-to section counts as read.
 const READ_LINE_PX = 128;
 // A short last section may never reach the read line, so the pick holds while the jump's own scroll lands.
 const JUMP_HOLD_MS = 600;
@@ -74,7 +74,7 @@ export function LegalContents({ entries }: { entries: readonly ContentsEntry[] }
   }
 
   return (
-    <ol role="list" className="flex flex-col gap-0.5">
+    <ol role="list" className="flex flex-col border-l border-(--line)">
       {entries.map((entry) => {
         const current = entry.id === reading;
         return (
@@ -84,8 +84,10 @@ export function LegalContents({ entries }: { entries: readonly ContentsEntry[] }
               onClick={(event) => follow(event, entry.id)}
               aria-current={current ? "location" : undefined}
               className={cn(
-                "flex min-h-9 items-center rounded-lg px-2.5 py-1.5 text-sm/5 transition-colors hover:bg-surface-muted hover:text-ink pointer-coarse:min-h-11",
-                current ? "bg-surface-muted text-ink" : "text-muted",
+                "-ml-px flex min-h-9 items-center border-l py-1.5 pl-4 text-[13.5px]/5 transition-colors hover:text-(--ink) focus-visible:rounded-sm pointer-coarse:min-h-11",
+                current
+                  ? "border-(--accent) text-(--ink)"
+                  : "border-transparent text-(--ink-2) hover:border-(--line-2)",
               )}
             >
               {entry.title}

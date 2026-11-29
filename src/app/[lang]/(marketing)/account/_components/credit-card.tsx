@@ -7,6 +7,7 @@ import { LazyAddCreditDialog } from "@/components/account/lazy-dialogs";
 import type { Me } from "@/components/account/use-me";
 import { OttoNote } from "@/components/mascot/otto-note";
 import { Alert } from "@/components/ui/alert";
+import { SiteButton } from "@/components/site-v2/button";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -76,9 +77,9 @@ function History({ userId, balance }: { userId: string; balance: number }) {
         variant="error"
         title={words.historyFailed}
         action={
-          <Button variant="secondary" onClick={() => void query.refetch()}>
+          <SiteButton variant="ghost" onClick={() => void query.refetch()}>
             {account.tryAgain}
-          </Button>
+          </SiteButton>
         }
       >
         {account.checkConnection}
@@ -146,7 +147,7 @@ export function CreditCard({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-1">
           <p className="flex items-baseline gap-2">
-            <span className="font-display text-3xl/9 text-ink lining-nums tabular-nums">
+            <span className="text-3xl/9 font-semibold tracking-[-0.03em] text-ink lining-nums tabular-nums">
               {balance > 0 ? centsIn(format, balance) : usdIn(format, 0)}
             </span>
             <span className="text-sm text-muted">
@@ -159,14 +160,14 @@ export function CreditCard({
               : fmt(words.waits, { pro: PLANS.pro.name, max: PLANS.max.name })}
           </p>
         </div>
-        <Button
-          variant="secondary"
+        <SiteButton
+          variant="ghost"
           onClick={() => setAdding(true)}
           disabled={!credit.usable}
           className="w-full sm:w-auto"
         >
           {words.add}
-        </Button>
+        </SiteButton>
       </div>
       <p className="text-sm/6 text-subtle">
         {fmt(words.from, {
@@ -184,8 +185,8 @@ export function CreditCard({
         </OttoNote>
       ) : null}
       <div className="flex flex-col gap-4">
-        <Button
-          variant="ghost"
+        <SiteButton
+          variant="quiet"
           size="sm"
           aria-expanded={open}
           aria-controls="credit-history"
@@ -194,7 +195,7 @@ export function CreditCard({
         >
           {open ? words.hideHistory : words.showHistory}
           <ChevronDown className={cn("transition-transform", open && "rotate-180")} />
-        </Button>
+        </SiteButton>
         {open ? (
           <div id="credit-history">
             <History userId={userId} balance={balance} />

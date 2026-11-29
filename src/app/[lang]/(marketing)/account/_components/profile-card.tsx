@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useSignedOutNote } from "@/components/account/use-sign-in-words";
 import { errorMessage } from "@/components/account/errors";
 import { patchMe, refreshMe } from "@/components/account/use-me";
-import { Button } from "@/components/ui/button";
+import { SiteButton } from "@/components/site-v2/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { toast } from "@/components/ui/toast";
 import { useMessages } from "@/i18n/client";
@@ -45,15 +45,15 @@ export function ProfileCard({ user, authMode }: { user: SessionUser; authMode: A
           <p className="font-medium break-all text-ink">{user.email}</p>
           <p className="text-sm/6 text-muted">{signInMethod(words, authMode)}</p>
         </div>
-        <Button
-          variant="secondary"
+        <SiteButton
+          variant="ghost"
           onClick={() => void signOut()}
           loading={signingOut}
           className="w-full sm:w-auto"
         >
           <LogOut />
           {words.signOut}
-        </Button>
+        </SiteButton>
       </div>
     </Card>
   );

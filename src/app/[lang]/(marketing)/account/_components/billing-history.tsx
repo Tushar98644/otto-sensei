@@ -5,6 +5,7 @@ import { useState } from "react";
 import { errorMessage } from "@/components/account/errors";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { SiteButton } from "@/components/site-v2/button";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -139,9 +140,9 @@ export function BillingHistoryCard({ state }: { state: BillingHistoryState }) {
           variant="error"
           title={words.loadFailed}
           action={
-            <Button variant="secondary" onClick={state.retry}>
+            <SiteButton variant="ghost" onClick={state.retry}>
               {account.tryAgain}
-            </Button>
+            </SiteButton>
           }
         >
           {account.checkConnection}

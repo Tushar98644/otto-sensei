@@ -26,13 +26,13 @@ const presses = vi.hoisted(
   () => [] as Array<((event: MouseEvent<HTMLButtonElement>) => void) | undefined>,
 );
 
-vi.mock("@/components/ui/button", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/components/ui/button")>();
+vi.mock("@/components/site-v2/button", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/components/site-v2/button")>();
   return {
     ...actual,
-    Button: (props: Parameters<typeof actual.Button>[0]) => {
+    SiteButton: (props: Parameters<typeof actual.SiteButton>[0]) => {
       presses.push(props.onClick);
-      return actual.Button(props);
+      return actual.SiteButton(props);
     },
   };
 });

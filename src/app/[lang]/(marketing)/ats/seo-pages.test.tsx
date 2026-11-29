@@ -120,11 +120,12 @@ describe("ATS guide pages", () => {
     expect(text(panel)).not.toContain("Tailor step");
   });
 
-  it("sets small titles in sans, never small serif", async () => {
+  it("never sets small titles in the display face", async () => {
     const html = await render(guide("workday"));
     for (const id of ["spot-title", "more-title", "side-cta-title"]) {
-      const tag = new RegExp(`<h2 id="${id}" class="([^"]*)"`).exec(html)?.[1] ?? "";
-      expect(tag, id).toContain("font-sans");
+      const tag = new RegExp(`<h2 id="${id}" class="([^"]*)"`).exec(html)?.[1];
+      expect(tag, id).toBeTruthy();
+      expect(tag, id).not.toMatch(/font-display|font-serif/);
     }
   });
 

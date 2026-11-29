@@ -1,10 +1,10 @@
-import { ArrowRight } from "lucide-react";
+import { Icon } from "@/components/site-v2/icons";
 import Link from "next/link";
 import { SUPPORT_MAILTO } from "@/components/account/copy";
 import { useOtto } from "@/components/mascot/use-otto";
 import { ROUTES } from "@/components/site/routes";
 import { Alert } from "@/components/ui/alert";
-import { Button, buttonClasses } from "@/components/ui/button";
+import { SiteButton, siteButton } from "@/components/site-v2/button";
 import { BRAND } from "@/config/brand";
 import { PLANS, type PlanId } from "@/config/plans";
 import { useFormat, useMessages } from "@/i18n/client";
@@ -30,9 +30,9 @@ export function UpgradeStatus({
   const format = useFormat();
   if (planArrived(plan, target)) {
     const onward = (
-      <Link href={next ?? ROUTES.dashboard} className={buttonClasses()}>
+      <Link href={next ?? ROUTES.dashboard} className={siteButton()}>
         {next ? words.pickUp : words.dashboard}
-        <ArrowRight />
+        <Icon name="arrow" />
       </Link>
     );
     return (
@@ -50,9 +50,9 @@ export function UpgradeStatus({
         variant="warn"
         title={fmt(words.stillShowing, { plan: PLANS[plan].name })}
         action={
-          <Button variant="secondary" onClick={watch.retry}>
+          <SiteButton variant="ghost" onClick={watch.retry}>
             {words.checkAgain}
-          </Button>
+          </SiteButton>
         }
       >
         {rich(

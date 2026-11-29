@@ -12,7 +12,9 @@ import { getLocalize, localizedMetadata } from "@/i18n/publish";
 import { rich } from "@/i18n/rich";
 import { getMessages } from "@/i18n/server";
 import { trialOffered } from "@/lib/billing/intervals";
+import { SECTION_TITLE_CLASSES } from "../../_components/section";
 import { LoginForm } from "./login-form";
+import { SignInCard } from "./sign-in-card";
 
 export type LoginMessages = Messages["login"];
 
@@ -56,20 +58,22 @@ export function LoginScreen({
 }: LoginWords & { variant: LoginVariant | null }) {
   const studio = (chunk: string) => <TextLink href={ROUTES.studio}>{chunk}</TextLink>;
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-8 px-4 py-16 sm:py-24">
-      <h1 className="font-display text-4xl/10 font-normal tracking-tight text-balance text-ink sm:text-5xl/13">
-        {loginTitle(t.heading, variant, trialOffered())}
-      </h1>
-      <OttoNote live={false} message={t.otto} />
-      <Suspense fallback={<SignInFormSkeleton />}>
-        <LoginForm
-          googleFailed={t.googleFailed}
-          signingIn={t.signingIn}
-          words={signIn}
-          legal={legal}
-        />
-      </Suspense>
-      <p className="text-sm text-balance text-muted">{rich(t.studio, { link: studio })}</p>
+    <div className="container-page py-16 sm:py-24">
+      <div className="mx-auto flex w-full max-w-lg flex-col gap-8">
+        <h1 className={SECTION_TITLE_CLASSES}>{loginTitle(t.heading, variant, trialOffered())}</h1>
+        <OttoNote live={false} message={t.otto} />
+        <SignInCard>
+          <Suspense fallback={<SignInFormSkeleton />}>
+            <LoginForm
+              googleFailed={t.googleFailed}
+              signingIn={t.signingIn}
+              words={signIn}
+              legal={legal}
+            />
+          </Suspense>
+        </SignInCard>
+        <p className="text-sm text-balance text-(--ink-2)">{rich(t.studio, { link: studio })}</p>
+      </div>
     </div>
   );
 }

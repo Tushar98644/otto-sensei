@@ -71,7 +71,9 @@ describe("the resume checker page", () => {
     for (const name of ["Text is readable", "Nothing hidden in headers", "Easy to skim"]) {
       expect(body).toContain(name);
     }
-    expect(html.match(/text-pass" aria-hidden/g)?.length).toBeGreaterThanOrEqual(CHECK_IDS.length);
+    expect(html.match(/<svg[^>]*class="[^"]*text-pass"/g)?.length).toBeGreaterThanOrEqual(
+      CHECK_IDS.length,
+    );
     expect(body).toContain("Questions about the checker");
     expect(body).not.toMatch(/ATS score|beat the ATS|\d+\s*%|guarantee/i);
   });
@@ -84,7 +86,7 @@ describe("the resume checker page", () => {
     expect(html).toMatch(/<a[^>]*href="\/job-match"[^>]*>job match check<\/a>/);
     expect(html).toMatch(/<a[^>]*href="\/pricing"[^>]*>what Pro includes<\/a>/);
     expect(html).toMatch(/<a[^>]*href="\/job-match"[^>]*>Match my resume to a job/);
-    expect(html).not.toContain("from-primary-top");
+    expect(html).not.toMatch(/btnPri/);
   });
 
   it("describes itself to search engines as a free web app with its questions", async () => {

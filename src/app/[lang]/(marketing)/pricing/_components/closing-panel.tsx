@@ -1,9 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
+import { OttoIcon } from "@/components/site-v2/brand";
+import { siteButton } from "@/components/site-v2/button";
+import k from "@/components/site-v2/kit.module.css";
 import { IntentLink } from "@/components/site/intent-link";
 import { ROUTES } from "@/components/site/routes";
-import { TextLink } from "@/components/site/text-link";
-import { buttonClasses } from "@/components/ui/button";
 import type { BillingInterval, PaidPlanId } from "@/config/plans";
 import type { Locale } from "@/i18n/config";
 import { formatFor } from "@/i18n/intl";
@@ -17,6 +19,7 @@ export function ClosingPanel({
   studioLabel,
   offer,
   trial: trialOnSale,
+  before,
   className,
 }: {
   t: PlanMessages;
@@ -24,6 +27,8 @@ export function ClosingPanel({
   studioLabel: string;
   offer: Record<PaidPlanId, readonly BillingInterval[]>;
   trial: boolean;
+  // Drawn only with the panel, so a viewer with nothing left to buy sees no empty band either.
+  before?: ReactNode;
   className?: string;
 }) {
   const { viewer, trial } = usePlanViewer();
@@ -36,18 +41,26 @@ export function ClosingPanel({
   });
   if (!cta) return null;
   return (
-    <div
-      className={cn(
-        "flex flex-col items-center justify-center gap-4 rounded-3xl bg-surface-muted px-6 py-10 sm:flex-row sm:gap-6",
-        className,
-      )}
-    >
-      <IntentLink href={cta.href} className={buttonClasses({ variant: "primary", size: "lg" })}>
-        {cta.label}
-      </IntentLink>
-      <TextLink href={ROUTES.studio} className="inline-flex min-h-11 items-center text-base">
-        {studioLabel}
-      </TextLink>
-    </div>
+    <>
+      {before}
+      <div className={className}>
+        <div className={cn(k.cta, "gap-8 py-16 sm:py-20")}>
+          <span className={k.otter}>
+            <OttoIcon size={60} />
+          </span>
+          <div className={k.ctas}>
+            <IntentLink href={cta.href} className={siteButton({ size: "lg" })}>
+              {cta.label}
+            </IntentLink>
+            <IntentLink
+              href={ROUTES.studio}
+              className={siteButton({ variant: "ghost", size: "lg" })}
+            >
+              {studioLabel}
+            </IntentLink>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

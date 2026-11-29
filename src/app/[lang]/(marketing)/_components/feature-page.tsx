@@ -12,6 +12,7 @@ import { faqJsonLd } from "@/lib/seo/json-ld";
 import type { RelatedLink } from "@/lib/seo-pages/pages";
 import { cn } from "@/lib/utils";
 import {
+  Band,
   Breadcrumbs,
   CheckCta,
   H2_CLASSES,
@@ -86,7 +87,7 @@ function ClosingPanel({
   note,
 }: Pick<FeaturePageProps, "href" | "closing" | "action"> & { note: string }) {
   return (
-    <section aria-labelledby="feature-end-title" className={cn(k.cta, "mt-24 sm:mt-32")}>
+    <section aria-labelledby="feature-end-title" className={k.cta}>
       <Otto pose={closing.pose} size={144} title={closing.art} className="size-28 sm:size-36" />
       <h2 id="feature-end-title" className={cn(k.ctaTitle, "mt-8")}>
         {closing.title}
@@ -134,7 +135,9 @@ export function FeaturePage({
       </PageIntro>
       <Actions t={t} href={href} action={action} note={planNote} className="mt-8" />
 
-      <section aria-labelledby="features-title" className="mt-24 sm:mt-32">
+      <Band />
+
+      <section aria-labelledby="features-title">
         <h2 id="features-title" className={H2_CLASSES}>
           {content.featuresTitle}
         </h2>
@@ -161,6 +164,8 @@ export function FeaturePage({
         </h2>
         <FaqList items={content.faq} className="lg:col-span-2" />
       </section>
+
+      <Band />
 
       <ClosingPanel href={href} closing={closing} action={action} note={planNote} />
 

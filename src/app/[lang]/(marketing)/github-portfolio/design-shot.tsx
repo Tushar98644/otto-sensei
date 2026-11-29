@@ -6,7 +6,9 @@ import {
   shotSrc,
   type PortfolioShotId,
 } from "@/components/portfolio/portfolio-shot-data";
+import k from "@/components/site-v2/kit.module.css";
 import { PORTFOLIO_TEMPLATE_INFO } from "@/lib/portfolio/templates";
+import { cn } from "@/lib/utils";
 
 // The full saved picture (the top of each design), unlike the home page's panning frame.
 export function DesignShot({
@@ -31,17 +33,19 @@ export function DesignShot({
     className: "h-auto w-full",
   });
   return (
-    <figure className="flex flex-col gap-4">
-      <div
-        className="overflow-hidden rounded-xl ring-1 ring-border"
-        style={{ backgroundColor: info.colors.background }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element -- next/image's own props, without its client runtime */}
-        <img {...props} alt={alt} />
+    <figure className="flex flex-col gap-5">
+      <div className={cn(k.pnl, "p-2 sm:p-3")}>
+        <div
+          className="overflow-hidden rounded-[10px] shadow-(--sh-2) ring-1 ring-(--line)"
+          style={{ backgroundColor: info.colors.background }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- next/image's own props, without its client runtime */}
+          <img {...props} alt={alt} />
+        </div>
       </div>
-      <figcaption>
-        <p className="text-base/7 font-medium text-ink">{info.name}</p>
-        <p className="text-sm/6 text-pretty text-muted">{text}</p>
+      <figcaption className="flex flex-col gap-1">
+        <p className="text-[17px]/7 font-semibold tracking-[-0.015em] text-ink">{info.name}</p>
+        <p className={k.cbd}>{text}</p>
       </figcaption>
     </figure>
   );

@@ -1,10 +1,11 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IntentLink } from "@/components/site/intent-link";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
-import { buttonClasses } from "@/components/ui/button";
+import { siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { BRAND } from "@/config/brand";
 import { fmt } from "@/i18n/format";
 import { getLocalize, localizedMetadata } from "@/i18n/publish";
@@ -21,12 +22,16 @@ import {
   calendarMonthIn,
 } from "@/lib/seo-pages/pages";
 import { SEO_PATHS, comparePath } from "@/lib/seo-pages/paths";
+import { cn } from "@/lib/utils";
 import { compareMeta, compareTitleIn } from "../../_components/seo-copy";
 import {
+  Band,
   Breadcrumbs,
   ExternalLink,
   H2_CLASSES,
+  INTRO_CLASSES,
   LINK_CLASSES,
+  LinkCards,
   PAGE_CLASSES,
   PageIntro,
 } from "../../ats/_components/guide-parts";
@@ -109,16 +114,18 @@ export default async function ComparePage({ params }: Props) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <IntentLink
             href={href(SEO_PATHS.jobMatch)}
-            className={buttonClasses({ size: "lg", className: "w-full sm:w-auto" })}
+            className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}
           >
             {page.matchCheck}
-            <ArrowRight />
+            <Icon name="arrow" />
           </IntentLink>
           <p className="text-sm/6 text-subtle">{page.noSignIn}</p>
         </div>
       </section>
 
-      <div className="mt-24 flex max-w-5xl flex-col gap-24 sm:mt-32 sm:gap-32">
+      <Band />
+
+      <div className="flex max-w-5xl flex-col gap-24 sm:gap-32">
         <section aria-labelledby="reasons-title">
           <h2 id="reasons-title" className={H2_CLASSES}>
             {fmt(page.reasonsTitle, names)}
@@ -132,7 +139,7 @@ export default async function ComparePage({ params }: Props) {
           <h2 id="glance-title" className={H2_CLASSES}>
             {fmt(page.sideBySide, names)}
           </h2>
-          <p className="mt-3 max-w-2xl text-base/7 text-pretty text-muted">
+          <p className={cn(INTRO_CLASSES, "max-w-2xl")}>
             {rich(page.fromSite, { link: time }, { ...names, checked })}{" "}
             {competitor.pricedByCountry ? `${fmt(page.byCountry, names)} ` : null}
             {rich(page.pricesChange, { link: sourcesLink })}
@@ -142,32 +149,29 @@ export default async function ComparePage({ params }: Props) {
 
         <section
           aria-labelledby="pick-title"
-          className="flex flex-col items-start gap-8 rounded-3xl bg-primary p-8 text-white sm:p-12"
+          className={cn(k.cta, k.ctaStart, "gap-8 px-6 py-12 sm:px-12 sm:py-16")}
         >
-          <div className="flex max-w-2xl flex-col gap-3">
-            <h2
-              id="pick-title"
-              className="font-display text-3xl/9 font-normal tracking-tight text-balance text-white sm:text-4xl/10"
-            >
+          <div className="flex max-w-2xl flex-col gap-4">
+            <h2 id="pick-title" className={H2_CLASSES}>
               {fmt(page.pickTitle, names)}
             </h2>
-            <p className="text-lg/7 text-pretty text-white/75">{page.pickText}</p>
+            <p className={cn(k.lead, "max-w-prose")}>{page.pickText}</p>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
             <IntentLink
               href={href(SEO_PATHS.jobMatch)}
-              className={buttonClasses({
-                variant: "secondary",
-                size: "lg",
-                className: "w-full sm:w-auto",
-              })}
+              className={siteButton({ size: "lg", className: "w-full sm:w-auto" })}
             >
               {product.common.checkButtons.match}
-              <ArrowRight />
+              <Icon name="arrow" />
             </IntentLink>
             <IntentLink
               href={href(ROUTES.studio)}
-              className="inline-flex h-11 items-center justify-center rounded-xl px-4 text-base font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+              className={siteButton({
+                variant: "ghost",
+                size: "lg",
+                className: "w-full sm:w-auto",
+              })}
             >
               {product.common.checkButtons.check}
             </IntentLink>
@@ -175,13 +179,10 @@ export default async function ComparePage({ params }: Props) {
         </section>
 
         <section aria-labelledby="sources-title" className="scroll-mt-24">
-          <h2
-            id="sources-title"
-            className="font-sans text-xs/4 font-medium tracking-widest text-subtle uppercase"
-          >
+          <h2 id="sources-title" className={k.km}>
             {page.sources}
           </h2>
-          <ul role="list" className="mt-4 grid gap-x-8 gap-y-3 text-sm/6 md:grid-cols-2">
+          <ul role="list" className="mt-5 grid gap-x-8 gap-y-4 text-sm/6 md:grid-cols-2">
             {competitor.sources.map((source) => (
               <li key={source.url} className="flex flex-col">
                 <ExternalLink href={source.url} newTab={seo.newTab}>
@@ -208,28 +209,16 @@ export default async function ComparePage({ params }: Props) {
           <h2 id="more-title" className={H2_CLASSES}>
             {page.moreTitle}
           </h2>
-          <ul role="list" className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {[
+          <LinkCards
+            className="mt-8"
+            cards={[
               ...others.map((other) => ({
                 href: href(comparePath(other.slug)),
                 title: compareTitleIn(t, other),
               })),
               { href: href(RELATED.ats.href), title: product.related.ats.title },
-            ].map((link) => (
-              <li key={link.href}>
-                <IntentLink
-                  href={link.href}
-                  className="group flex h-full items-center justify-between gap-3 rounded-2xl bg-surface px-5 py-4 text-base/6 font-medium text-ink ring-1 ring-border transition-colors hover:bg-surface-hover"
-                >
-                  {link.title}
-                  <ArrowRight
-                    aria-hidden
-                    className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5"
-                  />
-                </IntentLink>
-              </li>
-            ))}
-          </ul>
+            ]}
+          />
         </nav>
       </div>
     </div>

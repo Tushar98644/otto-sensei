@@ -20,6 +20,60 @@ export const LINK_CLASSES =
 // The kit's page title (kit.module.css .h1) as utilities, so a page's own classes still win.
 export const H1_CLASSES =
   "text-[40px]/[1.04] font-semibold tracking-[-0.04em] text-balance text-ink sm:text-6xl/[1.03]";
+export const H3_CLASSES = "text-[17px]/7 font-semibold tracking-[-0.015em] text-pretty text-ink";
+export const INTRO_CLASSES = "mt-4 max-w-prose text-[17px]/[1.6] text-pretty text-muted";
+export const TEXT_CLASSES = "max-w-prose text-[15px]/[1.65] text-pretty text-muted";
+
+// The home page's hatched band, rail to rail across the page column, between a page's major parts.
+export function Band({ className }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        k.gap,
+        k.hatch,
+        k.xr,
+        "relative mx-[calc(var(--px)*-1)] my-20 border-y border-border sm:my-24",
+        className,
+      )}
+    />
+  );
+}
+
+export type LinkCard = { href: string; title: string; text?: string; meta?: string };
+
+// A grid of kit cards, each one link: the title with an arrow, its text, then an optional mono note.
+export function LinkCards({
+  cards,
+  className,
+}: {
+  cards: readonly LinkCard[];
+  className?: string;
+}) {
+  return (
+    <ul role="list" className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}>
+      {cards.map((card) => (
+        <li key={card.href} className="flex">
+          <IntentLink href={card.href} className={cn(k.card, "group w-full")}>
+            <span className={cn(k.cb, "gap-2")}>
+              <span className="flex items-start justify-between gap-4">
+                <span className={cn(k.ct, "block")}>{card.title}</span>
+                <Icon
+                  name="arrow"
+                  className="mt-1 size-4 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+                />
+              </span>
+              {card.text ? <span className={cn(k.cbd, "block")}>{card.text}</span> : null}
+              {card.meta ? (
+                <span className={cn(k.km, "mt-auto block pt-4")}>{card.meta}</span>
+              ) : null}
+            </span>
+          </IntentLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 // Labels default to English for the guides (P5); translated pages pass their own, and their links through href().
 export function Breadcrumbs({

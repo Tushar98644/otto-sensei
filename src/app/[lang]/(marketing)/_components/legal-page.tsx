@@ -1,14 +1,20 @@
-import { ChevronDown } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { LEGAL_LAST_UPDATED } from "@/components/site/routes";
 import { TextLink } from "@/components/site/text-link";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import type { Format } from "@/i18n/intl";
 import type { Messages } from "@/i18n/messages";
 import { rich, type RichTags } from "@/i18n/rich";
 import type { MessageValue } from "@/i18n/types";
+import { cn } from "@/lib/utils";
+import { H1_CLASSES } from "../ats/_components/guide-parts";
 import { LegalContents, type ContentsEntry } from "./legal-contents";
+
+// Links inside the hero's lead, drawn like the kit's (kit.module.css .link).
+const LEAD_LINKS =
+  "[&_a]:rounded-sm [&_a]:font-medium [&_a]:text-(--ink) [&_a]:underline [&_a]:decoration-(--line-2) [&_a]:underline-offset-4 [&_a:hover]:decoration-(--ink)";
 
 export type LegalMessages = Messages["legal"];
 
@@ -93,24 +99,23 @@ function ShortVersion({
   action?: ReactNode;
 }) {
   return (
-    <section
-      aria-labelledby={SHORT_VERSION_ID}
-      className="mt-8 rounded-3xl bg-surface-muted p-6 sm:p-8"
-    >
-      <h2
-        id={SHORT_VERSION_ID}
-        className="scroll-mt-24 font-display text-2xl/8 font-normal text-ink"
-      >
-        {title}
-      </h2>
-      <ul className="mt-4 flex list-disc flex-col gap-2 pl-6 text-base/7 text-ink marker:text-subtle">
-        {items.map((item, index) => (
-          <li key={index} className="pl-1 text-pretty">
-            {item}
-          </li>
-        ))}
-      </ul>
-      {action ? <div className="mt-6 flex flex-wrap gap-3">{action}</div> : null}
+    <section aria-labelledby={SHORT_VERSION_ID} className={cn(k.card, "mb-12")}>
+      <div className={cn(k.cb, "px-5 sm:px-7 sm:pt-7 sm:pb-6")}>
+        <h2 id={SHORT_VERSION_ID} className={k.ct}>
+          {title}
+        </h2>
+        <ul className={cn(k.rows, "mt-5")}>
+          {items.map((item, index) => (
+            <li
+              key={index}
+              className="relative py-3.5 pl-5 text-[15px]/6 text-pretty text-(--ink-2) before:absolute before:top-[23px] before:left-0.5 before:size-1.5 before:rounded-full before:bg-(--accent)"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+        {action ? <div className="mt-6 flex flex-wrap gap-3">{action}</div> : null}
+      </div>
     </section>
   );
 }
@@ -132,62 +137,68 @@ export function LegalPage({
     ...headed.map(({ id, title }) => ({ id, title })),
   ];
   return (
-    <div className="container-page py-12 sm:py-16">
-      <div className="mx-auto max-w-[68ch] lg:grid lg:max-w-none lg:grid-cols-[13rem_minmax(0,68ch)] lg:justify-center lg:gap-12">
-        <nav
-          aria-label={t.contents}
-          className="sticky top-24 hidden max-h-[calc(100dvh-8rem)] self-start overflow-y-auto lg:block"
-        >
-          <Eyebrow className="px-2.5 pb-2">{t.contents}</Eyebrow>
-          <LegalContents entries={contents} />
-        </nav>
-        <article className="min-w-0">
-          <h1 className="font-display text-4xl/10 font-normal tracking-tight text-balance text-ink sm:text-5xl/13">
-            {title}
-          </h1>
-          <p className="mt-3 text-sm/5 text-subtle">
-            {t.lastUpdated}{" "}
-            <time dateTime={updated}>
-              {format.date(new Date(`${updated}T00:00:00Z`), DATE_OPTIONS)}
-            </time>
+    <>
+      <header className={cn(k.wrap, k.hero, "gap-0")}>
+        <h1 className={cn(H1_CLASSES, "max-w-[20ch]")}>{title}</h1>
+        {intro ? <div className={cn(k.lead, LEAD_LINKS, "mt-6 max-w-[60ch]")}>{intro}</div> : null}
+        <p className={cn(k.note, "mt-8")}>
+          {t.lastUpdated}{" "}
+          <time dateTime={updated}>
+            {format.date(new Date(`${updated}T00:00:00Z`), DATE_OPTIONS)}
+          </time>
+        </p>
+        {format.locale === DEFAULT_LOCALE ? null : (
+          <p className="mt-2 max-w-[60ch] text-sm/6 text-(--ink-2)">
+            {rich(t.englishGoverns, {
+              link: (chunk) => (
+                <TextLink href={path} hrefLang="en">
+                  {chunk}
+                </TextLink>
+              ),
+            })}
           </p>
-          {format.locale === DEFAULT_LOCALE ? null : (
-            <p className="mt-3 text-sm/5 text-subtle">
-              {rich(t.englishGoverns, {
-                link: (chunk) => (
-                  <TextLink href={path} hrefLang="en">
-                    {chunk}
-                  </TextLink>
-                ),
-              })}
-            </p>
-          )}
-          <details className="group mt-6 border-y border-border lg:hidden">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm/6 font-medium text-ink [&::-webkit-details-marker]:hidden">
-              {t.contents}
-              <ChevronDown
-                aria-hidden
-                className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180"
-              />
-            </summary>
-            <nav aria-label={t.contents} className="-mx-2.5 pb-3">
-              <LegalContents entries={contents} />
-            </nav>
-          </details>
-          {intro ? <div className="prose-otto mt-8">{intro}</div> : null}
-          {summary ? <ShortVersion title={t.shortVersion} items={summary} action={action} /> : null}
-          <div className="prose-otto mt-10">
-            {headed.map((section) => (
-              <Fragment key={section.id}>
-                <h2 id={section.id} className="scroll-mt-24">
-                  {section.title}
-                </h2>
-                {section.body}
-              </Fragment>
-            ))}
+        )}
+      </header>
+      <div
+        className={cn(k.fr, k.top, k.xr, "border-b-0 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)]")}
+      >
+        <div className="hidden border-r border-(--line) lg:block">
+          <nav
+            aria-label={t.contents}
+            className="sticky top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto py-14 pr-6 pl-(--px)"
+          >
+            <p className={cn(k.km, "pb-4")}>{t.contents}</p>
+            <LegalContents entries={contents} />
+          </nav>
+        </div>
+        <article className="min-w-0 px-(--px) pt-8 pb-20 sm:pb-24 lg:pt-14">
+          <div className="max-w-[68ch]">
+            <details className="group mb-10 border-y border-(--line) lg:hidden">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-sm/6 font-medium text-(--ink) [&::-webkit-details-marker]:hidden">
+                {t.contents}
+                <Icon
+                  name="chevDown"
+                  className="text-(--ink-3) transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <nav aria-label={t.contents} className="pb-4">
+                <LegalContents entries={contents} />
+              </nav>
+            </details>
+            {summary ? (
+              <ShortVersion title={t.shortVersion} items={summary} action={action} />
+            ) : null}
+            <div className="prose-otto">
+              {headed.map((section) => (
+                <Fragment key={section.id}>
+                  <h2 id={section.id}>{section.title}</h2>
+                  {section.body}
+                </Fragment>
+              ))}
+            </div>
           </div>
         </article>
       </div>
-    </div>
+    </>
   );
 }

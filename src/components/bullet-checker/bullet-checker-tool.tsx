@@ -1,23 +1,16 @@
 "use client";
 
-import {
-  ArrowRight,
-  CircleCheck,
-  FileText,
-  Info,
-  RotateCcw,
-  ScanSearch,
-  ShieldCheck,
-  TriangleExclamationPoint,
-} from "lucide-react";
+import { FileText, Info, RotateCcw, ShieldCheck, TriangleExclamationPoint } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { OttoNote } from "@/components/mascot/otto-note";
 import { TextLink } from "@/components/site/text-link";
+import { SiteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { PLANS } from "@/config/plans";
@@ -143,8 +136,8 @@ export function BulletCheckerTool({
             {t.privacy}
           </p>
           {text === "" && sampleText !== "" ? (
-            <Button
-              variant="secondary"
+            <SiteButton
+              variant="ghost"
               size="sm"
               onPointerEnter={prefetch}
               onFocus={prefetch}
@@ -152,12 +145,12 @@ export function BulletCheckerTool({
             >
               <FileText />
               {t.sample.try}
-            </Button>
+            </SiteButton>
           ) : text !== "" && text === sampleText ? (
-            <Button variant="ghost" size="sm" onClick={clear}>
+            <SiteButton variant="quiet" size="sm" onClick={clear}>
               <RotateCcw />
               {t.sample.clear}
-            </Button>
+            </SiteButton>
           ) : null}
         </div>
         <Field
@@ -188,10 +181,10 @@ export function BulletCheckerTool({
           </label>
         ) : null}
         <div className="sm:mt-2">
-          <Button type="submit" size="lg" loading={checking} className="w-full sm:w-auto">
-            <ScanSearch />
+          <SiteButton type="submit" size="lg" loading={checking} className="w-full sm:w-auto">
             {t.submit}
-          </Button>
+            <Icon name="arrow" />
+          </SiteButton>
         </div>
       </form>
 
@@ -328,7 +321,7 @@ function FixButton({
 
   return (
     <div className="flex w-full flex-col items-start gap-2">
-      <Button
+      <SiteButton
         size="lg"
         loading={opening}
         className="w-full sm:w-auto"
@@ -337,8 +330,8 @@ function FixButton({
         onClick={() => void open()}
       >
         {t.button}
-        <ArrowRight />
-      </Button>
+        <Icon name="arrow" />
+      </SiteButton>
       <p className="text-sm text-subtle">{t.note}</p>
       {failed ? (
         <p role="alert" className="text-sm font-medium text-fail-ink">
@@ -373,15 +366,13 @@ function LineResult({
 }) {
   return (
     <li className="flex flex-col gap-3 py-6">
-      <p className="flex flex-col gap-1 text-base/7 text-pretty text-ink">
-        <span className="text-xs/4 font-medium tracking-widest text-subtle uppercase">
-          {fmt(t.result.line, { number })}
-        </span>
+      <p className="flex flex-col gap-1.5 text-base/7 text-pretty text-ink">
+        <span className={k.km}>{fmt(t.result.line, { number })}</span>
         {line}
       </p>
       {issues.length === 0 ? (
         <p className="flex items-center gap-2 text-sm text-muted">
-          <CircleCheck className="size-4 shrink-0 text-pass" aria-hidden />
+          <Icon name="check" className="text-pass" />
           {t.result.lineClean}
         </p>
       ) : (
@@ -403,19 +394,15 @@ function LineResult({
         </ul>
       )}
       {pair ? (
-        <div className="flex flex-col gap-3 rounded-2xl bg-surface-muted p-4 text-sm/6">
+        <div className="flex flex-col gap-3 rounded-2xl bg-surface p-4 text-sm/6 shadow-(--sh-1) ring-1 ring-(--line)">
           <p className="text-subtle">{fmt(t.result.example.meta, { role: pair.role })}</p>
           <dl className="grid gap-3 sm:grid-cols-2">
-            <div className="flex flex-col gap-1">
-              <dt className="text-xs/4 font-medium tracking-widest text-subtle uppercase">
-                {t.result.example.before}
-              </dt>
+            <div className="flex flex-col gap-1.5">
+              <dt className={k.km}>{t.result.example.before}</dt>
               <dd className="text-pretty text-muted">{pair.weak}</dd>
             </div>
-            <div className="flex flex-col gap-1">
-              <dt className="text-xs/4 font-medium tracking-widest text-subtle uppercase">
-                {t.result.example.after}
-              </dt>
+            <div className="flex flex-col gap-1.5">
+              <dt className={k.km}>{t.result.example.after}</dt>
               <dd className="text-pretty text-ink">{pair.strong}</dd>
             </div>
           </dl>

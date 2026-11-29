@@ -22,7 +22,7 @@ describe("the job post checker page", () => {
     expect(html).toContain("Open posts from the last 90 days");
     expect(html).toContain('"@type":"WebApplication"');
     expect(html).toContain('"@type":"FAQPage"');
-    expect(html.match(/from-primary-top/g)).toHaveLength(1);
+    expect(html.match(/btnPri/g)).toHaveLength(1);
   });
 
   it("makes no promises about hiring and no score", async () => {

@@ -1,13 +1,12 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Form from "next/form";
 import { useId, useState } from "react";
 import { OttoNote } from "@/components/mascot/otto-note";
 import { TextLink } from "@/components/site/text-link";
-import { buttonClasses } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
+import k from "@/components/site-v2/kit.module.css";
 import { fmt } from "@/i18n/format";
 import type { HiringSystemId } from "@/lib/ats/types";
 import {
@@ -17,6 +16,7 @@ import {
   readJobLink,
 } from "@/lib/seo-pages/job-link";
 import { JOB_MATCH_PARAM } from "@/lib/seo-pages/paths";
+import { cn } from "@/lib/utils";
 
 export type JobLinkCheckProps = {
   system: HiringSystemId;
@@ -42,11 +42,14 @@ export function JobLinkCheck({
   const other = read.kind === "system" && read.id !== system ? read.id : null;
   return (
     <div className={className}>
-      <Form action={action} prefetch={false} className="flex flex-col gap-2">
-        <Label htmlFor={id}>{t.label}</Label>
+      <Form action={action} prefetch={false} className={k.field}>
+        <label htmlFor={id} className={k.label}>
+          {t.label}
+        </label>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Input
+          <input
             id={id}
+            type="text"
             name={JOB_MATCH_PARAM}
             value={link}
             onChange={(event) => setLink(event.target.value)}
@@ -58,10 +61,11 @@ export function JobLinkCheck({
             spellCheck={false}
             maxLength={2048}
             placeholder="https://…"
+            className={cn(k.input, "max-sm:text-base")}
           />
-          <button type="submit" className={buttonClasses({ className: "w-full sm:w-auto" })}>
+          <button type="submit" className={siteButton({ className: "w-full shrink-0 sm:w-auto" })}>
             {t.submit}
-            <ArrowRight />
+            <Icon name="arrow" />
           </button>
         </div>
       </Form>
