@@ -168,7 +168,7 @@ export function HomeDropCue({ copy }: { copy: HomeDropCueCopy }) {
   return (
     <div
       aria-hidden
-      className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-ink bg-surface-muted px-6 text-center"
+      className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 rounded-[inherit] border-2 border-dashed border-ink bg-surface-muted px-6 text-center"
     >
       <FileUp className="size-6 text-ink" />
       <p className="text-lg/7 font-medium text-ink">{copy.drop}</p>

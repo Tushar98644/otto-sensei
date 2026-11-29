@@ -67,7 +67,11 @@ export function Faq({ t, items }: { t: HomeMessages; items: readonly FaqItem[] }
       lazySize="[contain-intrinsic-size:auto_705px] sm:[contain-intrinsic-size:auto_685px] lg:[contain-intrinsic-size:auto_585px]"
     >
       <div className="grid gap-12 lg:grid-cols-3">
-        <SectionHeader id="faq-title" title={t.faq.title} />
+        <SectionHeader
+          id="faq-title"
+          title={t.faq.title}
+          className="lg:sticky lg:top-24 lg:self-start"
+        />
         <FaqList items={items} className="lg:col-span-2" />
       </div>
     </Section>

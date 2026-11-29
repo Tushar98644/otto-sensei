@@ -1,39 +1,26 @@
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { usePathname } from "next/navigation";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { HeaderActions } from "@/components/site/account-link";
 import { HERO_CTA_ID } from "@/components/site/hero-cta-in-view";
 import { headerCopy } from "@/components/site/site-header";
-import { applicationLimit, PLAN_ORDER, PLANS, resumeLimit } from "@/config/plans";
+import { applicationLimit, FREE_JOB_MATCHES, PLANS, resumeLimit } from "@/config/plans";
 import { formatFor } from "@/i18n/intl";
 import { englishMessages } from "@/i18n/messages";
 import { trialOffered } from "@/lib/billing/intervals";
-import { extensionAccess } from "@/lib/extension/plan";
 import { JOB_COUNTS_FALLBACK } from "@/lib/job-feed/counts";
-import { PORTFOLIO_PICKS, PORTFOLIO_TEMPLATE_INFO } from "@/lib/portfolio/templates";
 import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
-import { suggestedFileName } from "@/lib/resume/ops";
-import { createSampleResume } from "@/lib/resume/sample";
 import { ENGLISH_JSON_LD } from "@/lib/seo/json-ld";
 import { HOME_PAGE } from "@/lib/seo-pages/pages";
 import { generateMetadata } from "../page";
-import { EmailTrackingShowcase } from "./email-tracking-showcase";
-import { ExtensionShowcase } from "./extension-showcase";
 import { Faq, homeFaq } from "./faq";
+import { FeatureRows } from "./feature-rows";
 import { FinalCta } from "./final-cta";
 import { Hero, heroCtaCopy } from "./hero";
 import { HeroCta } from "./hero-cta";
-import { HeroDemo } from "./hero-demo";
-import { HowItWorks } from "./how-it-works";
-import { InterviewPrepShowcase } from "./interview-prep-showcase";
-import { JobsShowcase } from "./jobs-showcase";
-import { PortfolioShowcase } from "./portfolio-showcase";
 import { priceCopy } from "./price-copy";
 import { PricingTeaser } from "./pricing-teaser";
 import { PrimaryCta } from "./primary-cta";
-import { SectionLink } from "./section";
 import { homeJsonLdLocale } from "./website-json-ld";
 import { WontDo } from "./wont-do";
 
@@ -78,6 +65,16 @@ beforeEach(() => {
   extensionStore.url = realStore.CHROME_STORE_URL;
 });
 
+const STORE_URL =
+  "https://chromewebstore.google.com/detail/otto-for-chrome/abcdefghijklmnopabcdefghijklmnop";
+const count = new Intl.NumberFormat("en-US");
+
+const rows = (counts = JOB_COUNTS_FALLBACK) =>
+  renderToStaticMarkup(<FeatureRows {...HOME} jobCounts={counts} />)
+    .split("<section")
+    .slice(1)
+    .map((row) => `<section${row}`);
+
 describe("the home page's words", () => {
   it("keep the English title and description of HOME_PAGE", async () => {
     const meta = await generateMetadata();
@@ -91,17 +88,37 @@ describe("the home page's words", () => {
     expect(homeJsonLdLocale("en", EN.common.brand.description, SAME)).toEqual(ENGLISH_JSON_LD);
   });
 
-  it("describe the designs shown as the portfolio templates do", () => {
-    expect(Object.keys(HOME.t.portfolio.templates).sort()).toEqual([...PORTFOLIO_PICKS].sort());
-    for (const id of PORTFOLIO_PICKS) {
-      expect(HOME.t.portfolio.templates[id]).toBe(PORTFOLIO_TEMPLATE_INFO[id].description);
-    }
-  });
-
   it("ask every question in the messages, in order", () => {
     expect(FAQ.map((item) => item.question)).toEqual(
       Object.values(HOME.t.faq.items).map((item) => item.question),
     );
+  });
+});
+
+describe("the hero", () => {
+  it("says what software reads, with the open-job count, and no kicker or chip row", () => {
+    const html = renderToStaticMarkup(
+      <Hero {...HOME} jobCounts={{ open: 112_345, matchable: 0 }} />,
+    );
+    expect(text(html)).toContain("Your whole job hunt, in one place");
+    expect(text(html)).toContain("then see 112,000+ open jobs ranked for you.");
+    expect(html).not.toMatch(/Free to start|<ul/);
+    expect(html.match(/<em /g)).toHaveLength(1);
+  });
+
+  it("shows one real check screen, loaded first, with a phone screen for small phones", () => {
+    const html = renderToStaticMarkup(<Hero {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />);
+    expect(html.match(/<img /g)).toHaveLength(1);
+    expect(html).toMatch(/fetchpriority="high"/i);
+    expect(html).toContain('media="(max-width: 639px)"');
+    expect(html).toContain("/home/hero-studio-2048.webp");
+    expect(html).toContain('type="image/avif"');
+  });
+
+  it("leaves the count out until there's a real one", () => {
+    const html = renderToStaticMarkup(<Hero {...HOME} jobCounts={{ open: 50, matchable: 0 }} />);
+    expect(text(html)).toContain("then see open jobs ranked for you.");
+    expect(text(html)).not.toMatch(/\d+\+ open jobs/);
   });
 });
 
@@ -111,7 +128,7 @@ describe("the hero's call to action", () => {
     expect(html).toContain(`id="${HERO_CTA_ID}"`);
     expect(html).toContain('href="/studio"');
     expect(text(html)).toContain("Check my resume");
-    expect(text(html)).toContain("No signup needed. Your file is read, then deleted.");
+    expect(text(html)).toContain("Free, no signup. Your file is read, then deleted.");
     expect(html).toContain('href="/job-match"');
     expect(text(html)).toContain("Have a job post? Check your match");
   });
@@ -130,16 +147,6 @@ describe("the hero's call to action", () => {
   });
 });
 
-describe("the hero's example", () => {
-  it("lets phones switch between the two windows, starting on what software reads", () => {
-    const html = renderToStaticMarkup(<HeroDemo t={HOME.t} />);
-    expect(html).toContain('<button type="button" aria-pressed="false"');
-    expect(text(html)).toContain("What you see What software reads");
-    expect(html.match(/aria-pressed="true"[^>]*>What software reads/)).not.toBeNull();
-    expect(html.match(/class="max-sm:hidden"/g)).toHaveLength(1);
-  });
-});
-
 describe("the header's button", () => {
   it("waits on the home page until the hero's own button scrolls away", () => {
     const html = renderToStaticMarkup(<HeaderActions copy={HEADER} />);
@@ -154,7 +161,6 @@ describe("the header's button", () => {
     expect(html).not.toMatch(/\binvisible\b/);
   });
 });
-
 describe("the pricing teaser", () => {
   it("is two lines and a link, with the trial when it's on sale", () => {
     const html = renderToStaticMarkup(<PricingTeaser {...HOME} prices={PRICES} />);
@@ -178,40 +184,94 @@ describe("the pricing teaser", () => {
   });
 });
 
-describe("the home page's sections", () => {
-  it("line up each ghost link's label with the text above it", () => {
-    const html = renderToStaticMarkup(<SectionLink href="/pricing">See pricing</SectionLink>);
-    expect(html).toContain("-ml-4.25");
-    expect(html).not.toContain("-ml-5");
+describe("the feature rows", () => {
+  it("run in order, keep the nav's anchors and put the heading before the media", () => {
+    const sections = rows();
+    expect(sections).toHaveLength(8);
+    expect(sections.map((row) => /id="([^"]+)"/.exec(row)?.[1])).toEqual([
+      "how",
+      "feature-line-fix-title",
+      "jobs",
+      "chrome-extension",
+      "feature-fill-title",
+      "email-tracking",
+      "interview-prep",
+      "portfolio",
+    ]);
+    for (const row of sections) {
+      expect(row.indexOf("<h2")).toBeLessThan(row.search(/<picture|<video/));
+    }
   });
 
-  it("tell in step 5 that every format reads top to bottom", () => {
-    expect(text(renderToStaticMarkup(<HowItWorks {...HOME} />))).toContain(
-      "Every format reads top to bottom, with headings on their own lines, on Letter or A4.",
+  it("swap the media's side on every row, with videos for jobs and interview prep", () => {
+    const sections = rows();
+    const sides = sections.map(
+      (row) => /lg:col-start-(\d)"><div class="[^"]*bg-plate/.exec(row)?.[1],
+    );
+    expect(sides).toEqual(["1", "2", "1", "2", "1", "2", "1", "2"]);
+    expect(sections.map((row) => row.includes("<video"))).toEqual([
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+    ]);
+    for (const row of sections) expect(row).not.toContain("<source src=");
+  });
+
+  it("tag only the Pro tools, for Pro and Max", () => {
+    const tagged = rows().map((row) => row.includes("Included in Pro and Max"));
+    expect(tagged).toEqual([false, false, false, false, true, true, true, true]);
+  });
+
+  it("have at most one link each, and Otto for Chrome opens the store in a new tab", () => {
+    extensionStore.url = STORE_URL;
+    const sections = rows();
+    for (const row of sections) expect((row.match(/<a /g) ?? []).length).toBeLessThanOrEqual(1);
+    expect(sections[0]).toContain('href="/ats"');
+    expect(sections[4]).not.toContain("<a ");
+    expect(sections[3]).toContain(`href="${STORE_URL}" target="_blank" rel="noopener noreferrer"`);
+    expect(text(sections[3] ?? "")).toContain("Add to Chrome (opens in a new tab)");
+  });
+
+  it("say Otto for Chrome is coming soon, with no store link, while the listing isn't set", () => {
+    extensionStore.url = null;
+    const sections = rows();
+    expect(text(sections[3] ?? "")).toContain("Otto for Chrome, coming soon");
+    expect(sections[3]).not.toContain("<a ");
+    expect(sections.join("")).not.toMatch(/chromewebstore/);
+  });
+
+  it("write the open-job count and the free matches in the page's language", () => {
+    const de = { ...HOME, format: formatFor("de") };
+    const jobs = text(
+      renderToStaticMarkup(<FeatureRows {...de} jobCounts={{ open: 81_234, matchable: 0 }} />),
+    );
+    expect(jobs).toContain("81.000+ open jobs, ranked for your resume");
+    expect(text(rows()[2] ?? "")).toContain(`A free account shows your top ${FREE_JOB_MATCHES}`);
+    const few = text(rows({ open: 50, matchable: 0 })[2] ?? "");
+    expect(few).toContain("Open jobs, ranked for your resume");
+  });
+
+  it("count every portfolio design and the free line fixes from the plans", () => {
+    const sections = rows();
+    expect(text(sections[7] ?? "")).toContain(
+      `Pick one of ${PORTFOLIO_TEMPLATE_IDS.length} designs`,
+    );
+    expect(text(sections[1] ?? "")).toContain(
+      `${PLANS.free.limits.fix} fixes a month free with an account`,
     );
   });
 
-  it("give Interview prep its own section, which the hero's button jumps to", () => {
-    const hero = renderToStaticMarkup(<Hero {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />);
-    expect(hero).toMatch(/href="#interview-prep"[^>]*>.*Interview prep/);
-    expect(hero).not.toContain('href="#features"');
-    const html = renderToStaticMarkup(<InterviewPrepShowcase {...HOME} />);
-    expect(html).toContain('id="interview-prep"');
-    expect(html).toMatch(
-      /<h2 id="interview-prep-title"[^>]*>Know what they&#x27;ll ask,.*and what you&#x27;ll say\.<\/em><\/h2>/,
-    );
-    expect(text(html)).toContain("Interview prep · Pro");
-    expect(html).toContain('poster="/guides/interview-prep.jpg"');
-    expect(html).toContain('width="3840" height="2880"');
-  });
-
-  it("leave What's inside off the page", () => {
-    const page = readFileSync(fileURLToPath(new URL("../page.tsx", import.meta.url)), "utf8");
-    expect(page).not.toMatch(/FeaturesOverview|features-overview/);
+  it("show only example.com people in their pictures' words", () => {
+    const words = rows().join(" ");
+    expect(words).toContain("Maya Chen");
+    expect(words).not.toMatch(/@gmail|jordan\.ellis/i);
   });
 });
-
-const count = new Intl.NumberFormat("en-US");
 
 describe("the home page's copy", () => {
   it("takes Free's and Pro's resume and application numbers from the plans", () => {
@@ -223,74 +283,10 @@ describe("the home page's copy", () => {
     expect(teaser).not.toMatch(/full tracker|unlimited/i);
   });
 
-  it("shows Our picks in the portfolio showcase, in order, and counts every design", () => {
-    const html = renderToStaticMarkup(<PortfolioShowcase {...HOME} />);
-    const shown = [...html.matchAll(/alt="A portfolio page in the ([^"]+) design"/g)].map(
-      (match) => match[1],
-    );
-    expect(shown).toEqual(PORTFOLIO_PICKS.map((id) => PORTFOLIO_TEMPLATE_INFO[id].name));
-    for (const id of PORTFOLIO_PICKS) expect(html).toContain(`/portfolio-shots/${id}-`);
-    expect(text(html)).toContain(`Pick one of ${PORTFOLIO_TEMPLATE_IDS.length} designs`);
-  });
-
-  it("says what interview prep makes: questions, stories from the resume, a craft round and practice", () => {
-    const html = renderToStaticMarkup(<InterviewPrepShowcase {...HOME} />);
-    const prep = text(html);
-    expect(html.match(/<h3 /g)).toHaveLength(3);
-    expect(prep).toContain("Then come questions for you to ask them.");
-    expect(prep).toContain("Each story starts from a line on your resume");
-    expect(prep).toContain(
-      "Technical roles get a technical round on your projects, core concepts and system design.",
-    );
-    expect(prep).toContain("Then Otto plays the interviewer, one question at a time.");
-    expect(prep).not.toMatch(/microphone|every application|every job you apply/i);
-  });
-
-  it("keeps Letters and the career log on the page, beside interview prep", () => {
-    const html = renderToStaticMarkup(<InterviewPrepShowcase {...HOME} />);
-    const also = text(html.slice(html.indexOf('id="also-in-otto"')));
-    expect(also).toContain("Also in Otto");
-    expect(also).toContain(
-      "Letters Pro Cover letters, outreach messages and answers to application questions, written only from your resume and the job post.",
-    );
-    expect(also).toContain(
-      "Career log A one-minute note on your work each month, free on every plan. On Pro, Otto turns the notes into resume lines with your own numbers.",
-    );
-  });
-
-  it("says jobs are of the person's own kind of work, read for meaning, from boards worldwide", () => {
-    const jobs = text(
-      renderToStaticMarkup(<JobsShowcase {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />),
-    );
-    expect(jobs).toContain("shows only jobs in your line of work, best fit first");
-    expect(jobs).toContain(
-      "so a Software Engineer sees Backend Developer posts but not support or sales ones",
-    );
-    expect(jobs).toContain("and one switch hides them");
-    expect(jobs).toContain("in the US, the UK, Australia, Latin America, Europe and more");
-  });
-
-  it("writes the open-job count in the page's language", () => {
-    const de = { ...HOME, format: formatFor("de") };
-    const jobs = text(
-      renderToStaticMarkup(<JobsShowcase {...de} jobCounts={{ open: 81_234, matchable: 0 }} />),
-    );
-    expect(jobs).toContain("81.000+ open jobs");
-    const hero = text(
-      renderToStaticMarkup(<Hero {...de} jobCounts={{ open: 50, matchable: 0 }} />),
-    );
-    expect(hero).toContain("Open jobs");
-    expect(hero).not.toMatch(/\d+\+ open jobs/);
-  });
-
-  it("never advertises email reminders, and Otto for Chrome only as coming soon until it's in the store", () => {
-    const hero = text(renderToStaticMarkup(<Hero {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />));
-    const others = [
-      <HowItWorks key="how" {...HOME} />,
-      <JobsShowcase key="jobs" {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />,
-      <EmailTrackingShowcase key="email" {...HOME} />,
-      <InterviewPrepShowcase key="interview" {...HOME} />,
-      <PortfolioShowcase key="portfolio" {...HOME} />,
+  it("never advertises email reminders", () => {
+    const page = [
+      <Hero key="hero" {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />,
+      <FeatureRows key="rows" {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />,
       <WontDo key="wont" {...HOME} />,
       <PricingTeaser key="pricing" {...HOME} prices={PRICES} />,
       <Faq key="faq" t={HOME.t} items={FAQ} />,
@@ -298,111 +294,6 @@ describe("the home page's copy", () => {
     ]
       .map((section) => text(renderToStaticMarkup(section)))
       .join(" ");
-    expect(others).not.toMatch(/chrome|extension/i);
-    const extension = text(renderToStaticMarkup(<ExtensionShowcase {...HOME} />));
-    const comingSoon = realStore.CHROME_STORE_URL === null;
-    expect(/coming soon/i.test(extension)).toBe(comingSoon);
-    expect(/add to chrome/i.test(extension)).toBe(!comingSoon);
-    expect(hero).toMatch(/chrome extension/i);
-    expect(/chrome extension, soon/i.test(hero)).toBe(comingSoon);
-    const page = `${hero} ${others} ${extension}`;
     expect(page).not.toMatch(/we('ll| will) email|by email|email (you|reminders?)/i);
-  });
-});
-
-const STORE_URL =
-  "https://chromewebstore.google.com/detail/otto-for-chrome/abcdefghijklmnopabcdefghijklmnop";
-const plansWith = (tool: "tailor" | "fill") =>
-  new Intl.ListFormat("en-US", { type: "conjunction" }).format(
-    PLAN_ORDER.filter((plan) => extensionAccess(plan)[tool]).map((plan) => PLANS[plan].name),
-  );
-
-describe("Otto for Chrome on the home page", () => {
-  it("sits after the Jobs section, email tracking and interview prep, before the portfolio", () => {
-    const page = readFileSync(fileURLToPath(new URL("../page.tsx", import.meta.url)), "utf8");
-    expect(page).toMatch(
-      /<JobsShowcase [^>]*\/>\s*<EmailTrackingShowcase [^>]*\/>\s*<InterviewPrepShowcase [^>]*\/>\s*<ExtensionShowcase [^>]*\/>\s*<PortfolioShowcase [^>]*\/>/,
-    );
-  });
-
-  it("says what it does, with the plans for each tool taken from its own rules", () => {
-    const html = renderToStaticMarkup(<ExtensionShowcase {...HOME} />);
-    const copy = text(html);
-    expect(html).toContain('aria-labelledby="extension-showcase-title"');
-    expect(html).toMatch(
-      /<h2 id="extension-showcase-title"[^>]*>Apply faster, right from the job post<\/h2>/,
-    );
-    expect(html.match(/<h3 /g)).toHaveLength(4);
-    expect(copy).toContain(
-      "See how well you match before you read the whole post, save it to your board in one click, and let Otto fill long application forms from your resume. You check every answer and press Submit.",
-    );
-    expect(copy).toContain(
-      "On LinkedIn, Naukri and company career pages, Otto's badge shows which of the post's skills your resume has and which it's missing. The check runs in your browser and never sends the post anywhere.",
-    );
-    expect(copy).toContain(
-      "Save puts the job in To apply on your Applications board, with a copy of the post in case it's taken down.",
-    );
-    expect(plansWith("tailor")).toBe("Pro and Max");
-    expect(copy).toContain(
-      `On ${plansWith("tailor")}, Tailor opens Otto with your resume tailored to that job, and Letter with a cover letter for it.`,
-    );
-    expect(copy).toContain(
-      `On ${plansWith("fill")}, Otto fills Greenhouse, Lever, Ashby and Workday forms from your resume and saved answers. You check it and press Submit. Otto never fills self-identification or consent questions.`,
-    );
-    expect([...html.matchAll(/role="img" aria-label="([^"]+)"/g)].map((match) => match[1])).toEqual(
-      [
-        "Example: Otto&#x27;s badge in the corner of a Senior Product Designer post, with 3 of 4 skills found and accessibility missing.",
-        "Example: Fill with Otto on Northwind&#x27;s application form, with 6 fields filled, the resume attached, a drafted answer to &quot;Why Northwind?&quot; and the gender question left blank for you.",
-      ],
-    );
-    expect(copy).toContain("On the job post");
-    expect(copy).toContain("On the application form");
-  });
-
-  it("draws Fill with Otto as the extension does it, with the sample person and the panel's own words", () => {
-    const html = renderToStaticMarkup(<ExtensionShowcase {...HOME} />);
-    const copy = text(html).replace(/ \./g, ".");
-    const sample = createSampleResume();
-    const [first, last] = sample.basics.name.split(" ");
-    for (const value of [first, last, sample.basics.email, sample.experience[0]?.company]) {
-      expect(copy).toContain(`${value}`);
-    }
-    expect(copy).toContain(sample.basics.links[0]?.url ?? "missing link");
-    const file = suggestedFileName(sample);
-    expect(copy).toContain(`Resume/CV ${file}`);
-    expect(copy).toContain("Why Northwind? Draft with Otto");
-    expect(copy).toContain("Gender Select…");
-    expect(copy).toContain("Submit application");
-    // Six filled fields and the attached file are tinted; the self-identification question isn't.
-    expect(html.match(/bg-lavender\/50/g)).toHaveLength(7);
-    expect(html).not.toMatch(/bg-lavender\/50[^>]*>Select…/);
-    expect(copy).toContain(`Otto · Greenhouse Filled 6 fields and attached ${file}.`);
-    expect(copy).toContain(
-      "Left for you: 1 self-identification or consent question. Otto never answers those.",
-    );
-    expect(copy).toContain(
-      "Check every answer, then press Submit yourself. Otto never sends a form.",
-    );
-  });
-
-  it("says it's coming soon, with no install button or store link, while the store listing isn't set", () => {
-    extensionStore.url = null;
-    const html = renderToStaticMarkup(<ExtensionShowcase {...HOME} />);
-    const copy = text(html);
-    expect(copy).toContain("Otto for Chrome · coming soon");
-    expect(copy).toContain("Coming soon Not in the Chrome Web Store yet.");
-    expect(copy).not.toMatch(/add to chrome|install/i);
-    expect(html).not.toContain("<a ");
-    expect(html).not.toMatch(/chromewebstore|chrome\.google\.com/);
-  });
-
-  it("offers Add to Chrome, linking to the store, once the listing is set", () => {
-    extensionStore.url = STORE_URL;
-    const html = renderToStaticMarkup(<ExtensionShowcase {...HOME} />);
-    const copy = text(html);
-    expect(html).toContain(`href="${STORE_URL}" target="_blank" rel="noopener noreferrer"`);
-    expect(copy).toContain("Add to Chrome (opens in a new tab)");
-    expect(copy).not.toMatch(/coming soon|Chrome Web Store yet/i);
-    expect(html.match(/<a /g)).toHaveLength(1);
   });
 });

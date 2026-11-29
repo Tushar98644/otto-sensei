@@ -71,6 +71,35 @@
   --color-otter: #7a5135;
   --color-otter-light: #f3e4cf;
 
+  /* The home page: sage plates behind real screens, cream bands, and the outlined Pro tag. */
+  --color-plate: #ecf1ed;
+  --color-plate-line: rgb(18 36 29 / 0.06);
+  --color-cream: #f6f2e9;
+  --color-cream-line: rgb(122 81 53 / 0.1);
+  --color-pro-line: rgb(14 59 46 / 0.22);
+
+  --text-display-1: 5rem;
+  --text-display-1--line-height: 4.875rem;
+  --text-display-1--letter-spacing: -0.02em;
+  --text-display-2: 3.5rem;
+  --text-display-2--line-height: 3.75rem;
+  --text-display-2--letter-spacing: -0.015em;
+  --text-display-3: 2.75rem;
+  --text-display-3--line-height: 3rem;
+  --text-display-3--letter-spacing: -0.012em;
+  --text-display-cta: 4rem;
+  --text-display-cta--line-height: 4.125rem;
+  --text-display-cta--letter-spacing: -0.018em;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 2rem;
+  --text-lead--letter-spacing: -0.005em;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.875rem;
+
+  --shadow-frame:
+    0 0 0 1px rgb(18 36 29 / 0.08), 0 1px 2px rgb(18 36 29 / 0.06),
+    0 16px 32px -16px rgb(18 36 29 / 0.2);
+
   --shadow-card: 0 1px 2px 0 rgb(18 36 29 / 0.05);
   --shadow-float: 0 12px 32px -12px rgb(18 36 29 / 0.22), 0 2px 6px -2px rgb(18 36 29 / 0.08);
   --shadow-control: 0 1px 2px 0 rgb(18 36 29 / 0.07);

@@ -19,6 +19,7 @@ const SOURCES = [
   "src/app/[lang]/not-found.tsx",
 ];
 
+// group and peer mark a parent (also when named, like group/video) and make no CSS of their own.
 const MARKERS = new Set(["group", "peer"]);
 
 function tsxFiles(entry: string): string[] {
@@ -95,7 +96,9 @@ describe("marketing classes", () => {
     const design = await __unstable__loadDesignSystem(css, { base: root, loadStylesheet });
     const byFile = files.map((file) => ({
       file: path.relative(root, file),
-      classes: [...new Set(classesIn(readFileSync(file, "utf8")))].filter((c) => !MARKERS.has(c)),
+      classes: [...new Set(classesIn(readFileSync(file, "utf8")))].filter(
+        (c) => !MARKERS.has(c.split("/")[0] ?? c),
+      ),
     }));
     const unknown = byFile.flatMap(({ file, classes }) => {
       const output = design.candidatesToCss(classes);
