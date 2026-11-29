@@ -8,6 +8,8 @@ import { OttoNote } from "@/components/mascot/otto-note";
 import { upgradeHref } from "@/components/site/routes";
 import type { BillingInterval, PaidPlanId } from "@/config/plans";
 import { useMessages } from "@/i18n/client";
+import { SECTION_TITLE_CLASSES } from "../../_components/section";
+import { SignInCard } from "../../login/_components/sign-in-card";
 
 export type AccountSignInProps = {
   billing: Me["billing"];
@@ -42,15 +44,15 @@ export function AccountSignIn({
 
   return (
     <div data-sign-in className="mx-auto flex w-full max-w-lg flex-col gap-8">
-      <h1 className="font-display text-4xl/10 font-normal tracking-tight text-balance text-ink sm:text-5xl/13">
-        {title}
-      </h1>
+      <h1 className={SECTION_TITLE_CLASSES}>{title}</h1>
       <OttoNote live={false} message={card ? t.upgrade.otto : t.account} />
-      <SignInForm
-        autoFocus={autoFocus}
-        next={card ? upgradeHref(card.plan, card.interval, next) : undefined}
-        onSignedIn={onSignedIn}
-      />
+      <SignInCard>
+        <SignInForm
+          autoFocus={autoFocus}
+          next={card ? upgradeHref(card.plan, card.interval, next) : undefined}
+          onSignedIn={onSignedIn}
+        />
+      </SignInCard>
     </div>
   );
 }

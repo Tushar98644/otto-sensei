@@ -2,7 +2,7 @@
 
 import { CreditCard } from "lucide-react";
 import { useBillingRedirect } from "@/components/account/use-billing-redirect";
-import { Button } from "@/components/ui/button";
+import { SiteButton } from "@/components/site-v2/button";
 import { Card, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMessages } from "@/i18n/client";
@@ -46,14 +46,14 @@ export function PaymentMethodCard({ state }: { state: BillingHistoryState }) {
             )}
           </div>
         )}
-        <Button
-          variant="secondary"
+        <SiteButton
+          variant="ghost"
           onClick={() => void portal.go()}
           loading={portal.pending}
           className="w-full sm:w-auto"
         >
           {account.plan.updateCard}
-        </Button>
+        </SiteButton>
       </div>
       <p className="text-sm/6 text-muted">{words.merchant}</p>
     </Card>

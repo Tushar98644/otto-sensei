@@ -130,7 +130,7 @@ export function PricingPlans({
           {intervals.length > 1 ? (
             <fieldset className="self-center">
               <legend className="sr-only">{t.plans.howOften}</legend>
-              <div className="flex gap-1 rounded-xl bg-surface-muted p-1">
+              <div className="flex gap-1 rounded-xl bg-(--surface-3) p-1 shadow-[inset_0_0_0_1px_var(--line)]">
                 {intervals.map((interval) => (
                   <label key={interval} className="relative">
                     <input
@@ -141,7 +141,7 @@ export function PricingPlans({
                       onChange={() => setPicked(interval)}
                       className="peer sr-only"
                     />
-                    <span className="flex h-11 cursor-pointer items-center justify-center rounded-lg px-4 text-sm font-medium text-muted transition-colors peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-control peer-checked:ring-1 peer-checked:ring-ink/5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink hover:text-ink">
+                    <span className="flex h-10 cursor-pointer items-center justify-center rounded-lg px-4 text-sm font-medium text-(--ink-2) transition-colors peer-checked:bg-(--surface) peer-checked:text-(--ink) peer-checked:shadow-[var(--ring),var(--sh-1)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--accent) hover:text-(--ink)">
                       {t.prices.intervalNames[interval]}
                     </span>
                   </label>
@@ -168,7 +168,7 @@ export function PricingPlans({
           />
         ))}
       </div>
-      <p className="text-center text-sm text-muted">
+      <p className="mt-2 text-center text-sm text-pretty text-(--ink-2)">
         {rich(t.plans.fairLimits, {
           link: (chunk) => <TextLink href={termsHref}>{chunk}</TextLink>,
         })}

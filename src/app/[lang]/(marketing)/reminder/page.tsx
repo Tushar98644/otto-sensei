@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getMessages } from "@/i18n/server";
+import { SECTION_TITLE_CLASSES } from "../_components/section";
 import { ReminderAction, type ReminderRequest } from "./_components/reminder-action";
 import { reminderJob } from "./records";
 
@@ -24,11 +25,11 @@ export default async function ReminderPage({ searchParams }: Props) {
   const job = await reminderJob(request);
   const { reminder } = await getMessages("account");
   return (
-    <div className="mx-auto flex w-full max-w-lg flex-col gap-8 px-4 py-16 sm:py-24">
-      <h1 className="font-display text-5xl/none font-normal tracking-tight text-ink">
-        {reminder.title}
-      </h1>
-      <ReminderAction request={request} job={job} words={reminder} locale={await getLocale()} />
+    <div className="container-page py-16 sm:py-24">
+      <div className="mx-auto flex w-full max-w-lg flex-col gap-8">
+        <h1 className={SECTION_TITLE_CLASSES}>{reminder.title}</h1>
+        <ReminderAction request={request} job={job} words={reminder} locale={await getLocale()} />
+      </div>
     </div>
   );
 }

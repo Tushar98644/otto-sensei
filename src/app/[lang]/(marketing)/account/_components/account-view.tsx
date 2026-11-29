@@ -7,7 +7,7 @@ import { useMe } from "@/components/account/use-me";
 import { useOttoLoadingScreen } from "@/components/mascot/otto-loading-screen";
 import { useScrollToSection } from "@/components/setup/use-scroll-to-section";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { SiteButton } from "@/components/site-v2/button";
 import { Spinner } from "@/components/ui/spinner";
 import { nextPlan, PLAN_ORDER, PLANS, type PaidPlanId, type PlanId } from "@/config/plans";
 import { useMessages } from "@/i18n/client";
@@ -99,9 +99,9 @@ export function AccountView() {
         variant="error"
         title={words.view.loadFailed}
         action={
-          <Button variant="secondary" onClick={() => void refresh()}>
+          <SiteButton variant="ghost" onClick={() => void refresh()}>
             {words.tryAgain}
-          </Button>
+          </SiteButton>
         }
       >
         {words.checkConnection}

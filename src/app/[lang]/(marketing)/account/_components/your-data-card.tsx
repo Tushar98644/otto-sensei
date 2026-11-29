@@ -3,7 +3,7 @@
 import { Download } from "lucide-react";
 import { useState } from "react";
 import { errorMessage } from "@/components/account/errors";
-import { Button } from "@/components/ui/button";
+import { SiteButton } from "@/components/site-v2/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "@/components/ui/toast";
 import { useMessages } from "@/i18n/client";
@@ -39,15 +39,15 @@ export function YourDataCard() {
           </CardTitle>
           <CardDescription className="max-w-prose">{words.intro}</CardDescription>
         </CardHeader>
-        <Button
-          variant="secondary"
+        <SiteButton
+          variant="ghost"
           onClick={() => void download()}
           loading={pending}
           className="w-full shrink-0 sm:w-auto"
         >
           <Download />
           {words.download}
-        </Button>
+        </SiteButton>
       </div>
     </Card>
   );

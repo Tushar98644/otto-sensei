@@ -11,9 +11,10 @@ import { ROUTES } from "@/components/site/routes";
 import { useNow } from "@/components/studio/use-now";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonClasses } from "@/components/ui/button";
+import { SiteButton, siteButton } from "@/components/site-v2/button";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Eyebrow } from "@/components/ui/eyebrow";
+import k from "@/components/site-v2/kit.module.css";
 import { LivePill } from "@/components/ui/live-pill";
 import { PLANS, PRO_TRIAL } from "@/config/plans";
 import { trialPriceIn } from "@/components/account/local-prices";
@@ -88,11 +89,13 @@ export function PlanSummary({
     <Card id="plan" role="region" aria-labelledby="plan-title" className="gap-5 sm:gap-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 flex-col gap-2">
-          <Eyebrow aria-hidden>{words.eyebrow}</Eyebrow>
+          <p aria-hidden className={k.eyebrow}>
+            {words.eyebrow}
+          </p>
           <div className="flex flex-wrap items-center gap-3">
             <h2
               id="plan-title"
-              className="font-display text-3xl/9 font-normal tracking-tight text-ink sm:text-4xl/10"
+              className="text-3xl/9 font-semibold tracking-[-0.03em] text-ink sm:text-4xl/10"
             >
               <span className="sr-only">{words.srTitle}</span>
               {planName(view)}
@@ -118,10 +121,10 @@ export function PlanSummary({
           variant="error"
           title={words.heldTitle}
           action={
-            <Button onClick={() => void portal.go()} loading={portal.pending}>
+            <SiteButton onClick={() => void portal.go()} loading={portal.pending}>
               <CreditCard />
               {words.updateCard}
-            </Button>
+            </SiteButton>
           }
         >
           {words.heldDetail}
@@ -202,7 +205,7 @@ function PlanActions({
   const compare = (
     <Link
       href={ROUTES.pricing}
-      className={buttonClasses({ variant: "ghost", className: "w-full sm:w-auto" })}
+      className={siteButton({ variant: "quiet", className: "w-full sm:w-auto" })}
     >
       {words.compare}
     </Link>
@@ -214,17 +217,17 @@ function PlanActions({
     return (
       <div className={row}>
         {view.trialOffered ? (
-          <Button
+          <SiteButton
             onClick={() => void checkout.go(PRO_TRIAL.plan, PRO_TRIAL.interval)}
             loading={checkout.pending}
             className="w-full sm:w-auto"
           >
             {fmt(words.tryFor, { plan: PLANS[PRO_TRIAL.plan].name, price: trialPriceIn(format) })}
-          </Button>
+          </SiteButton>
         ) : (
-          <Button onClick={onChangePlan} className="w-full sm:w-auto">
+          <SiteButton onClick={onChangePlan} className="w-full sm:w-auto">
             {fmt(words.upgradeTo, { plan: PLANS.pro.name })}
-          </Button>
+          </SiteButton>
         )}
         {compare}
       </div>
@@ -236,14 +239,14 @@ function PlanActions({
   if (view.ending) {
     return (
       <div className={row}>
-        <Button
-          variant="secondary"
+        <SiteButton
+          variant="ghost"
           onClick={() => void portal.go()}
           loading={portal.pending}
           className="w-full sm:w-auto"
         >
           {view.kind === "trial" ? words.resumeTrial : words.resumePlan}
-        </Button>
+        </SiteButton>
         {compare}
       </div>
     );
@@ -254,18 +257,18 @@ function PlanActions({
       {view.plan === "max" ? (
         compare
       ) : (
-        <Button variant="secondary" onClick={onChangePlan} className="w-full sm:w-auto">
+        <SiteButton variant="ghost" onClick={onChangePlan} className="w-full sm:w-auto">
           {words.change}
-        </Button>
+        </SiteButton>
       )}
-      <Button
-        variant="ghost"
+      <SiteButton
+        variant="quiet"
         onClick={() => void portal.go()}
         loading={portal.pending}
         className="w-full sm:w-auto"
       >
         {view.kind === "trial" ? words.cancelTrial : words.cancelPlan}
-      </Button>
+      </SiteButton>
     </div>
   );
 }

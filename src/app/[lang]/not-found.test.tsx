@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ROUTES } from "@/components/site/routes";
-import { buttonClasses } from "@/components/ui/button";
+import { siteButton } from "@/components/site-v2/button";
 import NotFound from "./not-found";
 
 const decode = (value: string) =>
@@ -17,10 +17,10 @@ describe("the 404 page", () => {
       label,
     }));
     expect(keys).toEqual([
-      { href: ROUTES.studio, className: buttonClasses({ size: "lg" }), label: "Check my resume" },
+      { href: ROUTES.studio, className: siteButton({ size: "lg" }), label: "Check my resume" },
       {
         href: ROUTES.home,
-        className: buttonClasses({ variant: "secondary", size: "lg" }),
+        className: siteButton({ variant: "ghost", size: "lg" }),
         label: "Go to the home page",
       },
     ]);

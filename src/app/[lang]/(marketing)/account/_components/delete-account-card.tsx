@@ -3,7 +3,7 @@
 import { Trash } from "lucide-react";
 import { useState } from "react";
 import { SECTION_SCROLL } from "@/components/settings/sections";
-import { Button } from "@/components/ui/button";
+import { SiteButton } from "@/components/site-v2/button";
 import { useMessages } from "@/i18n/client";
 import { cn } from "@/lib/utils";
 import { DeleteAccountDialog } from "./delete-account-dialog";
@@ -30,14 +30,14 @@ export function DeleteAccountCard({ isPro }: { isPro: boolean }) {
           {words.downloadFirst}
         </p>
       </div>
-      <Button
-        variant="ghost"
+      <SiteButton
+        variant="quiet"
         onClick={() => setOpen(true)}
         className="w-full text-fail-ink hover:bg-fail-soft sm:w-auto"
       >
         <Trash />
         {words.title}
-      </Button>
+      </SiteButton>
       <DeleteAccountDialog open={open} onOpenChange={setOpen} isPro={isPro} />
     </section>
   );

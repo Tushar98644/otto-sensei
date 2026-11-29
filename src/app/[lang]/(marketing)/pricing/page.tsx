@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import k from "@/components/site-v2/kit.module.css";
 import { Otto } from "@/components/mascot/otto";
 import { OttoNote } from "@/components/mascot/otto-note";
 import { PromoNote } from "@/components/pricing/promo-note";
@@ -18,6 +19,7 @@ import { FaqList, faqEntries } from "../_components/faq-list";
 import { plansOnSale } from "../_components/plan-features";
 import { creditCopy, priceCopy } from "../_components/price-copy";
 import { PricingPlans } from "../_components/pricing-plans";
+import { SECTION_TITLE_CLASSES } from "../_components/section";
 import { ClosingPanel } from "./_components/closing-panel";
 import { PlanTable } from "./_components/plan-table";
 import { pricingMeta } from "./_components/pricing-meta";
@@ -55,53 +57,59 @@ export default async function PricingPage() {
     pricing: href(ROUTES.pricing),
   };
   return (
-    <div className="container-page pt-16 pb-24 sm:pt-24 sm:pb-32">
+    <>
       <JsonLd data={softwareJsonLd(offer, appUrl(), jsonLd)} />
       <JsonLd data={faqJsonLd(faqEntries(faq), locale)} />
-      <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <h1 className="font-display text-5xl/none font-normal tracking-tight text-ink sm:text-7xl/none">
-          {page.title} <em className={cn("block", displayItalic.className)}>{page.titleEm}</em>
-        </h1>
-        <p className="mt-6 max-w-xl text-lg/7 text-pretty text-muted sm:text-xl/8">{page.intro}</p>
-        <PromoNote t={promo} locale={locale} className="mt-6 max-w-xl" />
+      <div className="container-page pb-20 sm:pb-24">
+        <div className={cn(k.hero, k.heroCenter, "mx-auto max-w-3xl pb-12 sm:pb-14")}>
+          <h1 className={k.h1}>
+            {page.title} <em className={cn("block", displayItalic.className)}>{page.titleEm}</em>
+          </h1>
+          <p className={k.lead}>{page.intro}</p>
+          <PromoNote t={promo} locale={locale} className="max-w-xl" />
+        </div>
+
+        <PricingPlans
+          t={cards}
+          locale={locale}
+          termsHref={href(ROUTES.terms)}
+          offer={offer}
+          trial={trial}
+          headingAs="h2"
+          otto={<Otto pose="point" size={96} title={common.otto} />}
+          jobCounts={jobCounts}
+          className="mx-auto max-w-6xl"
+        />
+        <OttoNote
+          size="sm"
+          live={false}
+          message={page.otto}
+          className="mx-auto mt-10 w-fit max-w-xl"
+        />
+        <p className={cn(k.note, "mt-6 text-center text-pretty")}>
+          {fmt(page.footnote, { periods: priceCopy(t, format).renewalPeriods(renewals) })}
+        </p>
+        {credit ? (
+          <p className={cn(k.note, "mt-2 text-center text-pretty")}>
+            {creditCopy(t.credit, format).pricingLine()}
+          </p>
+        ) : null}
       </div>
 
-      <PricingPlans
-        t={cards}
-        locale={locale}
-        termsHref={href(ROUTES.terms)}
-        offer={offer}
-        trial={trial}
-        headingAs="h2"
-        otto={<Otto pose="point" size={96} title={common.otto} />}
-        jobCounts={jobCounts}
-        className="mx-auto mt-16 max-w-6xl"
+      <FrameGap />
+      <PlanTable
+        t={t.table}
+        format={format}
+        plans={plans}
+        className="container-page py-20 sm:py-24"
       />
-      <OttoNote
-        size="sm"
-        live={false}
-        message={page.otto}
-        className="mx-auto mt-8 w-fit max-w-xl"
-      />
-      <p className="mt-6 text-center text-sm text-subtle">
-        {fmt(page.footnote, { periods: priceCopy(t, format).renewalPeriods(renewals) })}
-      </p>
-      {credit ? (
-        <p className="mt-2 text-center text-sm text-subtle">
-          {creditCopy(t.credit, format).pricingLine()}
-        </p>
-      ) : null}
 
-      <PlanTable t={t.table} format={format} plans={plans} className="mt-24 sm:mt-32" />
-
+      <FrameGap />
       <section
         aria-labelledby="billing-faq-title"
-        className="mt-24 grid gap-12 sm:mt-32 lg:grid-cols-3"
+        className="container-page grid gap-10 py-20 sm:py-24 lg:grid-cols-3 lg:gap-16"
       >
-        <h2
-          id="billing-faq-title"
-          className="font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13"
-        >
+        <h2 id="billing-faq-title" className={SECTION_TITLE_CLASSES}>
           {page.billingQuestions}
         </h2>
         <FaqList items={faq} className="lg:col-span-2" />
@@ -113,8 +121,14 @@ export default async function PricingPage() {
         studioLabel={page.closingStudio}
         offer={offer}
         trial={trial}
-        className="mt-24 sm:mt-32"
+        before={<FrameGap />}
+        className="container-page py-20 sm:py-24"
       />
-    </div>
+    </>
   );
+}
+
+// The home page's hatched band between sections, ruled across the side rails.
+function FrameGap() {
+  return <div aria-hidden="true" className={cn(k.fr, k.top, k.gap, k.hatch, k.xr)} />;
 }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type Ref } from "react";
 import { OttoNote } from "@/components/mascot/otto-note";
 import { ROUTES } from "@/components/site/routes";
-import { Button, buttonClasses } from "@/components/ui/button";
+import { SiteButton, siteButton } from "@/components/site-v2/button";
 import type { Locale } from "@/i18n/config";
 import { fmt } from "@/i18n/format";
 import { formatFor } from "@/i18n/intl";
@@ -88,7 +88,7 @@ function ApplicationsLink({ label, ref }: { label: string; ref?: Ref<HTMLAnchorE
     <Link
       ref={ref}
       href={ROUTES.dashboardApplications}
-      className={buttonClasses({ variant: "secondary" })}
+      className={siteButton({ variant: "ghost" })}
     >
       {label}
     </Link>
@@ -130,9 +130,9 @@ function ReminderConfirm({
       {settled ? (
         <ApplicationsLink label={words.applications} ref={linkRef} />
       ) : (
-        <Button loading={state.kind === "working"} onClick={press}>
+        <SiteButton loading={state.kind === "working"} onClick={press}>
           {confirm.label}
-        </Button>
+        </SiteButton>
       )}
     </OttoNote>
   );
