@@ -3,10 +3,10 @@ import {
   HomeFonts,
   HOME_FONT_CLASSES,
 } from "@/app/[lang]/(marketing)/_components/home-v2/home-fonts";
+import c from "@/app/[lang]/(marketing)/_components/home-v2/chrome.module.css";
 import { HomeFooter } from "@/app/[lang]/(marketing)/_components/home-v2/home-footer";
 import { HomeNav } from "@/app/[lang]/(marketing)/_components/home-v2/home-nav";
 import { SmoothScroll } from "@/app/[lang]/(marketing)/_components/smooth-scroll";
-import { footerLanguages } from "@/components/site/footer-languages";
 import { LanguageHintLoader } from "@/components/site/language-hint-loader";
 import { languageHints } from "@/components/site/language-hints";
 import { languageLinks } from "@/components/site/language-links";
@@ -23,10 +23,10 @@ export default async function HomeLayout({ children }: { children: ReactNode }) 
       <HomeFonts />
       <SmoothScroll />
       <HomeNav locale={locale} />
-      <main id="main" className="flex-1">
+      <main id="main" className={cn("flex-1", c.main)}>
         {children}
       </main>
-      <HomeFooter locale={locale} languages={await footerLanguages(locale, links)} />
+      <HomeFooter locale={locale} languages={links} />
       {locale === DEFAULT_LOCALE ? (
         <LanguageHintLoader hints={await languageHints()} links={links} />
       ) : null}
