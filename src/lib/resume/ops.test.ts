@@ -426,6 +426,14 @@ describe("isBlankResume", () => {
     expect(isBlankResume({ ...blank, summary: "Engineer." })).toBe(false);
     expect(isBlankResume({ ...blank, skills: [{ id: "s", label: "", items: [] }] })).toBe(false);
   });
+
+  it("counts the account email the studio filled in as blank, but not another email", () => {
+    const blank = emptyResume();
+    const filled = { ...blank, basics: { ...blank.basics, email: "Sam@Example.com" } };
+    expect(isBlankResume(filled, "sam@example.com")).toBe(true);
+    expect(isBlankResume(filled)).toBe(false);
+    expect(isBlankResume(filled, "other@example.com")).toBe(false);
+  });
 });
 
 describe("resumeToText", () => {

@@ -329,9 +329,11 @@ function block(title: string, lines: readonly string[]): string[] {
   return kept.length ? ["", title.toUpperCase(), ...kept] : [];
 }
 
-// Nothing written in it yet, hidden or shown; the title and design don't count.
-export function isBlankResume(resume: Resume): boolean {
-  const { links, ...fields } = resume.basics;
+// Nothing written in it yet, hidden or shown; the title, design and the account email the studio fills in don't count.
+export function isBlankResume(resume: Resume, accountEmail = ""): boolean {
+  const { links, email, ...fields } = resume.basics;
+  const typedEmail = email.trim().toLowerCase();
+  if (typedEmail !== "" && typedEmail !== accountEmail.trim().toLowerCase()) return false;
   const lists = [
     links,
     resume.experience,

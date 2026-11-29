@@ -87,7 +87,7 @@ export function ReviewStep() {
   );
 
   // A scan reads as an empty resume, so starting over replaces it instead of taking Free's one slot.
-  const blankScan = scanned && isBlankResume(resume) ? resume.id : null;
+  const blankScan = scanned && isBlankResume(resume, user?.email) ? resume.id : null;
 
   async function startFromScratch() {
     if (blankScan) removeResume(blankScan);
