@@ -3,8 +3,8 @@ import type { Db } from "@/db/client";
 import { jobBoards, listings, titles } from "@/db/schema";
 import { DAY_MS } from "@/lib/time";
 import { careersUrl } from "./careers";
-import { FLAG, toMinutes } from "./codes";
-import { PUBLIC_SEARCH_LIMITS, remoteOnly, wordConditions } from "./public-search";
+import { toMinutes } from "./codes";
+import { OPENINGS, PUBLIC_SEARCH_LIMITS, remoteOnly, wordConditions } from "./public-search";
 import { queryWords, rowsOf, shownConditions } from "./records";
 import type { BoardSource } from "./types";
 
@@ -71,10 +71,10 @@ export async function companiesHiring(
     const conditions = [
       shownConditions(now),
       sql`least(${listings.posted}, ${listings.seen}) >= ${toMinutes(now - HIRING_SIGNALS_LIMITS.days * DAY_MS)}`,
-      sql`(${listings.flags} & ${sql.raw(String(FLAG.copy))}) = 0`,
+      OPENINGS,
       inArray(jobBoards.source, [...HIRING_SIGNAL_SOURCES]),
       sql`${name} <> ''`,
-      ...(await wordConditions(tx, words)),
+      ...wordConditions(words),
     ];
     if (filters.remote) conditions.push(remoteOnly());
     const rows = rowsOf<Row>(

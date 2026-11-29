@@ -13,43 +13,19 @@ export default {
     continueWith: "Continuar com {title}",
   },
   hero: {
-    eyebrow: "Grátis para começar",
     title: "Toda a sua busca de emprego,",
     titleEm: "em <b>um só lugar</b>.",
-    lead: {
-      check: "Revise e corrija seu currículo, depois encontre vagas ranqueadas para ele.",
-      track: "Acompanhe candidaturas, prepare-se para entrevistas, compartilhe um portfólio.",
-    },
-    featuresLabel: "O que o Otto faz",
-    features: {
-      checker: "Revisão de currículo",
-      jobs: "{count} vagas abertas",
-      jobsNoCount: "Vagas abertas",
-      emailTracking: "Acompanhamento por e-mail",
-      interviewPrep: "Preparação para entrevistas",
-      portfolio: "Site de portfólio",
-      extension: "Extensão para Chrome",
-      extensionSoon: "Extensão para Chrome, em breve",
-    },
-    noSignup: "Não precisa se cadastrar. Seu arquivo é lido e depois apagado.",
+    lead: "Corrija os problemas com a ajuda do Otto e depois veja {count} vagas abertas ranqueadas para você.",
+    leadNoCount:
+      "Corrija os problemas com a ajuda do Otto e depois veja vagas abertas ranqueadas para você.",
+    screenAlt:
+      "A verificação do Otto no currículo de Maya Chen: dois avisos para corrigir primeiro, um layout em duas colunas e uma imagem, cada um com o motivo.",
+    noSignup: "Grátis, sem cadastro. Seu arquivo é lido e depois apagado.",
     another: "Ou <link>revise outro arquivo</link>. Ele é lido e depois apagado.",
-    jobPost: "Tem uma vaga em vista? <link>Confira sua compatibilidade</link>.",
-  },
-  demo: {
-    see: "O que você vê",
-    reads: "O que o software de recrutamento lê",
-    views: { label: "Currículo de exemplo", see: "O que você vê", reads: "O que o software lê" },
-    otto: "Otto, a lontra, espiando por cima da janela",
-    plainText: "Texto simples",
-    mixed: "Habilidades misturadas às experiências",
-    captionTitle: "Currículo de exemplo",
-    caption: "Colunas ficam bonitas para as pessoas. O software lê reto, atravessando todas elas.",
+    jobPost: "Tem uma vaga em vista? <link>Confira sua compatibilidade</link>",
   },
   resume: {
-    label:
-      "Currículo de exemplo de {name}, designer de produto. Habilidades e idiomas ficam numa coluna à esquerda e o histórico profissional numa coluna à direita, com pequenos ícones ao lado do e-mail e do telefone dela.",
     role: "Designer de produto",
-    headings: { skills: "Habilidades", languages: "Idiomas", experience: "Experiência" },
     skills: { research: "Pesquisa com usuários", prototyping: "Prototipagem" },
     languages: { english: "Inglês", spanish: "Espanhol" },
     jobs: {

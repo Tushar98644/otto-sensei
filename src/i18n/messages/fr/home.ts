@@ -13,44 +13,19 @@ export default {
     continueWith: "Continuer avec {title}",
   },
   hero: {
-    eyebrow: "Gratuit pour commencer",
     title: "Toute ta recherche d'emploi,",
     titleEm: "au <b>même endroit</b>.",
-    lead: {
-      check: "Vérifie et corrige ton CV, puis trouve des offres classées selon ton profil.",
-      track: "Suis tes candidatures, prépare tes entretiens, partage un portfolio.",
-    },
-    featuresLabel: "Ce que fait Otto",
-    features: {
-      checker: "Vérification de CV",
-      jobs: "{count} offres ouvertes",
-      jobsNoCount: "Offres ouvertes",
-      emailTracking: "Suivi par e-mail",
-      interviewPrep: "Préparation aux entretiens",
-      portfolio: "Site portfolio",
-      extension: "Extension Chrome",
-      extensionSoon: "Extension Chrome, bientôt",
-    },
-    noSignup: "Pas besoin de t'inscrire. Ton fichier est lu, puis supprimé.",
+    lead: "Corrige les problèmes avec l'aide d'Otto, puis découvre {count} offres ouvertes classées pour toi.",
+    leadNoCount:
+      "Corrige les problèmes avec l'aide d'Otto, puis découvre des offres ouvertes classées pour toi.",
+    screenAlt:
+      "La vérification du CV de Maya Chen par Otto : deux alertes à corriger d'abord, une mise en page en deux colonnes et une image, chacune avec sa raison.",
+    noSignup: "Gratuit, sans inscription. Ton fichier est lu, puis supprimé.",
     another: "Ou <link>vérifie un autre fichier</link>. Il est lu, puis supprimé.",
-    jobPost: "Tu as une offre d'emploi ? <link>Teste ta compatibilité</link>.",
-  },
-  demo: {
-    see: "Ce que tu vois",
-    reads: "Ce que lit le logiciel de recrutement",
-    views: { label: "Exemple de CV", see: "Ce que tu vois", reads: "Ce que lit le logiciel" },
-    otto: "Otto la loutre, qui jette un œil par-dessus la fenêtre",
-    plainText: "Texte brut",
-    mixed: "Compétences mêlées aux expériences",
-    captionTitle: "Exemple de CV",
-    caption:
-      "Les colonnes ont fière allure pour un humain. Le logiciel, lui, les lit tout droit, d'un bord à l'autre.",
+    jobPost: "Tu as une offre d'emploi ? <link>Teste ta compatibilité</link>",
   },
   resume: {
-    label:
-      "Exemple de CV de {name}, designer produit. Les compétences et les langues sont dans une colonne à gauche, l'expérience professionnelle dans une colonne à droite, avec de petites icônes à côté de son e-mail et de son téléphone.",
     role: "Designer produit",
-    headings: { skills: "Compétences", languages: "Langues", experience: "Expérience" },
     skills: { research: "Recherche utilisateur", prototyping: "Prototypage" },
     languages: { english: "Anglais", spanish: "Espagnol" },
     jobs: {

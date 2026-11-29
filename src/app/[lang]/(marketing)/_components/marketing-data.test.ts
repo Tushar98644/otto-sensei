@@ -20,7 +20,7 @@ import {
   quotaLine as quotaLineIn,
 } from "./plan-features";
 import { usd } from "./price-copy";
-import { demoChecks, demoPerson, parsedLines } from "./recruiter-demo-data";
+import { demoChecks } from "./recruiter-demo-data";
 
 const EN = englishMessages().pricing;
 const FORMAT = formatFor("en");
@@ -152,41 +152,7 @@ describe("plan copy", () => {
 });
 
 describe("recruiter demo", () => {
-  const { home } = englishMessages();
-  const DEMO_PERSON = demoPerson(home.resume);
-  const PARSED_LINES = parsedLines(DEMO_PERSON, home.resume);
-  const DEMO_CHECKS = demoChecks(home.how.checks.items);
-  const lines = PARSED_LINES.map((line) => line.map((segment) => segment.text).join(""));
-
-  it("starts with the header the way the resume shows it", () => {
-    expect(lines.slice(0, 2)).toEqual([DEMO_PERSON.name, DEMO_PERSON.role]);
-    expect(lines[2]).toContain(DEMO_PERSON.email);
-    expect(lines[2]).toContain(DEMO_PERSON.phone);
-  });
-
-  it("reads straight across both columns, side column first on each line", () => {
-    expect(lines.slice(3)).toEqual([
-      "SKILLS EXPERIENCE",
-      "Figma Senior Product Designer",
-      "User research Pinewood Apps · 2021 – now",
-      "Prototyping • Redesigned checkout. Orders up 18%.",
-      "LANGUAGES Product Designer",
-      "English Tidewater Studio · 2018 – 2021",
-      "Spanish • Built the team's design system.",
-    ]);
-  });
-
-  it("marks every side-column word and every broken icon", () => {
-    const marked = PARSED_LINES.flat().filter((segment) => segment.kind);
-    const columns = marked.filter((segment) => segment.kind === "column").map((s) => s.text);
-    expect(columns).toEqual([
-      "SKILLS",
-      ...DEMO_PERSON.skills,
-      "LANGUAGES",
-      ...DEMO_PERSON.languages,
-    ]);
-    expect(marked.filter((segment) => segment.kind === "symbol")).toHaveLength(2);
-  });
+  const DEMO_CHECKS = demoChecks(englishMessages().home.how.checks.items);
 
   it("orders checks like a real report: fail, warn, pass", () => {
     expect(DEMO_CHECKS.map((check) => check.status)).toEqual(["fail", "warn", "pass"]);

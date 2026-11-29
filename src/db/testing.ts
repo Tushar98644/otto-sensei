@@ -3,6 +3,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { inject } from "vitest";
 import type { Db } from "./client";
+import { PGLITE_EXTENSIONS } from "./pglite-extensions";
 import * as schema from "./schema";
 import { buildDatabase } from "./test-template";
 
@@ -11,7 +12,10 @@ let pending: Promise<{ client: PGlite; db: Db }> | null = null;
 async function open(): Promise<PGlite> {
   const template = inject("pgliteTemplate");
   if (!template) return buildDatabase();
-  return new PGlite({ loadDataDir: new Blob([readFileSync(template)]) });
+  return new PGlite({
+    loadDataDir: new Blob([readFileSync(template)]),
+    extensions: PGLITE_EXTENSIONS,
+  });
 }
 
 function instance() {

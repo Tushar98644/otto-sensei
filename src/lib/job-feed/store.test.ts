@@ -320,7 +320,7 @@ describe("job store", () => {
   it("deletes the jobs of a board taken off the seed list", async () => {
     const db = await getDb();
     await saveJobs(db, ACME, [raw("1")], NOW, { snapshot: true });
-    expect(await syncBoards(db, [])).toBe(1);
+    expect((await syncBoards(db, [])).dropped).toBe(1);
     expect(await rows()).toEqual([]);
   });
 

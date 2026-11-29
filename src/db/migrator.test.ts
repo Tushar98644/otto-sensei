@@ -145,7 +145,7 @@ describe("migrate", () => {
     for (const i of begins) {
       expect(queries[i + 1]).toBe("select pg_advisory_xact_lock($1)");
       expect(queries[i + 2]).toBe(
-        "set local lock_timeout = '5s'; set local statement_timeout = '2min'",
+        "set local lock_timeout = '5s'; set local statement_timeout = '2min'; set local search_path = public, extensions",
       );
     }
   });
@@ -195,33 +195,86 @@ describe("migrate", () => {
       "20260101000000_things.sql": "create table public.things (id int primary key, name text);",
       "20260102000000_things_name.sql":
         "-- no-transaction\ncreate index concurrently if not exists things_name_idx on public.things (name);\n",
+      "20260103000000_seen.sql":
+        "-- no-transaction\ninsert into public.things values (1, current_setting('lock_timeout') || ' ' || current_setting('search_path'));",
     });
-    expect(files.map((file) => file.transaction)).toEqual([true, false]);
-    expect(await migrate(sql, files, quiet)).toBe(2);
+    expect(files.map((file) => file.transaction)).toEqual([true, false, false]);
+    const [before] = await sql<{ path: string }[]>`select current_setting('search_path') as path`;
+    expect(await migrate(sql, files, quiet)).toBe(3);
     expect([
       ...(await sql`select indisvalid from pg_index where indexrelid = 'public.things_name_idx'::regclass`),
     ]).toEqual([{ indisvalid: true }]);
+    expect([...(await sql`select name from public.things`)]).toEqual([
+      { name: "0 public, extensions" },
+    ]);
     expect([
-      ...(await sql`select current_setting('statement_timeout') as timeout,
+      ...(await sql`select current_setting('statement_timeout') as timeout, current_setting('search_path') as path,
         (select count(*)::int from pg_locks where locktype = 'advisory') as locks`),
-    ]).toEqual([{ timeout: "0", locks: 0 }]);
+    ]).toEqual([{ timeout: "0", path: before?.path, locks: 0 }]);
   });
 
-  it("won't record a CONCURRENTLY build that left an unusable index", async () => {
+  it("builds again an index its file left part built, and leaves other unusable indexes alone", async () => {
+    const sql = await database();
+    const files = migrations({
+      "20260101000000_things.sql":
+        "create table public.things (id int primary key, name text, note text);\n" +
+        "create index things_name_idx on public.things (name);\n" +
+        "create index things_note_idx on public.things (note);\n" +
+        "update pg_index set indisvalid = false where indexrelid in ('public.things_name_idx'::regclass, 'public.things_note_idx'::regclass);",
+      "20260102000000_things_name.sql":
+        "-- no-transaction\ncreate index concurrently if not exists things_name_idx on public.things (name);",
+    });
+    expect(await migrate(sql, files, quiet)).toBe(2);
+    expect([
+      ...(await sql`select c.relname as name, i.indisvalid as valid from pg_index i join pg_class c on c.oid = i.indexrelid
+        where c.relname like 'things_%_idx' order by 1`),
+    ]).toEqual([
+      { name: "things_name_idx", valid: true },
+      { name: "things_note_idx", valid: false },
+    ]);
+  });
+
+  it("won't record a file that leaves an unusable index", async () => {
     const sql = await database();
     const files = migrations({
       "20260101000000_things.sql":
         "create table public.things (id int primary key, name text);\n" +
-        "create index things_name_idx on public.things (name);\n" +
-        "update pg_index set indisvalid = false where indexrelid = 'public.things_name_idx'::regclass;",
-      "20260102000000_things_name.sql":
-        "-- no-transaction\ncreate index concurrently if not exists things_name_idx on public.things (name);",
+        "create index things_name_idx on public.things (name);",
+      "20260102000000_break.sql":
+        "-- no-transaction\nupdate pg_index set indisvalid = false where indexrelid = 'public.things_name_idx'::regclass;",
     });
     await expect(migrate(sql, files, quiet)).rejects.toThrow(
       "left an unusable index (things_name_idx)",
     );
     expect([...(await sql`select version from supabase_migrations.schema_migrations`)]).toEqual([
       { version: "20260101000000" },
+    ]);
+  });
+
+  it("runs a -- no-transaction DO block that commits a batch at a time", async () => {
+    const sql = await database();
+    const files = migrations({
+      "20260101000000_things.sql":
+        "create table public.things (id int primary key, done boolean not null default false);\n" +
+        "insert into public.things select generate_series(1, 5);",
+      "20260102000000_fill.sql": `-- no-transaction
+do $$
+declare
+  after int := 0;
+  upto int;
+begin
+  loop
+    select max(id) into upto from (select id from public.things where id > after order by id limit 2) batch;
+    exit when upto is null;
+    update public.things set done = true where id > after and id <= upto;
+    after := upto;
+    commit;
+  end loop;
+end $$;`,
+    });
+    expect(await migrate(sql, files, quiet)).toBe(2);
+    expect([...(await sql`select count(*)::int as n from public.things where done`)]).toEqual([
+      { n: 5 },
     ]);
   });
 

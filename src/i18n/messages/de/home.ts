@@ -13,45 +13,19 @@ export default {
     continueWith: "Weiter mit {title}",
   },
   hero: {
-    eyebrow: "Kostenlos starten",
     title: "Deine ganze Jobsuche,",
     titleEm: "an <b>einem Ort</b>.",
-    lead: {
-      check:
-        "Prüfe und verbessere deinen Lebenslauf, dann finde Jobs, die am besten zu ihm passen.",
-      track: "Verfolge Bewerbungen, bereite dich auf Interviews vor, teile ein Portfolio.",
-    },
-    featuresLabel: "Was Otto kann",
-    features: {
-      checker: "Lebenslauf-Check",
-      jobs: "{count} offene Jobs",
-      jobsNoCount: "Offene Jobs",
-      emailTracking: "E-Mail-Tracking",
-      interviewPrep: "Interviewvorbereitung",
-      portfolio: "Portfolio-Website",
-      extension: "Chrome-Erweiterung",
-      extensionSoon: "Chrome-Erweiterung, bald",
-    },
-    noSignup: "Keine Anmeldung nötig. Deine Datei wird gelesen und dann gelöscht.",
+    lead: "Behebe die Probleme mit Ottos Hilfe und sieh dann {count} offene Jobs, sortiert für dich.",
+    leadNoCount:
+      "Behebe die Probleme mit Ottos Hilfe und sieh dann offene Jobs, sortiert für dich.",
+    screenAlt:
+      "Ottos Check von Maya Chens Lebenslauf: zwei Warnungen zuerst, ein zweispaltiges Layout und ein Bild, jeweils mit Grund.",
+    noSignup: "Kostenlos, ohne Anmeldung. Deine Datei wird gelesen und dann gelöscht.",
     another: "Oder <link>prüfe eine andere Datei</link>. Sie wird gelesen und dann gelöscht.",
-    jobPost: "Du hast eine Stellenanzeige? <link>Prüfe, wie gut du passt</link>.",
-  },
-  demo: {
-    see: "Was du siehst",
-    reads: "Was ein Bewerbermanagementsystem liest",
-    views: { label: "Beispiel-Lebenslauf", see: "Was du siehst", reads: "Was die Software liest" },
-    otto: "Otto, der Otter, lugt über den Fensterrand",
-    plainText: "Reiner Text",
-    mixed: "Fähigkeiten mit Jobs vermischt",
-    captionTitle: "Beispiel-Lebenslauf",
-    caption:
-      "Spalten sehen für Menschen gut aus. Software liest Zeile für Zeile quer über sie hinweg.",
+    jobPost: "Du hast eine Stellenanzeige? <link>Prüfe, wie gut du passt</link>",
   },
   resume: {
-    label:
-      "Beispiel-Lebenslauf von {name}, Produktdesignerin. Fähigkeiten und Sprachen stehen in einer linken Spalte, die Berufserfahrung in einer rechten, mit kleinen Icons neben ihrer E-Mail und Telefonnummer.",
     role: "Produktdesignerin",
-    headings: { skills: "Fähigkeiten", languages: "Sprachen", experience: "Berufserfahrung" },
     skills: { research: "Nutzerforschung", prototyping: "Prototyping" },
     languages: { english: "Englisch", spanish: "Spanisch" },
     jobs: {

@@ -10,45 +10,20 @@ export default {
     continueWith: "Continue with {title}",
   },
   hero: {
-    eyebrow: "Free to start",
     title: "Your whole job hunt,",
     // <b> is the words Otto's squiggle underlines.
     titleEm: "in <b>one place</b>.",
-    lead: {
-      check: "Check and fix your resume, then find jobs ranked for it.",
-      track: "Track applications, prep for interviews, share a portfolio.",
-    },
-    featuresLabel: "What Otto does",
-    features: {
-      checker: "Resume checker",
-      jobs: "{count} open jobs",
-      jobsNoCount: "Open jobs",
-      emailTracking: "Email tracking",
-      interviewPrep: "Interview prep",
-      portfolio: "Portfolio site",
-      extension: "Chrome extension",
-      extensionSoon: "Chrome extension, soon",
-    },
-    noSignup: "No signup needed. Your file is read, then deleted.",
+    lead: "Fix the problems with Otto's help, then see {count} open jobs ranked for you.",
+    leadNoCount: "Fix the problems with Otto's help, then see open jobs ranked for you.",
+    screenAlt:
+      "Otto's check of Maya Chen's resume: two warnings to fix first, a two-column layout and an image, with the reason for each.",
+    noSignup: "Free, no signup. Your file is read, then deleted.",
     another: "Or <link>check another file</link>. It's read, then deleted.",
-    jobPost: "Have a job post? <link>Check your match</link>.",
+    jobPost: "Have a job post? <link>Check your match</link>",
   },
-  demo: {
-    see: "What you see",
-    reads: "What hiring software reads",
-    views: { label: "Example resume", see: "What you see", reads: "What software reads" },
-    otto: "Otto the otter, peeking over the window",
-    plainText: "Plain text",
-    mixed: "Skills mixed into jobs",
-    captionTitle: "Example resume",
-    caption: "Columns look sharp to people. Software reads straight across them.",
-  },
-  // Maya Chen's example resume, in the hero and How it works.
+  // Maya Chen's example resume, in How it works.
   resume: {
-    label:
-      "Example resume for {name}, a product designer. Skills and languages sit in a left column, work history in a right column, with small icons next to her email and phone.",
     role: "Product Designer",
-    headings: { skills: "Skills", languages: "Languages", experience: "Experience" },
     skills: { research: "User research", prototyping: "Prototyping" },
     languages: { english: "English", spanish: "Spanish" },
     jobs: {
