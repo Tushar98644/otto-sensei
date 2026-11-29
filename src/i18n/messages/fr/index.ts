@@ -21,6 +21,9 @@ import github from "./github";
 import githubPortfolio from "./github-portfolio";
 import hiringSignals from "./hiring-signals";
 import home from "./home";
+import homeHero from "./home-hero";
+import homeTour from "./home-tour";
+import homeClose from "./home-close";
 import interview from "./interview";
 import jobForm from "./job-form";
 import jobMatch from "./job-match";
@@ -83,6 +86,9 @@ const fr: Translations = {
   githubPortfolio,
   hiringSignals,
   home,
+  homeHero,
+  homeTour,
+  homeClose,
   interview,
   jobForm,
   jobMatch,

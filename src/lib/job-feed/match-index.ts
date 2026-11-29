@@ -498,9 +498,11 @@ export async function noteBoardsRead(db: Db): Promise<number | null> {
 export async function storedJobCounts(
   db: Db,
   now = Date.now(),
-): Promise<{ open: number; matchable: number }> {
+): Promise<{ open: number; matchable: number; updatedAt?: number }> {
   const counts = await readStoredCounts(db);
-  return counts ? { open: counts.openJobs, matchable: counts.matchable } : jobCounts(db, now);
+  return counts
+    ? { open: counts.openJobs, matchable: counts.matchable, updatedAt: counts.builtAt }
+    : jobCounts(db, now);
 }
 
 export type PooledOpening = {

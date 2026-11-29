@@ -18,7 +18,7 @@ import { suggestedFileName } from "@/lib/resume/ops";
 import { createSampleResume } from "@/lib/resume/sample";
 import { ENGLISH_JSON_LD } from "@/lib/seo/json-ld";
 import { HOME_PAGE } from "@/lib/seo-pages/pages";
-import { generateMetadata } from "../page";
+import { generateMetadata } from "../../(home)/page";
 import { EmailTrackingShowcase } from "./email-tracking-showcase";
 import { ExtensionShowcase } from "./extension-showcase";
 import { Faq, homeFaq } from "./faq";

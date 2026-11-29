@@ -27,11 +27,12 @@ function draws(file: string, component: string): boolean {
 
 // The nearest layout below the root that brings the app's fonts, or the screen itself.
 function fontSource(file: string): string | null {
-  if (draws(file, "SiteFonts") || draws(file, "NotFoundFonts")) return file;
+  if (draws(file, "SiteFonts") || draws(file, "HomeFonts") || draws(file, "NotFoundFonts"))
+    return file;
   for (let dir = path.dirname(file); dir !== "."; dir = path.dirname(dir)) {
     const layout = path.join(dir, "layout.tsx");
     try {
-      if (draws(layout, "SiteFonts")) return layout;
+      if (draws(layout, "SiteFonts") || draws(layout, "HomeFonts")) return layout;
     } catch {
       continue;
     }

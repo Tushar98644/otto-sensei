@@ -1,6 +1,8 @@
 export type JobCounts = {
   open: number;
   matchable: number;
+  // When the stored counts were built (epoch ms); absent on the fallback and on a live count.
+  updatedAt?: number;
 };
 
 export const JOB_COUNTS_FALLBACK: JobCounts = { open: 35_000, matchable: 1_000 };

@@ -10,7 +10,7 @@ const css = readFileSync(path.join(root, "src/app/globals.css"), "utf8");
 const SOURCES = [
   "src/components/site",
   "src/app/[lang]/(marketing)/layout.tsx",
-  "src/app/[lang]/(marketing)/page.tsx",
+  "src/app/[lang]/(home)",
   "src/app/[lang]/(marketing)/_components",
   "src/app/[lang]/(marketing)/pricing",
   "src/app/[lang]/(marketing)/privacy",

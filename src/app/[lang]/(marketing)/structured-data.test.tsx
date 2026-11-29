@@ -29,7 +29,7 @@ import JobMatchPage, { generateMetadata as jobMatchMetadata } from "./job-match/
 import PortfolioPage, {
   generateMetadata as portfolioMetadata,
 } from "./portfolio-website-builder/page";
-import HomePage, { generateMetadata as homeMetadata } from "./page";
+import HomePage, { generateMetadata as homeMetadata } from "../(home)/page";
 import PricingPage, { generateMetadata as pricingMetadata } from "./pricing/page";
 import { generateMetadata as privacyMetadata } from "./privacy/page";
 import { generateMetadata as refundsMetadata } from "./refunds/page";
