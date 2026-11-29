@@ -82,11 +82,7 @@ const clamp = (value: number, max: number, min: number) =>
   Math.min(max, Math.max(min, Math.floor(Number.isFinite(value) ? value : min)));
 
 // One page of the newest open openings matching every word, with the total; copies and Himalayas jobs never show.
-export function openingsQuery(
-  filters: PublicJobFilters,
-  page: PublicJobPage,
-  now: number,
-): SQL {
+export function openingsQuery(filters: PublicJobFilters, page: PublicJobPage, now: number): SQL {
   const conditions = [
     OPENINGS,
     shownConditions(now),
