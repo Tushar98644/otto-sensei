@@ -28,7 +28,16 @@ export function startSmoothScroll(load: LoadLenis = () => import("lenis")): () =
         node.closest("dialog, [popover], [role=menu], [role=listbox], [data-lenis-prevent]") !==
         null,
     });
-    stop = () => lenis.destroy();
+    // A link that also closes the menu shifts the page before Lenis aims at its anchor, so Lenis first takes the page's real scroll.
+    const catchUp = (event: MouseEvent) => {
+      if (lenis.isScrolling === "smooth" || !(event.target instanceof Element)) return;
+      if (event.target.closest('a[href*="#"]')) lenis.scrollTo(window.scrollY, { immediate: true });
+    };
+    document.addEventListener("click", catchUp);
+    stop = () => {
+      document.removeEventListener("click", catchUp);
+      lenis.destroy();
+    };
   });
   return () => {
     cancelled = true;
