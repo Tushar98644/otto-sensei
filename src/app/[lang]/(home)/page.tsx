@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { homeFaq } from "@/app/[lang]/(marketing)/_components/faq";
 import { HomeUpload } from "@/app/[lang]/(marketing)/_components/home-upload";
 import { ChromeBand } from "@/app/[lang]/(marketing)/_components/home-v2/chrome-band";
 import { Closing } from "@/app/[lang]/(marketing)/_components/home-v2/closing";
@@ -10,15 +9,15 @@ import { MoreTools } from "@/app/[lang]/(marketing)/_components/home-v2/more-too
 import { HomePricing } from "@/app/[lang]/(marketing)/_components/home-v2/pricing";
 import { ProofStrip } from "@/app/[lang]/(marketing)/_components/home-v2/proof-strip";
 import { WhyOtto } from "@/app/[lang]/(marketing)/_components/home-v2/why-otto";
-import { priceCopy } from "@/app/[lang]/(marketing)/_components/price-copy";
-import {
-  homeJsonLdLocale,
-  WebsiteJsonLd,
-} from "@/app/[lang]/(marketing)/_components/website-json-ld";
+import { homeJsonLdLocale } from "@/app/[lang]/(marketing)/_components/website-json-ld";
+import { JsonLd } from "@/components/site/json-ld";
 import { TITLE_SUFFIX } from "@/components/site/page-metadata";
 import { getLocalize, localizedMetadata, requirePublished } from "@/i18n/publish";
-import { getFormat, getLocale, getMessages } from "@/i18n/server";
+import { getLocale, getMessages } from "@/i18n/server";
 import { TrackView } from "@/lib/analytics/track-view";
+import { billingOffer } from "@/lib/billing/intervals";
+import { appUrl } from "@/lib/env";
+import { softwareJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { HOME_PAGE } from "@/lib/seo-pages/pages";
 
 const PATH = HOME_PAGE.path;
@@ -37,18 +36,18 @@ export const revalidate = 3600;
 
 export default async function HomePage() {
   await requirePublished(PATH);
-  const [t, pricing, common, locale, format, href] = await Promise.all([
+  const [t, common, locale, href] = await Promise.all([
     getMessages("home"),
-    getMessages("pricing"),
     getMessages("common"),
     getLocale(),
-    getFormat(),
     getLocalize(),
   ]);
-  const faq = homeFaq(t, format, href, priceCopy(pricing, format));
+  const page = homeJsonLdLocale(locale, common.brand.description, href);
   return (
     <>
-      <WebsiteJsonLd faq={faq} page={homeJsonLdLocale(locale, common.brand.description, href)} />
+      {/* c4 shows no questions and answers, so the home page marks up none. */}
+      <JsonLd data={websiteJsonLd(appUrl(), page)} />
+      <JsonLd data={softwareJsonLd(billingOffer(), appUrl(), page)} />
       <TrackView event="landing_viewed" />
       <HomeUpload
         copy={{ opening: t.upload.opening, oneFile: t.upload.oneFile, problems: t.upload.problems }}

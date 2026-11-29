@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { TITLE_SUFFIX } from "@/components/site/page-metadata";
 import { BRAND } from "@/config/brand";
@@ -99,6 +99,13 @@ function markedFaq(html: string): { question: string; answer: string }[] {
   }));
 }
 
+// The home page's sections are async server components, so it streams the way Next renders it.
+async function homeHtml(): Promise<string> {
+  const stream = await renderToReadableStream(await HomePage());
+  await stream.allReady;
+  return new Response(stream).text();
+}
+
 const pricingHtml = async () => renderToStaticMarkup(await PricingPage());
 const guideHtml = async (system: string) =>
   renderToStaticMarkup(await AtsGuidePage({ params: Promise.resolve({ system }) }));
@@ -109,7 +116,6 @@ const exampleHtml = async (role: string) =>
 
 describe("FAQ markup", () => {
   it.each([
-    ["home", async () => renderToStaticMarkup(await HomePage())],
     ["pricing", pricingHtml],
     ["job match", async () => renderToStaticMarkup(await JobMatchPage())],
     ["free tools", async () => renderToStaticMarkup(await FreeToolsPage())],
@@ -130,8 +136,9 @@ describe("FAQ markup", () => {
     expect(markedFaq(html)).toEqual(shown);
   });
 
-  it("stays off pages that show no questions and answers", async () => {
-    for (const html of [await guideHtml("workday"), await compareHtml("jobscan")]) {
+  it("stays off pages that show no questions and answers, the home page included", async () => {
+    const home = await homeHtml();
+    for (const html of [home, await guideHtml("workday"), await compareHtml("jobscan")]) {
       expect(visibleFaq(html)).toEqual([]);
       expect(ofType(html, "FAQPage")).toEqual([]);
     }
@@ -140,7 +147,7 @@ describe("FAQ markup", () => {
 
 describe("page JSON-LD", () => {
   it("home names the site, its publisher with a logo, and the app with its offers", async () => {
-    const html = renderToStaticMarkup(await HomePage());
+    const html = await homeHtml();
     const [organization] = ofType(html, "Organization");
     expect(organization).toMatchObject({ name: BRAND.name, logo: { "@type": "ImageObject" } });
     const [app] = ofType(html, "WebApplication");

@@ -70,6 +70,10 @@ const HOME = { t: EN.home, format: formatFor("en"), href: SAME };
 const PRICES = priceCopy(EN.pricing, HOME.format);
 const FAQ = homeFaq(HOME.t, HOME.format, SAME, PRICES);
 const HEADER = await headerCopy("en");
+const HOME_PAGE_SOURCE = readFileSync(
+  fileURLToPath(new URL("../../(home)/page.tsx", import.meta.url)),
+  "utf8",
+);
 
 beforeEach(() => {
   vi.mocked(usePathname).mockReturnValue("/");
@@ -219,8 +223,7 @@ describe("the home page's sections", () => {
   });
 
   it("leave What's inside off the page", () => {
-    const page = readFileSync(fileURLToPath(new URL("../page.tsx", import.meta.url)), "utf8");
-    expect(page).not.toMatch(/FeaturesOverview|features-overview/);
+    expect(HOME_PAGE_SOURCE).not.toMatch(/FeaturesOverview|features-overview/);
   });
 });
 
@@ -329,10 +332,9 @@ const plansWith = (tool: "tailor" | "fill") =>
   );
 
 describe("Otto for Chrome on the home page", () => {
-  it("sits after the Jobs section, email tracking and interview prep, before the portfolio", () => {
-    const page = readFileSync(fileURLToPath(new URL("../page.tsx", import.meta.url)), "utf8");
-    expect(page).toMatch(
-      /<JobsShowcase [^>]*\/>\s*<EmailTrackingShowcase [^>]*\/>\s*<InterviewPrepShowcase [^>]*\/>\s*<ExtensionShowcase [^>]*\/>\s*<PortfolioShowcase [^>]*\/>/,
+  it("sits after the feature cards, in c4's section order", () => {
+    expect(HOME_PAGE_SOURCE).toMatch(
+      /<HomeHero \/>\s*<ProofStrip \/>\s*<WhyOtto \/>\s*<Features \/>\s*<ChromeBand \/>\s*<MoreTools \/>\s*<DaySection \/>\s*<HomePricing \/>\s*<Closing \/>/,
     );
   });
 
