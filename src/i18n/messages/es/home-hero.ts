@@ -1,4 +1,242 @@
 import type { Messages } from "..";
 import type { Translation } from "../../types";
 
-export default {} satisfies Translation<Messages["homeHero"]>;
+// The home page's hero, product window, floating cards, open-jobs strip and Works-with marquee, in Spanish.
+export default {
+  announce: {
+    tag: "Nuevo",
+    text: "<b>Hoy</b> · tu mañana, preparada por Otto",
+  },
+  title: { line1: "Toda tu búsqueda de empleo,", line2: "en un solo lugar." },
+  sub: "Otto revisa tu currículum, ordena las vacantes para ti y prepara cada siguiente paso. <b>Tú lo revisas y lo envías.</b>",
+  cta: {
+    check: "Revisar mi currículum",
+    continueWith: "Seguir con {title}",
+    sample: "Ver un día de ejemplo",
+  },
+  assure: {
+    card: "Sin tarjeta",
+    submit: "Tú siempre pulsas Enviar",
+    deleted: "Tu archivo se lee y luego se borra",
+  },
+  tabs: {
+    label: "Mira a Otto en acción",
+    long: {
+      today: "Hoy",
+      check: "Revisión del currículum",
+      jobs: "Mapa de empleos",
+      chrome: "Otto para Chrome",
+    },
+    short: { today: "Hoy", check: "Currículum", jobs: "Empleos", chrome: "Chrome" },
+  },
+  sample: {
+    data: "Datos de ejemplo",
+    tag: "Ejemplo",
+    site: "Sitio de ejemplo",
+    form: "Formulario de ejemplo",
+  },
+  app: {
+    search: "Pregúntale a Otto",
+    nav: {
+      today: "Hoy",
+      jobs: "Empleos",
+      resumes: "Currículums",
+      applications: "Postulaciones",
+      prep: "Entrevistas",
+      letters: "Cartas",
+    },
+    plan: "Plan Pro",
+  },
+  jobs: {
+    northwind: {
+      title: "Diseñador de producto sénior",
+      place: "Londres · Híbrido",
+      why: "Sistemas de diseño",
+    },
+    fabrikam: {
+      title: "Diseñador de producto",
+      long: "Diseñador de producto, Pagos",
+      place: "Remoto (Reino Unido)",
+      why: "Checkout y pagos",
+    },
+    tailspin: {
+      title: "Diseñador UX, Crecimiento",
+      place: "Londres · Presencial",
+      why: "Investigación de usuarios",
+    },
+    adatum: {
+      title: "Diseñador de producto, Móvil",
+      place: "Londres · Híbrido",
+      why: "Sistemas de diseño",
+    },
+  },
+  match: { strong: "Muy compatible", good: "Compatible" },
+  today: {
+    sr: "Ejemplo de la pantalla Hoy de Otto: seis cosas están listas, las vacantes que mejor encajan con el currículum y un mapa de vacantes nuevas.",
+    date: "Martes · 1 de diciembre",
+    hello: "Buenos días, {name}",
+    ready: "<b>6 cosas están listas.</b> Otto preparó cada una. Tú la revisas y la envías.",
+    stats: {
+      matches: { label: "Vacantes nuevas", note: "desde ayer" },
+      review: { label: "Currículums por revisar", note: "listos" },
+      followUps: { label: "Seguimientos pendientes", note: "notas escritas" },
+      interview: { label: "Entrevista hoy", time: "14:30" },
+    },
+    top: {
+      title: "Mejores vacantes",
+      note: "ordenadas según tu currículum",
+      all: "Las 6 nuevas",
+    },
+    review: "Revisar currículum",
+    map: {
+      title: "Nuevas desde ayer",
+      open: "Abrir mapa",
+      top: "Las 3 mejores",
+      fresh: "Vacante nueva",
+      saved: "Guardada",
+    },
+  },
+  check: {
+    sr: "Ejemplo de revisión del currículum: se leen el nombre, la experiencia y los puestos; las fechas mezclan dos formatos; las habilidades en una tabla no se leen. Dos cosas por corregir.",
+    file: "{file} · 1 página",
+    title: "Revisión del currículum",
+    lede: "<b>2 cosas por corregir.</b> Esto es lo que lee el software de selección en tu archivo.",
+    keep: "Dejar así",
+    fix: "Corregirlas",
+    zones: {
+      name: "Nombre",
+      work: "Experiencia",
+      dates: "Fechas",
+      table: "Tabla · no se lee",
+    },
+    reads: "Cómo lo lee el software de selección",
+    fields: {
+      contact: { label: "Nombre y contacto", value: "Encontrado" },
+      work: { label: "Experiencia", value: "4 puestos" },
+      titles: { label: "Puestos", value: "4 encontrados" },
+      dates: { label: "Fechas", value: "2 formatos mezclados", short: "2 formatos" },
+      skills: {
+        label: "Habilidades",
+        value: "En una tabla, no se leen",
+        short: "No se leen",
+      },
+    },
+    lineFix: {
+      title: "Mejora de línea",
+      section: "Experiencia",
+      use: "Usar esta línea",
+      before: "Antes",
+      after: "Después",
+      old: "Responsable del rediseño de la página de pago.",
+      fixed: "Rediseñé la página de pago y reduje el abandono un <b>[tu número] %</b>.",
+    },
+  },
+  jobsView: {
+    sr: "Ejemplo de la vista de empleos: vacantes ordenadas según el currículum, cada una con el motivo por el que encaja, en una lista y en un mapa.",
+    open: "{count} vacantes abiertas",
+    updated: "actualizado el {date}",
+    ranked: "Ordenadas según tu currículum",
+    title: "Empleos para ti",
+    lede: "<b>6 nuevas desde ayer.</b> Ordenadas según tu currículum, cada una con el motivo por el que encaja.",
+    list: "Lista",
+    map: "Mapa",
+    chips: { field: "Diseño de producto", place: "Londres + remoto", level: "Sénior" },
+  },
+  chrome: {
+    sr: "Ejemplo de formulario de empleo en {site}, rellenado por Otto para Chrome con un currículum adaptado y respuestas guardadas. La pregunta del visado te espera a ti, y Otto nunca pulsa Enviar.",
+    nav: { careers: "Empleo", teams: "Equipos", life: "La vida en {company}" },
+    kicker: "Diseño · Londres · Híbrido",
+    apply: "Postúlate ahora",
+    fields: {
+      name: "Nombre completo",
+      email: "Correo electrónico",
+      resume: "Currículum",
+      visa: "¿Necesitas visado para trabajar en el Reino Unido?",
+      select: "Selecciona…",
+      why: "¿Por qué quieres trabajar aquí?",
+    },
+    needs: "Te necesita",
+    answer:
+      "Mi trabajo en el checkout de {before} trataba de sistemas de diseño que escalan, y ese es el trabajo para el que contrata {company}",
+    fromSaved: "De tus respuestas guardadas",
+    submit: "Enviar postulación",
+    onlyYou: "Solo tú pulsas esto",
+    filling: "<b>Rellenando este formulario.</b> Revisa cada respuesta antes de enviar.",
+    steps: {
+      contact: "Datos de contacto",
+      resume: "Currículum adaptado",
+      links: "Enlaces",
+      answers: "Respuestas guardadas",
+      visa: "Pregunta del visado",
+      review: "Tu revisión",
+    },
+    never: "<b>Otto nunca pulsa Enviar.</b> Se detiene aquí y te espera.",
+  },
+  phone: {
+    today: {
+      sr: "Ejemplo de la pantalla Hoy de Otto: 6 vacantes nuevas, 2 seguimientos escritos y una entrevista a las 14:30.",
+      ready: "<b>6 cosas están listas.</b> Todo preparado.",
+      matches: { title: "6 vacantes nuevas", note: "Ordenadas según tu currículum" },
+      followUps: { title: "2 seguimientos escritos", note: "Sin respuesta en 7 días" },
+      interview: { title: "Entrevista a las 14:30", note: "{company} · preparación lista" },
+    },
+    check: {
+      sr: "Ejemplo de revisión del currículum: se leen el nombre, la experiencia y los puestos; las fechas mezclan dos formatos; las habilidades en una tabla no se leen.",
+      title: "2 cosas por corregir",
+      lede: "Lo que lee el software de selección en tu archivo.",
+    },
+    jobs: {
+      sr: "Ejemplo de lista de empleos: vacantes ordenadas según el currículum, cada una con el motivo por el que encaja.",
+      title: "6 nuevas desde ayer",
+      lede: "Cada una dice por qué encaja.",
+    },
+    chrome: {
+      sr: "Ejemplo de formulario de empleo en {site}, rellenado por Otto para Chrome. La pregunta del visado te espera a ti, y solo tú pulsas Enviar.",
+      lede: "<b>Rellenado por Otto.</b> Solo tú pulsas Enviar.",
+      why: "Por qué {company}",
+      saved: "Respuesta guardada",
+    },
+  },
+  cards: {
+    toFix: "<b>2 cosas</b> por corregir",
+    moved: "{company} pasó a Entrevista",
+    fromEmail: "Ejemplo · de tu correo",
+  },
+  proof: {
+    region: "Vacantes abiertas y dónde funciona Otto",
+    label: "Vacantes abiertas, ordenadas según tu currículum",
+    count: "{count} vacantes abiertas",
+    source: "De nuestra lista de empleos",
+    updated: "· actualizado el {date}",
+    worksWith: "Funciona con",
+    fillsOn: "Rellena formularios en",
+    findFrom: "Busca empleos desde",
+  },
+  promises: {
+    submit: {
+      title: "Tú pulsas Enviar.",
+      text: "Otto rellena formularios y redacta notas. No sale nada hasta que tú lo envías.",
+    },
+    deleted: {
+      title: "Se lee y se borra.",
+      text: "La revisión gratis lee tu archivo y luego lo borra.",
+    },
+    numbers: {
+      title: "Sin cifras inventadas.",
+      text: "Cuando una línea necesita una cifra, Otto te pide la real.",
+    },
+  },
+  marquee: {
+    lead: {
+      sites: "Otto funciona en <b>los portales de empleo que ya usas</b>",
+      apps: "y dentro de <b>las apps de IA con las que chateas</b>.",
+    },
+    label: "Sitios y apps con los que funciona Otto",
+    kinds: {
+      fills: "Rellena formularios",
+      inside: "Funciona dentro",
+      matches: "Muestra vacantes",
+      source: "Fuente de empleos",
+    },
+  },
+} satisfies Translation<Messages["homeHero"]>;

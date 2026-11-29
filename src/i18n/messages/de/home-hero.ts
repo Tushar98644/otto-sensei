@@ -1,4 +1,241 @@
 import type { Messages } from "..";
 import type { Translation } from "../../types";
 
-export default {} satisfies Translation<Messages["homeHero"]>;
+// The home page's hero, product window, floating cards, open-jobs strip and Works-with marquee, in German.
+export default {
+  announce: {
+    tag: "Neu",
+    text: "<b>Heute</b> · dein Morgen, von Otto vorbereitet",
+  },
+  title: { line1: "Deine ganze Jobsuche,", line2: "an einem Ort." },
+  sub: "Otto prüft deinen Lebenslauf, sortiert Jobs für dich und entwirft jeden nächsten Schritt. <b>Du prüfst, dann sendest du.</b>",
+  cta: {
+    check: "Lebenslauf prüfen",
+    continueWith: "Weiter mit {title}",
+    sample: "Einen Beispieltag ansehen",
+  },
+  assure: {
+    card: "Keine Karte nötig",
+    submit: "Auf Absenden drückst immer du",
+    deleted: "Deine Datei wird gelesen, dann gelöscht",
+  },
+  tabs: {
+    label: "Otto bei der Arbeit sehen",
+    long: {
+      today: "Heute",
+      check: "Lebenslauf-Check",
+      jobs: "Jobkarte",
+      chrome: "Otto für Chrome",
+    },
+    short: { today: "Heute", check: "Lebenslauf", jobs: "Jobkarte", chrome: "Chrome" },
+  },
+  sample: {
+    data: "Beispieldaten",
+    tag: "Beispiel",
+    site: "Beispielseite",
+    form: "Beispielformular",
+  },
+  app: {
+    search: "Otto fragen",
+    nav: {
+      today: "Heute",
+      jobs: "Stellen",
+      resumes: "Lebensläufe",
+      applications: "Bewerbungen",
+      prep: "Interviews",
+      letters: "Anschreiben",
+    },
+    plan: "Pro-Tarif",
+  },
+  jobs: {
+    northwind: {
+      title: "Senior-Produktdesigner",
+      place: "London · Hybrid",
+      why: "Designsysteme",
+    },
+    fabrikam: {
+      title: "Produktdesigner",
+      long: "Produktdesigner, Zahlungen",
+      place: "Remote (GB)",
+      why: "Checkout und Zahlungen",
+    },
+    tailspin: {
+      title: "UX-Designer, Wachstum",
+      place: "London · Vor Ort",
+      why: "Nutzerforschung",
+    },
+    adatum: {
+      title: "Produktdesigner, Mobile",
+      place: "London · Hybrid",
+      why: "Designsysteme",
+    },
+  },
+  match: { strong: "Starker Treffer", good: "Guter Treffer" },
+  today: {
+    sr: "Beispiel für Ottos Heute-Ansicht: sechs Dinge sind fertig, die besten Jobtreffer für den Lebenslauf und eine Karte mit neuen Jobs.",
+    date: "Dienstag · 1. Dezember",
+    hello: "Guten Morgen, {name}",
+    ready: "<b>6 Dinge sind fertig.</b> Otto hat alles entworfen. Du prüfst es, dann sendest du.",
+    stats: {
+      matches: { label: "Neue Treffer", note: "seit gestern" },
+      review: { label: "Lebensläufe zu prüfen", note: "bereit" },
+      followUps: { label: "Nachfassen fällig", note: "Nachrichten geschrieben" },
+      interview: { label: "Interview heute", time: "14:30" },
+    },
+    top: { title: "Top-Treffer", note: "für deinen Lebenslauf sortiert", all: "Alle 6 neuen" },
+    review: "Lebenslauf prüfen",
+    map: {
+      title: "Neu seit gestern",
+      open: "Karte öffnen",
+      top: "Die besten 3",
+      fresh: "Neuer Treffer",
+      saved: "Gemerkt",
+    },
+  },
+  check: {
+    sr: "Beispiel für einen Lebenslauf-Check: Name, Berufserfahrung und Jobtitel werden gelesen; die Daten mischen zwei Formate; Kenntnisse in einer Tabelle werden nicht gelesen. Zwei Dinge zu beheben.",
+    file: "{file} · 1 Seite",
+    title: "Lebenslauf-Check",
+    lede: "<b>2 Dinge zu beheben.</b> So liest Bewerbungssoftware deine Datei.",
+    keep: "So lassen",
+    fix: "Beheben",
+    zones: {
+      name: "Name",
+      work: "Berufserfahrung",
+      dates: "Daten",
+      table: "Tabelle · nicht gelesen",
+    },
+    reads: "So liest Bewerbungssoftware sie",
+    fields: {
+      contact: { label: "Name und Kontakt", value: "Gefunden" },
+      work: { label: "Berufserfahrung", value: "4 Stellen" },
+      titles: { label: "Jobtitel", value: "4 gefunden" },
+      dates: { label: "Daten", value: "2 Formate gemischt", short: "2 Formate" },
+      skills: {
+        label: "Kenntnisse",
+        value: "In einer Tabelle, nicht gelesen",
+        short: "Nicht gelesen",
+      },
+    },
+    lineFix: {
+      title: "Zeile verbessern",
+      section: "Berufserfahrung",
+      use: "Diese Zeile nehmen",
+      before: "Vorher",
+      after: "Nachher",
+      old: "Zuständig für die Neugestaltung der Checkout-Seite.",
+      fixed: "Checkout-Seite neu gestaltet, Abbrüche um <b>[deine Zahl] %</b> gesenkt.",
+    },
+  },
+  jobsView: {
+    sr: "Beispiel für die Jobansicht: Jobs, sortiert für den Lebenslauf, jeweils mit dem Grund, warum sie passen, als Liste und auf einer Karte.",
+    open: "{count} offene Jobs",
+    updated: "aktualisiert am {date}",
+    ranked: "Für deinen Lebenslauf sortiert",
+    title: "Jobs für dich",
+    lede: "<b>6 neue seit gestern.</b> Für deinen Lebenslauf sortiert, jeweils mit dem Grund, warum sie passen.",
+    list: "Liste",
+    map: "Karte",
+    chips: { field: "Produktdesign", place: "London + Remote", level: "Senior-Level" },
+  },
+  chrome: {
+    sr: "Beispiel für ein Bewerbungsformular auf {site}, das Otto für Chrome aus einem angepassten Lebenslauf und gespeicherten Antworten ausfüllt. Die Visumsfrage wartet auf dich, und Otto drückt nie auf Absenden.",
+    nav: { careers: "Karriere", teams: "Teams", life: "Leben bei {company}" },
+    kicker: "Design · London · Hybrid",
+    apply: "Jetzt bewerben",
+    fields: {
+      name: "Vollständiger Name",
+      email: "E-Mail",
+      resume: "Lebenslauf",
+      visa: "Brauchst du ein Visum, um im Vereinigten Königreich zu arbeiten?",
+      select: "Auswählen…",
+      why: "Warum möchtest du hier arbeiten?",
+    },
+    needs: "Braucht dich",
+    answer:
+      "Bei meiner Checkout-Arbeit bei {before} ging es um Designsysteme, die mitwachsen, und genau dafür stellt {company} ein",
+    fromSaved: "Aus deinen gespeicherten Antworten",
+    submit: "Bewerbung absenden",
+    onlyYou: "Das drückst nur du",
+    filling: "<b>Otto füllt dieses Formular aus.</b> Prüfe jede Antwort, bevor du absendest.",
+    steps: {
+      contact: "Kontaktdaten",
+      resume: "Angepasster Lebenslauf",
+      links: "Links",
+      answers: "Gespeicherte Antworten",
+      visa: "Visumsfrage",
+      review: "Deine Prüfung",
+    },
+    never: "<b>Otto drückt nie auf Absenden.</b> Hier hält es an und wartet auf dich.",
+  },
+  phone: {
+    today: {
+      sr: "Beispiel für Ottos Heute-Ansicht: 6 neue Treffer, 2 Nachfass-Nachrichten geschrieben und ein Interview um 14:30.",
+      ready: "<b>6 Dinge sind fertig.</b> Alles entworfen.",
+      matches: { title: "6 neue Treffer", note: "Für deinen Lebenslauf sortiert" },
+      followUps: {
+        title: "2 Nachfass-Nachrichten geschrieben",
+        note: "Seit 7 Tagen keine Antwort",
+      },
+      interview: { title: "Interview um 14:30", note: "{company} · Vorbereitung fertig" },
+    },
+    check: {
+      sr: "Beispiel für einen Lebenslauf-Check: Name, Berufserfahrung und Jobtitel werden gelesen; die Daten mischen zwei Formate; Kenntnisse in einer Tabelle werden nicht gelesen.",
+      title: "2 Dinge zu beheben",
+      lede: "So liest Bewerbungssoftware deine Datei.",
+    },
+    jobs: {
+      sr: "Beispiel für eine Jobliste: Jobs, sortiert für den Lebenslauf, jeweils mit dem Grund, warum sie passen.",
+      title: "6 neue seit gestern",
+      lede: "Bei jedem steht, warum er passt.",
+    },
+    chrome: {
+      sr: "Beispiel für ein Bewerbungsformular auf {site}, das Otto für Chrome ausfüllt. Die Visumsfrage wartet auf dich, und auf Absenden drückst nur du.",
+      lede: "<b>Von Otto ausgefüllt.</b> Auf Absenden drückst nur du.",
+      why: "Warum {company}",
+      saved: "Gespeicherte Antwort",
+    },
+  },
+  cards: {
+    toFix: "<b>2 Dinge</b> zu beheben",
+    moved: "{company} ist jetzt bei Interview",
+    fromEmail: "Beispiel · aus deinen E-Mails",
+  },
+  proof: {
+    region: "Offene Jobs und wo Otto arbeitet",
+    label: "Offene Jobs, für deinen Lebenslauf sortiert",
+    count: "{count} offene Jobs",
+    source: "Aus unserer Jobliste",
+    updated: "· aktualisiert am {date}",
+    worksWith: "Funktioniert mit",
+    fillsOn: "Füllt Formulare aus auf",
+    findFrom: "Jobs finden aus",
+  },
+  promises: {
+    submit: {
+      title: "Du drückst auf Absenden.",
+      text: "Otto füllt Formulare aus und entwirft Nachrichten. Nichts geht raus, bevor du es sendest.",
+    },
+    deleted: {
+      title: "Gelesen, dann gelöscht.",
+      text: "Der kostenlose Check liest deine Datei und löscht sie dann.",
+    },
+    numbers: {
+      title: "Keine erfundenen Zahlen.",
+      text: "Braucht eine Zeile eine Zahl, fragt Otto dich nach der echten.",
+    },
+  },
+  marquee: {
+    lead: {
+      sites: "Otto arbeitet auf <b>den Jobseiten, die du schon nutzt</b>",
+      apps: "und in <b>den KI-Apps, mit denen du chattest</b>.",
+    },
+    label: "Seiten und Apps, mit denen Otto funktioniert",
+    kinds: {
+      fills: "Füllt Formulare",
+      inside: "Läuft darin",
+      matches: "Zeigt Treffer",
+      source: "Jobquelle",
+    },
+  },
+} satisfies Translation<Messages["homeHero"]>;
