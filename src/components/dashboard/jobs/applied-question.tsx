@@ -157,7 +157,10 @@ export function AppliedStrip({
   return (
     <Reveal open={open} className="-mb-4">
       <div ref={box} className="pb-4">
-        <section aria-label={applied.opened} className="rounded-2xl bg-surface px-4 py-3 sm:px-6">
+        <section
+          aria-label={applied.opened}
+          className="rounded-2xl border border-border bg-surface px-4 py-3 shadow-[var(--sh-1)] sm:px-6"
+        >
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm/6 font-medium text-pretty text-ink">
               {stripLine(list.length, t, format)}

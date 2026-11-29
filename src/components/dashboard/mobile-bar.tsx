@@ -26,7 +26,7 @@ import { prefetchPageData } from "./prefetch";
 // flex-auto, not flex-1: sized by its label, so "Applications" fits beside the others at 360px.
 const SEGMENT =
   "relative flex h-10 min-w-0 flex-auto items-center justify-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors -outline-offset-2 max-sm:px-1 max-sm:text-xs";
-const CURRENT = "bg-surface text-ink shadow-control";
+const CURRENT = "bg-surface text-ink shadow-[var(--ring),var(--sh-1)]";
 const IDLE = "text-muted hover:text-ink aria-expanded:text-ink";
 
 export function MobileBar({ user }: { user: SessionUser }) {
@@ -45,7 +45,7 @@ export function MobileBar({ user }: { user: SessionUser }) {
           className="flex h-11 items-center gap-2 rounded-lg pr-1"
         >
           <OttoMark className="size-7" />
-          <span className="font-display text-xl/none font-medium tracking-tight text-ink">
+          <span className="text-base/none font-semibold tracking-[-0.015em] whitespace-nowrap text-ink">
             {BRAND.name}
           </span>
         </Link>

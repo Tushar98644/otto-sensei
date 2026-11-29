@@ -107,7 +107,7 @@ export function LeadStep({
 }
 
 const TILE =
-  "group/tile grid h-full w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 rounded-xl bg-surface p-3 text-left shadow-card ring-1 ring-ink/6 transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-page-lift active:translate-y-0";
+  "group/tile grid h-full w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 rounded-2xl border border-border bg-surface p-3 text-left shadow-[var(--sh-1)] transition duration-200 ease-out hover:-translate-y-0.5 hover:border-border-control hover:shadow-[var(--sh-2)] active:translate-y-0";
 
 // Side by side from md, a tile stands up: icon and arrow on top, the words under them.
 export function StepTile({ view, card }: { view: StepView; card: boolean }) {

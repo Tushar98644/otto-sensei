@@ -88,7 +88,7 @@ export function ActionCards({
           <li key={item.tab}>
             <ActionTarget
               target={item.target}
-              className="flex h-full min-h-20 w-full flex-col items-start justify-between gap-2 rounded-2xl bg-surface p-3 text-left text-sm/5 font-medium text-pretty text-ink transition-colors hover:bg-surface-hover"
+              className="flex h-full min-h-20 w-full flex-col items-start justify-between gap-2 rounded-2xl border border-border bg-surface p-3 text-left text-sm/5 font-medium text-pretty text-ink shadow-[var(--sh-1)] transition-colors hover:border-border-control hover:bg-surface-hover"
             >
               <item.icon aria-hidden className="size-5 text-muted" />
               <span>

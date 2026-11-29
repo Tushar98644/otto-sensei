@@ -1,3 +1,4 @@
+import "@/components/site-v2/site-v2.css";
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -5,11 +6,12 @@ import type { ReactNode } from "react";
 import { mePayload } from "@/app/api/me/payload";
 import { AppShell } from "@/components/dashboard/app-shell";
 import { ROUTES } from "@/components/site/routes";
-import { SiteFonts } from "@/components/site/site-fonts";
+import { SITE_V2_FONT_CLASSES, SiteV2Fonts } from "@/components/site-v2/fonts";
 import { getMessages, MessagesFor } from "@/i18n/server";
 import { getCurrentAccount } from "@/lib/auth/session";
 import { log } from "@/lib/log";
 import { REQUEST_PATH_HEADER, requestedPathWithin } from "@/lib/request-path";
+import { cn } from "@/lib/utils";
 import { DASHBOARD_NAMESPACES } from "./namespaces";
 import { dashboardSeeds } from "./seeds";
 
@@ -21,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#eef3ef" };
+export const viewport: Viewport = { themeColor: "#f5f7f6" };
 
 // A dead cookie goes through /api/auth/expired, or src/proxy.ts would loop it back here.
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
@@ -41,10 +43,16 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     log.warn("dashboard.me_failed", {}, error);
     return null;
   });
+  // The public pages' frame class, so the app draws in the same tokens and faces.
   return (
     <MessagesFor namespaces={DASHBOARD_NAMESPACES}>
-      <AppShell initialUser={user} initialMe={me} seeds={seeds}>
-        <SiteFonts />
+      <AppShell
+        initialUser={user}
+        initialMe={me}
+        seeds={seeds}
+        className={cn(SITE_V2_FONT_CLASSES, "site-v2")}
+      >
+        <SiteV2Fonts />
         {children}
       </AppShell>
     </MessagesFor>

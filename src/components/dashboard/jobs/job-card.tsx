@@ -213,7 +213,7 @@ export function JobCard({
       <article
         aria-labelledby={titleId}
         aria-describedby={reasonId}
-        className="flex flex-col gap-4 rounded-2xl bg-surface p-4 shadow-[0_1px_2px_rgb(18_36_29/0.04)] ring-1 ring-ink/3 transition-[translate,box-shadow] duration-200 ease-out hover:shadow-[0_1px_2px_rgb(18_36_29/0.05),0_14px_32px_-16px_rgb(18_36_29/0.24)] motion-safe:hover:-translate-y-0.5 sm:p-6"
+        className="flex flex-col gap-4 rounded-[20px] border border-border bg-surface p-4 shadow-[var(--sh-1)] transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-border-control hover:shadow-[var(--sh-2)] motion-safe:hover:-translate-y-0.5 sm:p-6"
       >
         <div className="flex gap-3 sm:gap-4">
           <CompanyMark name={job.company} size="lg" />

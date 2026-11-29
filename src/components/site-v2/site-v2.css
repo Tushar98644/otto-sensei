@@ -1,4 +1,4 @@
-/* The public pages' design system: the home page's c4 tokens (light only), scoped to the .site-v2 frame. */
+/* The public pages' and the app's design system: the home page's c4 tokens (light only), scoped to the .site-v2 frame. */
 
 /* On the frame, and on the document while a frame is open, so toasts and dialogs drawn outside it match. */
 :where(.site-v2, :root:has(.site-v2)) {
@@ -63,6 +63,7 @@
   /* The app's Tailwind tokens, pointed at the system above, so existing utility classes draw in it. */
   --font-sans: var(--sans);
   --font-display: var(--sans);
+  --font-mono: var(--mono);
   --color-background: var(--bg);
   --color-surface: var(--surface);
   --color-surface-muted: var(--bg-2);
@@ -122,6 +123,11 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* The signed-in app's canvas sits a step darker than the public pages', so its white cards stand out. */
+.site-v2[data-app-shell] {
+  background: var(--bg-2);
 }
 
 /* Defaults below Tailwind's utilities, so a heading's own classes still win. */

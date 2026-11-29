@@ -30,6 +30,9 @@
   size-adjust: 94.77%;
 }
 
+/* While a .site-v2 frame is open (the public pages, the app), so portaled dialogs and toasts match too. */
+@custom-variant v2 (:root:has(.site-v2) &);
+
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-garamond), ui-serif, Georgia, serif;

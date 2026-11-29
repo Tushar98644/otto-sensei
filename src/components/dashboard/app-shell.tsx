@@ -17,6 +17,7 @@ import type { SessionUser } from "@/lib/auth/types";
 import { getQueryClient } from "@/lib/queries/client";
 import { recallMatches } from "@/lib/queries/matches-memory";
 import { useCloudSync, useFirstLoadPending } from "@/lib/sync/use-cloud-sync";
+import { cn } from "@/lib/utils";
 import { CommandPaletteHost } from "./command-palette-host";
 import { FileDropOverlay } from "./file-drop-overlay";
 import { MobileBar } from "./mobile-bar";
@@ -32,11 +33,13 @@ export function AppShell({
   initialUser,
   initialMe,
   seeds,
+  className,
   children,
 }: {
   initialUser: SessionUser;
   initialMe: Me | null;
   seeds?: ApiSeeds;
+  className?: string;
   children: ReactNode;
 }) {
   const { shell } = useMessages("dashboard");
@@ -66,7 +69,7 @@ export function AppShell({
 
   return (
     <SessionUserProvider userId={initialUser.id} plan={initialUser.plan} me={initialMe}>
-      <div data-app-shell className="flex min-h-dvh bg-surface-muted">
+      <div data-app-shell className={cn("flex min-h-dvh bg-surface-muted", className)}>
         <Sidebar user={current} me={me} actions={actions} />
         <div className="flex min-w-0 flex-1 flex-col">
           <MobileBar user={current} />

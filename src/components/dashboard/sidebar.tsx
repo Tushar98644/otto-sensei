@@ -89,7 +89,7 @@ export function Sidebar({
           className="flex h-10 items-center gap-2 rounded-lg px-2"
         >
           <OttoMark className="size-7" />
-          <span className="font-display text-xl/none font-medium tracking-tight text-ink">
+          <span className="text-base/none font-semibold tracking-[-0.015em] whitespace-nowrap text-ink">
             {BRAND.name}
           </span>
         </Link>
@@ -176,7 +176,7 @@ function SidebarLink({
         "flex h-9 shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors",
         quiet ? "font-normal" : "font-medium",
         current
-          ? "bg-surface text-ink shadow-control ring-1 ring-ink/5"
+          ? "bg-surface text-ink shadow-[var(--ring),var(--sh-1),var(--hl)]"
           : "text-muted hover:bg-ink/5 hover:text-ink",
       )}
     >
@@ -184,7 +184,7 @@ function SidebarLink({
       <span className="flex-1">{nav[item.key]}</span>
       <LinkPending />
       {total !== null ? (
-        <span className="text-xs text-muted tabular-nums">
+        <span className="font-mono text-[11px] text-subtle tabular-nums">
           <span className="sr-only">(</span>
           {format.number(total)}
           <span className="sr-only">)</span>

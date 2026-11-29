@@ -137,7 +137,7 @@ export function NoResumeYet({ actions }: { actions: StudioActions }) {
       <JobsHeader />
       <section
         aria-labelledby="jobs-empty"
-        className="flex flex-col items-center rounded-3xl bg-surface px-6 py-14 text-center sm:py-20"
+        className="flex flex-col items-center rounded-3xl border border-border bg-surface px-6 py-14 text-center shadow-[var(--sh-1)] sm:py-20"
       >
         <Otto pose="read" size={128} />
         <h2 id="jobs-empty" className="mt-6 font-sans text-lg/7 font-medium text-ink">
@@ -156,7 +156,10 @@ export function NoResumeYet({ actions }: { actions: StudioActions }) {
 function CardSkeleton({ still = false }: { still?: boolean }) {
   const bar = still ? "animate-none" : undefined;
   return (
-    <div aria-hidden className="flex flex-col gap-4 rounded-2xl bg-surface p-4 sm:p-6">
+    <div
+      aria-hidden
+      className="flex flex-col gap-4 rounded-[20px] border border-border bg-surface p-4 shadow-[var(--sh-1)] sm:p-6"
+    >
       <div className="flex gap-3 sm:gap-4">
         <Skeleton className={cn("size-12 shrink-0 rounded-xl", bar)} />
         <div className="flex min-w-0 flex-1 flex-col gap-2 pt-0.5">
@@ -196,7 +199,7 @@ export function LoadingCards() {
 export function NoFilterMatches({ onClear }: { onClear: () => void }) {
   const { page } = useMessages("jobs");
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-4 sm:px-6">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-4 shadow-[var(--sh-1)] sm:px-6">
       <p className="flex items-center gap-2.5 text-sm/6 text-muted">
         <SearchX aria-hidden className="size-4 shrink-0 text-subtle" />
         {page.noFilterMatches}
@@ -268,7 +271,7 @@ export function MoreWithPro({
           <CardSkeleton key={index} still />
         ))}
       </div>
-      <div className="-mt-28 flex flex-col items-start gap-4 rounded-2xl bg-surface px-4 py-5 shadow-[0_1px_2px_rgb(18_36_29/0.05),0_18px_40px_-20px_rgb(18_36_29/0.3)] ring-1 ring-ink/5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="-mt-28 flex flex-col items-start gap-4 rounded-[20px] border border-border bg-surface px-4 py-5 shadow-[var(--sh-3)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex min-w-0 gap-3.5">
           <span
             aria-hidden

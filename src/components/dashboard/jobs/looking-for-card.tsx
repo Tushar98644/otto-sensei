@@ -191,7 +191,7 @@ export function LookingForCard({
       aria-busy={saving}
       className={
         tone === "card"
-          ? "flex flex-col gap-1 rounded-2xl bg-surface px-4 py-3 sm:px-6"
+          ? "flex flex-col gap-1 rounded-2xl border border-border bg-surface px-4 py-3 shadow-[var(--sh-1)] sm:px-6"
           : tone === "inset"
             ? "flex flex-col gap-2"
             : "flex flex-col gap-1"

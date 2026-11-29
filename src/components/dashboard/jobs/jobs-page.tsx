@@ -342,7 +342,7 @@ export function JobsPage() {
         {openingOffPage ? (
           <p
             role="status"
-            className="flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 text-sm/6 text-muted sm:px-6"
+            className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-4 py-3 text-sm/6 text-muted shadow-[var(--sh-1)] sm:px-6"
           >
             <Spinner />
             {t.page.openingInTailor}

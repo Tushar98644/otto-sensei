@@ -11,9 +11,9 @@ export type FolderCardProps = ComponentProps<"div"> & {
 };
 
 const TABS: Record<FolderTone, string> = {
-  plain: "bg-surface text-subtle",
-  lavender: "bg-lavender text-ink",
-  forest: "bg-primary text-white",
+  plain: "border-border bg-surface text-subtle",
+  lavender: "border-highlight bg-lavender text-pass-ink",
+  forest: "border-primary bg-primary text-white",
 };
 
 export function FolderCard({
@@ -30,7 +30,7 @@ export function FolderCard({
       <div className="flex items-end justify-between gap-3">
         <div
           className={cn(
-            "flex h-8 max-w-full min-w-0 items-center rounded-t-xl px-3.5 text-xs/4 font-medium tracking-widest uppercase",
+            "relative z-1 -mb-px flex h-8 max-w-full min-w-0 items-center rounded-t-xl border border-b-0 px-3.5 font-mono text-[11px]/4 font-medium tracking-[0.08em] uppercase",
             TABS[tone],
           )}
         >
@@ -38,7 +38,12 @@ export function FolderCard({
         </div>
         {tabEnd ? <div className="flex shrink-0 items-center pb-1.5">{tabEnd}</div> : null}
       </div>
-      <div className={cn("flex-1 rounded-2xl rounded-tl-none bg-surface p-5", bodyClassName)}>
+      <div
+        className={cn(
+          "flex-1 rounded-[20px] rounded-tl-none border border-border bg-surface p-5 shadow-[var(--sh-1)]",
+          bodyClassName,
+        )}
+      >
         {children}
       </div>
     </div>

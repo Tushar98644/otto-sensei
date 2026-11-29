@@ -223,7 +223,7 @@ export function JobFiltersBar({
 
       <div id={`${ids}-panel`}>
         {view === "matches" && open ? (
-          <div className="grid gap-x-6 gap-y-3 rounded-2xl bg-surface p-4 shadow-[0_1px_2px_rgb(18_36_29/0.04)] motion-safe:animate-fade-in sm:grid-cols-2 sm:p-6">
+          <div className="grid gap-x-6 gap-y-3 rounded-2xl border border-border bg-surface p-4 shadow-[var(--sh-1)] motion-safe:animate-fade-in sm:grid-cols-2 sm:p-6">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor={`${ids}-posted`}>{t.posted}</Label>
               <Select
