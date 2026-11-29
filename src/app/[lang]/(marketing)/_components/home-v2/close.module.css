@@ -17,7 +17,7 @@
 .dl::after {
   content: "";
   position: absolute;
-  top: 69px;
+  top: 64.75px;
   left: calc(28px + (100% - 56px) / 8);
 }
 .dl::before {
