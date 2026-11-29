@@ -65,6 +65,13 @@ export function searchWords(value: string): string {
     .trim();
 }
 
+// listings.search: each word once, sorted, each after a space, so `like '% word%'` finds a word's start.
+export function searchText(parts: readonly string[]): string {
+  const words = new Set(searchWords(parts.join(" ")).split(" "));
+  words.delete("");
+  return ` ${[...words].sort().join(" ")} `;
+}
+
 const COMPANY_SUFFIX =
   /\b(?:inc|llc|ltd|limited|gmbh|ag|sa|sas|bv|plc|corp|corporation|co|company|labs?|technologies|hq)\b/g;
 const REMOTE_PLACE = /\b(?:remote|anywhere|worldwide|global|fully|hybrid|work from home)\b/g;

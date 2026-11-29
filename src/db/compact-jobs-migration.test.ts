@@ -9,6 +9,7 @@ import { titleId } from "@/lib/job-feed/title-vectors";
 import type { Db } from "./client";
 import { LOCAL_ONLY_DDL } from "./local-schema";
 import { readMigrations } from "./migration-files";
+import { PGLITE_EXTENSIONS } from "./pglite-extensions";
 import * as schema from "./schema";
 import { MIGRATIONS_TIMEOUT_MS } from "./test-template";
 
@@ -18,7 +19,7 @@ const NOW = Date.now();
 const RULES = "This role is open to candidates based in the United Kingdom only.";
 
 describe("compact jobs migration", { timeout: MIGRATIONS_TIMEOUT_MS }, () => {
-  const client = new PGlite();
+  const client = new PGlite({ extensions: PGLITE_EXTENSIONS });
   afterAll(() => client.close());
 
   it("copies open jobs into listings and titles, and keeps every saved job and application", async () => {

@@ -6,7 +6,14 @@ import { resetDb } from "@/lib/auth/test-helpers";
 import { publicJobId, toMinutes } from "./codes";
 import { rebuildMatchIndex } from "./match-index";
 import type { RawJob } from "./parsers";
-import { ottoJobUrl, publicJobById, searchPublicJobs, type PublicJob } from "./public-search";
+import {
+  openingsQuery,
+  ottoJobUrl,
+  publicJobById,
+  searchPublicJobs,
+  type PublicJob,
+} from "./public-search";
+import { rowsOf } from "./records";
 import { refreshSkillWeights, saveJobs, syncBoards } from "./store";
 
 const DAY = 24 * 60 * 60 * 1_000;
@@ -48,6 +55,15 @@ async function search(
 const titles = async (q: string, remote = false) =>
   (await search(q, remote)).jobs.map((job) => job.title);
 
+async function searchOf(ext: string): Promise<string> {
+  const db = await getDb();
+  const [row] = await db
+    .select({ search: listings.search })
+    .from(listings)
+    .where(eq(listings.ext, ext));
+  return row!.search;
+}
+
 async function idOf(ext: string): Promise<string> {
   const db = await getDb();
   const [row] = await db.select({ id: listings.id }).from(listings).where(eq(listings.ext, ext));
@@ -82,6 +98,60 @@ describe("searchPublicJobs", () => {
     expect(await titles("engineer", true)).toEqual(["Backend Engineer"]);
     expect(await titles("nurse")).toEqual([]);
     expect(await search("")).toMatchObject({ total: 3 });
+  });
+
+  it("matches only the start of a word, folds accents either side and reads skill words", async () => {
+    await seed([
+      raw("1"),
+      raw("2", {
+        title: "Ingénieur Logiciel",
+        location: "Montréal, Canada",
+        remote: false,
+        postedAt: NOW - 2 * DAY,
+        text: "Écrire du code.",
+      }),
+    ]);
+    expect(await titles("eng")).toEqual(["Backend Engineer"]);
+    expect(await titles("gineer")).toEqual([]);
+    expect(await titles("ingenieur montreal")).toEqual(["Ingénieur Logiciel"]);
+    expect(await titles("Montréal")).toEqual(["Ingénieur Logiciel"]);
+    expect(await titles("kube")).toEqual(["Backend Engineer"]);
+    expect(await titles("acme")).toEqual(["Backend Engineer", "Ingénieur Logiciel"]);
+  });
+
+  it("keeps each job's search words as the ingest and the rebuild change it", async () => {
+    const db = await seed([raw("1")]);
+    // The job names the board's own company, so the row stores none and the words take the board's.
+    expect(await searchOf("1")).toMatch(/^ .* $/);
+    for (const word of ["acme", "backend", "engineer", "germany", "kubernetes", "remote"])
+      expect(await searchOf("1")).toContain(` ${word} `);
+
+    await saveJobs(db, ACME, [raw("1", { title: "Platform Engineer" })], NOW, { snapshot: true });
+    expect(await searchOf("1")).toContain(" platform ");
+    expect(await searchOf("1")).not.toContain(" backend ");
+
+    expect(
+      await syncBoards(db, [{ ats: "greenhouse", token: "acme", company: "Acme Robotics" }]),
+    ).toEqual({ dropped: 0, changed: 1 });
+    expect(await titles("robotics")).toEqual([]);
+    await rebuildMatchIndex(db, NOW);
+    expect(await titles("robotics")).toEqual(["Platform Engineer"]);
+
+    // A row an older app stored without words gets them from the next rebuild.
+    await db.update(listings).set({ search: "" }).where(eq(listings.ext, "1"));
+    expect(await titles("platform")).toEqual([]);
+    await rebuildMatchIndex(db, NOW);
+    expect(await titles("platform")).toEqual(["Platform Engineer"]);
+  });
+
+  it("narrows the search with the trigram index", async () => {
+    const db = await seed([raw("1"), raw("2", { title: "Data Analyst" })]);
+    const plan = await db.transaction(async (tx) => {
+      await tx.execute(sql`set local enable_seqscan = off`);
+      const query = openingsQuery({ q: "data analyst", remote: true }, { limit: 10, offset: 0 }, NOW);
+      return rowsOf<{ "QUERY PLAN": string }>(await tx.execute(sql`explain ${query}`));
+    });
+    expect(plan.map((row) => row["QUERY PLAN"]).join("\n")).toContain("listings_search_idx");
   });
 
   it("hands out only the public fields, never the post's text", async () => {
@@ -180,6 +250,8 @@ describe("searchPublicJobs", () => {
     expect(await search("account executive")).toMatchObject({ total: 1 });
     expect((await search("london")).total).toBe(1);
     expect((await search("united states")).total).toBe(1);
+    // One word from each place: the opening holds its copy's place words beside its own.
+    expect((await search("london states")).total).toBe(1);
     const [copy] = await db
       .select({ id: listings.id })
       .from(listings)

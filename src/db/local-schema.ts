@@ -1,6 +1,8 @@
 import { bigint, integer, pgSchema, text, uuid } from "drizzle-orm/pg-core";
 
 export const LOCAL_ONLY_DDL = `
+  -- As on Supabase and in src/db/migrator.ts, so the migrations find pg_trgm's names.
+  set search_path = public, extensions;
   create schema if not exists auth;
   create table if not exists auth.users (id uuid primary key, email text);
   create index if not exists users_email_idx on auth.users (email);

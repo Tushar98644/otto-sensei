@@ -1,16 +1,14 @@
 import { and, sql, type SQL } from "drizzle-orm";
 import type { Db } from "@/db/client";
-import { jobBoards, listings, titles } from "@/db/schema";
+import { jobBoards, listings } from "@/db/schema";
 import { absoluteUrl } from "@/lib/seo/urls";
 import { FLAG, listingIdOf } from "./codes";
-import { searchWords } from "./normalize";
 import {
   FRESH_FOR_MS,
   listingRows,
   queryWords,
   rowsOf,
   shownConditions,
-  skillNames,
   type CandidateRow,
 } from "./records";
 import { sourceCredit } from "./sources";
@@ -68,85 +66,55 @@ function publicJob(row: CandidateRow): PublicJob {
   };
 }
 
-// Postgres doesn't strip accents as foldCase does, so each plain letter also matches its accented forms.
-const ACCENTS = new Map<string, string>();
-for (const char of "ÀÁÂÃÄÅàáâãäåÈÉÊËèéêëÌÍÎÏìíîïÒÓÔÕÖòóôõöÙÚÛÜùúûüÇçÑñÝýÿĄąĆćČčĎďĘęĚěŃńŇňŘřŚśŠšŤťŮůŹźŻżŽžĞğŞşȘșȚțĂă") {
-  const plain = searchWords(char);
-  if (/^[a-z]$/.test(plain)) ACCENTS.set(plain, `${ACCENTS.get(plain) ?? ""}${char}`);
-}
+// listings_search_idx covers just these rows; the planner uses it only for this literal.
+const OPENINGS = sql`(${listings.flags} & ${sql.raw(String(FLAG.evergreen | FLAG.copy))}) = 0`;
 
-// Words hold only letters and digits (queryWords), so nothing in them is a regex operator.
-function wordPattern(word: string): string {
-  const letters = [...word].map((char) => {
-    const accented = ACCENTS.get(char);
-    return accented ? `[${char}${accented}]` : char;
-  });
-  return `\\m${letters.join("")}`;
-}
-
-const HAYSTACK = sql`coalesce(nullif(${listings.titleText}, ''), ${titles.text}) || ' ' || coalesce(nullif(${listings.company}, ''), ${jobBoards.company}) || ' ' || ${listings.location}`;
-
-// Skill words per name, kept while skillNames hands back the same map.
-const skillTokens = new WeakMap<ReadonlyMap<number, string>, [number, string[]][]>();
-
-function skillsStartingWith(names: ReadonlyMap<number, string>, word: string): number[] {
-  let tokens = skillTokens.get(names);
-  if (!tokens) {
-    tokens = [...names].map(([sid, name]) => [sid, searchWords(name).split(" ")]);
-    skillTokens.set(names, tokens);
-  }
-  return tokens
-    .filter(([, words]) => words.some((part) => part.startsWith(word)))
-    .map(([sid]) => sid);
-}
-
-// A word starts a word of the title, company, place or a skill, or of a copy's place in another city.
-function wordCondition(word: string, sids: readonly number[]): SQL {
-  const pattern = wordPattern(word);
-  const skill =
-    sids.length > 0 ? sql` or ${listings.skills} && ${`{${sids.join(",")}}`}::smallint[]` : sql``;
-  return sql`(${HAYSTACK} ~* ${pattern}${skill} or ((${listings.flags} & ${FLAG.hasCopies}) <> 0 and exists (
-    select 1 from ${listings} c where (c.flags & ${sql.raw(String(FLAG.copy))}) <> 0
-      and c.board = ${listings.board} and c.grp = ${listings.grp}
-      and c.location ~* ${pattern})))`;
-}
+// Words hold only letters and digits (queryWords), so nothing in them is a LIKE wildcard.
+const wordCondition = (word: string): SQL => sql`${listings.search} like ${`% ${word}%`}`;
 
 const clamp = (value: number, max: number, min: number) =>
   Math.min(max, Math.max(min, Math.floor(Number.isFinite(value) ? value : min)));
 
-// Newest open openings matching every word, in one bounded query; copies and Himalayas jobs never show.
+// One page of the newest open openings matching every word, with the total; copies and Himalayas jobs never show.
+export function openingsQuery(
+  filters: PublicJobFilters,
+  page: PublicJobPage,
+  now: number,
+): SQL {
+  const conditions = [
+    OPENINGS,
+    shownConditions(now),
+    sql`${jobBoards.source} <> ${HIDDEN_SOURCE}`,
+    ...queryWords(filters.q).map(wordCondition),
+  ];
+  if (filters.remote)
+    conditions.push(sql`(${listings.flags} & ${FLAG.remote | FLAG.openingRemote}) <> 0`);
+  return sql`
+    select ${listings.id} as id, (count(*) over ())::int as total
+    from ${listings}
+    join ${jobBoards} on ${jobBoards.id} = ${listings.board}
+    where ${and(...conditions)}
+    order by least(${listings.posted}, ${listings.seen}) desc, ${listings.id}
+    limit ${page.limit}::int offset ${page.offset}::int
+  `;
+}
+
 export async function searchPublicJobs(
   db: Db,
   filters: PublicJobFilters,
   page: PublicJobPage,
   now: number,
 ): Promise<{ jobs: PublicJob[]; total: number }> {
-  const limit = clamp(page.limit, PUBLIC_SEARCH_LIMITS.limit, 1);
-  const offset = clamp(page.offset, PUBLIC_SEARCH_LIMITS.offset, 0);
-  const words = queryWords(filters.q);
+  const bounded = {
+    limit: clamp(page.limit, PUBLIC_SEARCH_LIMITS.limit, 1),
+    offset: clamp(page.offset, PUBLIC_SEARCH_LIMITS.offset, 0),
+  };
   return db.transaction(async (tx) => {
     await tx.execute(
       sql`set local statement_timeout = ${sql.raw(`'${PUBLIC_SEARCH_LIMITS.timeout}'`)}`,
     );
-    const names = words.length > 0 ? await skillNames(tx) : new Map<number, string>();
-    const conditions = [
-      shownConditions(now),
-      sql`(${listings.flags} & ${sql.raw(String(FLAG.copy))}) = 0`,
-      sql`${jobBoards.source} <> ${HIDDEN_SOURCE}`,
-      ...words.map((word) => wordCondition(word, skillsStartingWith(names, word))),
-    ];
-    if (filters.remote)
-      conditions.push(sql`(${listings.flags} & ${FLAG.remote | FLAG.openingRemote}) <> 0`);
     const found = rowsOf<{ id: number | string; total: number }>(
-      await tx.execute(sql`
-        select ${listings.id} as id, (count(*) over ())::int as total
-        from ${listings}
-        join ${titles} on ${titles.id} = ${listings.title}
-        join ${jobBoards} on ${jobBoards.id} = ${listings.board}
-        where ${and(...conditions)}
-        order by least(${listings.posted}, ${listings.seen}) desc, ${listings.id}
-        limit ${limit}::int offset ${offset}::int
-      `),
+      await tx.execute(openingsQuery(filters, bounded, now)),
     );
     const ids = found.map((row) => Number(row.id));
     const byId = new Map((await listingRows(tx, ids)).map((row) => [row.listing, row]));

@@ -5,6 +5,7 @@ import { log } from "@/lib/log";
 import type { Db } from "./client";
 import { LOCAL_ONLY_DDL } from "./local-schema";
 import { MIGRATION_HISTORY_DDL, readMigrations } from "./migration-files";
+import { PGLITE_EXTENSIONS } from "./pglite-extensions";
 import * as schema from "./schema";
 
 const DATA_DIR = process.env.OTTO_PGLITE_DIR?.trim() || path.join(process.cwd(), ".pglite");
@@ -32,7 +33,7 @@ export function openLocalDb(): Promise<Db> {
 }
 
 async function open(): Promise<Db> {
-  const client = new PGlite(DATA_DIR);
+  const client = new PGlite(DATA_DIR, { extensions: PGLITE_EXTENSIONS });
   await client.exec(LOCAL_ONLY_DDL);
   await client.exec(MIGRATION_HISTORY_DDL);
   const applied = await client.query<{ version: string }>(

@@ -18,6 +18,7 @@ import {
   contentHash,
   JOB_LIMITS,
   normalizeJob,
+  searchText,
   type NormalizedJob,
 } from "./normalize";
 import type { RawJob } from "./parsers";
@@ -196,6 +197,7 @@ function rowOf(
   canonical: ReadonlyMap<number, string>,
 ): Row {
   const title = titleId(job.titleKey);
+  const named = job.keywords.filter((skill) => sids.has(skill));
   return {
     title,
     dedupe: job.dedupeKey,
@@ -217,6 +219,8 @@ function rowOf(
     skills: job.keywords.flatMap((skill) => sids.get(skill) ?? []),
     post: job.description,
     city: jobCity(job.location, job.places),
+    // Its own words only: the rebuild that ends the run adds its copies' places to an opening's.
+    search: searchText([job.title, job.company || board.company, job.location, ...named]),
   };
 }
 
@@ -242,6 +246,7 @@ const REWRITE_TYPES = {
   skills: "smallint[]",
   post: "text",
   city: "integer",
+  search: "text",
 } as const satisfies Record<keyof Row, string>;
 
 const REWRITE_KEYS = Object.keys(REWRITE_TYPES) as (keyof typeof REWRITE_TYPES)[];
@@ -270,20 +275,27 @@ function rewriteValues(part: { id: number; row: Row }[]): SQL {
   return sql`(values ${sql.join(rows, sql`, `)}) as v(${names})`;
 }
 
-export async function syncBoards(db: Db, seeds: readonly BoardSeed[]): Promise<number> {
+// `changed` counts boards added or renamed: a rename reaches its jobs' companies and search words in the rebuild.
+export async function syncBoards(
+  db: Db,
+  seeds: readonly BoardSeed[],
+): Promise<{ dropped: number; changed: number }> {
   const rows = [
     ...seeds.map((seed) => ({ source: seed.ats, token: seed.token, company: seed.company })),
     ...FEED_SOURCES.map((source) => ({ source, token: FEED_TOKEN, company: "" })),
   ];
+  let changed = 0;
   for (const part of chunks(rows, 500)) {
-    await db
+    const written = await db
       .insert(jobBoards)
       .values(part)
       .onConflictDoUpdate({
         target: [jobBoards.source, jobBoards.token],
         set: { company: sql`excluded.company` },
         setWhere: sql`${jobBoards.company} is distinct from excluded.company`,
-      });
+      })
+      .returning({ id: jobBoards.id });
+    changed += written.length;
   }
   let dropped = 0;
   for (const source of BOARD_SOURCES) {
@@ -301,7 +313,7 @@ export async function syncBoards(db: Db, seeds: readonly BoardSeed[]): Promise<n
       await db.delete(jobBoards).where(eq(jobBoards.id, board.id));
     }
   }
-  return dropped;
+  return { dropped, changed };
 }
 
 const inBoard = (board: number) => {
