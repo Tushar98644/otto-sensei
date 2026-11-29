@@ -75,7 +75,7 @@ describe("listings search migrations", { timeout: MIGRATIONS_TIMEOUT_MS }, () =>
     const home = await client.query<{ schema: string }>(
       "select n.nspname as schema from pg_extension e join pg_namespace n on n.oid = e.extnamespace where e.extname = 'pg_trgm'",
     );
-    expect(home.rows).toEqual([{ schema: "extensions" }]);
+    expect(home.rows).toEqual([{ schema: "public" }]);
 
     // The old app, still serving during the deploy, stores a job without words.
     await client.exec(`

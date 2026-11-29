@@ -424,7 +424,7 @@ export const listings = pgTable(
       .on(t.board, t.grp)
       .where(sql`(flags & 16) <> 0`),
     index("listings_search_idx")
-      .using("gin", sql`${t.search} extensions.gin_trgm_ops`)
+      .using("gin", sql`${t.search} gin_trgm_ops`)
       .where(sql`(flags & 18) = 0`),
     index("listings_valid_idx")
       .on(t.valid)

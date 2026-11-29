@@ -5,13 +5,18 @@ import { MIGRATION_HISTORY_DDL, type MigrationFile } from "./migration-files";
 
 const LOCK_ID = 727_001;
 const LOCK_NOT_AVAILABLE = "55P03";
+// As on Supabase and in PGlite (local-schema.ts): an extension's names resolve wherever it was enabled.
+const SEARCH_PATH = "public, extensions";
+// The index a CONCURRENTLY file builds, named, so a build of it that stopped part way can be replaced.
+const BUILDS_INDEX =
+  /^\s*create\s+(?:unique\s+)?index\s+concurrently\s+(?:if\s+not\s+exists\s+)?(?!on\s)(\w+)\s+on\s/im;
 
 export const MIGRATE_LIMITS = {
   // Waiting longer for a table lock gives up and retries, so the app's queries never queue long behind it.
   lockTimeout: "5s",
   // Per statement; a file that needs longer starts with its own `set local statement_timeout`.
   statementTimeout: "2min",
-  // CONCURRENTLY never blocks the app's reads or writes, so it may run longer.
+  // CONCURRENTLY never blocks the app's reads or writes, so it may run longer and wait for older transactions without a lock timeout.
   concurrentTimeout: "15min",
   tries: 6,
   retryMs: 5_000,
@@ -43,7 +48,7 @@ function locked(
   return sql.begin(async (tx) => {
     await tx`select pg_advisory_xact_lock(${LOCK_ID})`;
     await tx.unsafe(
-      `set local lock_timeout = '${MIGRATE_LIMITS.lockTimeout}'; set local statement_timeout = '${MIGRATE_LIMITS.statementTimeout}'`,
+      `set local lock_timeout = '${MIGRATE_LIMITS.lockTimeout}'; set local statement_timeout = '${MIGRATE_LIMITS.statementTimeout}'; set local search_path = ${SEARCH_PATH}`,
     );
     return work(tx);
   });
@@ -59,6 +64,13 @@ function inTransaction(sql: postgres.Sql, migration: MigrationFile): Promise<boo
   });
 }
 
+async function invalidIndexes(sql: postgres.Sql): Promise<string[]> {
+  const rows = await sql<{ name: string }[]>`
+    select c.relname as name from pg_index i join pg_class c on c.oid = i.indexrelid
+    where not i.indisvalid and c.relnamespace = 'public'::regnamespace`;
+  return rows.map((row) => row.name);
+}
+
 // Sent alone, the file's one statement runs outside any transaction, as CONCURRENTLY needs.
 async function outsideTransaction(sql: postgres.Sql, migration: MigrationFile): Promise<boolean> {
   // A session lock outlives this transaction, so it also covers the statement.
@@ -68,22 +80,31 @@ async function outsideTransaction(sql: postgres.Sql, migration: MigrationFile): 
   });
   try {
     if (await recorded(sql, migration.version)) return false;
-    await sql.unsafe(`set statement_timeout = '${MIGRATE_LIMITS.concurrentTimeout}'`);
+    // A file that takes ordinary locks sets its own lock timeout, as the listings search fill does.
+    await sql.unsafe(
+      `set statement_timeout = '${MIGRATE_LIMITS.concurrentTimeout}'; set lock_timeout = 0; set search_path = ${SEARCH_PATH}`,
+    );
+    const builds = BUILDS_INDEX.exec(migration.sql)?.[1]?.toLowerCase();
+    const before = await invalidIndexes(sql);
+    // This unrecorded file's own build that stopped part way, which "if not exists" would keep.
+    if (builds && before.includes(builds)) {
+      await sql.unsafe(`drop index concurrently if exists public.${builds}`);
+    }
     await sql.unsafe(migration.sql);
-    // A failed CONCURRENTLY build leaves an invalid index behind, which "if not exists" then keeps.
-    const invalid = await sql<{ name: string }[]>`
-      select c.relname as name from pg_index i join pg_class c on c.oid = i.indexrelid
-      where not i.indisvalid and c.relnamespace = 'public'::regnamespace`;
-    if (invalid.length > 0) {
-      const names = invalid.map((row) => row.name).join(", ");
+    const left = (await invalidIndexes(sql)).filter(
+      (name) => name === builds || !before.includes(name),
+    );
+    if (left.length > 0) {
       throw new Error(
-        `${migration.file} left an unusable index (${names}). Drop it with "drop index concurrently public.<name>;" in the Supabase SQL editor, then deploy again.`,
+        `${migration.file} left an unusable index (${left.join(", ")}). Drop it with "drop index concurrently public.<name>;" in the Supabase SQL editor, then deploy again.`,
       );
     }
     await record(sql, migration);
     return true;
   } finally {
-    await sql.unsafe(`reset statement_timeout; select pg_advisory_unlock(${LOCK_ID})`);
+    await sql.unsafe(
+      `reset statement_timeout; reset lock_timeout; reset search_path; select pg_advisory_unlock(${LOCK_ID})`,
+    );
   }
 }
 
