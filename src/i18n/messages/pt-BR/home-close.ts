@@ -8,7 +8,7 @@ export default {
   },
   day: {
     eyebrow: "Um dia com o Otto",
-    title: "Acorde com vagas que combinam com você.",
+    title: "Comece o dia com vagas que combinam com você.",
     dim: "Cada próximo passo, preparado para você conferir.",
     lead: "<b>Uma lista curta por dia.</b> O Otto encontra as vagas que combinam com você e rascunha os próximos passos. Você confere cada rascunho, muda o que quiser e envia.",
     sample: "Dia de exemplo",

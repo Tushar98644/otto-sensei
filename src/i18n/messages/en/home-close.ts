@@ -6,7 +6,7 @@ export default {
   },
   day: {
     eyebrow: "A day with Otto",
-    title: "Wake up to jobs that fit.",
+    title: "Start your day with jobs that fit.",
     dim: "Each next step, drafted for you to check.",
     lead: "<b>One short list each day.</b> Otto finds the jobs that fit you and drafts the next steps. You check each draft, change what you like, then send.",
     sample: "Sample day",
