@@ -5,8 +5,8 @@ import type { Translation } from "../../types";
 export default {
   why: {
     tag: "Warum Otto",
-    text: "<b>Du solltest nicht für jede Stelle 12 Tabs und ein neues PDF brauchen.</b> Öffne Otto, prüf, was er entworfen hat, und drück auf Senden. Lebenslauf, Formulare, Nachfass-Mails und Vorbereitung liegen schon an einem Ort.",
-    who: "Otto, dein Otter für die Jobsuche. Klein, leise, immer am Entwerfen.",
+    text: "<b>Du solltest nicht für jede Stelle ein Dutzend Tabs und ein neues PDF brauchen.</b> Öffne Otto, prüf, was er entworfen hat, und drück auf Senden. Lebenslauf, Formulare, Nachfass-Mails und Vorbereitung liegen schon an einem Ort.",
+    who: "Otto, dein Otter für die Jobsuche. Entwirft die Arbeit, drückt nie auf Senden.",
   },
   features: {
     eyebrow: "Eine App für die ganze Jobsuche",
@@ -16,7 +16,6 @@ export default {
     seeAll: "Alle Tools ansehen",
   },
   sample: "Beispiel",
-  free: "Kostenlos",
   time: "Di. 14:30",
   check: {
     kicker: "Lebenslauf-Check",
@@ -61,7 +60,6 @@ export default {
     tailored: "Angepasst für {company}",
   },
   jobs: {
-    kicker: "Stellen",
     title: "Stellen, sortiert nach deinem Lebenslauf.",
     count: "{count} offene Stellen, aktualisiert am {date}.",
     countOnly: "{count} offene Stellen.",
@@ -92,7 +90,7 @@ export default {
     eyebrow: "Otto für Chrome",
     title: "Otto füllt die Formulare aus.",
     dim: "Du drückst auf Absenden.",
-    lead: "<b>Die Fleißarbeit ist erledigt, bevor du dich hinsetzt.</b> Auf Greenhouse, Lever, Ashby und Workday füllt Otto das Bewerbungsformular mit deinem Lebenslauf und deinen gespeicherten Antworten aus.",
+    lead: "<b>Schluss mit Kopieren und Einfügen.</b> Auf Greenhouse, Lever, Ashby und Workday füllt Otto das Bewerbungsformular mit deinem Lebenslauf und deinen gespeicherten Antworten aus.",
     kicker: "Formulare ausfüllen",
     cardTitle: "Formulare, ausgefüllt mit deinem angepassten Lebenslauf.",
     body: "<b>Alles, wobei Otto unsicher ist, wartet auf dich.</b> Er prüft die Stelle direkt auf der Seite gegen deinen Lebenslauf und füllt das Formular aus, wenn du ihn darum bittest.",
@@ -137,11 +135,11 @@ export default {
   },
   more: {
     label: "Weitere Tools",
-    caption: "Alle Ansichten auf dieser Seite zeigen Beispieldaten.",
+    caption: "Beispieldaten. Diese vier Tools gehören zu {pro} und {max}.",
   },
   inbox: {
     kicker: "Postfach → Board",
-    title: "Leite eine Job-Mail weiter. Das Board ordnet sich selbst.",
+    title: "Leite eine Job-Mail weiter. Otto aktualisiert dein Board.",
     body: "<b>Otto liest die Antwort und aktualisiert die Stelle.</b> Vorstellungsgespräche landen mit einem Vorbereitungspaket in deinem Kalender.",
     link: "Board ansehen",
     window: "Bewerbungen",

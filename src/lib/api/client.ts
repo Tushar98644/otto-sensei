@@ -11,9 +11,9 @@ import type {
   LogLinesBody,
   SettingsChangeBody,
 } from "@/lib/career-log/validation";
+import { accountApi, postJson, request } from "@/lib/api/account";
 import { REQUEST_ID_HEADER, RESUME_HEADER, type MeteredRun } from "@/lib/api/request-id";
 import {
-  dropSeeds,
   listFromVersions,
   takeSeed,
   type NextApplications,
@@ -98,9 +98,6 @@ import type { WritingStyleBody, WritingStyleResponse } from "@/lib/writing-style
 import type {
   AnswerRequestBody,
   AnswerResponse,
-  ApiErrorBody,
-  ApiErrorCode,
-  ApiErrorReason,
   ApplicationResponse,
   ApplicationsResponse,
   ApplicationThreadResponse,
@@ -110,7 +107,6 @@ import type {
   CheckoutRequestBody,
   CreateApplicationBody,
   CreditActivityResponse,
-  CreditNote,
   DraftRequestBody,
   DraftResponse,
   EmptyOk,
@@ -137,11 +133,9 @@ import type {
   JobResponse,
   LetterRequestBody,
   LetterResponse,
-  MeResponse,
   OutreachRequestBody,
   OutreachResponse,
   PromoResponse,
-  ReferralClaimResponse,
   ReferralSummaryResponse,
   RequestCodeResponse,
   SavedJobResponse,
@@ -159,78 +153,7 @@ import type {
   WorkProfileResponse,
 } from "./types";
 
-export class ApiClientError extends Error {
-  readonly code: ApiErrorCode | "network_error";
-  readonly status: number;
-  readonly reason?: ApiErrorReason;
-
-  constructor(
-    code: ApiErrorCode | "network_error",
-    message: string,
-    status: number,
-    reason?: ApiErrorReason,
-  ) {
-    super(message);
-    this.name = "ApiClientError";
-    this.code = code;
-    this.status = status;
-    if (reason) this.reason = reason;
-  }
-}
-
-export function isApiError(error: unknown, code?: ApiClientError["code"]): error is ApiClientError {
-  return error instanceof ApiClientError && (code === undefined || error.code === code);
-}
-
-export function isBudgetReached(error: unknown): boolean {
-  return isApiError(error, "limit_reached") && error.reason === "ai_budget";
-}
-
-// POSTs that change none of the layout's answers (lib/api/seeds), so those stay standing.
-const READ_ONLY_POSTS: ReadonlySet<string> = new Set([
-  "/api/resumes",
-  "/api/jobs/matches",
-  "/api/calendar",
-  "/api/recap",
-]);
-
-function isWrite(path: string, init?: RequestInit): boolean {
-  const method = init?.method?.toUpperCase() ?? "GET";
-  return method !== "GET" && method !== "HEAD" && !(method === "POST" && READ_ONLY_POSTS.has(path));
-}
-
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  if (isWrite(path, init)) dropSeeds();
-  let res: Response;
-  try {
-    res = await fetch(path, { credentials: "same-origin", ...init });
-  } catch {
-    throw new ApiClientError("network_error", "Can't reach the server. Check your connection.", 0);
-  }
-  let body: unknown = null;
-  try {
-    body = await res.json();
-  } catch {}
-  if (!res.ok || (body as { ok?: unknown } | null)?.ok !== true) {
-    const error = (body as ApiErrorBody | null)?.error;
-    throw new ApiClientError(
-      error?.code ?? "server_error",
-      error?.message ?? "Something went wrong. Please try again.",
-      res.status,
-      error?.reason,
-    );
-  }
-  const spent = (body as { creditSpent?: CreditNote } | null)?.creditSpent;
-  if (spent) noteCreditSpent(spent);
-  return body as T;
-}
-
-// Any metered answer credit paid for says so, wherever it was asked from.
-function noteCreditSpent(credit: CreditNote): void {
-  void import("@/components/account/credit-spent")
-    .then(({ showCreditSpent }) => showCreditSpent(credit))
-    .catch(() => {});
-}
+export { ApiClientError, isApiError, isBudgetReached } from "@/lib/api/account";
 
 function seeded<T>(
   key: SeedKey,
@@ -241,12 +164,6 @@ function seeded<T>(
   if (!seed) return ask();
   return seed.then((body) => (body === null ? null : answer(body)) ?? ask());
 }
-
-const postJson = (body: unknown, method = "POST"): RequestInit => ({
-  method,
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify(body),
-});
 
 function withRun(init: RequestInit, run: MeteredRun): RequestInit {
   const headers = new Headers(init.headers);
@@ -369,7 +286,7 @@ export const api = {
     request<EmptyOk>("/api/jobs/events", { ...postJson(body), keepalive: true }),
   jobImpressions: (body: ImpressionBatchInput) =>
     request<EmptyOk>("/api/jobs/events", { ...postJson(body), keepalive: true }),
-  me: () => request<MeResponse>("/api/me", { cache: "no-store" }),
+  me: accountApi.me,
   requestCode: (email: string) =>
     request<RequestCodeResponse>("/api/auth/request-code", postJson({ email })),
   verifyCode: (email: string, code: string) =>
@@ -460,7 +377,7 @@ export const api = {
     ),
   feedback: (body: FeedbackRequestBody) => request<EmptyOk>("/api/feedback", postJson(body)),
   referrals: () => request<ReferralSummaryResponse>("/api/referrals", { cache: "no-store" }),
-  claimReferral: () => request<ReferralClaimResponse>("/api/referrals/claim", postJson({})),
+  claimReferral: accountApi.claimReferral,
   promo: (code: string) =>
     request<PromoResponse>(`/api/billing/promo?code=${encodeURIComponent(code)}`),
   portal: () => request<UrlResponse>("/api/billing/portal", { method: "POST" }),

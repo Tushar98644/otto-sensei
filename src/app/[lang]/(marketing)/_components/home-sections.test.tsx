@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { HeaderActions } from "@/components/site/account-link";
-import { HERO_CTA_ID } from "@/components/site/hero-cta-in-view";
+import { HERO_CTA_ID } from "@/components/site/hero-cta-id";
 import { headerCopy } from "@/components/site/site-header";
 import { applicationLimit, PLAN_ORDER, PLANS, resumeLimit } from "@/config/plans";
 import { formatFor } from "@/i18n/intl";

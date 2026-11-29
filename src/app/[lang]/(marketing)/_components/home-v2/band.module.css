@@ -59,10 +59,6 @@
   justify-content: center;
   padding: 56px 48px;
 }
-.band .kb {
-  border-color: rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-}
 .band .ct {
   font-size: 24px;
   line-height: 1.2;
@@ -198,6 +194,7 @@
 }
 .inp {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -211,7 +208,13 @@
   white-space: nowrap;
   overflow: hidden;
 }
-.inp.ok {
+/* The green fill sits on its own layer, so the reveal fades it rather than repainting the field. */
+.inp.ok::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   box-shadow: inset 0 0 0 1px #9ed6b8;
   background: linear-gradient(
     90deg,
@@ -329,33 +332,30 @@
 }
 
 /* The filled fields tick in one by one once the form scrolls into view (chrome-band-reveal.tsx) */
-.form[data-reveal] .inp.ok {
-  transition:
-    box-shadow 0.35s,
-    background 0.35s;
+.form[data-reveal] .inp.ok::before {
+  transition: opacity 0.35s;
 }
 .form[data-reveal] .inp.ok::after {
   transition:
     opacity 0.25s,
     transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-.form[data-reveal="armed"] .inp.ok {
-  box-shadow: inset 0 0 0 1px var(--line);
-  background: var(--form-field);
+.form[data-reveal="armed"] .inp.ok::before {
+  opacity: 0;
 }
 .form[data-reveal="armed"] .inp.ok::after {
   opacity: 0;
   transform: scale(0.3);
 }
-.form[data-reveal] .fgrid > :nth-child(2) .inp.ok,
+.form[data-reveal] .fgrid > :nth-child(2) .inp.ok::before,
 .form[data-reveal] .fgrid > :nth-child(2) .inp.ok::after {
   transition-delay: 0.4s;
 }
-.form[data-reveal] .fgrid > :nth-child(3) .inp.ok,
+.form[data-reveal] .fgrid > :nth-child(3) .inp.ok::before,
 .form[data-reveal] .fgrid > :nth-child(3) .inp.ok::after {
   transition-delay: 0.8s;
 }
-.form[data-reveal] .fgrid > :nth-child(4) .inp.ok,
+.form[data-reveal] .fgrid > :nth-child(4) .inp.ok::before,
 .form[data-reveal] .fgrid > :nth-child(4) .inp.ok::after {
   transition-delay: 1.2s;
 }
@@ -410,11 +410,12 @@
   border-radius: inherit;
   background: linear-gradient(90deg, #1a9a5e, #3fcf8e);
   box-shadow: 0 0 12px rgba(63, 207, 142, 0.6);
+  transform-origin: left;
   animation: fill 1.6s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes fill {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
 }
 .opSteps {

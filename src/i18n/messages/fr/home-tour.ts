@@ -5,8 +5,8 @@ import type { Translation } from "../../types";
 export default {
   why: {
     tag: "Pourquoi Otto",
-    text: "<b>Tu ne devrais pas avoir besoin de 12 onglets et d'un nouveau PDF pour chaque offre.</b> Ouvre Otto, vérifie ce qu'il a rédigé, appuie sur envoyer. Le CV, les formulaires, les relances et la préparation sont déjà au même endroit.",
-    who: "Otto, la loutre de ta recherche d'emploi. Il parle peu et rédige sans arrêt.",
+    text: "<b>Tu ne devrais pas avoir besoin d'une douzaine d'onglets et d'un nouveau PDF pour chaque offre.</b> Ouvre Otto, vérifie ce qu'il a rédigé, appuie sur envoyer. Le CV, les formulaires, les relances et la préparation sont déjà au même endroit.",
+    who: "Otto, la loutre de ta recherche d'emploi. Il rédige tout et n'appuie jamais sur envoyer.",
   },
   features: {
     eyebrow: "Une appli pour toute la recherche",
@@ -16,7 +16,6 @@ export default {
     seeAll: "Voir tous les outils",
   },
   sample: "Exemple",
-  free: "Gratuit",
   time: "mar. 14 h 30",
   check: {
     kicker: "Vérification du CV",
@@ -61,7 +60,6 @@ export default {
     tailored: "Adapté pour {company}",
   },
   jobs: {
-    kicker: "Offres",
     title: "Des offres classées pour ton CV.",
     count: "{count} offres ouvertes, mises à jour le {date}.",
     countOnly: "{count} offres ouvertes.",
@@ -92,7 +90,7 @@ export default {
     eyebrow: "Otto pour Chrome",
     title: "Otto remplit les formulaires.",
     dim: "Tu appuies sur Envoyer.",
-    lead: "<b>Le travail fastidieux, fait avant que tu t'installes.</b> Sur Greenhouse, Lever, Ashby et Workday, Otto remplit le formulaire de candidature avec ton CV et tes réponses enregistrées.",
+    lead: "<b>Fini le copier-coller.</b> Sur Greenhouse, Lever, Ashby et Workday, Otto remplit le formulaire de candidature avec ton CV et tes réponses enregistrées.",
     kicker: "Remplissage de formulaires",
     cardTitle: "Des formulaires remplis avec ton CV adapté.",
     body: "<b>Tout ce dont Otto n'est pas sûr t'attend.</b> Il compare l'offre à ton CV directement sur la page, puis remplit le formulaire quand tu le demandes.",
@@ -137,11 +135,11 @@ export default {
   },
   more: {
     label: "Plus d'outils",
-    caption: "Tous les écrans de cette page montrent des données d'exemple.",
+    caption: "Données d'exemple. Ces quatre outils font partie de {pro} et {max}.",
   },
   inbox: {
     kicker: "Boîte mail → tableau",
-    title: "Transfère un e-mail d'offre. Le tableau se met à jour tout seul.",
+    title: "Transfère un e-mail d'offre. Otto met à jour ton tableau.",
     body: "<b>Otto lit la réponse et met à jour l'offre.</b> Les entretiens arrivent dans ton agenda avec un dossier de préparation.",
     link: "Voir le tableau",
     window: "Candidatures",

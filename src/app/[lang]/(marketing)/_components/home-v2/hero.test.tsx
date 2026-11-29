@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { prerender } from "react-dom/static";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HERO_CTA_ID } from "@/components/site/hero-cta-in-view";
+import { HERO_CTA_ID } from "@/components/site/hero-cta-id";
 import { englishMessages } from "@/i18n/messages";
 import { setRootLang } from "@/i18n/testing";
 import type { JobCounts } from "@/lib/job-feed/counts";
@@ -37,7 +37,7 @@ describe("home hero", () => {
     expect(html).toContain(t.title.line1);
     expect(html).toContain(t.title.line2);
     expect(html).toContain(t.announce.tag);
-    expect(html).toContain("<strong>You check, then send.</strong>");
+    expect(html).toContain("<strong>You review, then send.</strong>");
   });
 
   it("opens the resume picker from the hero button and links the sample day on the page", async () => {

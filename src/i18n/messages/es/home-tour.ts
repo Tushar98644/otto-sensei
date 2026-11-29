@@ -5,8 +5,8 @@ import type { Translation } from "../../types";
 export default {
   why: {
     tag: "Por qué Otto",
-    text: "<b>No deberías necesitar 12 pestañas y un PDF nuevo para cada empleo.</b> Abre Otto, revisa lo que redactó y pulsa enviar. El currículum, los formularios, los seguimientos y la preparación ya están en un solo lugar.",
-    who: "Otto, tu nutria para la búsqueda de empleo. Habla poco y siempre está redactando.",
+    text: "<b>No deberías necesitar una docena de pestañas y un PDF nuevo para cada empleo.</b> Abre Otto, revisa lo que redactó y pulsa enviar. El currículum, los formularios, los seguimientos y la preparación ya están en un solo lugar.",
+    who: "Otto, tu nutria para la búsqueda de empleo. Redacta el trabajo y nunca pulsa enviar.",
   },
   features: {
     eyebrow: "Una app para toda la búsqueda",
@@ -16,7 +16,6 @@ export default {
     seeAll: "Ver todas las herramientas",
   },
   sample: "Ejemplo",
-  free: "Gratis",
   time: "mar 14:30",
   check: {
     kicker: "Revisión del currículum",
@@ -61,7 +60,6 @@ export default {
     tailored: "Adaptado para {company}",
   },
   jobs: {
-    kicker: "Empleos",
     title: "Empleos ordenados según tu currículum.",
     count: "{count} empleos abiertos, actualizados el {date}.",
     countOnly: "{count} empleos abiertos.",
@@ -92,7 +90,7 @@ export default {
     eyebrow: "Otto para Chrome",
     title: "Otto rellena los formularios.",
     dim: "Tú pulsas Enviar.",
-    lead: "<b>El trabajo pesado, hecho antes de que te sientes.</b> En Greenhouse, Lever, Ashby y Workday, Otto rellena el formulario de postulación con tu currículum y tus respuestas guardadas.",
+    lead: "<b>Olvídate de copiar y pegar.</b> En Greenhouse, Lever, Ashby y Workday, Otto rellena el formulario de postulación con tu currículum y tus respuestas guardadas.",
     kicker: "Relleno de formularios",
     cardTitle: "Formularios rellenados con tu currículum adaptado.",
     body: "<b>Lo que Otto no tiene claro te espera a ti.</b> Compara el empleo con tu currículum en la misma página y rellena el formulario cuando se lo pides.",
@@ -137,11 +135,11 @@ export default {
   },
   more: {
     label: "Más herramientas",
-    caption: "Todas las pantallas de esta página muestran datos de ejemplo.",
+    caption: "Datos de ejemplo. Estas cuatro herramientas son parte de {pro} y {max}.",
   },
   inbox: {
     kicker: "Correo → tablero",
-    title: "Reenvía un correo de empleo. El tablero se actualiza solo.",
+    title: "Reenvía un correo de empleo. Otto actualiza tu tablero.",
     body: "<b>Otto lee la respuesta y actualiza el empleo.</b> Las entrevistas llegan a tu calendario con un paquete de preparación.",
     link: "Ver el tablero",
     window: "Postulaciones",

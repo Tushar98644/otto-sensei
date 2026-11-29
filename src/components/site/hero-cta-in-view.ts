@@ -2,9 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { HERO_CTA_ID } from "./hero-cta-id";
 import { ROUTES } from "./routes";
-
-export const HERO_CTA_ID = "hero-cta";
 
 // Clears the sticky header, so a button tucked under it counts as scrolled away.
 const UNDER_HEADER = "-64px 0px 0px 0px";

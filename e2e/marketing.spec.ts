@@ -128,7 +128,7 @@ function sectionHeading(page: Page, name: string | RegExp) {
 }
 
 const HOW_IT_WORKS = "From old file to clean PDF";
-const JOBS_SECTION = /^(\d[\d,+]* )?open jobs, ranked for your resume$/i;
+const JOBS_SECTION = /^(\d[\d,+]* )?open jobs Otto can rank for you$/i;
 
 // A screen at a time, so every lazy image on the way starts loading.
 async function scrollToEnd(page: Page) {

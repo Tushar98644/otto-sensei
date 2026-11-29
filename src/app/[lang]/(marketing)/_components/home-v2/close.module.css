@@ -153,11 +153,12 @@
   width: var(--w);
   border-radius: inherit;
   background: linear-gradient(90deg, var(--accent), #45d396);
+  transform-origin: left;
   animation: fill 1.2s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes fill {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
 }
 

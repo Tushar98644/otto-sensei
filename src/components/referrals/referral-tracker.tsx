@@ -5,7 +5,7 @@ import { refreshMe, useMe } from "@/components/account/use-me";
 import { toast } from "@/components/ui/toast";
 import { fmt } from "@/i18n/fmt";
 import type { Messages } from "@/i18n/messages";
-import { api } from "@/lib/api/client";
+import { accountApi } from "@/lib/api/account";
 import {
   REF_COOKIE,
   REF_COOKIE_MAX_AGE_S,
@@ -78,7 +78,7 @@ function ClaimWhenSignedIn({ words }: { words: ReferralWords }) {
   useEffect(() => {
     if (!user || sent.current) return;
     sent.current = true;
-    api
+    accountApi
       .claimReferral()
       .then(({ outcome }) => {
         announce(outcome, words);

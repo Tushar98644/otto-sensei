@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { ROUTES } from "@/components/site/routes";
 import { SEO_PATHS } from "@/lib/seo-pages/paths";
-import { api } from "@/lib/api/client";
+import { accountApi } from "@/lib/api/account";
 import type { PlanId } from "@/config/plans";
 import type { MeResponse } from "@/lib/api/types";
 import { clearSessionHint, hasSessionHint, setSessionHint } from "./session-hint";
@@ -65,7 +65,7 @@ export function refreshMe(): Promise<void> {
   const asked = version;
   // A guess stays up meanwhile, so the sign-in form never falls back to its skeleton.
   if (!state.me && !state.guessed) setState(LOADING);
-  const promise: Promise<void> = api
+  const promise: Promise<void> = accountApi
     .me()
     .then((res) => {
       if (asked !== version) return askAgain();

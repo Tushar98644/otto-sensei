@@ -5,10 +5,10 @@ import type { Translation } from "../../types";
 export default {
   announce: {
     tag: "Neu",
-    text: "<b>Heute</b> · dein Morgen, von Otto vorbereitet",
+    text: "<b>Heute</b> · deine nächsten Schritte auf einen Blick",
   },
   title: { line1: "Deine ganze Jobsuche,", line2: "an einem Ort." },
-  sub: "Otto prüft deinen Lebenslauf, sortiert Jobs für dich und entwirft jeden nächsten Schritt. <b>Du prüfst, dann sendest du.</b>",
+  sub: "Otto prüft deinen Lebenslauf, sortiert Jobs für dich und entwirft jeden nächsten Schritt. <b>Du siehst alles durch, dann sendest du.</b>",
   cta: {
     check: "Lebenslauf prüfen",
     continueWith: "Weiter mit {title}",
@@ -203,7 +203,7 @@ export default {
   },
   proof: {
     region: "Offene Jobs und wo Otto arbeitet",
-    label: "Offene Jobs, für deinen Lebenslauf sortiert",
+    label: "Offene Jobs, die Otto für dich sortieren kann",
     count: "{count} offene Jobs",
     source: "Aus unserer Jobliste",
     updated: "· aktualisiert am {date}",

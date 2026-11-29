@@ -1037,11 +1037,12 @@
   border-radius: inherit;
   background: linear-gradient(90deg, #1a9a5e, #3fcf8e);
   box-shadow: 0 0 12px rgba(63, 207, 142, 0.6);
+  transform-origin: left;
   animation: fill 1.6s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 @keyframes fill {
   from {
-    width: 0;
+    transform: scaleX(0);
   }
 }
 .opSteps {

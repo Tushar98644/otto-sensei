@@ -41,7 +41,16 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // Kept a week without asking again, so a changed file in these folders needs a new name.
+    const assetCache = [
+      { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+    ];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/brand/:file*", headers: assetCache },
+      { source: "/brands/:file*", headers: assetCache },
+      { source: "/icon.svg", headers: assetCache },
+    ];
   },
   async redirects() {
     return [

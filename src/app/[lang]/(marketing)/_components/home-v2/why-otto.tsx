@@ -1,21 +1,11 @@
-import { getImageProps } from "next/image";
 import { rich } from "@/i18n/rich";
 import { getMessages } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 import { BOLD } from "./feature-visuals";
+import { ottoIconProps } from "./home-nav";
 import { Icon } from "./icons";
 import s from "./tour.module.css";
 import ui from "./ui.module.css";
-
-// Otto's round icon at a small size, as next/image props without its client runtime; always beside words that name Otto.
-export function ottoIconProps(size: number) {
-  return getImageProps({
-    src: "/brand/otto-sensei-icon-512.png",
-    width: size,
-    height: size,
-    alt: "",
-  }).props;
-}
 
 const TITLE_ID = "home-why-title";
 
