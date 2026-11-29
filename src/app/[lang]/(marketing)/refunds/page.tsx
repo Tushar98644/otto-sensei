@@ -1,10 +1,10 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IntentLink } from "@/components/site/intent-link";
 import { ROUTES } from "@/components/site/routes";
 import { TextLink } from "@/components/site/text-link";
-import { buttonClasses } from "@/components/ui/button";
+import { siteButton } from "@/components/site-v2/button";
+import { Icon } from "@/components/site-v2/icons";
 import { BRAND } from "@/config/brand";
 import { PRO_TRIAL } from "@/config/plans";
 import { fmt } from "@/i18n/format";
@@ -142,9 +142,9 @@ export default async function RefundsPage() {
       }
       summary={summary.map(([, item]) => item)}
       action={
-        <IntentLink href={href(BILLING_HREF)} className={buttonClasses()}>
+        <IntentLink href={href(BILLING_HREF)} className={siteButton()}>
           {t.refunds.manageBilling}
-          <ArrowRight />
+          <Icon name="arrow" />
         </IntentLink>
       }
       sections={refundSections(t, href, trialPrice)}

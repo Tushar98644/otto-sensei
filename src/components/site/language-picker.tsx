@@ -17,7 +17,7 @@ export function LanguagePicker({
   label: string;
   current: Locale;
   links: LanguageLinks;
-  // Drawn by the server (src/components/site/footer-languages.tsx), so its icon code stays there.
+  // Drawn by the server (the footers in site-v2 and home-v2), so its icon code stays there.
   icon: ReactNode;
   className?: string;
 }) {

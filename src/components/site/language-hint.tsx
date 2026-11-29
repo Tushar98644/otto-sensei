@@ -73,14 +73,14 @@ export function LanguageHint({ hints, links }: HintProps) {
       lang={target.locale}
       role="region"
       aria-label={copy.text}
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-ink py-2 pr-2 pl-4 text-sm text-white shadow-float sm:inset-x-auto sm:right-4 sm:bottom-4"
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-md items-center gap-3 rounded-[14px] bg-(--ink) py-2 pr-2 pl-4 text-[13.5px]/5 tracking-[-0.006em] text-white shadow-(--sh-float) ring-1 ring-white/10 sm:inset-x-auto sm:right-4 sm:bottom-4"
     >
       <p className="min-w-0 flex-1">
         {copy.text}{" "}
         <a
           href={target.href}
           hrefLang={target.locale}
-          className="font-medium underline underline-offset-4"
+          className="rounded-sm font-medium underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
         >
           {copy.link}
         </a>
@@ -91,9 +91,9 @@ export function LanguageHint({ hints, links }: HintProps) {
           remember();
           setClosed(true);
         }}
-        className="inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-white/10 pointer-fine:size-8"
+        className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-white/70 transition-colors hover:bg-white/10 hover:text-white pointer-fine:size-8"
       >
-        <X aria-hidden className="size-4" />
+        <X aria-hidden strokeWidth={1.8} className="size-4" />
         <span className="sr-only">{copy.dismiss}</span>
       </button>
     </div>

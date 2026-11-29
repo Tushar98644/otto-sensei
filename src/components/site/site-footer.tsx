@@ -17,7 +17,7 @@ export async function SiteFooter({
   languages,
 }: {
   locale?: Locale;
-  // footerLanguages(locale) (./footer-languages); none on a 404, whose address isn't a page in any language.
+  // None on a 404, whose address isn't a page in any language.
   languages?: ReactNode;
 }) {
   const { footer } = await loadMessages(locale, "site");

@@ -1,15 +1,24 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { type CSSProperties, useEffect, useState, useSyncExternalStore } from "react";
 import { OTTO_ERRORS } from "@/components/mascot/error-lines";
 import { loadOtto, useLoadedOtto } from "@/components/mascot/lazy-otto";
-import { buttonClasses } from "@/components/ui/button-classes";
+import { siteButton } from "@/components/site-v2/button";
+import k from "@/components/site-v2/kit.module.css";
 import { BRAND } from "@/config/brand";
 import type { Locale } from "@/i18n/config";
 import { reportClientError } from "@/lib/observability/browser";
 import { reloadForStaleBuild } from "@/lib/observability/stale-build";
+import { cn } from "@/lib/utils";
 import type { ErrorWords } from "./global-error-words";
 import "./globals.css";
+import "@/components/site-v2/site-v2.css";
+
+// No next/font here (site-fonts.test): the public pages' faces come from the ones globals.css declares.
+const FACES = {
+  "--font-site-sans": `"Not Found Sans", "Not Found Sans Fallback"`,
+  "--font-site-mono": "ui-monospace",
+} as CSSProperties;
 
 // The app's layout and its messages are what broke, so this page carries its few words itself.
 const ENGLISH: ErrorWords = {
@@ -79,9 +88,9 @@ export default function GlobalError({
 
   return (
     <html lang={t === ENGLISH ? "en" : locale}>
-      <body>
+      <body className="site-v2" style={FACES}>
         {t ? <title>{`${t.heading} · ${BRAND.name}`}</title> : null}
-        <main id="main" className="flex min-h-dvh items-center">
+        <main id="main" className={cn("flex min-h-dvh items-center", k.rail)}>
           {t ? (
             <div className="container-page flex flex-col items-center py-24 text-center sm:py-32">
               {otto ? (
@@ -94,21 +103,19 @@ export default function GlobalError({
               ) : (
                 <div className="size-32 shrink-0 sm:size-40" />
               )}
-              <h1 className="mt-8 font-display text-5xl/none font-normal tracking-tight text-ink sm:text-7xl/none">
-                {t.heading}
-              </h1>
-              <p className="mt-6 max-w-md text-lg/7 text-muted">{t.body}</p>
-              <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-                <button type="button" onClick={retry} className={buttonClasses({ size: "lg" })}>
+              <h1 className={cn(k.h1, "mt-8")}>{t.heading}</h1>
+              <p className={cn(k.lead, "mt-5 max-w-md")}>{t.body}</p>
+              <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
+                <button type="button" onClick={retry} className={siteButton({ size: "lg" })}>
                   {t.retry}
                 </button>
                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load: the app shell is what broke */}
-                <a href="/" className={buttonClasses({ variant: "secondary", size: "lg" })}>
+                <a href="/" className={siteButton({ variant: "ghost", size: "lg" })}>
                   {t.home}
                 </a>
               </div>
               {error.digest ? (
-                <p className="mt-8 text-sm text-subtle">
+                <p className={cn(k.note, "mt-10")}>
                   {t.reference} {error.digest}
                 </p>
               ) : null}
