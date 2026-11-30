@@ -69,7 +69,7 @@ describe("home hero", () => {
   it("labels every sample screen and keeps the drawing away from screen readers", async () => {
     const html = await render();
     expect(html).toContain(t.sample.data);
-    for (const sr of [t.today.sr, t.check.sr, t.jobsView.sr, t.phone.today.sr]) {
+    for (const sr of [t.home.sr, t.check.sr, t.jobsView.sr, t.phone.home.sr]) {
       expect(html).toContain(sr);
     }
     expect(html).toContain(SAMPLE.person);
