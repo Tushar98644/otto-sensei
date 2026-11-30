@@ -1,6 +1,6 @@
 "use client";
 
-import { Maximize2, Monitor, Smartphone } from "lucide-react";
+import { Eye, Lock, Maximize2, Monitor, Smartphone } from "lucide-react";
 import {
   memo,
   Suspense,
@@ -19,6 +19,7 @@ import { portfolioPath, type PortfolioTemplateId } from "@/lib/portfolio/types";
 import type { PortfolioView } from "@/lib/portfolio/view";
 import { cn } from "@/lib/utils";
 import { previewFit, type PreviewWidth } from "./preview-frame";
+import { usePortfolioUrl } from "./use-portfolio-url";
 import { followPreviewLink } from "./preview-links";
 import { LazyTemplate } from "./templates/lazy";
 
@@ -74,6 +75,8 @@ export const PortfolioPreview = memo(function PortfolioPreview({
   const { page, zoom } = previewFit(width, box.width);
   const screen = zoom > 0 ? box.height / zoom : 0;
   const phone = width === "phone";
+  const url = usePortfolioUrl(slug);
+  const address = url ? url.replace(/^https?:\/\//, "") : portfolioPath(slug);
 
   return (
     <section
@@ -82,10 +85,14 @@ export const PortfolioPreview = memo(function PortfolioPreview({
       className="flex min-h-0 min-w-0 flex-1 flex-col gap-3"
     >
       <div className="flex min-w-0 items-center gap-3">
+        <p className="flex min-w-0 flex-1 items-center gap-2 truncate text-[13px]/5 text-muted">
+          <Eye aria-hidden className="size-4 shrink-0 text-subtle" />
+          <span className="truncate">{fmt(words.asVisitors, { name })}</span>
+        </p>
         <div
           role="group"
           aria-label={words.width}
-          className="flex gap-0.5 rounded-[13px] bg-(--canvas) p-[3px]"
+          className="flex gap-0.5 rounded-[11px] bg-(--canvas) p-[3px]"
         >
           {WIDTHS.map(({ value, Icon }) => (
             <button
@@ -93,19 +100,15 @@ export const PortfolioPreview = memo(function PortfolioPreview({
               type="button"
               aria-pressed={width === value}
               onClick={() => setPicked(value)}
-              className="flex h-8 items-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-muted -outline-offset-2 hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06),0_4px_10px_-6px_rgb(11_18_15/0.14)] motion-safe:transition-colors"
+              className="flex h-7.5 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-muted -outline-offset-2 hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06),0_4px_10px_-6px_rgb(11_18_15/0.14)] motion-safe:transition-colors"
             >
               <Icon aria-hidden className="size-4" />
               {words[value]}
             </button>
           ))}
         </div>
-        <p className="min-w-0 flex-1 truncate text-sm/5 text-subtle">
-          {fmt(words.asVisitors, { name })}
-        </p>
-        <Button variant="ghost" size="sm" onClick={onExpand}>
+        <Button variant="ghost" size="icon-sm" onClick={onExpand} aria-label={words.fullScreen}>
           <Maximize2 aria-hidden />
-          <span className="max-xl:sr-only">{words.fullScreen}</span>
         </Button>
       </div>
 
@@ -119,14 +122,15 @@ export const PortfolioPreview = memo(function PortfolioPreview({
           )}
         >
           {phone ? null : (
-            <div className="flex h-10 shrink-0 items-center gap-2 border-b border-border px-4">
+            <div className="grid h-11 shrink-0 grid-cols-[4rem_minmax(0,1fr)_4rem] items-center gap-2 border-b border-border bg-(--surface-2) px-4">
               <span aria-hidden className="flex gap-1.5">
-                <span className="size-2.5 rounded-full bg-surface-strong" />
-                <span className="size-2.5 rounded-full bg-surface-strong" />
-                <span className="size-2.5 rounded-full bg-surface-strong" />
+                <span className="size-2.5 rounded-full bg-border-control" />
+                <span className="size-2.5 rounded-full bg-border-control" />
+                <span className="size-2.5 rounded-full bg-border-control" />
               </span>
-              <span className="ml-1 min-w-0 truncate text-xs text-subtle">
-                {portfolioPath(slug)}
+              <span className="mx-auto flex h-7 w-full max-w-sm min-w-0 items-center justify-center gap-1.5 rounded-lg bg-surface px-3 text-xs text-muted shadow-[0_0_0_1px_rgb(11_18_15/0.06)]">
+                <Lock aria-hidden className="size-3 shrink-0 text-subtle" />
+                <span className="min-w-0 truncate">{address}</span>
               </span>
             </div>
           )}

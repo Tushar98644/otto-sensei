@@ -61,6 +61,11 @@ export default {
     failed: "Un problème est survenu. Réessaie.",
   },
   tabs: { design: "Design", content: "Contenu", sections: "Sections", settings: "Réglages" },
+  steps: {
+    content: "Modifie ce que dit ta page. Tout s'enregistre pendant que tu tapes.",
+    sections: "Choisis les parties que les visiteurs voient et comment ils te contactent.",
+    settings: "Règle ton adresse, le CV derrière la page et la recherche.",
+  },
   editLabel: "Modifier ton portfolio",
   offer: {
     title: "Afficher « {name} » à la place ?",

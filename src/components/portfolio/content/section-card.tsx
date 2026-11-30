@@ -21,19 +21,26 @@ export function SectionCard({
   defaultOpen?: boolean;
 }) {
   return (
-    <details open={defaultOpen} className="group border-b border-border">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-lg py-4 -outline-offset-2 [&::-webkit-details-marker]:hidden">
+    <details
+      open={defaultOpen}
+      className="group rounded-[14px] border border-border bg-surface shadow-[var(--sh-1)] open:border-border-control"
+    >
+      <summary className="flex min-h-15 cursor-pointer list-none items-center gap-3 rounded-[13px] px-4 py-3.5 -outline-offset-2 group-open:rounded-b-none hover:bg-surface-hover motion-safe:transition-colors sm:px-5 [&::-webkit-details-marker]:hidden">
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="text-base/6 font-semibold text-ink">{title}</span>
-          {meta ? <span className="truncate text-sm/5 text-subtle">{meta}</span> : null}
+          <span className="text-[15px]/6 font-semibold tracking-[-0.01em] text-ink">{title}</span>
+          {meta ? <span className="truncate text-[13px]/5 text-subtle">{meta}</span> : null}
           {hidden ? <HiddenNote>{hidden}</HiddenNote> : null}
         </span>
-        <ChevronDown
-          className="size-4 shrink-0 text-muted group-open:rotate-180 motion-safe:transition-transform"
+        <span
           aria-hidden
-        />
+          className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-muted shadow-[var(--sh-1)]"
+        >
+          <ChevronDown className="size-4 group-open:rotate-180 motion-safe:transition-transform" />
+        </span>
       </summary>
-      <div className="flex flex-col gap-5 pt-1 pb-8">{children}</div>
+      <div className="flex flex-col gap-5 border-t border-border px-4 pt-5 pb-6 sm:px-5">
+        {children}
+      </div>
     </details>
   );
 }

@@ -6,7 +6,6 @@ import { useMessages } from "@/i18n/client";
 import { PORTFOLIO_TEMPLATE_INFO, templateGroups } from "@/lib/portfolio/templates";
 import { PORTFOLIO_TEMPLATE_IDS, type PortfolioTemplateId } from "@/lib/portfolio/types";
 import { cn } from "@/lib/utils";
-import { EditorSection } from "./check-row";
 import type { TemplateSample } from "./live-template";
 import { PreviewSourceBar, usePreviewSource } from "./preview-source";
 import { TemplatePreview } from "./template-preview";
@@ -23,7 +22,7 @@ export function TemplatePicker({ value, onChange, own, disabled = false }: Templ
   const picker = words.picker;
   const choice = usePreviewSource(own);
   return (
-    <EditorSection title={picker.title} description={picker.intro}>
+    <div className="flex flex-col gap-4">
       <PreviewSourceBar choice={choice} />
       <fieldset disabled={disabled} className="flex min-w-0 flex-col gap-6">
         <legend className="sr-only">{picker.title}</legend>
@@ -81,6 +80,6 @@ export function TemplatePicker({ value, onChange, own, disabled = false }: Templ
           </div>
         ))}
       </fieldset>
-    </EditorSection>
+    </div>
   );
 }

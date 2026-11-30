@@ -76,13 +76,12 @@ export function ContentEditor({
   }, []);
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-2.5">
       <CompletenessCard
         template={template}
         view={view}
         hidden={hiddenFields(pageHidden, content.hidden)}
       />
-      <div className="mt-6 border-t border-border" />
       <ProfileCard
         content={content}
         auto={auto}
@@ -142,7 +141,7 @@ function CompletenessCard({
   const done = items.filter((item) => item.done).length;
 
   return (
-    <EditorSection title={list.title}>
+    <EditorSection title={list.title} className="mb-2">
       <OttoNote
         size="sm"
         message={message}
@@ -153,7 +152,7 @@ function CompletenessCard({
         <>
           <ul
             aria-label={fmt(list.uses, { name })}
-            className="divide-y divide-border border-y border-border"
+            className="-mb-2 divide-y divide-border border-t border-border"
           >
             {items.map((item) => (
               <li key={item.field} className="flex min-h-10 items-center gap-3 py-2">

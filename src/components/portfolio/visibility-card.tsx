@@ -7,7 +7,7 @@ import { useMessages } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import type { Portfolio, PortfolioSection } from "@/lib/portfolio/types";
 import type { Resume } from "@/lib/resume/schema";
-import { CheckRow, EditorSection } from "./check-row";
+import { CheckRow, EditorSection, RowList } from "./check-row";
 import { resumeLinkLine } from "./lines";
 import { savePortfolio } from "./portfolio-store";
 import type { ResumeLink } from "./use-resume-link";
@@ -62,7 +62,7 @@ export function VisibilityCard({
   }
   const shown = sections.filter((section) => !hidden.has(section)).length;
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-3">
       {sections.length > 0 ? (
         <EditorSection
           title={v.onPage}
@@ -70,7 +70,7 @@ export function VisibilityCard({
         >
           <fieldset disabled={disabled} className="min-w-0">
             <legend className="sr-only">{v.legend}</legend>
-            <div className="divide-y divide-border border-y border-border">
+            <RowList>
               {sections.map((section) => (
                 <CheckRow
                   key={section}
@@ -80,14 +80,14 @@ export function VisibilityCard({
                   hint={hidden.has(section) ? v.hidden : undefined}
                 />
               ))}
-            </div>
+            </RowList>
           </fieldset>
         </EditorSection>
       ) : null}
       <EditorSection title={v.contact} description={v.contactIntro}>
         <fieldset disabled={disabled} className="min-w-0">
           <legend className="sr-only">{v.contact}</legend>
-          <div className="divide-y divide-border border-y border-border">
+          <RowList>
             <CheckRow
               checked={portfolio.showEmail}
               onChange={(checked) => void savePortfolio({ showEmail: checked }, words.store)}
@@ -114,7 +114,7 @@ export function VisibilityCard({
               }
               disabled={!phone}
             />
-          </div>
+          </RowList>
         </fieldset>
       </EditorSection>
       <EditorSection title={v.resumeLink} description={resumeLinkLine(words, resumeLink)}>

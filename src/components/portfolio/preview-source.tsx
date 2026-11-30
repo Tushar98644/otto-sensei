@@ -62,9 +62,10 @@ export type PreviewChoice = {
   canSwitch: boolean;
 };
 
-export function usePreviewSource(own: TemplateSample | null): PreviewChoice {
+// ownFirst: the editor's own preview starts on the person's page, however short it is.
+export function usePreviewSource(own: TemplateSample | null, ownFirst = false): PreviewChoice {
   const stored = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const thin = useMemo(() => (own ? isThinPage(own.content) : true), [own]);
+  const thin = useMemo(() => !ownFirst && (own ? isThinPage(own.content) : true), [own, ownFirst]);
   const source = previewSourceFor({ hasOwn: own !== null, thin, stored });
   return { source, sample: source === "own" ? own : null, canSwitch: own !== null };
 }

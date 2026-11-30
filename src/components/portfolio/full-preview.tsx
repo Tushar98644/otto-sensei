@@ -32,6 +32,7 @@ export function FullPortfolioPreview({
   action,
   note,
   resumeHref = null,
+  ownFirst = false,
   onChange,
   onClose,
 }: {
@@ -40,6 +41,7 @@ export function FullPortfolioPreview({
   action: { label: string; onSelect: () => void } | null;
   note?: string;
   resumeHref?: string | null;
+  ownFirst?: boolean;
   onChange: (id: PortfolioTemplateId) => void;
   onClose: () => void;
 }) {
@@ -48,7 +50,7 @@ export function FullPortfolioPreview({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const [width, setWidth] = useState<Width>("desktop");
-  const choice = usePreviewSource(own);
+  const choice = usePreviewSource(own, ownFirst);
   const data = useMemo(() => choice.sample ?? jordanPage(), [choice.sample]);
   const { name, colors } = PORTFOLIO_TEMPLATE_INFO[id];
   const order = templateOrder(PORTFOLIO_TEMPLATE_IDS);

@@ -65,6 +65,11 @@ export default {
     failed: "Etwas ist schiefgelaufen. Versuch es noch einmal.",
   },
   tabs: { design: "Design", content: "Inhalt", sections: "Bereiche", settings: "Optionen" },
+  steps: {
+    content: "Bearbeite, was auf deiner Seite steht. Änderungen werden beim Tippen gespeichert.",
+    sections: "Wähle, welche Teile Besucher sehen und wie sie dich erreichen.",
+    settings: "Lege deine Adresse, den Lebenslauf hinter der Seite und die Suche fest.",
+  },
   editLabel: "Dein Portfolio bearbeiten",
   offer: {
     title: "Stattdessen „{name}“ zeigen?",

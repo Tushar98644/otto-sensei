@@ -10,7 +10,7 @@ import { fmt } from "@/i18n/format";
 import type { Portfolio } from "@/lib/portfolio/types";
 import type { Resume } from "@/lib/resume/schema";
 import { AddressCard } from "./address-card";
-import { CheckRow, EditorSection } from "./check-row";
+import { CheckRow, EditorSection, RowList } from "./check-row";
 import { DeletePortfolio } from "./content/content-editor";
 import { viewsLabel } from "./lines";
 import { savePortfolio } from "./portfolio-store";
@@ -29,7 +29,7 @@ export function SettingsCard({ portfolio, resumes, source, behind, disabled }: S
   const set = words.settings;
   const selectId = useId();
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-3">
       <AddressCard portfolio={portfolio} />
       <EditorSection title={set.madeFrom}>
         <div className="flex flex-col gap-2">
@@ -53,14 +53,14 @@ export function SettingsCard({ portfolio, resumes, source, behind, disabled }: S
         </div>
         <fieldset disabled={disabled} className="min-w-0">
           <legend className="sr-only">{set.upToDate}</legend>
-          <div className="border-y border-border">
+          <RowList>
             <CheckRow
               checked={portfolio.sync}
               onChange={(checked) => void savePortfolio({ sync: checked }, words.store)}
               label={set.sync}
               hint={set.syncHint}
             />
-          </div>
+          </RowList>
         </fieldset>
         {!portfolio.sync && behind && source ? (
           <Button
@@ -77,21 +77,21 @@ export function SettingsCard({ portfolio, resumes, source, behind, disabled }: S
       <EditorSection title={set.search}>
         <fieldset disabled={disabled} className="min-w-0">
           <legend className="sr-only">{set.search}</legend>
-          <div className="border-y border-border">
+          <RowList>
             <CheckRow
               checked={portfolio.allowIndexing}
               onChange={(checked) => void savePortfolio({ allowIndexing: checked }, words.store)}
               label={set.indexing}
               hint={set.indexingHint}
             />
-          </div>
+          </RowList>
         </fieldset>
       </EditorSection>
       <EditorSection
         title={set.views}
         description={fmt(set.viewsNote, { views: viewsLabel(words, format, portfolio.views) })}
       />
-      <div className="border-t border-border pt-6">
+      <div className="px-1 pt-2">
         <DeletePortfolio />
       </div>
     </div>

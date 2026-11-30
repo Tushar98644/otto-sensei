@@ -55,6 +55,11 @@ export default {
     failed: "Something went wrong. Please try again.",
   },
   tabs: { design: "Design", content: "Content", sections: "Sections", settings: "Settings" },
+  steps: {
+    content: "Edit what your page says. Changes save as you type.",
+    sections: "Choose which parts visitors see and how they reach you.",
+    settings: "Set your address, the resume behind the page, and search.",
+  },
   editLabel: "Edit your portfolio",
   offer: {
     title: "Show “{name}” instead?",

@@ -9,6 +9,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type ReactNode,
 } from "react";
 import { OttoNote } from "@/components/mascot/otto-note";
 import { resumeLabel } from "@/components/studio/resume-label";
@@ -39,6 +40,10 @@ const TABS = ["design", "content", "sections", "settings"] as const;
 type EditorTab = (typeof TABS)[number];
 
 const SIDE_BY_SIDE = "(min-width: 64rem)";
+
+function Lead({ children }: { children: ReactNode }) {
+  return <p className="px-1 text-sm/5 text-pretty text-muted">{children}</p>;
+}
 
 type PortfolioEditorProps = {
   portfolio: Portfolio;
@@ -105,33 +110,50 @@ export function PortfolioEditor({ portfolio, resumes, offer, onOfferDone }: Port
   return (
     <div
       data-workspace
-      className="flex flex-col gap-5 max-lg:pb-24 lg:h-dvh lg:gap-4 lg:pt-7.5 lg:pr-7.5 lg:pb-7.5 lg:pl-5"
+      className="flex flex-col gap-5 max-lg:pb-28 lg:h-dvh lg:gap-5 lg:pt-6 lg:pr-7.5 lg:pb-7.5 lg:pl-5"
     >
       <EditorBar portfolio={portfolio} onPreview={expand} />
 
-      <div className="flex flex-col gap-6 lg:min-h-0 lg:flex-1 lg:flex-row">
+      <div className="flex flex-col gap-6 lg:min-h-0 lg:flex-1 lg:flex-row lg:gap-5">
         <div
           ref={panelRef}
-          className="flex scroll-mt-29 flex-col rounded-2xl border border-border bg-surface shadow-[var(--sh-1)] lg:min-h-0 lg:w-88 lg:shrink-0 xl:w-104 2xl:w-md"
+          className="flex scroll-mt-29 flex-col rounded-2xl border border-border bg-surface-muted shadow-[var(--sh-2)] lg:min-h-0 lg:w-92 lg:shrink-0 xl:w-108 2xl:w-120"
         >
           <Tabs value={tab} onValueChange={changeTab} className="gap-0 lg:min-h-0 lg:flex-1">
             {/* Pinned under the phone's app bar (h-14 plus its section strip, 116px). */}
-            <div className="sticky top-29 z-10 rounded-t-2xl border-b border-border bg-surface px-4 pt-4 pb-3 sm:px-6 lg:static">
-              <TabList aria-label={words.editLabel} className="flex w-full self-stretch">
-                {TABS.map((item) => (
-                  <Tab key={item} value={item} className="flex-1 px-2">
-                    {words.tabs[item]}
+            <div className="sticky top-29 z-10 rounded-t-2xl border-b border-border bg-surface px-2 sm:px-3 lg:static">
+              <TabList
+                aria-label={words.editLabel}
+                className="flex w-full gap-0 self-stretch overflow-visible rounded-none bg-transparent p-0"
+              >
+                {TABS.map((item, index) => (
+                  <Tab
+                    key={item}
+                    value={item}
+                    className="group/step relative h-auto min-w-0 flex-1 flex-col gap-1.5 rounded-xl px-1 pt-3 pb-3 text-[13px] text-muted not-last:after:absolute not-last:after:top-[1.4375rem] not-last:after:right-[calc(0.875rem-50%)] not-last:after:left-[calc(50%+0.875rem)] not-last:after:h-px not-last:after:bg-border-control aria-selected:bg-transparent aria-selected:text-ink aria-selected:shadow-none aria-selected:ring-0"
+                  >
+                    <span
+                      aria-hidden
+                      className="flex size-5.5 items-center justify-center rounded-full bg-surface font-mono text-[11px] font-medium text-subtle ring-1 ring-border-control group-hover/step:text-ink group-aria-selected/step:bg-pass group-aria-selected/step:text-white group-aria-selected/step:shadow-[0_0_0_4px_var(--accent-soft)] group-aria-selected/step:ring-pass motion-safe:transition-colors"
+                    >
+                      {index + 1}
+                    </span>
+                    <span className="max-w-full truncate">{words.tabs[item]}</span>
+                    <span
+                      aria-hidden
+                      className="absolute inset-x-4 -bottom-px h-0.5 rounded-full group-aria-selected/step:bg-ink"
+                    />
                   </Tab>
                 ))}
               </TabList>
             </div>
             <div
               ref={bodyRef}
-              className="@container px-4 pt-6 pb-8 sm:px-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain"
+              className="@container rounded-b-2xl px-3 pt-4 pb-6 sm:px-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain"
             >
               {offer ? (
                 <Alert
-                  className="mb-6"
+                  className="mb-4"
                   title={fmt(words.offer.title, { name: resumeLabel(offer) })}
                   action={
                     <div className="flex flex-wrap gap-2">
@@ -158,17 +180,19 @@ export function PortfolioEditor({ portfolio, resumes, offer, onOfferDone }: Port
                   })}
                 </Alert>
               ) : null}
-              <TabPanel value="design" keepMounted className="flex flex-col gap-8">
-                <OttoNote size="sm" message={message} meta={facts || undefined} />
-                <div className="border-t border-border pt-8">
-                  <TemplatePicker
-                    value={portfolio.template}
-                    onChange={(template) => void savePortfolio({ template }, words.store)}
-                    own={preview}
-                  />
+              <TabPanel value="design" keepMounted className="flex flex-col gap-4">
+                <Lead>{words.picker.intro}</Lead>
+                <div className="rounded-[14px] border border-border bg-surface px-4 py-3.5 shadow-[var(--sh-1)]">
+                  <OttoNote size="sm" message={message} meta={facts || undefined} />
                 </div>
+                <TemplatePicker
+                  value={portfolio.template}
+                  onChange={(template) => void savePortfolio({ template }, words.store)}
+                  own={preview}
+                />
               </TabPanel>
-              <TabPanel value="content" keepMounted>
+              <TabPanel value="content" keepMounted className="flex flex-col gap-4">
+                <Lead>{words.steps.content}</Lead>
                 <ContentEditor
                   template={portfolio.template}
                   content={rich.content}
@@ -183,7 +207,8 @@ export function PortfolioEditor({ portfolio, resumes, offer, onOfferDone }: Port
                   }}
                 />
               </TabPanel>
-              <TabPanel value="sections" keepMounted>
+              <TabPanel value="sections" keepMounted className="flex flex-col gap-4">
+                <Lead>{words.steps.sections}</Lead>
                 <VisibilityCard
                   portfolio={portfolio}
                   sections={sections}
@@ -194,7 +219,8 @@ export function PortfolioEditor({ portfolio, resumes, offer, onOfferDone }: Port
                   disabled={false}
                 />
               </TabPanel>
-              <TabPanel value="settings" keepMounted>
+              <TabPanel value="settings" keepMounted className="flex flex-col gap-4">
+                <Lead>{words.steps.settings}</Lead>
                 <SettingsCard
                   portfolio={portfolio}
                   resumes={resumes}
@@ -226,6 +252,7 @@ export function PortfolioEditor({ portfolio, resumes, offer, onOfferDone }: Port
             own={own}
             note={full === portfolio.template ? words.inUseNote : words.notYetNote}
             resumeHref={resumeLink.href}
+            ownFirst
             action={
               full === portfolio.template
                 ? null

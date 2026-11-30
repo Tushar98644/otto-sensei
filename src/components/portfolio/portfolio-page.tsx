@@ -75,11 +75,11 @@ function WorkspaceLoading() {
     <div
       data-workspace
       aria-busy
-      className="flex flex-col gap-5 max-lg:pb-24 lg:h-dvh lg:gap-4 lg:pt-7.5 lg:pr-7.5 lg:pb-7.5 lg:pl-5"
+      className="flex flex-col gap-5 max-lg:pb-28 lg:h-dvh lg:gap-5 lg:pt-6 lg:pr-7.5 lg:pb-7.5 lg:pl-5"
     >
-      <Skeleton className="h-14 rounded-2xl" />
-      <div className="flex flex-col gap-6 lg:min-h-0 lg:flex-1 lg:flex-row">
-        <Skeleton className="h-96 rounded-2xl lg:h-auto lg:w-88 lg:shrink-0 xl:w-104 2xl:w-md" />
+      <Skeleton className="h-10 rounded-2xl" />
+      <div className="flex flex-col gap-6 lg:min-h-0 lg:flex-1 lg:flex-row lg:gap-5">
+        <Skeleton className="h-96 rounded-2xl lg:h-auto lg:w-92 lg:shrink-0 xl:w-108 2xl:w-120" />
         <Skeleton className="h-96 rounded-2xl lg:h-auto lg:flex-1" />
       </div>
     </div>

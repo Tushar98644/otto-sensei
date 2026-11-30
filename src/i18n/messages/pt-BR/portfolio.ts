@@ -59,6 +59,11 @@ export default {
     failed: "Algo deu errado. Tente de novo.",
   },
   tabs: { design: "Design", content: "Conteúdo", sections: "Seções", settings: "Ajustes" },
+  steps: {
+    content: "Edite o que sua página diz. As mudanças são salvas enquanto você digita.",
+    sections: "Escolha quais partes os visitantes veem e como falam com você.",
+    settings: "Defina seu endereço, o currículo por trás da página e a busca.",
+  },
   editLabel: "Edite seu portfólio",
   offer: {
     title: "Mostrar “{name}” no lugar?",
