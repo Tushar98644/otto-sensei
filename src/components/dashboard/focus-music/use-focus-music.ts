@@ -29,15 +29,28 @@ export function isFocusMusicOn(): boolean {
   return wanted;
 }
 
+// Soft, low-passed music needs no more than 24 kHz, which halves the audio thread's work.
+const CONTEXT_OPTIONS: AudioContextOptions[] = [
+  { latencyHint: "playback", sampleRate: 24_000 },
+  { latencyHint: "playback" },
+];
+
+function newContext(): AudioContext | null {
+  for (const options of CONTEXT_OPTIONS) {
+    try {
+      return new AudioContext(options);
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
+
 // The context is made inside the gesture itself, since browsers only let a page start sound then.
 function play() {
   if (session || typeof AudioContext === "undefined") return;
-  let ctx: AudioContext;
-  try {
-    ctx = new AudioContext({ latencyHint: "playback" });
-  } catch {
-    return;
-  }
+  const ctx = newContext();
+  if (!ctx) return;
   const current: Session = { ctx, player: null, cancelled: false };
   session = current;
   void ctx.resume().catch(() => {});
