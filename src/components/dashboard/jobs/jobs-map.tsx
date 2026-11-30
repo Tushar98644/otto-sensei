@@ -385,12 +385,10 @@ export default function JobsMap({
     const map = mapRef.current;
     if (!ready || !map) return;
     (map.getSource("companies") as GeoJSONSource | undefined)?.setData(geojson);
-    // Framed on the list's own companies when there are a few, else on every pin.
+    // Framed on every pin: remote rows have no pin, so the list's few pins alone can frame one corner of the matches.
     frame(
       map,
-      ranked.ranked.length >= 2
-        ? ranked.ranked.map(({ pin }) => [pin.lng, pin.lat] as [number, number])
-        : geojson.features.map((feature) => feature.geometry.coordinates as [number, number]),
+      geojson.features.map((feature) => feature.geometry.coordinates as [number, number]),
       600,
     );
   }, [ready, geojson, ranked]);
