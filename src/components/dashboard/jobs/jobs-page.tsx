@@ -36,6 +36,7 @@ import { AppliedAnnouncer, AppliedStrip } from "./applied-question";
 import { CLEARED, searchedOrNarrowed, type FilterMemory, type Point } from "./filter-memory";
 import { JobAlerts } from "./job-alerts";
 import { JobFiltersBar, LayoutToggle, type JobLayout } from "./job-filters";
+import { keepLayout, usePreferredLayout } from "./layout-memory";
 import { createJobFocus } from "./job-focus";
 import { JobsArt } from "./jobs-art";
 import { LazyCompanyPanel } from "./lazy-company-panel";
@@ -115,7 +116,9 @@ export function JobsPage() {
 
   const memory = useFilterMemory(userId);
   const [view, setView] = useState<JobView>("matches");
-  const [layout, setLayout] = useState<JobLayout>("list");
+  const [picked, setPicked] = useState<JobLayout | null>(null);
+  const preferred = usePreferredLayout();
+  const layout = picked ?? preferred;
   const [page, setPage] = useState(1);
   // The person's own location, rounded; it stays in this page and is never stored.
   const [point, setPoint] = useState<Point | null>(null);
@@ -226,7 +229,8 @@ export function JobsPage() {
 
   function changeLayout(next: JobLayout) {
     focus.set({ hover: null });
-    setLayout(next);
+    setPicked(next);
+    keepLayout(next);
   }
 
   // A numbered pin on the map brings its row into view and to the keyboard.

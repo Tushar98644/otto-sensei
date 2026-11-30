@@ -1,4 +1,5 @@
 import { test as base, expect, type BrowserContext } from "@playwright/test";
+import { JOBS_LAYOUT_KEY } from "@/components/dashboard/jobs/layout-memory";
 import type { SessionUser } from "@/lib/auth/types";
 import { signIn } from "./helpers";
 
@@ -72,6 +73,12 @@ export const test = base.extend<Fixtures>({
   localOnly: [
     async ({ context }, use) => {
       const leaks = await blockOutsideHosts(context);
+      // The map's tiles come from openfreemap.org, which tests can't reach, so Jobs opens on its list.
+      await context.addInitScript((key) => {
+        try {
+          localStorage.setItem(key, "list");
+        } catch {}
+      }, JOBS_LAYOUT_KEY);
       await use();
       expect(leaks, "the browser asked for something outside localhost").toEqual([]);
     },
