@@ -102,12 +102,7 @@ export function Sidebar({
         </Link>
         <div className="flex items-center">
           <FocusMusicToggle className={CHROME_KEY} />
-          <NotificationBell
-            className={cn(
-              CHROME_KEY,
-              "aria-expanded:bg-surface aria-expanded:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06)]",
-            )}
-          />
+          <NotificationBell className={CHROME_KEY} />
         </div>
       </div>
 

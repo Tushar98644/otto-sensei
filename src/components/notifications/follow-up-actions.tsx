@@ -62,12 +62,11 @@ export function FollowUpActions({
   }
 
   return (
-    <div className="-mt-1 flex flex-wrap items-center gap-0.5 pr-4 pb-3 pl-15 [&>*]:text-[13px]">
+    <div className="flex flex-wrap items-center gap-1 pr-2.5 pb-2.5 pl-7">
       {pro === false ? (
         <Button
           variant="secondary"
           size="sm"
-          className="px-2.5"
           aria-describedby={describedBy}
           onClick={() => {
             onNavigate();
@@ -82,7 +81,7 @@ export function FollowUpActions({
           href={followUpWritePath(applicationId)}
           onClick={onNavigate}
           aria-describedby={describedBy}
-          className={buttonClasses({ variant: "secondary", size: "sm", className: "px-2.5" })}
+          className={buttonClasses({ variant: "secondary", size: "sm" })}
         >
           {t.writeIt}
         </Link>
@@ -90,7 +89,6 @@ export function FollowUpActions({
       <Button
         variant="ghost"
         size="sm"
-        className="px-2"
         aria-describedby={describedBy}
         loading={busy === "done"}
         disabled={busy !== null}
@@ -101,7 +99,6 @@ export function FollowUpActions({
       <Button
         variant="ghost"
         size="sm"
-        className="px-2"
         aria-label={fmt(t.snoozeDays, { days: SNOOZE_DAYS })}
         aria-describedby={describedBy}
         loading={busy === "snooze"}

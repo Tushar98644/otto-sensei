@@ -85,7 +85,7 @@ export function InterviewOutcomeActions({
   }
 
   return (
-    <div className="-mt-1 flex flex-col items-start gap-1 pr-4 pb-3 pl-15">
+    <div className="flex flex-col items-start gap-1 pr-2.5 pb-2.5 pl-7">
       {pro === false ? (
         <Button
           variant="secondary"
