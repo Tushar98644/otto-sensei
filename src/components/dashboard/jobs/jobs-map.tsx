@@ -94,15 +94,14 @@ function featuresOf(pins: readonly MapPin[], place: (pin: MapPin) => string) {
   };
 }
 
-// A job's company pin: the one in its city, else the company's biggest.
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+// A job's company pin in the job's own city; a remote job, or one in a city with no pin, has none.
 function pinOf(byCompany: ReadonlyMap<string, MapPin[]>, job: MapJob): MapPin | null {
   const options = byCompany.get(companyKey(job.company));
   if (!options) return null;
-  const place = job.location.toLowerCase();
-  return (
-    options.find((option) => place.includes(option.city.name.toLowerCase())) ??
-    options.reduce((best, option) => (option.roles > best.roles ? option : best))
-  );
+  const place = plain(job.location);
+  return options.find((option) => place.includes(plain(option.city.name))) ?? null;
 }
 
 // Each listed job's company pin, numbered by its best-placed job.
@@ -564,6 +563,9 @@ export default function JobsMap({
             ) : null}
           </p>
           <p className="text-[11px]/5 text-subtle">{t.map.credit}</p>
+          {geojson.features.length > 0 ? (
+            <p className="w-full text-xs/5 text-subtle">{t.map.bubbles}</p>
+          ) : null}
         </div>
       </div>
       {denied ? (

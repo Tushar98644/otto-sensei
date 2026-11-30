@@ -6,7 +6,7 @@ import { geocode } from "@/lib/geo/geocode";
 import { resetDb } from "@/lib/auth/test-helpers";
 import { buildCompanies } from "./companies";
 import { poolCompanies, poolOpenings, readStoredCounts, rebuildMatchIndex } from "./match-index";
-import { nearCityIds } from "./near";
+import { nearArea, nearCityIds } from "./near";
 import type { RawJob } from "./parsers";
 import { refreshSkillWeights, saveJobs, syncBoards } from "./store";
 import { DEFAULT_FILTERS, type JobFilters } from "./types";
@@ -87,6 +87,7 @@ async function titlesWith(filters: Partial<JobFilters>) {
       ...QUERY,
       filters: { ...DEFAULT_FILTERS, ...filters },
       near: nearCityIds({ ...DEFAULT_FILTERS, ...filters }),
+      area: nearArea({ ...DEFAULT_FILTERS, ...filters }),
     },
     counts,
     NOW,
@@ -164,6 +165,42 @@ describe("job cities and companies", () => {
       "Backend Engineer 2",
       "Backend Engineer 3",
     ]);
+  });
+
+  it("keeps a state's jobs that name it but no city", async () => {
+    const db = await getDb();
+    await syncBoards(db, [{ ats: "greenhouse", token: "acme", company: "Acme" }]);
+    await saveJobs(
+      db,
+      ACME,
+      [
+        raw("ca1", { location: "California, United States" }),
+        raw("ca2", { location: "Remote - California", remote: true }),
+        raw("ca3", { location: "Remote, CA", remote: true }),
+        raw("ca4", { location: "San Jose, CA" }),
+        raw("tx1", { location: "Texas, US" }),
+        raw("us1", { location: "Remote - US", remote: true }),
+        raw("on1", { location: "Remote (Ontario)", remote: true }),
+        raw("or1", { location: "Remote OR Hybrid, US", remote: true }),
+      ],
+      NOW,
+      { snapshot: true },
+    );
+    await refreshSkillWeights(db, NOW);
+    await rebuildMatchIndex(db, NOW);
+    expect(await titlesWith({ area: { country: "US", admin: "CA" } })).toEqual([
+      "Backend Engineer ca1",
+      "Backend Engineer ca2",
+      "Backend Engineer ca3",
+      "Backend Engineer ca4",
+    ]);
+    expect(await titlesWith({ area: { country: "US", admin: "TX" } })).toEqual([
+      "Backend Engineer tx1",
+    ]);
+    expect(await titlesWith({ area: { country: "CA", admin: "08" } })).toEqual([
+      "Backend Engineer on1",
+    ]);
+    expect(await titlesWith({ area: { country: "US", admin: "OR" } })).toEqual([]);
   });
 
   it("counts a list's openings by company and city for the map", async () => {

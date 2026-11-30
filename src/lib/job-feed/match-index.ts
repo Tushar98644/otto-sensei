@@ -3,6 +3,7 @@ import { and, eq, gt, inArray, isNotNull, max, sql, type SQL } from "drizzle-orm
 import type { Db } from "@/db/client";
 import { companyVisa, jobBoards, jobCountsRow, listings, skills, titles } from "@/db/schema";
 import { postFacts } from "@/lib/eligibility/facts";
+import { namesArea, type AreaText } from "@/lib/geo/areas";
 import type { ContentLang } from "@/lib/i18n/languages";
 import { log } from "@/lib/log";
 import {
@@ -548,6 +549,8 @@ export type PoolQuery = {
   interns?: boolean;
   // The cities within the distance asked (filters.near), as GeoNames ids; null asks no distance.
   near?: readonly number[] | null;
+  // A state asked on its own: its jobs that name no city but name it (near.ts).
+  area?: AreaText | null;
 };
 
 const intArray = (values: readonly number[]) => `{${values.join(",")}}`;
@@ -568,12 +571,13 @@ function copyFits(
   now: number,
   langs: readonly ContentLang[] | null = null,
   near: ReadonlySet<number> | null = null,
+  inArea: ((row: CandidateRow) => boolean) | null = null,
 ): boolean {
   if (langs && !langCodes(langs).includes((row.flags >> LANG_SHIFT) & 7)) return false;
   if (filters.remote && !row.remote) return false;
   if (filters.workMode === "hybrid" && (row.remote || !hybridIn(row.location))) return false;
   if (filters.workMode === "onsite" && (row.remote || hybridIn(row.location))) return false;
-  if (near && !near.has(row.city)) return false;
+  if (near && !near.has(row.city) && !(row.city === 0 && inArea?.(row))) return false;
   if (filters.role && row.family !== filters.role) return false;
   if (filters.level && !LEVEL_SENIORITIES[filters.level].includes(row.seniority)) return false;
   if (filters.postedWithin && row.postedAt < now - filters.postedWithin * 24 * 60 * 60 * 1_000)
@@ -660,9 +664,18 @@ async function scoredOpenings(
       where c.board = l.board and c.company = l.company and c.newest >= ${hiringSince(now)}::int)`);
   if (query.near) {
     const cities = sql`${intArray(query.near)}::int[]`;
-    conditions.push(sql`(l.city = any(${cities}) or ((l.flags & ${FLAG.hasCopies}) <> 0 and exists (
+    const area = query.area;
+    // A row with no city that names the state, in that state's country.
+    const named = (row: "l" | "c") => {
+      if (!area) return sql``;
+      const t = sql.raw(row);
+      const codes = area.codes ? sql` or ${t}.location ~ ${area.codes}` : sql``;
+      return sql` or (${t}.city = 0 and (' ' || ${t}.places || ' ') like ${`% ${area.country} %`}
+        and (${t}.location ~* ${area.names}${codes}))`;
+    };
+    conditions.push(sql`(l.city = any(${cities})${named("l")} or ((l.flags & ${FLAG.hasCopies}) <> 0 and exists (
       select 1 from listings c where (c.flags & ${sql.raw(String(FLAG.copy))}) <> 0
-        and c.board = l.board and c.grp = l.grp and c.city = any(${cities}))))`);
+        and c.board = l.board and c.grp = l.grp and (c.city = any(${cities})${named("c")}))))`);
   }
   if (filters.role) conditions.push(sql`l.family = ${familyCode(filters.role)}`);
   if (filters.level) {
@@ -734,6 +747,7 @@ export async function poolOpenings(
 ): Promise<OpeningPool> {
   const table = await buildTables(db, counts?.builtAt ?? -1);
   const near = query.near ? new Set(query.near) : null;
+  const inArea = query.area ? namesArea(query.area) : null;
   const limit = query.limit ?? CANDIDATE_POOL;
   const offset = query.offset ?? 0;
   const words = [queryWords(query.filters.q), queryWords(query.filters.place)];
@@ -774,7 +788,7 @@ export async function poolOpenings(
     if (!lead) continue;
     // The copies a page could show under these filters; the lead, else the newest of them.
     const list = [lead, ...(byGroup.get(`${lead.board}:${lead.grp}`) ?? [])]
-      .filter((copy) => copyFits(copy, query.filters, now, query.langs ?? null, near))
+      .filter((copy) => copyFits(copy, query.filters, now, query.langs ?? null, near, inArea))
       .sort((a, b) => b.postedAt - a.postedAt || b.listing - a.listing);
     const row = list.find((copy) => copy.listing === lead.listing) ?? list[0];
     if (!row) continue;

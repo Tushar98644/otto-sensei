@@ -9,7 +9,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,7 +21,8 @@ import { api } from "@/lib/api/client";
 import { COUNTRY_CODES, countryName } from "@/lib/eligibility/places";
 import { regionNamesFor, type RegionName } from "@/lib/job-feed/looking-for";
 import { NEAR_KM, type AreaOption, type CityOption, type NearKm } from "@/lib/job-feed/types";
-import { POINT_KM, type FilterMemory, type Point } from "./filter-memory";
+import { cn } from "@/lib/utils";
+import { NO_PLACE, POINT_KM, type FilterMemory, type Point } from "./filter-memory";
 import { locate } from "./geolocate";
 import { areaLabel, cityLabel } from "./view";
 
@@ -31,17 +32,22 @@ const COUNTRIES_SHOWN = 2;
 type Results =
   { query: string; cities: CityOption[]; areas: AreaOption[] } | { query: string; error: true };
 
-type Place = Pick<FilterMemory, "nearCity" | "area" | "nearKm">;
+// One place for the Location box: a city, a state, a country or the person's own spot, or none.
+export type PlacePick = Pick<FilterMemory, "nearCity" | "area" | "country" | "nearKm"> & {
+  point: Point | null;
+};
 
 type LocationFilterProps = {
   city: CityOption | null;
   area: AreaOption | null;
+  // A picked country, while it's the Looking for line's place.
+  country: string | null;
   km: NearKm | null;
   point: Point | null;
-  onChange: (patch: Partial<Place>) => void;
-  onPoint: (point: Point | null) => void;
-  // A country is the Looking for line's place, so picking one changes that line.
-  onCountry: ((code: string) => void) | null;
+  onPlace: (pick: PlacePick) => void;
+  onKm: (km: NearKm | null) => void;
+  // A country is the Looking for line's place, so it can be picked only once that line can change.
+  countries: boolean;
 };
 
 export function useRegionName() {
@@ -65,11 +71,12 @@ type Option = { key: string; label: string; kind: string; icon: LucideIcon; pick
 export function LocationFilter({
   city,
   area,
+  country,
   km,
   point,
-  onChange,
-  onPoint,
-  onCountry,
+  onPlace,
+  onKm,
+  countries,
 }: LocationFilterProps) {
   const { filters: t } = useMessages("jobs");
   const format = useFormat();
@@ -77,8 +84,12 @@ export function LocationFilter({
   const ids = useId();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Results | null>(null);
+  const [cursor, setCursor] = useState({ query: "", index: 0 });
+  const [closed, setClosed] = useState(false);
   const [locating, setLocating] = useState(false);
   const [denied, setDenied] = useState(false);
+  // After a pick the box becomes the place and its ✕; after the ✕ it's the box again. Focus follows.
+  const focusNext = useRef<"remove" | "input" | null>(null);
   const typed = query.trim();
 
   useEffect(() => {
@@ -102,18 +113,20 @@ export function LocationFilter({
     setLocating(true);
     setDenied(false);
     locate()
-      .then((found) => {
-        onPoint(found);
-        onChange({ nearCity: null, area: null, nearKm: km ?? POINT_KM });
-      })
+      .then((found) => onPlace({ ...NO_PLACE, nearKm: km ?? POINT_KM, point: found }))
       .catch(() => setDenied(true))
       .finally(() => setLocating(false));
   }
 
-  function pick(patch: Partial<Place>) {
-    onPoint(null);
-    onChange({ nearCity: null, area: null, nearKm: null, ...patch });
+  function pick(patch: Partial<PlacePick>) {
+    focusNext.current = "remove";
+    onPlace({ ...NO_PLACE, point: null, ...patch });
     setQuery("");
+  }
+
+  function remove() {
+    focusNext.current = "input";
+    onPlace({ ...NO_PLACE, point: null });
   }
 
   const current = typed.length >= 2 && results?.query === typed ? results : null;
@@ -124,19 +137,18 @@ export function LocationFilter({
       ? cityLabel(city, regionName)
       : area
         ? areaLabel(area, regionName)
-        : null;
+        : country
+          ? (regionName?.(country) ?? countryName(country))
+          : null;
   const options: Option[] =
     current && !("error" in current)
       ? [
-          ...(onCountry ? countriesFor(typed, regionName) : []).map((code) => ({
+          ...(countries ? countriesFor(typed, regionName) : []).map((code) => ({
             key: `c:${code}`,
             label: regionName?.(code) ?? countryName(code),
             kind: t.placeKinds.country,
             icon: Globe,
-            pick: () => {
-              pick({});
-              onCountry?.(code);
-            },
+            pick: () => pick({ country: code }),
           })),
           ...current.areas.map((option) => ({
             key: `a:${option.country}.${option.admin}`,
@@ -154,50 +166,181 @@ export function LocationFilter({
           })),
         ]
       : [];
+  const open = !chosen && !closed && current !== null;
+  const listed = open && options.length > 0;
+  // The first suggestion is the one Enter picks until the arrow keys move.
+  const active = cursor.query === typed ? Math.min(cursor.index, options.length - 1) : 0;
+  const optionId = (index: number) => `${ids}-option-${index}`;
   // Only a city or the person's own spot has a middle to measure from; near me always measures.
   const measured = point !== null || city !== null;
+  const status = !current
+    ? ""
+    : "error" in current
+      ? t.cityFailed
+      : options.length === 0
+        ? t.cityNone
+        : format.plural(t.cityFound, options.length);
+
+  function move(index: number) {
+    const count = options.length;
+    if (count === 0) return;
+    setClosed(false);
+    setCursor({ query: typed, index: (index + count) % count });
+  }
+
+  const inputId = `${ids}-city`;
+  const listId = `${ids}-list`;
+
+  function onInputKey(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      move(closed ? 0 : active + (event.key === "ArrowDown" ? 1 : -1));
+    } else if (event.key === "Enter" && listed) {
+      event.preventDefault();
+      options[active]?.pick();
+    } else if (event.key === "Escape" && (open || query)) {
+      event.preventDefault();
+      if (open) setClosed(true);
+      else setQuery("");
+    }
+  }
+
+  function onOptionKey(event: KeyboardEvent<HTMLLIElement>, index: number) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const next = (index + (event.key === "ArrowDown" ? 1 : -1) + options.length) % options.length;
+      move(next);
+      document.getElementById(optionId(next))?.focus();
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      options[index]?.pick();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      setClosed(true);
+      document.getElementById(inputId)?.focus();
+    }
+  }
 
   return (
     <div className="flex flex-col gap-1.5 sm:col-span-2">
       <div className="flex flex-wrap items-end gap-2">
         <div className="flex min-w-56 flex-1 flex-col gap-1.5">
-          <Label htmlFor={chosen ? undefined : `${ids}-city`}>{t.near}</Label>
+          <Label id={`${ids}-label`} htmlFor={chosen ? undefined : inputId}>
+            {t.near}
+          </Label>
           {chosen ? (
-            <span className="inline-flex h-10 min-w-0 items-center gap-1.5 rounded-xl bg-surface pr-1 pl-3 text-sm text-ink shadow-[inset_0_0_0_1px_var(--line)]">
+            <div
+              role="group"
+              aria-labelledby={`${ids}-label`}
+              className="inline-flex h-10 min-w-0 items-center gap-1.5 rounded-xl bg-surface pr-1 pl-3 text-sm text-ink shadow-[inset_0_0_0_1px_var(--line)]"
+            >
               {point ? (
                 <LocateFixed aria-hidden className="size-4 shrink-0 text-muted" />
+              ) : country && !city && !area ? (
+                <Globe aria-hidden className="size-4 shrink-0 text-muted" />
               ) : (
                 <MapPin aria-hidden className="size-4 shrink-0 text-muted" />
               )}
               <span className="min-w-0 flex-1 truncate">{chosen}</span>
               <button
+                ref={(node) => {
+                  if (node && focusNext.current === "remove") {
+                    focusNext.current = null;
+                    node.focus();
+                  }
+                }}
                 type="button"
                 aria-label={fmt(t.remove, { place: chosen })}
-                onClick={() => pick({})}
+                onClick={remove}
                 className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/6 hover:text-ink"
               >
                 <X aria-hidden className="size-4" />
               </button>
-            </span>
+            </div>
           ) : (
-            <div className="relative min-w-0">
+            <div
+              className="relative min-w-0"
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setClosed(true);
+              }}
+            >
               <Search
                 aria-hidden
                 className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted"
               />
               <Input
-                id={`${ids}-city`}
+                ref={(node) => {
+                  if (node && focusNext.current === "input") {
+                    focusNext.current = null;
+                    node.focus();
+                  }
+                }}
+                id={inputId}
                 type="search"
+                role="combobox"
                 value={query}
                 maxLength={60}
-                onChange={(event) => setQuery(event.target.value)}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setClosed(false);
+                }}
+                onClick={() => setClosed(false)}
+                onKeyDown={onInputKey}
                 placeholder={t.cityPlaceholder}
                 aria-label={t.cityLabel}
-                aria-controls={`${ids}-cities`}
+                aria-expanded={listed}
+                aria-controls={listId}
+                aria-autocomplete="list"
+                aria-activedescendant={listed ? optionId(active) : undefined}
                 autoComplete="off"
                 spellCheck={false}
                 className="pl-10"
               />
+              <div
+                className={cn(
+                  "absolute inset-x-0 top-full z-20 mt-1 rounded-xl bg-surface p-1 shadow-[var(--ring),var(--sh-2)]",
+                  !open && !searching && "hidden",
+                )}
+              >
+                {searching ? (
+                  <p className="flex items-center gap-2 px-3 py-2 text-sm text-muted">
+                    <Spinner className="size-4" /> {t.citySearching}
+                  </p>
+                ) : listed ? null : (
+                  <p className="px-3 py-2 text-sm text-muted">{status}</p>
+                )}
+                <ul
+                  id={listId}
+                  role="listbox"
+                  aria-label={t.cityLabel}
+                  className={cn("flex flex-col gap-0.5", !listed && "hidden")}
+                >
+                  {listed
+                    ? options.map((option, index) => (
+                        <li
+                          key={option.key}
+                          id={optionId(index)}
+                          role="option"
+                          aria-selected={index === active}
+                          tabIndex={index === active ? 0 : -1}
+                          onClick={option.pick}
+                          onKeyDown={(event) => onOptionKey(event, index)}
+                          onMouseMove={() => {
+                            if (index !== active) setCursor({ query: typed, index });
+                          }}
+                          className={cn(
+                            "flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink -outline-offset-2",
+                            index === active && "bg-ink/5",
+                          )}
+                        >
+                          <option.icon aria-hidden className="size-4 shrink-0 text-subtle" />
+                          <span className="min-w-0 flex-1 truncate">{option.label}</span>
+                          <span className="shrink-0 text-xs text-subtle">{option.kind}</span>
+                        </li>
+                      ))
+                    : null}
+                </ul>
+              </div>
             </div>
           )}
         </div>
@@ -209,9 +352,7 @@ export function LocationFilter({
               value={km === null ? (point ? String(POINT_KM) : "") : String(km)}
               onChange={(event) => {
                 const value = Number(event.target.value);
-                onChange({
-                  nearKm: (NEAR_KM as readonly number[]).includes(value) ? (value as NearKm) : null,
-                });
+                onKm((NEAR_KM as readonly number[]).includes(value) ? (value as NearKm) : null);
               }}
             >
               {point ? null : <option value="">{t.anyDistance}</option>}
@@ -235,35 +376,10 @@ export function LocationFilter({
           </Button>
         )}
       </div>
-      {chosen ? null : (
-        <div id={`${ids}-cities`} aria-live="polite" className="empty:hidden">
-          {searching ? (
-            <p className="flex items-center gap-2 py-2 text-sm text-muted">
-              <Spinner className="size-4" /> {t.citySearching}
-            </p>
-          ) : current && "error" in current ? (
-            <p className="py-2 text-sm text-muted">{t.cityFailed}</p>
-          ) : current && options.length === 0 ? (
-            <p className="py-2 text-sm text-muted">{t.cityNone}</p>
-          ) : current ? (
-            <ul className="flex flex-col gap-0.5">
-              {options.map((option) => (
-                <li key={option.key}>
-                  <button
-                    type="button"
-                    onClick={option.pick}
-                    className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-ink transition-colors hover:bg-ink/5 focus-visible:bg-ink/5 focus-visible:outline-hidden"
-                  >
-                    <option.icon aria-hidden className="size-4 shrink-0 text-subtle" />
-                    <span className="min-w-0 flex-1 truncate">{option.label}</span>
-                    <span className="shrink-0 text-xs text-subtle">{option.kind}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-      )}
+      {/* Only how many places were found is read out, not the list itself. */}
+      <p aria-live="polite" className="sr-only">
+        {chosen ? "" : status}
+      </p>
       {locating ? (
         <p role="status" className="text-xs/5 text-muted">
           {t.locating}

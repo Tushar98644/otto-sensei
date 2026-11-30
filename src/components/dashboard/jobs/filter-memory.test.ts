@@ -5,6 +5,7 @@ import {
   filterChips,
   memoryFilters,
   NO_MEMORY,
+  NO_PLACE,
   parseFilterMemory,
   POINT_KM,
   searchedOrNarrowed,
@@ -44,6 +45,22 @@ describe("parseFilterMemory", () => {
     });
     expect(parseFilterMemory({ nearCity: city, area }).area).toBeNull();
     expect(parseFilterMemory({ area: { country: "usa", admin: "CA", name: "X" } }).area).toBeNull();
+  });
+
+  it("keeps a picked country and the Looking for place a pick moved, to put it back later", () => {
+    expect(parseFilterMemory({ country: "DE", moved: { from: "c:IN", to: "c:DE" } })).toEqual({
+      ...NO_MEMORY,
+      country: "DE",
+      moved: { from: "c:IN", to: "c:DE" },
+    });
+    // From the work profile's place, which is none saved.
+    expect(parseFilterMemory({ moved: { from: null, to: "g:eu" } }).moved).toEqual({
+      from: null,
+      to: "g:eu",
+    });
+    expect(parseFilterMemory({ country: "germany" }).country).toBeNull();
+    for (const moved of [{ from: "c:IN" }, { from: "mars", to: "c:US" }, { to: "g:moon" }, "c:US"])
+      expect(parseFilterMemory({ moved }).moved).toBeNull();
   });
 
   it("drops anything stored badly, so a broken entry opens the defaults", () => {
@@ -133,22 +150,29 @@ describe("filter chips", () => {
 
   it("clears a place and its distance apart, and near me in one go", () => {
     const city = { city: 2950159, lat: null, lng: null };
-    expect(filterChips({ ...DEFAULT_FILTERS, near: { ...city, km: null } })).toEqual([
-      { id: "place", clear: { nearCity: null, nearKm: null } },
-    ]);
+    const place = { id: "place", clear: NO_PLACE, place: true };
+    expect(filterChips({ ...DEFAULT_FILTERS, near: { ...city, km: null } })).toEqual([place]);
     expect(filterChips({ ...DEFAULT_FILTERS, near: { ...city, km: 25 } })).toEqual([
-      { id: "place", clear: { nearCity: null, nearKm: null } },
+      place,
       { id: "distance", clear: { nearKm: null } },
     ]);
     expect(
       filterChips({ ...DEFAULT_FILTERS, near: { city: null, lat: 52.5, lng: 13.4, km: 25 } }),
-    ).toEqual([{ id: "nearMe", clear: {}, dropPoint: true }]);
+    ).toEqual([{ id: "nearMe", clear: NO_PLACE, place: true }]);
     expect(
       filterChips({ ...DEFAULT_FILTERS, area: { country: "DE", admin: "02" }, hiring: true }),
-    ).toEqual([
-      { id: "place", clear: { area: null } },
-      { id: "hiring", clear: { hiring: false } },
+    ).toEqual([place, { id: "hiring", clear: { hiring: false } }]);
+  });
+
+  it("shows a picked country as its own chip, unless a city or state is picked in it", () => {
+    expect(filterChips(DEFAULT_FILTERS, "DE")).toEqual([
+      { id: "country", clear: NO_PLACE, place: true },
     ]);
+    expect(
+      filterChips({ ...DEFAULT_FILTERS, area: { country: "DE", admin: "02" } }, "DE").map(
+        (chip) => chip.id,
+      ),
+    ).toEqual(["place"]);
   });
 
   it("calls a list narrowed by a search or a filter, but not by remote, which you chose above", () => {

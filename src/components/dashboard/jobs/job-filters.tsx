@@ -12,8 +12,14 @@ import type { JobFilters, WorkMode } from "@/lib/job-feed/types";
 import { resumeTitle } from "@/lib/resume/ops";
 import type { Resume } from "@/lib/resume/schema";
 import { cn } from "@/lib/utils";
-import { filterChips, type FilterChip, type FilterMemory, type Point } from "./filter-memory";
-import { LocationFilter, useRegionName } from "./near-filter";
+import {
+  filterChips,
+  NO_PLACE,
+  type FilterChip,
+  type FilterMemory,
+  type Point,
+} from "./filter-memory";
+import { LocationFilter, useRegionName, type PlacePick } from "./near-filter";
 import type { JobView } from "./use-job-matches";
 import { areaLabel, cityLabel } from "./view";
 
@@ -27,6 +33,9 @@ const TRACK =
 const SEGMENT =
   "flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[0.8125rem] font-medium text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[var(--ring),var(--sh-1)] pointer-coarse:h-10 [&>svg]:size-3.5";
 const CHECKBOX = "flex min-h-11 items-center gap-2 text-sm text-ink";
+// A short way back inside a line of text ("Undo", "Back to India").
+export const TEXT_BUTTON =
+  "rounded-md px-1 font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:bg-ink/5";
 // The Looking for line's chips (looking-for-card.tsx), each with its own way out.
 const CHIP =
   "inline-flex min-h-8 max-w-full items-center gap-0.5 rounded-lg bg-(--surface-2) py-0.5 pr-0.5 pl-2.5 text-[0.8125rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line)] pointer-coarse:min-h-10";
@@ -144,13 +153,19 @@ export type JobFiltersBarProps = {
   profileReady: boolean;
   memory: FilterMemory;
   point: Point | null;
-  onPoint: (point: Point | null) => void;
-  onCountry: ((code: string) => void) | null;
+  // A country picked in the Location box, while it's the Looking for line's place.
+  country: string | null;
+  onPlace: (pick: PlacePick) => void;
+  // A country can be picked only once the Looking for line can change.
+  countries: boolean;
+  // The country a picked city or state moved the Looking for line to, said out loud with a way back.
+  movedTo: string | null;
+  onUndoMove: () => void;
   onClear: () => void;
   alerts?: ReactNode;
 };
 
-function useChipLabel(memory: FilterMemory, filters: JobFilters) {
+function useChipLabel(memory: FilterMemory, filters: JobFilters, country: string | null) {
   const { filters: t } = useMessages("jobs");
   const format = useFormat();
   const regionName = useRegionName();
@@ -163,6 +178,8 @@ function useChipLabel(memory: FilterMemory, filters: JobFilters) {
           : memory.area
             ? areaLabel(memory.area, regionName)
             : "";
+      case "country":
+        return country ? (regionName?.(country) ?? country) : "";
       case "distance":
         return fmt(t.withinKm, { count: km });
       case "nearMe":
@@ -234,18 +251,22 @@ export function JobFiltersBar({
   profileReady,
   memory,
   point,
-  onPoint,
-  onCountry,
+  country,
+  onPlace,
+  countries,
+  movedTo,
+  onUndoMove,
   onClear,
   alerts,
 }: JobFiltersBarProps) {
-  const { filters: t } = useMessages("jobs");
+  const { filters: t, page } = useMessages("jobs");
   const format = useFormat();
   const ids = useId();
   const [open, setOpen] = useState(false);
-  const chips = filterChips(filters);
+  const chips = filterChips(filters, country);
   const active = chips.length;
-  const chipLabel = useChipLabel(memory, filters);
+  const chipLabel = useChipLabel(memory, filters, country);
+  const regionName = useRegionName();
   const mode = filters.remote ? "remote" : (filters.workMode ?? "");
 
   function changeMode(value: string) {
@@ -313,12 +334,20 @@ export function JobFiltersBar({
         <ActiveFilters
           chips={chips}
           label={chipLabel}
-          onRemove={(chip) => {
-            if (chip.dropPoint) onPoint(null);
-            onFilters(chip.clear);
-          }}
+          onRemove={(chip) =>
+            chip.place ? onPlace({ ...NO_PLACE, point: null }) : onFilters(chip.clear)
+          }
           onClear={onClear}
         />
+      ) : null}
+
+      {view === "matches" && movedTo ? (
+        <p role="status" className="text-sm/6 text-muted">
+          {fmt(t.movedTo, { place: regionName?.(movedTo) ?? movedTo })}{" "}
+          <button type="button" onClick={onUndoMove} className={TEXT_BUTTON}>
+            {page.undo}
+          </button>
+        </p>
       ) : null}
 
       <div id={`${ids}-panel`}>
@@ -371,11 +400,12 @@ export function JobFiltersBar({
             <LocationFilter
               city={memory.nearCity}
               area={memory.area}
+              country={country}
               km={memory.nearKm}
               point={point}
-              onChange={onFilters}
-              onPoint={onPoint}
-              onCountry={onCountry}
+              onPlace={onPlace}
+              onKm={(nearKm) => onFilters({ nearKm })}
+              countries={countries}
             />
             <div className="flex flex-wrap gap-x-6 sm:col-span-2">
               <label className={CHECKBOX}>

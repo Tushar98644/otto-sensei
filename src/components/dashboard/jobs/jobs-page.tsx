@@ -21,8 +21,19 @@ import type { Format } from "@/i18n/intl";
 import { cn } from "@/lib/utils";
 import type { JobMatchesResponse, MatchedJob } from "@/lib/api/types";
 import { isProfileStarted } from "@/lib/eligibility/profile";
-import { acceptedPlaces, regionNamesFor, searchingLine } from "@/lib/job-feed/looking-for";
-import { MAX_JOB_PAGE, NO_CHOICE, type LookingForChoice } from "@/lib/job-feed/types";
+import {
+  acceptedPlaces,
+  placeFromProfile,
+  placeLabel,
+  regionNamesFor,
+  searchingLine,
+} from "@/lib/job-feed/looking-for";
+import {
+  MAX_JOB_PAGE,
+  NO_CHOICE,
+  type LookingForChoice,
+  type PlaceChoice,
+} from "@/lib/job-feed/types";
 import { resumeTitle } from "@/lib/resume/ops";
 import { jobsWorkPromptShows } from "@/lib/setup/checklist";
 import { useResumeList, useStudioHydrated } from "@/lib/store/resume-store";
@@ -33,9 +44,16 @@ import { jobCards } from "../page-code";
 import { LazyOutreachDialog } from "./lazy-outreach-dialog";
 import { useStudioActions } from "../use-studio-actions";
 import { AppliedAnnouncer, AppliedStrip } from "./applied-question";
-import { CLEARED, searchedOrNarrowed, type FilterMemory, type Point } from "./filter-memory";
+import {
+  CLEARED,
+  NO_PLACE,
+  searchedOrNarrowed,
+  type FilterMemory,
+  type PlaceMove,
+  type Point,
+} from "./filter-memory";
 import { JobAlerts } from "./job-alerts";
-import { JobFiltersBar, LayoutToggle, type JobLayout } from "./job-filters";
+import { JobFiltersBar, LayoutToggle, TEXT_BUTTON, type JobLayout } from "./job-filters";
 import { keepLayout, usePreferredLayout } from "./layout-memory";
 import { createJobFocus, serverFocus } from "./job-focus";
 import { JobsArt } from "./jobs-art";
@@ -54,11 +72,13 @@ import {
   OttoLine,
 } from "./jobs-page-parts";
 import { LookingForCard } from "./looking-for-card";
+import type { PlacePick } from "./near-filter";
 import { rememberFilters, useFilterMemory } from "./use-filter-memory";
 import { useJobActions } from "./use-job-actions";
 import { pageFilters, useJobMatches, type JobView } from "./use-job-matches";
 import { useAppliedPrompts } from "./use-opened-jobs";
 import { useTailorLink } from "./use-tailor-link";
+import { useWiderCount, WIDER_BELOW, widerWorthIt } from "./use-wider-count";
 import { appliedFor, checkedLabel, matchingResumeId, moreWithProCopy, tailoredFor } from "./view";
 
 preload(jobCards);
@@ -140,22 +160,46 @@ export function JobsPage() {
     () => pageFilters(memory, workProfile, point),
     [memory, workProfile, point],
   );
-  const choice = work.status === "ready" ? work.lookingFor : NO_CHOICE;
+  const stored = work.status === "ready" ? work.lookingFor : NO_CHOICE;
   const [savingChoice, setSavingChoice] = useState(false);
+  // A choice being saved is asked for at once, with the filter that came with it, so the list never flashes empty between the two.
+  const [pending, setPending] = useState<LookingForChoice | null>(null);
+  const choice = pending ?? stored;
+  // "See jobs anywhere" widens the place for this visit only; the saved place stays.
+  const [wide, setWide] = useState(false);
+  const asked = useMemo(
+    () => (wide ? { ...choice, place: "anywhere" as const } : choice),
+    [wide, choice],
+  );
   const { state, retry, patch, profile, lookingFor, body } = useJobMatches({
     userId,
     resume: profileSettled ? resume : null,
     view,
     filters,
     page,
-    choice,
+    choice: asked,
     workProfile,
   });
+  const savedPlace: PlaceChoice = choice.place ?? placeFromProfile(workProfile);
+  // A place move counts while the Looking for place is still the one it moved to.
+  const moved = memory.moved && savedPlace === memory.moved.to ? memory.moved : null;
+  const pickedCountry =
+    memory.country && savedPlace === `c:${memory.country}` ? memory.country : null;
   const mapBody = useMemoBody(body);
   const data: JobMatchesResponse | null =
     state.status === "ready" ? state.data : state.status === "loading" ? state.previous : null;
   const locked = data?.locked === true;
   const free = pro === false || locked;
+  const wider = useWiderCount(
+    userId,
+    body,
+    workProfile,
+    view === "matches" &&
+      !free &&
+      !wide &&
+      state.status === "ready" &&
+      state.data.matching < WIDER_BELOW,
+  );
   const pageJobIds = useMemo(() => data?.jobs.map((job) => job.id) ?? null, [data]);
   const mapJobs = useMemo(
     () =>
@@ -204,23 +248,39 @@ export function JobsPage() {
   function changeFilters(next: Partial<FilterMemory>) {
     rememberFilters(userId, next);
     setPage(1);
-    // A city or state outside the Looking for line's place would find nothing, so the place follows it.
-    const country = next.nearCity?.country ?? next.area?.country;
-    const places = lookingFor ? acceptedPlaces(lookingFor.place) : null;
-    if (country && places && !places.includes(country)) void changeCountry(country);
+  }
+
+  // A picked country, or a city or state outside the Looking for place, moves that place; removing the pick moves it back.
+  function changePlace({ point: nextPoint, ...pick }: PlacePick) {
+    const target = pick.country ?? pick.nearCity?.country ?? pick.area?.country ?? null;
+    const from = moved ? moved.from : choice.place;
+    const home = from ?? placeFromProfile(workProfile);
+    const fits = (place: PlaceChoice) => {
+      const accepted = acceptedPlaces(place);
+      return accepted === null || (target !== null && accepted.includes(target));
+    };
+    const want: PlaceChoice | null = pick.country ? `c:${pick.country}` : null;
+    let place: PlaceChoice | null | undefined;
+    let move: PlaceMove | null = moved;
+    if (target === null || (want ? want === home : moved !== null && fits(home))) {
+      if (moved) [place, move] = [moved.from, null];
+    } else if (!(want ? want === savedPlace : fits(savedPlace))) {
+      const to = want ?? (`c:${target}` as const);
+      [place, move] = [to, { from, to }];
+    }
+    changeFilters({ ...pick, moved: move });
+    setPoint(nextPoint);
+    if (place !== undefined && work.status === "ready") void changeLookingFor({ ...choice, place });
   }
 
   function clearFilters() {
     changeFilters(CLEARED);
     setPoint(null);
+    if (moved && work.status === "ready") void changeLookingFor({ ...choice, place: moved.from });
   }
 
-  function changeCountry(code: string) {
-    return changeLookingFor({ ...choice, place: `c:${code}` });
-  }
-
-  function changePoint(next: Point | null) {
-    setPoint(next);
+  function widen(next: boolean) {
+    setWide(next);
     setPage(1);
   }
 
@@ -233,12 +293,15 @@ export function JobsPage() {
     if (work.status !== "ready") return;
     setPage(1);
     setSavingChoice(true);
+    setPending(next);
+    if (next.place !== choice.place) setWide(false);
     try {
       await saveLookingForChoice(work.userId, next);
     } catch (error) {
       toast({ title: t.page.cantSave, description: errorMessage(error), variant: "error" });
     } finally {
       setSavingChoice(false);
+      setPending(null);
     }
   }
 
@@ -267,7 +330,7 @@ export function JobsPage() {
 
   if (hydrated && resumes.length === 0) return <NoResumeYet actions={actions} />;
 
-  const filtered = !locked && searchedOrNarrowed(filters);
+  const filtered = !locked && (searchedOrNarrowed(filters) || pickedCountry !== null);
   let message: string | null = null;
   if (data) {
     if (data.openJobs === 0) message = t.otto.noJobs;
@@ -305,6 +368,37 @@ export function JobsPage() {
     busy?.action === "tailor" && !(data?.jobs.some((job) => job.id === busy.id) ?? false);
 
   const waiting = !data && state.status !== "error";
+  const homeName = placeLabel(savedPlace, shared, regionName);
+  // When the place narrows the list a lot, one plain line says so and offers the rest, for this visit.
+  const placeHint =
+    view !== "matches" || locked ? null : wide ? (
+      <p role="status" className="text-sm/6 text-muted">
+        {t.page.anywhereNow}{" "}
+        <button type="button" onClick={() => widen(false)} className={TEXT_BUTTON}>
+          {fmt(t.page.backTo, { place: homeName })}
+        </button>
+      </p>
+    ) : data && lookingFor && wider !== null && widerWorthIt(data.matching, wider) ? (
+      <p className="text-sm/6 text-muted">
+        {fmt(t.page.inPlace, {
+          count: format.number(data.matching),
+          place: placeLabel(lookingFor.place, shared, regionName),
+        })}
+        <span aria-hidden> · </span>
+        <button type="button" onClick={() => widen(true)} className={TEXT_BUTTON}>
+          {fmt(t.page.seeAnywhere, { count: format.number(wider) })}
+        </button>
+      </p>
+    ) : null;
+  // A picked city or state that moved the Looking for place says so, with a way back.
+  const movedTo =
+    moved &&
+    !wide &&
+    !pickedCountry &&
+    (memory.nearCity || memory.area) &&
+    moved.to.startsWith("c:")
+      ? moved.to.slice(2)
+      : null;
   const showMap = layout === "map" && view === "matches" && !locked && !free;
   const firstRank = data ? (data.page - 1) * data.pageSize + 1 : 1;
   const lookingForLine =
@@ -315,10 +409,18 @@ export function JobsPage() {
         occupation={
           data?.lookingFor?.title === lookingFor.title ? (data?.occupation ?? null) : null
         }
-        choice={choice}
+        choice={asked}
         country={work.status === "ready" ? work.profile.country : ""}
         saving={savingChoice}
-        onChange={(next) => void changeLookingFor(next)}
+        onChange={(next) => {
+          // While widened for this visit, picking a place ends it; any other change keeps the saved place.
+          if (wide && next.place === "anywhere") {
+            void changeLookingFor({ ...next, place: choice.place });
+            return;
+          }
+          setWide(false);
+          void changeLookingFor(next);
+        }}
         words={shared}
         regionName={regionName}
       />
@@ -456,6 +558,7 @@ export function JobsPage() {
                 {message || waiting ? (
                   <OttoLine message={message} loading={waiting} busy={refreshing} />
                 ) : null}
+                {placeHint}
                 {lookingForLine ?? (waiting && view === "matches" ? <LookingForSkeleton /> : null)}
                 {locked ? null : (
                   <JobFiltersBar
@@ -472,8 +575,11 @@ export function JobsPage() {
                     onFilters={changeFilters}
                     memory={memory}
                     point={point}
-                    onPoint={changePoint}
-                    onCountry={work.status === "ready" ? (code) => void changeCountry(code) : null}
+                    country={pickedCountry}
+                    onPlace={changePlace}
+                    countries={work.status === "ready"}
+                    movedTo={movedTo}
+                    onUndoMove={() => changePlace({ ...NO_PLACE, point: null })}
                     onClear={clearFilters}
                     alerts={
                       pro === true && userId ? (
@@ -482,7 +588,7 @@ export function JobsPage() {
                           filters={filters}
                           memory={memory}
                           point={point}
-                          choice={choice}
+                          choice={asked}
                           role={lookingFor?.title ?? null}
                           resumeId={resumeId}
                         />

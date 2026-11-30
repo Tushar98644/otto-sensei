@@ -39,7 +39,7 @@ import {
   type PoolQuery,
   type StoredCounts,
 } from "./match-index";
-import { nearCityIds, nearsPoint } from "./near";
+import { nearArea, nearCityIds, nearsPoint } from "./near";
 import {
   capPerCompany,
   compareRanked,
@@ -444,6 +444,7 @@ export function poolQueryOf(
     interns: person.seniority === "intern",
     langs,
     near: nearCityIds(filters),
+    area: nearArea(filters),
   };
 }
 

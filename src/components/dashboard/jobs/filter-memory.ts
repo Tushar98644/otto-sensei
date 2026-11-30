@@ -1,11 +1,13 @@
 import {
   DEFAULT_FILTERS,
   NEAR_KM,
+  PLACE_GROUPS,
   WORK_MODES,
   type AreaOption,
   type CityOption,
   type JobFilters,
   type NearKm,
+  type PlaceChoice,
   type WorkMode,
 } from "@/lib/job-feed/types";
 
@@ -21,7 +23,13 @@ export type FilterMemory = {
   area: AreaOption | null;
   // How far from the city or from the person; none keeps the city's own jobs.
   nearKm: NearKm | null;
+  // A country picked in the Location box; the request reads it from the Looking for line's place.
+  country: string | null;
+  // The Looking for place before a picked place moved it (null: the work profile's), put back when that place goes.
+  moved: PlaceMove | null;
 };
+
+export type PlaceMove = { from: PlaceChoice | null; to: PlaceChoice };
 
 // "Near me" always measures a distance; this is it until the person picks another.
 export const POINT_KM: NearKm = 25;
@@ -36,6 +44,8 @@ export const NO_MEMORY: FilterMemory = {
   nearCity: null,
   area: null,
   nearKm: null,
+  country: null,
+  moved: null,
 };
 
 // Kept in step with JobFiltersSchema's longest search.
@@ -68,6 +78,25 @@ function areaOf(raw: unknown): AreaOption | null {
     : null;
 }
 
+const COUNTRY = /^[A-Z]{2}$/;
+
+function placeOf(raw: unknown): PlaceChoice | null {
+  if (typeof raw !== "string") return null;
+  if (raw === "anywhere") return raw;
+  if (raw.startsWith("c:") && COUNTRY.test(raw.slice(2))) return raw as PlaceChoice;
+  return raw.startsWith("g:") && (PLACE_GROUPS as readonly string[]).includes(raw.slice(2))
+    ? (raw as PlaceChoice)
+    : null;
+}
+
+function moveOf(raw: unknown): PlaceMove | null {
+  if (!raw || typeof raw !== "object") return null;
+  const value = raw as Record<string, unknown>;
+  const to = placeOf(value.to);
+  const from = value.from === null ? null : placeOf(value.from);
+  return to && (from !== null || value.from === null) ? { from, to } : null;
+}
+
 export function parseFilterMemory(raw: unknown): FilterMemory {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return NO_MEMORY;
   const value = raw as Record<string, unknown>;
@@ -90,6 +119,9 @@ export function parseFilterMemory(raw: unknown): FilterMemory {
     nearKm: (NEAR_KM as readonly unknown[]).includes(value.nearKm)
       ? (value.nearKm as NearKm)
       : null,
+    country:
+      typeof value.country === "string" && COUNTRY.test(value.country) ? value.country : null,
+    moved: moveOf(value.moved),
   };
 }
 
@@ -144,17 +176,22 @@ export function searchedOrNarrowed(filters: JobFilters): boolean {
 
 // One removable chip per filter that narrows the list; remote-only shows in the Looking for line instead.
 export type FilterChipId =
-  "place" | "distance" | "nearMe" | "mode" | "posted" | "hiring" | "eligible";
-export type FilterChip = { id: FilterChipId; clear: Partial<FilterMemory>; dropPoint?: true };
+  "place" | "country" | "distance" | "nearMe" | "mode" | "posted" | "hiring" | "eligible";
+// A place chip's ✕ clears the place and puts back the Looking for place it moved (jobs-page.tsx).
+export type FilterChip = { id: FilterChipId; clear: Partial<FilterMemory>; place?: true };
 
-export function filterChips(filters: JobFilters): FilterChip[] {
+export const NO_PLACE = { nearCity: null, area: null, country: null, nearKm: null } as const;
+
+// `country` is a country picked in the Location box while it's still the Looking for place.
+export function filterChips(filters: JobFilters, country: string | null = null): FilterChip[] {
   const chips: FilterChip[] = [];
   const near = filters.near;
-  if (near && near.city === null) chips.push({ id: "nearMe", clear: {}, dropPoint: true });
+  if (near && near.city === null) chips.push({ id: "nearMe", clear: NO_PLACE, place: true });
   else if (near) {
-    chips.push({ id: "place", clear: { nearCity: null, nearKm: null } });
+    chips.push({ id: "place", clear: NO_PLACE, place: true });
     if (near.km !== null) chips.push({ id: "distance", clear: { nearKm: null } });
-  } else if (filters.area) chips.push({ id: "place", clear: { area: null } });
+  } else if (filters.area) chips.push({ id: "place", clear: NO_PLACE, place: true });
+  else if (country) chips.push({ id: "country", clear: NO_PLACE, place: true });
   if (filters.workMode) chips.push({ id: "mode", clear: { workMode: null } });
   if (filters.postedWithin !== null) chips.push({ id: "posted", clear: { postedWithin: null } });
   if (filters.hiring) chips.push({ id: "hiring", clear: { hiring: false } });
@@ -171,4 +208,6 @@ export const CLEARED: Omit<FilterMemory, "resumeId"> = {
   nearCity: null,
   area: null,
   nearKm: null,
+  country: null,
+  moved: null,
 };

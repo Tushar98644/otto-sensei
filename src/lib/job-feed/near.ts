@@ -1,3 +1,4 @@
+import { areaText, type AreaText } from "@/lib/geo/areas";
 import { cityById, cityIdsIn, cityIdsNear } from "@/lib/geo/cities";
 import type { JobFilters } from "./types";
 
@@ -17,6 +18,11 @@ export function nearCityIds(filters: Pick<JobFilters, "near" | "area">): number[
   if (near === null || area === null) return near ?? area;
   const inArea = new Set(area);
   return near.filter((id) => inArea.has(id));
+}
+
+// A state asked on its own also keeps the jobs that name it but no city ("Remote - California", "Texas, US").
+export function nearArea(filters: Pick<JobFilters, "near" | "area">): AreaText | null {
+  return filters.area && !filters.near ? areaText(filters.area.country, filters.area.admin) : null;
 }
 
 // A point from the browser is never kept, so a list near one isn't cached either.

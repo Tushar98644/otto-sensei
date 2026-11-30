@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areaOf, searchAreas } from "./areas";
+import { areaOf, areaText, namesArea, searchAreas } from "./areas";
 import { cityById, cityIdsIn, cityIdsNear, cityKey, distanceKm, searchCities } from "./cities";
 import { geocode } from "./geocode";
 
@@ -97,5 +97,37 @@ describe("cities", () => {
     expect(cityIdsIn("IN", "19")).toContain(bengaluru.id);
     expect(cityIdsIn("IN", "19")).not.toContain(geocode("Mumbai, India", ["IN"])!.id);
     expect(searchAreas("c", 3)).toEqual([]);
+  });
+
+  it("finds a state by its short form or its local name, the short form first", () => {
+    const first = (query: string) => searchAreas(query, 3)[0]?.name;
+    expect(first("tx")).toBe("Texas");
+    expect(first("TX")).toBe("Texas");
+    expect(first("ca")).toBe("California");
+    expect(first("nsw")).toBe("New South Wales");
+    expect(first("on")).toBe("Ontario");
+    expect(first("bayern")).toBe("Bavaria");
+    expect(first("baviere")).toBe("Bavaria");
+    expect(first("cataluna")).toBe("Catalonia");
+    expect(first("kalifornien")).toBe("California");
+  });
+
+  it("reads a location that names a state but no city", () => {
+    const california = namesArea(areaText("US", "CA")!);
+    const us = (location: string) => california({ location, places: "US" });
+    expect(us("Remote - California")).toBe(true);
+    expect(us("California, United States")).toBe(true);
+    expect(us("Remote, CA")).toBe(true);
+    expect(us("US-CA-Remote")).toBe(true);
+    expect(us("Remote - US")).toBe(false);
+    expect(us("Remote, Canada")).toBe(false);
+    expect(california({ location: "Remote, CA", places: "CA" })).toBe(false);
+    const oregon = namesArea(areaText("US", "OR")!);
+    expect(oregon({ location: "Remote OR Hybrid", places: "US" })).toBe(false);
+    expect(oregon({ location: "Remote - OR", places: "US" })).toBe(true);
+    const bavaria = namesArea(areaText("DE", "02")!);
+    expect(bavaria({ location: "Remote - Bayern", places: "DE" })).toBe(true);
+    expect(bavaria({ location: "Bavaria, Germany", places: "DE" })).toBe(true);
+    expect(areaText("XX", "01")).toBeNull();
   });
 });
