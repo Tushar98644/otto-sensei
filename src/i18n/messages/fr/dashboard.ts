@@ -48,6 +48,7 @@ export default {
     workRights: "Autorisation de travail et préférences",
     pricing: "Offres et tarifs",
     help: "Aide : {email}",
+    helpLabel: "Aide",
     signOut: "Se déconnecter",
     signingOut: "Déconnexion…",
     signOutFailed: "Impossible de te déconnecter",

@@ -48,6 +48,7 @@ export default {
     workRights: "Permiso de trabajo y preferencias",
     pricing: "Planes y precios",
     help: "Ayuda: {email}",
+    helpLabel: "Ayuda",
     signOut: "Cerrar sesión",
     signingOut: "Cerrando sesión…",
     signOutFailed: "No pudimos cerrar tu sesión",

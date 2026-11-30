@@ -46,6 +46,7 @@ export default {
     workRights: "Work rights & preferences",
     pricing: "Plans and pricing",
     help: "Help: {email}",
+    helpLabel: "Help",
     signOut: "Sign out",
     signingOut: "Signing out…",
     signOutFailed: "Couldn't sign you out",
