@@ -35,18 +35,22 @@ import { useStudioActions } from "../use-studio-actions";
 import { AppliedAnnouncer, AppliedStrip } from "./applied-question";
 import { CLEARED, searchedOrNarrowed, type FilterMemory, type Point } from "./filter-memory";
 import { JobAlerts } from "./job-alerts";
-import { JobFiltersBar, type JobLayout } from "./job-filters";
+import { JobFiltersBar, LayoutToggle, type JobLayout } from "./job-filters";
+import { createJobFocus } from "./job-focus";
+import { JobsArt } from "./jobs-art";
 import { LazyCompanyPanel } from "./lazy-company-panel";
 import {
   JOB_PANEL,
   JobsHeader,
   JobsPager,
-  JobsSummary,
+  JobsStatus,
   LookingForSkeleton,
-  LoadingCards,
+  LoadingRows,
+  MapSkeleton,
   MoreWithPro,
   NoFilterMatches,
   NoResumeYet,
+  OttoLine,
 } from "./jobs-page-parts";
 import { LookingForCard } from "./looking-for-card";
 import { rememberFilters, useFilterMemory } from "./use-filter-memory";
@@ -61,7 +65,7 @@ preload(jobCards);
 // The map and its library load only when someone opens the map.
 const JobsMap = dynamic(() => import("./jobs-map"), {
   ssr: false,
-  loading: () => <LoadingCards />,
+  loading: () => <MapSkeleton />,
 });
 
 // Otto's line over the matches: how many fit, then how many look strong or are new.
@@ -116,6 +120,7 @@ export function JobsPage() {
   // The person's own location, rounded; it stays in this page and is never stored.
   const [point, setPoint] = useState<Point | null>(null);
   const [company, setCompany] = useState<string | null>(null);
+  const [focus] = useState(createJobFocus);
 
   const resumeId = matchingResumeId(resumes, memory.resumeId);
   const resume = resumes.find((item) => item.id === resumeId) ?? null;
@@ -143,6 +148,16 @@ export function JobsPage() {
   const locked = data?.locked === true;
   const free = pro === false || locked;
   const pageJobIds = useMemo(() => data?.jobs.map((job) => job.id) ?? null, [data]);
+  const mapJobs = useMemo(
+    () =>
+      (data?.jobs ?? []).map(({ id, company: name, title, location }) => ({
+        id,
+        company: name,
+        title,
+        location,
+      })),
+    [data],
+  );
   const labels = useMemo(
     () =>
       new Map(
@@ -209,6 +224,23 @@ export function JobsPage() {
     listRef.current?.scrollIntoView({ block: "start" });
   }
 
+  function changeLayout(next: JobLayout) {
+    focus.set({ hover: null });
+    setLayout(next);
+  }
+
+  // A numbered pin on the map brings its row into view and to the keyboard.
+  function pickRow(jobId: string) {
+    focus.set({ picked: jobId });
+    const title = listRef.current?.querySelector<HTMLElement>(
+      `[data-job-id="${CSS.escape(jobId)}"] h3`,
+    );
+    if (!title) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    title.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+    title.focus({ preventScroll: true });
+  }
+
   if (hydrated && resumes.length === 0) return <NoResumeYet actions={actions} />;
 
   const filtered = !locked && searchedOrNarrowed(filters);
@@ -250,6 +282,7 @@ export function JobsPage() {
 
   const waiting = !data && state.status !== "error";
   const showMap = layout === "map" && view === "matches" && !locked && !free;
+  const firstRank = data ? (data.page - 1) * data.pageSize + 1 : 1;
   const lookingForLine =
     lookingFor && profile && view === "matches" ? (
       <LookingForCard
@@ -267,191 +300,232 @@ export function JobsPage() {
       />
     ) : null;
 
+  const rows =
+    !data || !cards ? (
+      <LoadingRows />
+    ) : data.jobs.length === 0 ? (
+      filtered && view === "matches" ? (
+        <NoFilterMatches
+          onClear={() => {
+            changeFilters(CLEARED);
+            setPoint(null);
+          }}
+        />
+      ) : null
+    ) : (
+      <>
+        <h2 className="sr-only">{view === "saved" ? t.page.savedTab : t.page.matchesTab}</h2>
+        <ul
+          aria-busy={state.status === "loading"}
+          className={cn(
+            "flex flex-col divide-y divide-border motion-safe:transition-opacity",
+            refreshing && "pointer-events-none opacity-50",
+          )}
+        >
+          {data.jobs.map((job, index) => {
+            const label = labels.get(job.id);
+            return (
+              <cards.JobCard
+                key={job.id}
+                index={index}
+                job={job}
+                now={now}
+                applied={label?.applied ?? null}
+                tailoredTitle={label?.tailoredTitle ?? null}
+                logging={busy?.id === job.id && busy.action === "apply"}
+                tailoring={busy?.id === job.id && busy.action === "tailor"}
+                free={free}
+                onTailor={(target) => void tailor(target)}
+                onOpenTailored={openTailored}
+                onToggleSave={toggleSave}
+                onMarkApplied={(target) => void markApplied(target)}
+                onOpen={openJob}
+                onOutreach={writeOutreach}
+                onCompany={free ? undefined : (target) => setCompany(target.company)}
+                asking={askingIds.has(job.id)}
+                onAnswer={(target, answer) => void answerApplied(target, answer)}
+                onNotFit={
+                  view === "matches"
+                    ? (target, reason) => note(target, "not_fit", { reason })
+                    : undefined
+                }
+                onHover={showMap ? (target) => focus.set({ hover: target?.id ?? null }) : undefined}
+                onPick={showMap ? (target) => focus.set({ picked: target.id }) : undefined}
+              />
+            );
+          })}
+        </ul>
+      </>
+    );
+
   return (
     <div className="flex flex-col gap-6 sm:gap-8">
-      <JobsHeader />
+      <JobsHeader
+        status={
+          <JobsStatus tab={view === "saved" ? t.page.savedTab : t.page.matchesTab} meta={meta} />
+        }
+        actions={
+          view === "matches" && pro === true && !locked ? (
+            <LayoutToggle layout={layout} onLayout={changeLayout} />
+          ) : null
+        }
+      />
 
-      {/* From the first paint on wider screens, so the filters and list keep their place; a phone's wraps too unevenly to hold. */}
-      {message || lookingForLine || waiting ? (
-        <JobsSummary
-          tab={view === "saved" ? t.page.savedTab : t.page.matchesTab}
-          message={message}
-          meta={meta}
-          loading={waiting}
-          busy={refreshing}
-          className={waiting ? "max-sm:hidden" : undefined}
-        >
-          {lookingForLine ?? (waiting && view === "matches" ? <LookingForSkeleton /> : null)}
-        </JobsSummary>
+      {work.status === "ready" && pro === true && data && !locked ? (
+        <JobsWorkPrompt
+          due={
+            view === "matches" && jobsWorkPromptShows({ pro, locked, profile: work.profile, guess })
+          }
+          userId={work.userId}
+          profile={work.profile}
+          saved={work.updatedAt !== null}
+        />
       ) : null}
 
-      <div className="flex flex-col gap-3 empty:hidden">
-        {locked ? null : (
-          <JobFiltersBar
-            resumes={resumes}
-            resumeId={resumeId}
-            onResume={(id) => changeFilters({ resumeId: id })}
-            view={view}
-            onView={(next) => {
-              setView(next);
-              setPage(1);
-            }}
-            savedCount={data?.savedCount ?? 0}
-            filters={filters}
-            onFilters={changeFilters}
-            memory={memory}
-            layout={layout}
-            onLayout={setLayout}
-            point={point}
-            onPoint={changePoint}
-            alerts={
-              pro === true && userId ? (
-                <JobAlerts
-                  userId={userId}
-                  filters={filters}
-                  memory={memory}
-                  point={point}
-                  choice={choice}
-                  role={lookingFor?.title ?? null}
-                  resumeId={resumeId}
-                />
-              ) : undefined
-            }
-            onRemote={
-              work.status === "ready"
-                ? (remote) => void changeLookingFor({ ...choice, remote })
-                : null
-            }
-            profileReady={profileReady}
-          />
+      {/* The home page's Jobs map pane: the ranked list in one panel, the map held beside it on wide screens. */}
+      <div
+        className={cn(
+          "flex flex-col gap-4",
+          showMap && "xl:grid xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start xl:gap-6",
         )}
-
-        {work.status === "ready" && pro === true && data && !locked ? (
-          <JobsWorkPrompt
-            due={
-              view === "matches" &&
-              jobsWorkPromptShows({ pro, locked, profile: work.profile, guess })
-            }
-            userId={work.userId}
-            profile={work.profile}
-            saved={work.updatedAt !== null}
-          />
-        ) : null}
-      </div>
-
-      <div ref={listRef} tabIndex={-1} className="flex scroll-mt-24 flex-col gap-4 outline-none">
-        {openingOffPage ? (
-          <p
-            role="status"
-            className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-4 py-3 text-sm/6 text-muted shadow-[var(--sh-1)] sm:px-6"
-          >
-            <Spinner />
-            {t.page.openingInTailor}
-          </p>
-        ) : null}
-        <AppliedAnnouncer onCard={prompts.onCard} offPage={prompts.offPage} />
-        <AppliedStrip
-          jobs={prompts.offPage}
-          loggingId={busy?.action === "apply" ? busy.id : null}
-          onAnswer={(job, answer) =>
-            void answerApplied(
-              { id: job.jobId, company: job.company, title: job.title, url: job.url },
-              answer,
-            )
-          }
-          focusAfter={listRef}
-        />
-        <p aria-live="polite" className="sr-only">
-          {state.status === "loading"
-            ? t.page.loading
-            : data
-              ? fmt(t.page.shown, {
-                  shown: format.number(data.jobs.length),
-                  total: format.number(data.total),
-                  page: format.number(data.page),
-                  pages: format.number(pages),
-                })
-              : ""}
-        </p>
-        {state.status === "error" ? (
-          <Alert
-            variant="error"
-            title={t.page.didntLoad}
-            action={
-              <Button variant="secondary" size="sm" onClick={retry}>
-                {t.page.tryAgain}
-              </Button>
-            }
-          >
-            {errorMessage(state.error)}
-          </Alert>
-        ) : showMap && userId ? (
-          <JobsMap userId={userId} body={mapBody} onCompany={setCompany} />
-        ) : !data || !cards ? (
-          <LoadingCards />
-        ) : data.jobs.length === 0 ? (
-          filtered && view === "matches" ? (
-            <NoFilterMatches
-              onClear={() => {
-                changeFilters(CLEARED);
-                setPoint(null);
-              }}
-            />
-          ) : null
-        ) : (
-          <>
-            <h2 className="sr-only">{view === "saved" ? t.page.savedTab : t.page.matchesTab}</h2>
-            <ul
-              aria-busy={state.status === "loading"}
-              className={cn(
-                JOB_PANEL,
-                "motion-safe:transition-opacity",
-                refreshing && "pointer-events-none opacity-50",
-              )}
+      >
+        <div
+          ref={listRef}
+          tabIndex={-1}
+          className="flex min-w-0 scroll-mt-24 flex-col gap-4 outline-none"
+        >
+          {openingOffPage ? (
+            <p
+              role="status"
+              className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-4 py-3 text-sm/6 text-muted shadow-[var(--sh-1)] sm:px-6"
             >
-              {data.jobs.map((job, index) => {
-                const label = labels.get(job.id);
-                return (
-                  <cards.JobCard
-                    key={job.id}
-                    index={index}
-                    job={job}
-                    now={now}
-                    applied={label?.applied ?? null}
-                    tailoredTitle={label?.tailoredTitle ?? null}
-                    logging={busy?.id === job.id && busy.action === "apply"}
-                    tailoring={busy?.id === job.id && busy.action === "tailor"}
-                    free={free}
-                    onTailor={(target) => void tailor(target)}
-                    onOpenTailored={openTailored}
-                    onToggleSave={toggleSave}
-                    onMarkApplied={(target) => void markApplied(target)}
-                    onOpen={openJob}
-                    onOutreach={writeOutreach}
-                    onCompany={free ? undefined : (target) => setCompany(target.company)}
-                    asking={askingIds.has(job.id)}
-                    onAnswer={(target, answer) => void answerApplied(target, answer)}
-                    onNotFit={
-                      view === "matches"
-                        ? (target, reason) => note(target, "not_fit", { reason })
-                        : undefined
-                    }
-                  />
-                );
-              })}
-            </ul>
-          </>
-        )}
-
-        {data && locked && data.openJobs > 0 ? (
-          <MoreWithPro
-            copy={moreWithProCopy(data.jobs.length, data.matching, data.openJobs, t, format)}
-            tryPro={tryPro}
+              <Spinner />
+              {t.page.openingInTailor}
+            </p>
+          ) : null}
+          <AppliedAnnouncer onCard={prompts.onCard} offPage={prompts.offPage} />
+          <AppliedStrip
+            jobs={prompts.offPage}
+            loggingId={busy?.action === "apply" ? busy.id : null}
+            onAnswer={(job, answer) =>
+              void answerApplied(
+                { id: job.jobId, company: job.company, title: job.title, url: job.url },
+                answer,
+              )
+            }
+            focusAfter={listRef}
           />
-        ) : null}
+          <p aria-live="polite" className="sr-only">
+            {state.status === "loading"
+              ? t.page.loading
+              : data
+                ? fmt(t.page.shown, {
+                    shown: format.number(data.jobs.length),
+                    total: format.number(data.total),
+                    page: format.number(data.page),
+                    pages: format.number(pages),
+                  })
+                : ""}
+          </p>
 
-        {data && pages > 1 && view === "matches" && !locked && !showMap ? (
-          <JobsPager page={page} pages={pages} onGo={goTo} />
+          <div className={JOB_PANEL}>
+            {/* From the first paint on wider screens, so the filters and list keep their place; a phone's wraps too unevenly to hold. */}
+            <div className={cn("flex gap-5 px-4 py-4 sm:px-5", waiting && "max-sm:hidden")}>
+              <div className="flex min-w-0 flex-1 flex-col gap-3.5">
+                {message || waiting ? (
+                  <OttoLine message={message} loading={waiting} busy={refreshing} />
+                ) : null}
+                {lookingForLine ?? (waiting && view === "matches" ? <LookingForSkeleton /> : null)}
+                {locked ? null : (
+                  <JobFiltersBar
+                    resumes={resumes}
+                    resumeId={resumeId}
+                    onResume={(id) => changeFilters({ resumeId: id })}
+                    view={view}
+                    onView={(next) => {
+                      setView(next);
+                      setPage(1);
+                    }}
+                    savedCount={data?.savedCount ?? 0}
+                    filters={filters}
+                    onFilters={changeFilters}
+                    memory={memory}
+                    point={point}
+                    onPoint={changePoint}
+                    alerts={
+                      pro === true && userId ? (
+                        <JobAlerts
+                          userId={userId}
+                          filters={filters}
+                          memory={memory}
+                          point={point}
+                          choice={choice}
+                          role={lookingFor?.title ?? null}
+                          resumeId={resumeId}
+                        />
+                      ) : undefined
+                    }
+                    onRemote={
+                      work.status === "ready"
+                        ? (remote) => void changeLookingFor({ ...choice, remote })
+                        : null
+                    }
+                    profileReady={profileReady}
+                  />
+                )}
+              </div>
+              {/* The page's one full-body Otto; beside the map the map is the picture. */}
+              {!showMap && (message || waiting) ? (
+                <JobsArt className="h-auto min-h-36 w-72 shrink-0 self-start max-lg:hidden" />
+              ) : null}
+            </div>
+
+            {state.status === "error" ? (
+              <div className="px-4 py-4 sm:px-5">
+                <Alert
+                  variant="error"
+                  title={t.page.didntLoad}
+                  action={
+                    <Button variant="secondary" size="sm" onClick={retry}>
+                      {t.page.tryAgain}
+                    </Button>
+                  }
+                >
+                  {errorMessage(state.error)}
+                </Alert>
+              </div>
+            ) : rows ? (
+              <div className={cn(showMap && "max-xl:hidden")}>{rows}</div>
+            ) : null}
+          </div>
+
+          {data && locked && data.openJobs > 0 ? (
+            <MoreWithPro
+              copy={moreWithProCopy(data.jobs.length, data.matching, data.openJobs, t, format)}
+              tryPro={tryPro}
+            />
+          ) : null}
+
+          {data && pages > 1 && view === "matches" && !locked ? (
+            <JobsPager
+              page={page}
+              pages={pages}
+              onGo={goTo}
+              className={showMap ? "max-xl:hidden" : undefined}
+            />
+          ) : null}
+        </div>
+
+        {showMap && userId ? (
+          <JobsMap
+            userId={userId}
+            body={mapBody}
+            onCompany={setCompany}
+            jobs={mapJobs}
+            firstRank={firstRank}
+            focus={focus}
+            onPick={pickRow}
+          />
         ) : null}
       </div>
       {free ? null : <LazyCompanyPanel name={company} onClose={() => setCompany(null)} />}

@@ -3,7 +3,6 @@
 import {
   ArrowUpRight,
   Bookmark,
-  Check,
   Ellipsis,
   Info,
   Plane,
@@ -14,7 +13,7 @@ import {
 import Link from "next/link";
 import { useId, useRef, useState, type CSSProperties } from "react";
 import { Button, buttonClasses } from "@/components/ui/button";
-import { CompanyMark } from "@/components/ui/company-mark";
+import { companyInitial } from "@/components/ui/company-mark";
 import { Menu, type MenuEntry } from "@/components/ui/menu";
 import { ProMark } from "@/components/ui/pro-mark";
 import { StatusPill } from "@/components/ui/status";
@@ -55,6 +54,9 @@ export type JobCardProps = {
   asking?: boolean;
   onAnswer?: (job: MatchedJob, answer: AskedAppliedAnswer) => void;
   onNotFit?: (job: MatchedJob, reason: NotFitReason) => void;
+  // Aim the map at this row: while the pointer is on it, and once it's clicked or focused.
+  onHover?: (job: MatchedJob | null) => void;
+  onPick?: (job: MatchedJob) => void;
   index?: number;
 };
 
@@ -67,40 +69,47 @@ const STAGGERED = 6;
 const META_PART =
   "relative min-w-0 pl-4 before:absolute before:top-1/2 before:left-1.5 before:size-0.75 before:-translate-y-1/2 before:rounded-full before:bg-border-strong";
 
-const BADGE = "inline-flex h-8 shrink-0 items-center gap-2 text-xs/none font-medium";
+// The home page's match pill (hero MatchPill), with a small ring for how close the fit is.
+const PILL =
+  "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-lg pr-2.5 pl-2 text-xs/none font-medium whitespace-nowrap";
+const PILL_TONE = {
+  strong: "bg-pass-soft text-pass-ink",
+  good: "bg-(--surface-3) text-ink",
+  stretch: "bg-(--surface-3) text-muted",
+} as const;
+
+// The row's actions: the site's buttons a step smaller, so they sit on one line beside the map.
+const ROW_BUTTON = "h-8 px-2.5 text-[0.8125rem]";
 
 // How much of the ring each match fills.
 const FILL = { strong: 1, good: 0.7, stretch: 0.35 } as const;
 
-function FitRing({ fill, check }: { fill: number; check: boolean }) {
+function FitRing({ fill, strong }: { fill: number; strong: boolean }) {
   return (
-    <span aria-hidden className="relative flex size-8 shrink-0 items-center justify-center">
-      <svg viewBox="0 0 32 32" className="absolute inset-0 size-8 -rotate-90">
+    <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 shrink-0 -rotate-90">
+      <circle
+        cx={8}
+        cy={8}
+        r={6}
+        fill="none"
+        strokeWidth={2.25}
+        className={strong ? "stroke-(--accent-line)" : "stroke-(--line-2)"}
+      />
+      {fill > 0 ? (
         <circle
-          cx={16}
-          cy={16}
-          r={13.5}
+          cx={8}
+          cy={8}
+          r={6}
           fill="none"
-          strokeWidth={2.5}
-          className="stroke-[#e3e8e5]"
+          strokeWidth={2.25}
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray="1 1"
+          strokeDashoffset={1 - fill}
+          className={fill < FILL.good ? "stroke-(--ink-3)" : "stroke-accent"}
         />
-        {fill > 0 ? (
-          <circle
-            cx={16}
-            cy={16}
-            r={13.5}
-            fill="none"
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            pathLength={1}
-            strokeDasharray="1 1"
-            strokeDashoffset={1 - fill}
-            className="stroke-accent"
-          />
-        ) : null}
-      </svg>
-      {check ? <Check className="size-3.5 text-accent" strokeWidth={2.75} /> : null}
-    </span>
+      ) : null}
+    </svg>
   );
 }
 
@@ -109,22 +118,17 @@ function MatchBadge({ match }: { match: JobMatch }) {
   const label = match.label;
   if (label === null) {
     return (
-      <span className={cn(BADGE, "text-subtle")}>
-        <FitRing fill={0} check={false} />
+      <span className={cn(PILL, "bg-(--surface-3) text-subtle")}>
+        <FitRing fill={0} strong={false} />
         {card.noOverlap}
       </span>
     );
   }
   const words = { strong: card.strong, good: card.good, stretch: card.stretch }[label];
   return (
-    <span
-      className={cn(
-        BADGE,
-        label === "strong" ? "text-pass-ink" : label === "good" ? "text-ink" : "text-muted",
-      )}
-    >
+    <span className={cn(PILL, PILL_TONE[label])}>
+      <FitRing fill={FILL[label]} strong={label === "strong"} />
       {words}
-      <FitRing fill={FILL[label]} check={label !== "stretch"} />
     </span>
   );
 }
@@ -187,6 +191,8 @@ export function JobCard({
   asking = false,
   onAnswer,
   onNotFit,
+  onHover,
+  onPick,
   index = 0,
 }: JobCardProps) {
   const t = useMessages("jobs");
@@ -215,49 +221,46 @@ export function JobCard({
     more.push({ label: card.notFit, icon: ThumbsDown, onSelect: () => setNotFit("asking") });
   }
 
-  const badges = (
-    <>
-      <MatchBadge match={job.match} />
-      {job.match.blocked ? <StatusPill status="fail">{card.blocked}</StatusPill> : null}
-    </>
-  );
-
   return (
     <li
-      className="motion-safe:animate-fade-in [&:first-child>article]:rounded-t-[19px] [&:last-child>article]:rounded-b-[19px]"
+      data-job-id={job.id}
+      className="motion-safe:animate-fade-in [&:last-child>article]:rounded-b-[19px]"
       style={
         index < STAGGERED
           ? ({ animationDelay: `${index * STAGGER_MS}ms` } as CSSProperties)
           : undefined
       }
     >
+      {/* The pointer and focus handlers only aim the map; every action is its own button or link. */}
       <article
         aria-labelledby={titleId}
         aria-describedby={reasonId}
-        className="flex flex-col gap-3.5 px-4 py-5 transition-colors duration-200 hover:bg-surface-hover/70 sm:px-6"
+        onMouseEnter={onHover ? () => onHover(job) : undefined}
+        onMouseLeave={onHover ? () => onHover(null) : undefined}
+        onFocus={onPick ? () => onPick(job) : undefined}
+        onClick={onPick ? () => onPick(job) : undefined}
+        className="flex flex-col gap-3.5 px-4 py-4 transition-colors duration-200 hover:bg-(--surface-2) has-focus-visible:bg-(--surface-2) sm:px-5 sm:py-5"
       >
-        <div className="flex gap-3 sm:gap-4">
-          <CompanyMark name={job.company} size="md" />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex items-start justify-between gap-3">
-              <p className="min-w-0 pt-0.5 text-[0.8125rem]/5 font-medium text-pretty text-muted">
-                {job.company}
-              </p>
-              <div className="-mt-0.5 flex shrink-0 flex-wrap items-center justify-end gap-2 max-sm:hidden">
-                {badges}
-              </div>
-            </div>
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4">
+          <span
+            aria-hidden
+            className="flex size-9 items-center justify-center rounded-[10px] bg-(--surface-2) text-[0.8125rem] font-semibold text-muted shadow-(--ring)"
+          >
+            {companyInitial(job.company)}
+          </span>
+          <div className="min-w-0">
             <h3
               ref={titleRef}
               id={titleId}
               tabIndex={-1}
-              className="mt-0.5 text-[1.0625rem]/6 font-semibold tracking-[-0.015em] text-pretty text-ink outline-none sm:text-lg/6"
+              className="pt-px text-[0.9375rem]/6 font-semibold tracking-[-0.01em] text-pretty text-ink outline-none sm:text-base/6"
             >
               {job.title}
             </h3>
             {/* Each part's dot sits in its own left padding, clipped at the line's start, so no line opens with one. */}
-            <div className="mt-1.5 overflow-hidden">
-              <ul className="-ml-4 flex flex-wrap font-mono text-xs/6 text-muted">
+            <div className="mt-1 overflow-hidden">
+              <ul className="-ml-4 flex flex-wrap font-mono text-xs/5 text-muted">
+                <li className={cn(META_PART, "font-medium text-ink")}>{job.company}</li>
                 {meta.map((part, at) => (
                   <li key={`${at}-${part}`} className={META_PART}>
                     {part}
@@ -282,7 +285,7 @@ export function JobCard({
                 {job.visa.map((line) => (
                   <li
                     key={line}
-                    className="inline-flex min-h-6 items-center gap-1.5 rounded-full bg-surface-muted px-2.5 py-0.5 text-xs/5 text-muted"
+                    className="inline-flex min-h-6 items-center gap-1.5 rounded-lg bg-(--surface-2) px-2 py-0.5 text-xs/5 text-muted shadow-[inset_0_0_0_1px_var(--line)]"
                   >
                     <Plane aria-hidden className="size-3 shrink-0 text-subtle" />
                     {line}
@@ -290,35 +293,44 @@ export function JobCard({
                 ))}
               </ul>
             ) : null}
-            <div className="mt-2 flex flex-wrap items-center gap-2 sm:hidden">{badges}</div>
           </div>
-        </div>
-
-        <div className="flex flex-col gap-1.5 sm:pl-13">
-          <p id={reasonId} className="sr-only">
-            {job.match.reason}
-          </p>
-          <div aria-hidden className="flex flex-col gap-1">
-            {lead ? <p className="text-sm/6 text-pretty text-ink">{lead}</p> : null}
-            <SkillChips label={card.found} items={job.match.found} max={FOUND_SHOWN} found />
-            <SkillChips
-              label={card.notFound}
-              items={job.match.missing}
-              max={MISSING_SHOWN}
-              found={false}
-            />
+          <div className="col-start-2 mt-2.5 flex flex-wrap items-center gap-2 sm:col-start-3 sm:row-start-1 sm:mt-0 sm:justify-end">
+            <MatchBadge match={job.match} />
+            {job.match.blocked ? <StatusPill status="fail">{card.blocked}</StatusPill> : null}
           </div>
-          {job.match.notes.map((note) => (
-            <p key={note} className="flex gap-2 text-sm/6 text-pretty text-muted">
-              <Info aria-hidden className="mt-1 size-3.5 shrink-0 text-subtle" />
-              {note}
+          <div className="col-start-2 mt-2.5 flex flex-col gap-1.5 sm:col-end-4">
+            <p id={reasonId} className="sr-only">
+              {job.match.reason}
             </p>
-          ))}
+            {/* Why it fits, in green as on the home page: the kind of work, or the skills it shares. */}
+            <div aria-hidden className="flex flex-col gap-0.5">
+              {lead ? (
+                <p className="text-sm/6 font-medium text-pretty text-pass-ink">{lead}</p>
+              ) : null}
+              <SkillChips label={card.found} items={job.match.found} max={FOUND_SHOWN} found />
+              <SkillChips
+                label={card.notFound}
+                items={job.match.missing}
+                max={MISSING_SHOWN}
+                found={false}
+              />
+            </div>
+            {job.match.notes.map((note) => (
+              <p key={note} className="flex gap-2 text-sm/6 text-pretty text-muted">
+                <Info aria-hidden className="mt-1 size-3.5 shrink-0 text-subtle" />
+                {note}
+              </p>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-1 sm:pl-13">
+        <div className="flex flex-wrap items-center gap-2">
           {tailoredTitle ? (
-            <Button size="sm" onClick={() => onOpenTailored(job)} className="max-sm:flex-1">
+            <Button
+              size="sm"
+              onClick={() => onOpenTailored(job)}
+              className={cn(ROW_BUTTON, "max-sm:flex-1")}
+            >
               {card.openTailored}
             </Button>
           ) : job.closed ? null : (
@@ -326,7 +338,7 @@ export function JobCard({
               size="sm"
               loading={tailoring}
               onClick={() => onTailor(job)}
-              className="max-sm:flex-1"
+              className={cn(ROW_BUTTON, "max-sm:flex-1")}
             >
               <ScanSearch aria-hidden />
               {card.tailor}
@@ -337,6 +349,7 @@ export function JobCard({
             size="sm"
             aria-pressed={job.saved}
             onClick={() => onToggleSave(job)}
+            className={ROW_BUTTON}
           >
             <Bookmark
               key={job.saved ? "saved" : "save"}
@@ -352,7 +365,7 @@ export function JobCard({
               className={buttonClasses({
                 variant: "ghost",
                 size: "sm",
-                className: "text-muted hover:text-ink",
+                className: cn(ROW_BUTTON, "text-muted hover:text-ink"),
               })}
             >
               <StatusIcon status={applied.status} />
@@ -365,11 +378,12 @@ export function JobCard({
               size="sm"
               loading={logging}
               onClick={() => onMarkApplied(job)}
+              className={ROW_BUTTON}
             >
               {card.markApplied}
             </Button>
           )}
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-0.5">
             {/* A plain followed link: Remote OK's terms ask for one. */}
             <a
               href={job.url}
@@ -382,8 +396,10 @@ export function JobCard({
               className={buttonClasses({
                 variant: "ghost",
                 size: "sm",
-                className:
+                className: cn(
+                  ROW_BUTTON,
                   "[&_svg]:text-muted [&_svg]:transition-transform hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-translate-y-0.5 hover:[&_svg]:text-ink",
+                ),
               })}
             >
               {card.openJob}
@@ -398,7 +414,7 @@ export function JobCard({
                 triggerClassName={buttonClasses({
                   variant: "ghost",
                   size: "icon-sm",
-                  className: "text-muted hover:text-ink",
+                  className: "size-8 text-muted hover:text-ink",
                 })}
                 trigger={<Ellipsis aria-hidden />}
                 items={more}

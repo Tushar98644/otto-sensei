@@ -54,9 +54,9 @@ const LANGUAGE_NAMES: Record<ContentLang, string> = {
 const TRIGGER =
   "inline-flex items-center gap-0.5 rounded-lg px-1.5 py-0.5 font-medium text-ink underline decoration-ink/30 decoration-dotted underline-offset-4 transition-colors hover:bg-ink/5 pointer-coarse:py-1.5";
 
-// Inside the Jobs summary card each part is a small white key (site-v2 .btnGhost), so the line reads as the search it is.
+// At the top of the Jobs list each part is a chip like the home page's Jobs map pane (hero .chips), so the line reads as the search it is.
 const CHIP =
-  "inline-flex min-h-8 max-w-full items-center gap-1 rounded-lg bg-surface px-2.5 py-1 text-left font-medium text-ink shadow-[var(--ring),var(--sh-1),var(--hl)] transition-colors hover:bg-surface-hover aria-expanded:bg-surface-hover pointer-coarse:min-h-10 [&>svg]:shrink-0";
+  "inline-flex min-h-8 max-w-full items-center gap-1 rounded-lg bg-(--surface-2) px-2.5 py-1 text-left text-[0.8125rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line)] transition-colors hover:bg-(--surface-3) aria-expanded:bg-(--surface-3) pointer-coarse:min-h-10 [&>svg]:shrink-0";
 
 const COMMON_PLACES: readonly PlaceChoice[] = [
   "c:US",
@@ -201,7 +201,7 @@ export function LookingForCard({
       <div
         className={
           tone === "inset"
-            ? "flex flex-wrap items-center gap-1.5 text-sm/5 text-muted"
+            ? "flex flex-wrap items-center gap-1.5 text-[0.8125rem]/5 text-muted"
             : "flex flex-wrap items-center gap-x-1 gap-y-1 text-sm/6 text-muted"
         }
       >

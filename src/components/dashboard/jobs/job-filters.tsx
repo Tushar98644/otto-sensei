@@ -19,9 +19,45 @@ export type JobLayout = "list" | "map";
 
 const TYPE_DELAY_MS = 350;
 
+// The home page's view keys (hero .vt): a grey track, the pressed key a white tile on it.
+const TRACK =
+  "flex w-max shrink-0 gap-0.5 rounded-[10px] bg-(--surface-3) p-0.5 shadow-[inset_0_0_0_1px_var(--line)]";
 const SEGMENT =
-  "flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-pass-soft aria-pressed:text-pass-ink pointer-coarse:h-10";
+  "flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[0.8125rem] font-medium text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[var(--ring),var(--sh-1)] pointer-coarse:h-10 [&>svg]:size-3.5";
 const CHECKBOX = "flex min-h-11 items-center gap-2 text-sm text-ink";
+
+// List or Map, in the page header like the home page's Jobs map pane.
+export function LayoutToggle({
+  layout,
+  onLayout,
+}: {
+  layout: JobLayout;
+  onLayout: (layout: JobLayout) => void;
+}) {
+  const { filters: t } = useMessages("jobs");
+  return (
+    <div role="group" aria-label={t.layout} className={TRACK}>
+      <button
+        type="button"
+        aria-pressed={layout === "list"}
+        onClick={() => onLayout("list")}
+        className={SEGMENT}
+      >
+        <List aria-hidden />
+        {t.list}
+      </button>
+      <button
+        type="button"
+        aria-pressed={layout === "map"}
+        onClick={() => onLayout("map")}
+        className={SEGMENT}
+      >
+        <MapIcon aria-hidden />
+        {t.map}
+      </button>
+    </div>
+  );
+}
 
 function SearchInput({ value, onCommit }: { value: string; onCommit: (value: string) => void }) {
   const { filters: t } = useMessages("jobs");
@@ -47,7 +83,7 @@ function SearchInput({ value, onCommit }: { value: string; onCommit: (value: str
     <div className="relative min-w-0 flex-1">
       <Search
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted"
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted"
       />
       <Input
         ref={inputRef}
@@ -67,7 +103,10 @@ function SearchInput({ value, onCommit }: { value: string; onCommit: (value: str
         aria-label={t.searchLabel}
         autoComplete="off"
         spellCheck={false}
-        className={cn("pl-10 [&::-webkit-search-cancel-button]:appearance-none", text && "pr-11")}
+        className={cn(
+          "h-9 rounded-lg pl-9.5 text-sm pointer-coarse:h-11 [&::-webkit-search-cancel-button]:appearance-none",
+          text && "pr-10",
+        )}
       />
       {text ? (
         <button
@@ -78,7 +117,7 @@ function SearchInput({ value, onCommit }: { value: string; onCommit: (value: str
             onCommit("");
             inputRef.current?.focus();
           }}
-          className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:bg-ink/6 hover:text-ink"
+          className="absolute top-1/2 right-1 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/6 hover:text-ink pointer-coarse:size-9"
         >
           <X aria-hidden className="size-4" />
         </button>
@@ -99,8 +138,6 @@ export type JobFiltersBarProps = {
   onRemote: ((remote: boolean) => void) | null;
   profileReady: boolean;
   memory: FilterMemory;
-  layout: JobLayout;
-  onLayout: (layout: JobLayout) => void;
   point: Point | null;
   onPoint: (point: Point | null) => void;
   alerts?: ReactNode;
@@ -118,8 +155,6 @@ export function JobFiltersBar({
   onRemote,
   profileReady,
   memory,
-  layout,
-  onLayout,
   point,
   onPoint,
   alerts,
@@ -144,11 +179,7 @@ export function JobFiltersBar({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div
-          role="group"
-          aria-label={t.show}
-          className="flex w-max gap-1 rounded-xl bg-surface p-1 shadow-[var(--ring),var(--sh-1)]"
-        >
+        <div role="group" aria-label={t.show} className={TRACK}>
           <button
             type="button"
             aria-pressed={view === "matches"}
@@ -170,36 +201,11 @@ export function JobFiltersBar({
           </button>
         </div>
         {view === "matches" ? (
-          <div
-            role="group"
-            aria-label={t.layout}
-            className="flex w-max gap-1 rounded-xl bg-surface p-1 shadow-[var(--ring),var(--sh-1)]"
-          >
-            <button
-              type="button"
-              aria-pressed={layout === "list"}
-              onClick={() => onLayout("list")}
-              className={SEGMENT}
-            >
-              <List aria-hidden className="size-4" />
-              {t.list}
-            </button>
-            <button
-              type="button"
-              aria-pressed={layout === "map"}
-              onClick={() => onLayout("map")}
-              className={SEGMENT}
-            >
-              <MapIcon aria-hidden className="size-4" />
-              {t.map}
-            </button>
-          </div>
-        ) : null}
-        {view === "matches" ? (
           <div className="flex min-w-0 flex-1 gap-2">
             <SearchInput value={filters.q} onCommit={(q) => onFilters({ q })} />
             <Button
               variant="secondary"
+              size="sm"
               aria-expanded={open}
               aria-controls={`${ids}-panel`}
               onClick={() => setOpen((current) => !current)}
@@ -223,7 +229,7 @@ export function JobFiltersBar({
 
       <div id={`${ids}-panel`}>
         {view === "matches" && open ? (
-          <div className="grid gap-x-6 gap-y-3 rounded-[20px] border border-border bg-surface p-5 shadow-[var(--sh-1)] motion-safe:animate-fade-in sm:grid-cols-2 sm:p-6">
+          <div className="grid gap-x-6 gap-y-3 rounded-xl bg-(--surface-2) p-4 shadow-[inset_0_0_0_1px_var(--line)] motion-safe:animate-fade-in sm:grid-cols-2 sm:p-5">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor={`${ids}-posted`}>{t.posted}</Label>
               <Select

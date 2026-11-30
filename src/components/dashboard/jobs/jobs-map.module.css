@@ -1,0 +1,64 @@
+/* The live map in the home page's Jobs map look (home-v2/hero-panes.module.css .hp, .tip): ranked pins and a white tip. */
+.map {
+  background: var(--surface-2);
+}
+
+/* Over MapLibre's own sheet, which loads unlayered, so these need its class plus ours. */
+.map :global(.maplibregl-popup-content) {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font: 12px/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--ring), var(--sh-3), var(--hl);
+}
+.map :global(.maplibregl-ctrl-group:not(:empty)) {
+  border-radius: 10px;
+  box-shadow: var(--ring), var(--sh-1);
+}
+.map :global(.maplibregl-ctrl-attrib) {
+  font: 11px/1.4 var(--sans);
+}
+
+.tip b {
+  display: block;
+  max-width: 220px;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tip span {
+  display: block;
+  max-width: 220px;
+  overflow: hidden;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font: 600 12px/1 var(--sans);
+  color: var(--surface);
+  background: var(--ink);
+  box-shadow:
+    0 0 0 2.5px var(--surface),
+    0 4px 10px -2px rgba(11, 18, 15, 0.3);
+  cursor: pointer;
+  transition: scale 0.15s ease-out;
+}
+.rank:hover,
+.rank[data-active] {
+  scale: 1.15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank {
+    transition: none;
+  }
+}

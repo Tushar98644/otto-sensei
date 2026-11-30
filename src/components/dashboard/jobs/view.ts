@@ -10,6 +10,9 @@ import type { Resume } from "@/lib/resume/schema";
 import { DAY_MS } from "@/lib/time";
 import type { JobsMessages } from "../i18n";
 
+// The map's height, shared with its loading place; beside the list it fits the first screen with its foot.
+export const MAP_PANEL_HEIGHT = "h-112 sm:h-128 xl:h-[clamp(22rem,calc(100dvh-30rem),40rem)]";
+
 export function defaultResumeId(resumes: readonly Resume[]): string | null {
   const newest = (list: readonly Resume[]) =>
     [...list].sort((a, b) => b.updatedAt - a.updatedAt)[0]?.id ?? null;
