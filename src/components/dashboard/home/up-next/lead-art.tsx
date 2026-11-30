@@ -11,11 +11,14 @@ const MOVE = "transition duration-300 ease-out";
 const PAPER = "rounded-md bg-surface shadow-page";
 const BAR = "block h-1 rounded-full bg-surface-strong";
 
-function Stage({ children }: { children: ReactNode }) {
+function Stage({ tint, children }: { tint: string; children: ReactNode }) {
   return (
     <div
       aria-hidden
-      className="relative h-40 overflow-hidden rounded-xl bg-surface-muted sm:h-full sm:min-h-44"
+      className={cn(
+        "art-panel relative h-44 overflow-hidden rounded-[14px] sm:h-full sm:min-h-52",
+        tint,
+      )}
       style={{ "--otto-delay": `${DELAY}s` } as CSSProperties}
     >
       {children}
@@ -87,7 +90,7 @@ function Swap({ before, after }: { before: ReactNode; after: ReactNode }) {
 
 function InterviewScene({ at }: { at?: number }) {
   return (
-    <Stage>
+    <Stage tint="tint-sky">
       <Prop
         side="left-[22%] sm:left-[14%]"
         className="-rotate-4 group-hover/lead:-translate-y-1 group-hover/lead:-rotate-1"
@@ -107,7 +110,7 @@ function InterviewScene({ at }: { at?: number }) {
 
 function FixScene() {
   return (
-    <Stage>
+    <Stage tint="tint-mint">
       <Otto
         pose="point"
         size={100}
@@ -168,7 +171,7 @@ function Keyword({ have }: { have: boolean }) {
 
 function TailorScene() {
   return (
-    <Stage>
+    <Stage tint="tint-sand">
       <Otto
         pose="point"
         size={100}
@@ -197,7 +200,7 @@ function TailorScene() {
 
 function FollowUpScene() {
   return (
-    <Stage>
+    <Stage tint="tint-sand">
       <Prop
         side="left-[20%] sm:left-[12%]"
         className="w-30 -rotate-3 group-hover/lead:-translate-y-1 group-hover/lead:-rotate-1"
@@ -219,7 +222,7 @@ function FollowUpScene() {
 function SetupScene({ done, total }: { done: number; total: number }) {
   const rows = Math.min(Math.max(total, 2), 4);
   return (
-    <Stage>
+    <Stage tint="tint-mint">
       <Prop
         side="left-[20%] sm:left-[10%]"
         className={cn(
@@ -253,7 +256,7 @@ function SetupScene({ done, total }: { done: number; total: number }) {
 
 function MatchesScene() {
   return (
-    <Stage>
+    <Stage tint="tint-sky">
       <Otto
         pose="point"
         size={100}

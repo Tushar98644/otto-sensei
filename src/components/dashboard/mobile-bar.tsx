@@ -7,7 +7,6 @@ import { useState } from "react";
 import { loginHref } from "@/components/account/next-path";
 import { useProTools } from "@/components/account/pro-tools";
 import { NotificationBell } from "@/components/notifications/notification-bell";
-import { OttoMark } from "@/components/site/otto-mark";
 import { ROUTES } from "@/components/site/routes";
 import { AccountMenu } from "@/components/studio/account-menu";
 import { Menu } from "@/components/ui/menu";
@@ -22,11 +21,12 @@ import { LinkPending } from "./link-pending";
 import { isCurrent, PHONE_MORE, PHONE_TABS, showsProMark, type AppNavItem } from "./nav";
 import { preloadPageCode } from "./page-code";
 import { prefetchPageData } from "./prefetch";
+import { BrandIcon } from "./sidebar";
 
 // flex-auto, not flex-1: sized by its label, so "Applications" fits beside the others at 360px.
 const SEGMENT =
   "relative flex h-10 min-w-0 flex-auto items-center justify-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors -outline-offset-2 max-sm:px-1 max-sm:text-xs";
-const CURRENT = "bg-surface text-ink shadow-[var(--ring),var(--sh-1)]";
+const CURRENT = "bg-pass-soft text-pass-ink";
 const IDLE = "text-muted hover:text-ink aria-expanded:text-ink";
 
 export function MobileBar({ user }: { user: SessionUser }) {
@@ -37,15 +37,15 @@ export function MobileBar({ user }: { user: SessionUser }) {
   const moreCurrent = PHONE_MORE.find((item) => isCurrent(item, pathname));
 
   return (
-    <header className="sticky top-0 z-30 bg-surface-muted lg:hidden">
+    <header className="sticky top-0 z-30 border-b border-border bg-surface lg:hidden">
       <div className="flex h-14 items-center justify-between gap-2 px-4 sm:px-8">
         <Link
           href={ROUTES.dashboard}
           aria-label={fmt(shell.brandHome, { brand: BRAND.name })}
-          className="flex h-11 items-center gap-2 rounded-lg pr-1"
+          className="flex h-11 items-center gap-2.5 rounded-lg pr-1"
         >
-          <OttoMark className="size-7" />
-          <span className="text-base/none font-semibold tracking-[-0.015em] whitespace-nowrap text-ink">
+          <BrandIcon />
+          <span className="text-[15px]/none font-semibold tracking-[-0.015em] whitespace-nowrap text-ink">
             {BRAND.name}
           </span>
         </Link>
@@ -55,8 +55,8 @@ export function MobileBar({ user }: { user: SessionUser }) {
           <AccountMenu onSignIn={() => router.push(loginHref(pathname))} />
         </div>
       </div>
-      <nav aria-label={shell.nav} className="px-4 pb-3 sm:px-8">
-        <div className="flex gap-1 rounded-xl bg-surface-strong p-1">
+      <nav aria-label={shell.nav} className="px-3 pb-2 sm:px-7">
+        <div className="flex gap-1">
           {PHONE_TABS.map((item) => (
             <PhoneTab key={item.href} item={item} user={user} current={isCurrent(item, pathname)} />
           ))}

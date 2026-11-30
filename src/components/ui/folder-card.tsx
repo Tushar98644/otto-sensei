@@ -4,17 +4,18 @@ import { cn } from "@/lib/utils";
 export type FolderTone = "plain" | "lavender" | "forest";
 
 export type FolderCardProps = ComponentProps<"div"> & {
-  // Without a tab (a section heading names the card), the body stands alone.
+  // Without a label (a section heading names the card), the body stands alone.
   tab?: ReactNode;
   tone?: FolderTone;
   tabEnd?: ReactNode;
   bodyClassName?: string;
 };
 
-const TABS: Record<FolderTone, string> = {
-  plain: "border-border bg-surface text-subtle",
-  lavender: "border-border bg-surface text-pass-ink",
-  forest: "border-primary bg-primary text-white",
+// The home page's bezel card: a white shell with its small mono label inside, over the body.
+const LABELS: Record<FolderTone, string> = {
+  plain: "text-subtle",
+  lavender: "text-pass-ink",
+  forest: "text-pass-ink",
 };
 
 export function FolderCard({
@@ -27,24 +28,33 @@ export function FolderCard({
   ...props
 }: FolderCardProps) {
   return (
-    <div {...props} className={cn("flex flex-col", className)}>
+    <div
+      {...props}
+      className={cn(
+        "flex flex-col rounded-[20px] border border-border bg-surface shadow-[var(--sh-1)]",
+        className,
+      )}
+    >
       {tab ? (
-        <div className="flex items-end justify-between gap-3">
-          <div
+        <div className="flex min-h-11 items-center justify-between gap-3 px-4 pt-1">
+          <span
             className={cn(
-              "relative z-1 -mb-px flex h-8 max-w-full min-w-0 items-center rounded-t-xl border border-b-0 px-3.5 font-mono text-[11px]/4 font-medium tracking-[0.08em] uppercase",
-              TABS[tone],
+              "flex min-w-0 items-center gap-2 font-mono text-[11px]/4 font-medium tracking-[0.08em] uppercase",
+              LABELS[tone],
             )}
           >
+            {tone === "plain" ? null : (
+              <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
+            )}
             <span className="truncate">{tab}</span>
-          </div>
-          {tabEnd ? <div className="flex shrink-0 items-center pb-1.5">{tabEnd}</div> : null}
+          </span>
+          {tabEnd ? <div className="flex shrink-0 items-center">{tabEnd}</div> : null}
         </div>
       ) : null}
       <div
         className={cn(
-          "flex-1 rounded-[20px] border border-border bg-surface p-5 shadow-[var(--sh-1)]",
-          tab && "rounded-tl-none",
+          "flex-1 p-5",
+          tab ? "rounded-b-[19px] pt-1" : "rounded-[19px]",
           bodyClassName,
         )}
       >

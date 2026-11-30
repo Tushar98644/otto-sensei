@@ -155,7 +155,7 @@ function RecapCardSkeleton({ week }: { week: RecapWeekId }) {
   return (
     <FolderCard tab={`Your week with Otto · ${weekLabel(week)}`} bodyClassName="p-2" aria-hidden>
       <div className={CARD_GRID}>
-        <div className="h-40 rounded-xl bg-surface-muted sm:h-full sm:min-h-44" />
+        <div className="art-panel relative h-40 rounded-[14px] sm:h-full sm:min-h-44" />
         <div className="flex flex-col gap-4 px-2 pt-2 pb-3 sm:justify-center sm:px-4 sm:py-5 lg:px-6">
           <Skeleton className="h-8 w-4/5 rounded-lg" />
           <Skeleton className="h-11 w-44 rounded-xl" />
@@ -171,7 +171,7 @@ function RecapArt({ recap }: { recap: Recap }) {
   return (
     <div
       aria-hidden
-      className="relative h-40 overflow-hidden rounded-xl bg-surface-muted sm:h-full sm:min-h-44"
+      className="art-panel relative h-40 overflow-hidden rounded-[14px] sm:h-full sm:min-h-44"
     >
       <div className="absolute top-5 right-6 h-36 w-28 rotate-6 rounded-lg bg-surface/70 shadow-page" />
       <div className="absolute top-4 right-10 flex h-36 w-28 -rotate-3 flex-col rounded-lg bg-surface p-3 shadow-page transition duration-300 ease-out group-hover/recap:-translate-y-1 group-hover/recap:-rotate-1">

@@ -65,30 +65,44 @@ function StepTarget({
 export function LeadStep({
   view,
   setup,
+  label,
+  end,
 }: {
   view: StepView;
   setup?: { done: number; total: number };
+  label: string;
+  end?: ReactNode;
 }) {
   // From md the stage is as wide as the action card stages below, so the two line up.
   return (
     <div className="group/lead group/otto relative grid gap-2 rounded-xl has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink motion-safe:animate-fade-in sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:grid-cols-[max(15rem,calc((100%-1.5rem)/3-1rem))_minmax(0,1fr)]">
       <LeadArt scene={view.scene} at={view.at} setup={setup} />
-      <div className="flex min-w-0 flex-col items-start gap-4 px-2 pt-2 pb-2 sm:justify-center sm:px-4 sm:py-5 lg:px-6">
+      <div className="flex min-w-0 flex-col items-start gap-4 px-2 pt-3 pb-2 sm:justify-center sm:px-4 sm:py-6 lg:px-6">
+        <div className="flex min-h-6 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <p className="flex items-center gap-2 font-mono text-[11px]/4 font-medium tracking-[0.08em] text-pass-ink uppercase">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
+            {label}
+          </p>
+          {/* Above the card-wide link, so its Hide key still takes a press. */}
+          {end ? <div className="relative z-10">{end}</div> : null}
+        </div>
         <div className="flex flex-col gap-2">
           {view.badge ? (
             <span className="flex">
               <Pill tone={view.tone}>{view.badge}</Pill>
             </span>
           ) : null}
-          <h3 className="font-display text-2xl/8 font-normal tracking-tight text-pretty text-ink sm:text-3xl/9">
+          <h3 className="text-2xl/8 font-semibold tracking-[-0.025em] text-pretty text-ink sm:text-[1.75rem]/9">
             <StepTarget
               view={view}
-              className="text-left outline-none after:absolute after:inset-0 after:rounded-xl"
+              className="text-left outline-none after:absolute after:-inset-2 after:rounded-[20px]"
             >
               {view.title}
             </StepTarget>
           </h3>
-          {view.detail ? <p className="text-sm/6 text-pretty text-muted">{view.detail}</p> : null}
+          {view.detail ? (
+            <p className="text-[0.9375rem]/6 text-pretty text-muted">{view.detail}</p>
+          ) : null}
         </div>
         {/* The whole card is the link above; the key only shows where to press. */}
         <span

@@ -128,7 +128,7 @@ export function TechnicalCard({
             </span>
           ) : null
         }
-        bodyClassName="p-0 shadow-card ring-1 ring-ink/6 print:shadow-none print:ring-ink/15"
+        bodyClassName="p-0"
       >
         <div className="p-5 sm:p-6">
           <div className="flex items-center gap-x-3">

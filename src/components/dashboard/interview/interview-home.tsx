@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { prepAllowance } from "../applications/prep/prep-start";
 import { useApplications } from "../applications/use-applications";
 import { interviewSections } from "../page-code";
+import { PageHeader } from "../page-header";
 import type { PrepareAction } from "./interview-cards";
 import { LazyPrepareDialog } from "./lazy-prepare-dialog";
 import { useBriefSettled } from "./today-brief";
@@ -124,24 +125,22 @@ export function InterviewHome() {
 
   return (
     <div className="flex flex-col gap-10">
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div className="min-w-0">
-          <h1 className="font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13">
-            {t.title}
-          </h1>
-          <p className="mt-2 max-w-prose text-base/7 text-pretty text-muted">
-            {ready && packs.items.length > 0
-              ? format.plural(t.packsIntro, packs.items.length)
-              : t.intro}
-          </p>
-        </div>
-        {pro === true && ready && !empty ? (
-          <Button variant="secondary" onClick={start}>
-            <Plus aria-hidden />
-            {t.prepare}
-          </Button>
-        ) : null}
-      </header>
+      <PageHeader
+        title={t.title}
+        lead={
+          ready && packs.items.length > 0
+            ? format.plural(t.packsIntro, packs.items.length)
+            : t.intro
+        }
+        actions={
+          pro === true && ready && !empty ? (
+            <Button variant="secondary" onClick={start}>
+              <Plus aria-hidden />
+              {t.prepare}
+            </Button>
+          ) : null
+        }
+      />
 
       {packs.status === "error" ? (
         <Alert

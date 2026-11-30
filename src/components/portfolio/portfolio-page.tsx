@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/dashboard/page-header";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   useEffect,
@@ -53,12 +54,7 @@ function Screen({ children }: { children: ReactNode }) {
   const words = useMessages("portfolio");
   return (
     <div className="flex flex-col gap-8">
-      <header>
-        <h1 className="font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13">
-          {words.title}
-        </h1>
-        <p className="mt-3 max-w-prose text-base/7 text-pretty text-muted">{words.about}</p>
-      </header>
+      <PageHeader title={words.title} lead={words.about} />
       {children}
     </div>
   );

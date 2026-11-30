@@ -44,7 +44,7 @@ export function JobsArt({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={cn("relative h-40 overflow-hidden rounded-xl bg-surface-muted", className)}
+      className={cn("art-panel relative h-40 overflow-hidden rounded-[14px] tint-sky", className)}
       style={{ "--otto-delay": "-2.2s" } as CSSProperties}
     >
       <div className="absolute top-4 right-4 flex w-36 flex-col gap-1.5">

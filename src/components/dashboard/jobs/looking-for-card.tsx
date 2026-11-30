@@ -54,9 +54,9 @@ const LANGUAGE_NAMES: Record<ContentLang, string> = {
 const TRIGGER =
   "inline-flex items-center gap-0.5 rounded-lg px-1.5 py-0.5 font-medium text-ink underline decoration-ink/30 decoration-dotted underline-offset-4 transition-colors hover:bg-ink/5 pointer-coarse:py-1.5";
 
-// Inside the Jobs summary card each part is a quiet key, so the line reads as the search it is.
+// Inside the Jobs summary card each part is a small white key (site-v2 .btnGhost), so the line reads as the search it is.
 const CHIP =
-  "inline-flex min-h-8 max-w-full items-center gap-1 rounded-lg bg-surface-muted px-2.5 py-1 text-left font-medium text-ink transition-colors hover:bg-surface-strong aria-expanded:bg-surface-strong pointer-coarse:min-h-10 [&>svg]:shrink-0";
+  "inline-flex min-h-8 max-w-full items-center gap-1 rounded-lg bg-surface px-2.5 py-1 text-left font-medium text-ink shadow-[var(--ring),var(--sh-1),var(--hl)] transition-colors hover:bg-surface-hover aria-expanded:bg-surface-hover pointer-coarse:min-h-10 [&>svg]:shrink-0";
 
 const COMMON_PLACES: readonly PlaceChoice[] = [
   "c:US",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import { errorMessage } from "@/components/account/errors";
 import { useSessionUserId } from "@/components/account/session-user";
+import { PageHeader } from "@/components/dashboard/page-header";
 import { useNow } from "@/components/studio/use-now";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -86,33 +87,31 @@ export function CareerLogPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div className="min-w-0">
-          <h1 className="font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13">
-            {t.title}
-          </h1>
-          <p className="mt-2 max-w-prose text-base/7 text-pretty text-muted">{t.page.intro}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
-          {entries.length > 0 && today ? (
-            <Button
-              variant="ghost"
-              onClick={() => download(entries, today)}
-              className="max-sm:flex-1"
+      <PageHeader
+        title={t.title}
+        lead={t.page.intro}
+        actions={
+          <>
+            {entries.length > 0 && today ? (
+              <Button
+                variant="ghost"
+                onClick={() => download(entries, today)}
+                className="max-sm:flex-1"
+              >
+                <Download aria-hidden />
+                {t.page.download}
+              </Button>
+            ) : null}
+            <Link
+              href={checkinPath(today ? coveredMonth(today) : null)}
+              className={buttonClasses({ className: "max-sm:flex-1" })}
             >
-              <Download aria-hidden />
-              {t.page.download}
-            </Button>
-          ) : null}
-          <Link
-            href={checkinPath(today ? coveredMonth(today) : null)}
-            className={buttonClasses({ className: "max-sm:flex-1" })}
-          >
-            <PenLine aria-hidden />
-            {t.page.writeThisMonth}
-          </Link>
-        </div>
-      </header>
+              <PenLine aria-hidden />
+              {t.page.writeThisMonth}
+            </Link>
+          </>
+        }
+      />
 
       {query.isError && !data ? (
         <Alert

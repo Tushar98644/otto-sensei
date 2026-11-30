@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/dashboard/page-header";
 import { FormatsGallery } from "@/components/formats/formats-gallery";
 import { FormatsLead } from "@/components/formats/formats-lead";
 import { OttoNote } from "@/components/mascot/otto-note";
@@ -12,13 +13,10 @@ export default async function FormatsPage() {
   return (
     <MessagesFor namespaces={PAGE_NAMESPACES.formats}>
       <div className="flex flex-col gap-8">
-        <header>
-          <h1 className="font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13">
-            {pages.formats}
-          </h1>
+        <PageHeader title={pages.formats}>
           <FormatsLead />
           <OttoNote live={false} message={pages.formatsTip} className="mt-5" />
-        </header>
+        </PageHeader>
         <FormatsGallery />
       </div>
     </MessagesFor>

@@ -38,6 +38,7 @@ import { JobAlerts } from "./job-alerts";
 import { JobFiltersBar, type JobLayout } from "./job-filters";
 import { LazyCompanyPanel } from "./lazy-company-panel";
 import {
+  JOB_PANEL,
   JobsHeader,
   JobsPager,
   JobsSummary,
@@ -403,7 +404,8 @@ export function JobsPage() {
             <ul
               aria-busy={state.status === "loading"}
               className={cn(
-                "flex flex-col gap-4 motion-safe:transition-opacity",
+                JOB_PANEL,
+                "motion-safe:transition-opacity",
                 refreshing && "pointer-events-none opacity-50",
               )}
             >

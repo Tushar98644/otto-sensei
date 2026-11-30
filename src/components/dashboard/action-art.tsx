@@ -5,11 +5,11 @@ import type { Resume, TemplateId } from "@/lib/resume/schema";
 import { cn } from "@/lib/utils";
 import { ResumeThumbnail } from "./resume-thumbnail";
 
-function Stage({ delay, children }: { delay: number; children: ReactNode }) {
+function Stage({ delay, tint, children }: { delay: number; tint: string; children: ReactNode }) {
   return (
     <div
       aria-hidden
-      className="relative h-40 overflow-hidden rounded-xl bg-surface-muted"
+      className={cn("art-panel relative h-44 overflow-hidden rounded-[14px]", tint)}
       style={{ "--otto-delay": `${delay}s` } as CSSProperties}
     >
       {children}
@@ -22,7 +22,7 @@ const MOVE = "transition duration-300 ease-out";
 
 export function CheckArt({ resume }: { resume: Resume }) {
   return (
-    <Stage delay={-1}>
+    <Stage delay={-1} tint="tint-mint">
       <div
         className={cn(
           "absolute top-6 left-1/6 w-28 -rotate-3 group-hover/action:-translate-y-1 group-hover/action:-rotate-2",
@@ -65,7 +65,7 @@ function KeywordChip({ have, className }: { have: boolean; className?: string })
 
 export function TailorArt() {
   return (
-    <Stage delay={-3.4}>
+    <Stage delay={-3.4} tint="tint-sand">
       <Otto pose="point" size={100} lively settle className="absolute -bottom-1 left-2" />
       <div
         className={cn(
@@ -108,7 +108,8 @@ export function TailorArt() {
 const FAN: readonly { template: TemplateId; className: string; float: number }[] = [
   {
     template: "classic",
-    className: "top-9 left-5 -rotate-6 group-hover/action:-translate-x-1 group-hover/action:-rotate-9",
+    className:
+      "top-9 left-5 -rotate-6 group-hover/action:-translate-x-1 group-hover/action:-rotate-9",
     float: 0,
   },
   {
@@ -118,14 +119,15 @@ const FAN: readonly { template: TemplateId; className: string; float: number }[]
   },
   {
     template: "executive",
-    className: "top-9 left-23 rotate-6 group-hover/action:translate-x-1 group-hover/action:rotate-9",
+    className:
+      "top-9 left-23 rotate-6 group-hover/action:translate-x-1 group-hover/action:rotate-9",
     float: -4,
   },
 ];
 
 export function FormatsArt({ resume }: { resume: Resume }) {
   return (
-    <Stage delay={-5.8}>
+    <Stage delay={-5.8} tint="tint-sky">
       {FAN.map((page) => (
         <div key={page.template} className={cn("absolute w-20", MOVE, page.className)}>
           <div

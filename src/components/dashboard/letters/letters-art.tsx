@@ -10,7 +10,7 @@ export function LettersArt({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={cn("relative h-40 overflow-hidden rounded-xl bg-surface-muted", className)}
+      className={cn("art-panel relative h-40 overflow-hidden rounded-[14px] tint-sand", className)}
       style={{ "--otto-delay": "-3.1s" } as CSSProperties}
     >
       <div className="absolute inset-y-0 right-3 flex items-center pb-2">

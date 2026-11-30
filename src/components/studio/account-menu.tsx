@@ -73,7 +73,7 @@ export function AccountMenu({ onSignIn }: AccountMenuProps) {
         trigger={
           <span
             aria-hidden
-            className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-medium text-white uppercase"
+            className="flex size-9 items-center justify-center rounded-full bg-primary text-sm font-medium text-white uppercase app:bg-linear-to-br app:from-[#d6ecdf] app:to-[#9fd3b6] app:font-semibold app:text-primary app:shadow-[var(--ring)]"
           >
             {user.email.trim().charAt(0) || <UserRound className="size-4" />}
           </span>

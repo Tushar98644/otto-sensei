@@ -20,7 +20,7 @@ export type JobLayout = "list" | "map";
 const TYPE_DELAY_MS = 350;
 
 const SEGMENT =
-  "flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-control aria-pressed:ring-1 aria-pressed:ring-ink/5 pointer-coarse:h-10";
+  "flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-pass-soft aria-pressed:text-pass-ink pointer-coarse:h-10";
 const CHECKBOX = "flex min-h-11 items-center gap-2 text-sm text-ink";
 
 function SearchInput({ value, onCommit }: { value: string; onCommit: (value: string) => void }) {
@@ -147,7 +147,7 @@ export function JobFiltersBar({
         <div
           role="group"
           aria-label={t.show}
-          className="flex w-max gap-1 rounded-xl bg-surface-strong p-1"
+          className="flex w-max gap-1 rounded-xl bg-surface p-1 shadow-[var(--ring),var(--sh-1)]"
         >
           <button
             type="button"
@@ -164,7 +164,7 @@ export function JobFiltersBar({
             className={SEGMENT}
           >
             {t.saved}
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink/6 px-1.5 text-xs/none text-muted tabular-nums">
+            <span className="inline-flex h-5 min-w-5 items-center justify-center font-mono text-[11px]/none text-subtle tabular-nums">
               {format.number(savedCount)}
             </span>
           </button>
@@ -173,7 +173,7 @@ export function JobFiltersBar({
           <div
             role="group"
             aria-label={t.layout}
-            className="flex w-max gap-1 rounded-xl bg-surface-strong p-1"
+            className="flex w-max gap-1 rounded-xl bg-surface p-1 shadow-[var(--ring),var(--sh-1)]"
           >
             <button
               type="button"
@@ -207,7 +207,7 @@ export function JobFiltersBar({
               <SlidersHorizontal aria-hidden />
               {t.filters}
               {active > 0 ? (
-                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs/none text-white tabular-nums">
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-pass-soft px-1.5 font-mono text-[11px]/none text-pass-ink tabular-nums">
                   {format.number(active)}
                   <span className="sr-only">{t.on}</span>
                 </span>
@@ -223,7 +223,7 @@ export function JobFiltersBar({
 
       <div id={`${ids}-panel`}>
         {view === "matches" && open ? (
-          <div className="grid gap-x-6 gap-y-3 rounded-2xl border border-border bg-surface p-4 shadow-[var(--sh-1)] motion-safe:animate-fade-in sm:grid-cols-2 sm:p-6">
+          <div className="grid gap-x-6 gap-y-3 rounded-[20px] border border-border bg-surface p-5 shadow-[var(--sh-1)] motion-safe:animate-fade-in sm:grid-cols-2 sm:p-6">
             <div className="flex flex-col gap-1.5">
               <Label htmlFor={`${ids}-posted`}>{t.posted}</Label>
               <Select

@@ -23,6 +23,7 @@ import {
   type TrashedResume,
 } from "@/lib/store/resume-store";
 import { relativeTime } from "../i18n";
+import { PageHeader } from "../page-header";
 
 export function TrashPage() {
   const { trash: t } = useMessages("dashboard");
@@ -57,28 +58,26 @@ export function TrashPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div className="min-w-0">
+      <PageHeader
+        before={
           <Link
             href={ROUTES.dashboardResumes}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm text-muted hover:text-ink"
+            className="mb-2 inline-flex min-h-11 w-fit items-center gap-1.5 rounded-lg text-sm text-muted hover:text-ink"
           >
             <ArrowLeft className="size-4" aria-hidden />
             {t.back}
           </Link>
-          <h1 className="mt-2 font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13">
-            {t.title}
-          </h1>
-          <p className="mt-2 max-w-prose text-base/7 text-muted">
-            {fmt(t.intro, { days: format.number(TRASH_DAYS) })}
-          </p>
-        </div>
-        {hydrated && entries.length > 0 ? (
-          <Button variant="secondary" onClick={() => setEmptying(true)}>
-            {t.empty}
-          </Button>
-        ) : null}
-      </header>
+        }
+        title={t.title}
+        lead={fmt(t.intro, { days: format.number(TRASH_DAYS) })}
+        actions={
+          hydrated && entries.length > 0 ? (
+            <Button variant="secondary" onClick={() => setEmptying(true)}>
+              {t.empty}
+            </Button>
+          ) : null
+        }
+      />
 
       {!hydrated ? (
         <div

@@ -60,7 +60,7 @@ export function FormatCard({
           tabIndex={-1}
           aria-hidden
           onClick={onPreview}
-          className="h-48 cursor-zoom-in overflow-hidden rounded-xl bg-surface-muted px-5 pt-5"
+          className="art-panel relative h-48 cursor-zoom-in overflow-hidden rounded-[14px] px-5 pt-5 tint-sky"
         >
           <FormatImage
             info={info}

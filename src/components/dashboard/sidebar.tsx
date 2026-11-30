@@ -21,8 +21,8 @@ import { patchMe, refreshMe, type Me } from "@/components/account/use-me";
 import { FeedbackButton } from "@/components/feedback/feedback-button";
 import { NotificationBell } from "@/components/notifications/notification-bell";
 import { accountSectionHref } from "@/components/setup/links";
-import { OttoMark } from "@/components/site/otto-mark";
 import { ROUTES } from "@/components/site/routes";
+import { OttoIcon } from "@/components/site-v2/brand";
 import { Menu } from "@/components/ui/menu";
 import { ProMark } from "@/components/ui/pro-mark";
 import { Spinner } from "@/components/ui/spinner";
@@ -81,15 +81,15 @@ export function Sidebar({
       : null;
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col overflow-y-auto border-r border-border px-3 pt-4 pb-3 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col overflow-y-auto border-r border-border bg-surface px-3 pt-4 pb-3 lg:flex">
       <div className="flex items-center justify-between">
         <Link
           href={ROUTES.dashboard}
           aria-label={fmt(t.shell.brandHome, { brand: BRAND.name })}
-          className="flex h-10 items-center gap-2 rounded-lg px-2"
+          className="flex h-10 items-center gap-2.5 rounded-lg px-2"
         >
-          <OttoMark className="size-7" />
-          <span className="text-base/none font-semibold tracking-[-0.015em] whitespace-nowrap text-ink">
+          <BrandIcon />
+          <span className="text-[15px]/none font-semibold tracking-[-0.015em] whitespace-nowrap text-ink">
             {BRAND.name}
           </span>
         </Link>
@@ -99,7 +99,7 @@ export function Sidebar({
         </div>
       </div>
 
-      <NewResumeMenu actions={actions} className="mt-5 w-full" />
+      <NewResumeMenu actions={actions} className="mt-5 h-10 w-full" />
 
       <nav aria-label={t.shell.nav} className="mt-6 flex flex-col gap-0.5">
         {APP_NAV.map((item) => (
@@ -173,24 +173,31 @@ function SidebarLink({
       aria-current={current ? "page" : undefined}
       data-tour={item.tour}
       className={cn(
-        "flex h-9 shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-sm transition-colors",
+        "flex h-9 shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-sm tracking-[-0.006em] transition-colors",
         quiet ? "font-normal" : "font-medium",
-        current
-          ? "bg-surface text-ink shadow-[var(--ring),var(--sh-1),var(--hl)]"
-          : "text-muted hover:bg-ink/5 hover:text-ink",
+        current ? "bg-pass-soft text-pass-ink" : "text-muted hover:bg-surface-muted hover:text-ink",
       )}
     >
-      <item.icon className={cn("size-4", current ? "text-ink" : "text-muted")} aria-hidden />
+      <item.icon
+        className={cn("size-4", current ? "text-accent" : "text-subtle")}
+        strokeWidth={current ? 2.25 : 2}
+        aria-hidden
+      />
       <span className="flex-1">{nav[item.key]}</span>
       <LinkPending />
       {total !== null ? (
-        <span className="font-mono text-[11px] text-subtle tabular-nums">
+        <span
+          className={cn(
+            "font-mono text-[11px] tabular-nums",
+            current ? "text-pass-ink" : "text-subtle",
+          )}
+        >
           <span className="sr-only">(</span>
           {format.number(total)}
           <span className="sr-only">)</span>
         </span>
       ) : null}
-      {pro ? <ProMark /> : null}
+      {pro ? <ProMark className="font-mono text-[11px] font-normal text-subtle/80" /> : null}
     </Link>
   );
 }
@@ -239,7 +246,7 @@ function AccountRow({
         <>
           <span
             aria-hidden
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-white uppercase"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#d6ecdf] to-[#9fd3b6] text-[13px] font-semibold text-primary uppercase shadow-[var(--ring)]"
           >
             {user.email.trim().charAt(0)}
           </span>
@@ -296,5 +303,14 @@ function AccountRow({
         },
       ]}
     />
+  );
+}
+
+// The public pages' brand lockup (site-v2 SiteBrand): the otter app icon in a ringed square.
+export function BrandIcon() {
+  return (
+    <span className="flex size-7 shrink-0 overflow-hidden rounded-lg shadow-[var(--ring)]">
+      <OttoIcon size={28} eager />
+    </span>
   );
 }

@@ -4,12 +4,13 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense, useMemo, useState } from "react";
 import { HomeCheckin } from "@/components/career-log/home-checkin";
-import { OttoNote } from "@/components/mascot/otto-note";
 import { RecapHome } from "@/components/recap/recap-home";
+import { OttoMark } from "@/components/site/otto-mark";
 import { ROUTES } from "@/components/site/routes";
 import { useNow } from "@/components/studio/use-now";
 import { preload, useLazy } from "@/components/ui/lazy";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BRAND } from "@/config/brand";
 import { useFormat, useMessages } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import { createSampleResume } from "@/lib/resume/sample";
@@ -26,6 +27,7 @@ import { useUpNext } from "./home/use-up-next";
 import { useBriefSettled } from "./interview/today-brief";
 import { recentResumes } from "./library";
 import { NewResumeMenu } from "./new-resume-menu";
+import { PageHeader, SectionBand } from "./page-header";
 import { resumeSections } from "./page-code";
 import { useStudioActions } from "./use-studio-actions";
 
@@ -62,25 +64,34 @@ export function DashboardHome() {
   const logged = applications.status === "ready" && applications.items.length > 0;
 
   return (
-    <div className="flex flex-col gap-8 sm:gap-12">
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
-        <div className="flex min-w-0 flex-col gap-5">
-          <h1
+    <div className="flex flex-col gap-8 sm:gap-10">
+      <PageHeader
+        eyebrow={
+          <p
             className={cn(
-              "font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13",
+              "flex items-center gap-2.5 font-mono text-xs/4 tracking-[0.08em] text-subtle uppercase",
               loading && "invisible",
             )}
           >
-            {greeting.title}
-          </h1>
-          {loading ? (
-            <Skeleton className="h-12 w-80 max-w-full rounded-xl" />
-          ) : (
-            <OttoNote live={false} meta={greeting.meta} message={greeting.message} />
-          )}
-        </div>
-        <NewResumeMenu actions={actions} className="lg:hidden" />
-      </header>
+            <span
+              aria-hidden
+              className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface shadow-[var(--ring)]"
+            >
+              <OttoMark className="size-5" />
+            </span>
+            <span>
+              <span className="font-medium text-ink">{BRAND.mascotName}</span>
+              {greeting.meta ? <> · {greeting.meta}</> : null}
+            </span>
+          </p>
+        }
+        title={greeting.title}
+        titleClassName={cn(loading && "invisible")}
+        phrase={loading ? null : greeting.message}
+        actions={<NewResumeMenu actions={actions} className="lg:hidden" />}
+      >
+        {loading ? <Skeleton className="mt-2 h-11 w-[30rem] max-w-full rounded-xl" /> : null}
+      </PageHeader>
 
       {/* Until the steps are known nothing is drawn below them, so the page only grows downward. */}
       {upNext ? (
@@ -110,12 +121,13 @@ export function DashboardHome() {
           ) : null}
           {parts ? <parts.SkillGapCard /> : null}
 
+          {loading || resumes.length > 0 ? <SectionBand /> : null}
           {loading || resumes.length > 0 ? (
             <section aria-labelledby="recent-heading" className="flex flex-col gap-5">
               <div className="flex items-baseline justify-between gap-3">
                 <h2
                   id="recent-heading"
-                  className="font-sans text-xl/7 font-semibold tracking-[-0.015em] text-ink"
+                  className="font-sans text-2xl/8 font-semibold tracking-[-0.025em] text-ink"
                 >
                   {t.home.recent}
                 </h2>

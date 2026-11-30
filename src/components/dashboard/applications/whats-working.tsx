@@ -259,7 +259,7 @@ function WorkingArt({ comparison }: { comparison: Comparison | null }) {
   return (
     <div
       aria-hidden
-      className="relative h-40 overflow-hidden rounded-xl bg-surface-muted sm:h-full sm:min-h-44"
+      className="art-panel relative h-40 overflow-hidden rounded-[14px] tint-sky sm:h-full sm:min-h-44"
       style={{ "--otto-delay": "-4.6s" } as CSSProperties}
     >
       <div className="absolute inset-y-0 right-4 flex items-center gap-2.5 pb-4">

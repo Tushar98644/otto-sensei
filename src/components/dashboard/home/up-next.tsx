@@ -16,6 +16,8 @@ import type { UpNext as UpNextState } from "./use-up-next";
 
 const COLUMNS = ["", "", "md:grid-cols-2", "md:grid-cols-3"] as const;
 
+const BEZEL = "rounded-[20px] border border-border bg-surface p-2 shadow-[var(--sh-1)]";
+
 // On the interview's day the lead carries the prep pack's brief under it.
 export function leadBrief(state: UpNextState, now: number): string | null {
   const first = state.steps[0];
@@ -32,15 +34,18 @@ export function leadBrief(state: UpNextState, now: number): string | null {
 export function UpNextSkeleton() {
   const { home } = useMessages("dashboard");
   return (
-    <FolderCard tab={home.upNext} tone="lavender" bodyClassName="p-2" aria-hidden>
+    <div className={BEZEL} aria-hidden>
       <div className="grid gap-2 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:grid-cols-[max(15rem,calc((100%-1.5rem)/3-1rem))_minmax(0,1fr)]">
-        <div className="h-40 rounded-xl bg-surface-muted sm:h-full sm:min-h-44" />
+        <div className="art-panel relative h-44 rounded-[14px] sm:h-full sm:min-h-52" />
         <div className="flex flex-col gap-4 px-2 pt-2 pb-3 sm:justify-center sm:px-4 sm:py-5 lg:px-6">
+          <p className="font-mono text-[11px]/4 font-medium tracking-[0.08em] text-pass-ink uppercase">
+            {home.upNext}
+          </p>
           <Skeleton className="h-8 w-4/5 rounded-lg" />
           <Skeleton className="h-11 w-44 rounded-xl" />
         </div>
       </div>
-    </FolderCard>
+    </div>
   );
 }
 
@@ -68,6 +73,9 @@ export function UpNext({
     .map((step) => stepView(step, state, actions, now, t, format));
   const progress = setup ? setup.progress : undefined;
   const brief = leadBrief(state, now);
+  const progressKey = setup ? (
+    <SetupProgress done={setup.progress.done} total={setup.progress.total} onHide={setup.hide} />
+  ) : null;
 
   return (
     <section
@@ -79,36 +87,28 @@ export function UpNext({
         {t.home.upNext}
       </h2>
       <div className="flex flex-col gap-4">
-        <FolderCard
-          tab={t.home.upNext}
-          tone="lavender"
-          tabEnd={
-            setup ? (
-              <SetupProgress
-                done={setup.progress.done}
-                total={setup.progress.total}
-                onHide={setup.hide}
-              />
-            ) : null
-          }
-          bodyClassName="p-2"
-        >
-          {first && isUpload(first) ? (
+        {first && isUpload(first) ? (
+          <FolderCard tab={t.home.upNext} tone="lavender" tabEnd={progressKey} bodyClassName="p-2">
             <div className="p-2 motion-safe:animate-fade-in sm:p-3">
               <UploadZone actions={actions} hasSample={hasSample} />
             </div>
-          ) : first ? (
-            <>
-              <LeadStep view={stepView(first, state, actions, now, t, format)} setup={progress} />
-              {brief ? (
-                <TodayBrief
-                  applicationId={brief}
-                  className="mx-2 mb-2 border-t border-border px-2 pt-5 pb-2 sm:px-4 lg:px-6"
-                />
-              ) : null}
-            </>
-          ) : null}
-        </FolderCard>
+          </FolderCard>
+        ) : first ? (
+          <div className={BEZEL}>
+            <LeadStep
+              view={stepView(first, state, actions, now, t, format)}
+              setup={progress}
+              label={t.home.upNext}
+              end={progressKey}
+            />
+            {brief ? (
+              <TodayBrief
+                applicationId={brief}
+                className="mx-2 mb-2 border-t border-border px-2 pt-5 pb-2 sm:px-4 lg:px-6"
+              />
+            ) : null}
+          </div>
+        ) : null}
         {others.length > 0 ? (
           <ul aria-label={t.home.moreToDo} className={cn("grid gap-4", COLUMNS[others.length])}>
             {others.map((view, index) => (

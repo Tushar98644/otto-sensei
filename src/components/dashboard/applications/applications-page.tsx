@@ -29,6 +29,7 @@ import { browserStorage } from "@/lib/browser-storage";
 import { resumeTitle } from "@/lib/resume/ops";
 import { useResumeList } from "@/lib/store/resume-store";
 import { emailActivity, emailTrackingPanel, skillGapsPanel, whatsWorkingPanel } from "../page-code";
+import { PageHeader } from "../page-header";
 import { LazyApplicationDialog } from "./lazy-application-dialog";
 import type { ApplicationDialogTarget } from "./application-dialog";
 import { ApplicationFilters } from "./application-filters";
@@ -182,30 +183,28 @@ export function ApplicationsPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div className="min-w-0">
-          <h1 className="font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13">
-            {t.page.title}
-          </h1>
-          <p className="mt-2 max-w-prose text-base/7 text-muted">
-            {status === "ready" && items.length > 0
-              ? fmt(t.page.soFar, {
-                  applications: format.plural(t.count.applications, totals.applications),
-                  interviews: format.plural(t.count.interviews, totals.interviews),
-                })
-              : t.page.intro}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {status === "ready" && (items.length > 0 || waiting > 0) ? (
-            <ViewToggle view={view} onChange={pickView} />
-          ) : null}
-          <Button onClick={() => void add()}>
-            <Plus aria-hidden />
-            {t.page.add}
-          </Button>
-        </div>
-      </header>
+      <PageHeader
+        title={t.page.title}
+        lead={
+          status === "ready" && items.length > 0
+            ? fmt(t.page.soFar, {
+                applications: format.plural(t.count.applications, totals.applications),
+                interviews: format.plural(t.count.interviews, totals.interviews),
+              })
+            : t.page.intro
+        }
+        actions={
+          <>
+            {status === "ready" && (items.length > 0 || waiting > 0) ? (
+              <ViewToggle view={view} onChange={pickView} />
+            ) : null}
+            <Button onClick={() => void add()}>
+              <Plus aria-hidden />
+              {t.page.add}
+            </Button>
+          </>
+        }
+      />
 
       {full ? (
         <OttoNote live={false} message={otto.limit.tool("tracker", false)}>

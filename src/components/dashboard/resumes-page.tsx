@@ -16,6 +16,7 @@ import { cardId, filterCounts, libraryView, type LibraryFilter, type LibrarySort
 import { WELL_HEIGHT } from "./library/paper-well";
 import { LibraryToolbar } from "./library-toolbar";
 import { NewResumeMenu } from "./new-resume-menu";
+import { PageHeader } from "./page-header";
 import { resumeSections } from "./page-code";
 import { useStudioActions, type StudioActions } from "./use-studio-actions";
 import { RecentlyDeletedLink } from "./trash/recently-deleted-link";
@@ -70,16 +71,14 @@ export function ResumesPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 motion-safe:animate-fade-in">
-        <div className="min-w-0 flex-[1_1_20rem]">
-          <h1 className="font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13">
-            {library.title}
-          </h1>
-          <LibraryFacts total={hydrated ? resumes.length : 0} tailored={tailored} />
-        </div>
-        {/* From lg the sidebar holds the New resume menu. */}
-        <NewResumeMenu actions={actions} align="end" className="lg:hidden" />
-      </header>
+      {/* From lg the sidebar holds the New resume menu. */}
+      <PageHeader
+        title={library.title}
+        className="motion-safe:animate-fade-in"
+        actions={<NewResumeMenu actions={actions} align="end" className="lg:hidden" />}
+      >
+        <LibraryFacts total={hydrated ? resumes.length : 0} tailored={tailored} />
+      </PageHeader>
 
       {!hydrated ? (
         <LoadingGrid />
@@ -219,7 +218,7 @@ function LoadingGrid() {
           <li key={index} className="flex flex-col">
             <Skeleton className="h-8 w-28 rounded-t-xl rounded-b-none" />
             <div className="flex flex-col gap-3 rounded-[20px] rounded-tl-none border border-border bg-surface p-2">
-              <div className={cn("rounded-xl bg-surface-muted", WELL_HEIGHT)} />
+              <div className={cn("art-panel relative rounded-[14px]", WELL_HEIGHT)} />
               <div className="flex flex-col gap-2 px-2 pt-2 pb-3">
                 <Skeleton className="h-5 w-2/3" />
                 <Skeleton className="h-4 w-1/2" />

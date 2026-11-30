@@ -25,7 +25,7 @@ export function PaperWell({
       aria-hidden
       onClick={onOpen}
       className={cn(
-        "relative block w-full overflow-hidden rounded-xl bg-surface-muted [content-visibility:auto]",
+        "art-panel relative block w-full overflow-hidden rounded-[14px] tint-mint [content-visibility:auto]",
         WELL_HEIGHT,
       )}
     >

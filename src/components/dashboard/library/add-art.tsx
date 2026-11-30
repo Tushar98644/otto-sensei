@@ -33,7 +33,7 @@ export function AddArt() {
     <span
       aria-hidden
       className={cn(
-        "relative block w-full overflow-hidden rounded-xl bg-surface-muted",
+        "art-panel relative block w-full overflow-hidden rounded-[14px] tint-mint",
         WELL_HEIGHT,
       )}
       style={{ "--otto-delay": "-2.2s" } as CSSProperties}

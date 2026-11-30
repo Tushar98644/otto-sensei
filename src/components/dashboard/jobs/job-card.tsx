@@ -67,40 +67,66 @@ const STAGGERED = 6;
 const META_PART =
   "relative min-w-0 pl-4 before:absolute before:top-1/2 before:left-1.5 before:size-0.75 before:-translate-y-1/2 before:rounded-full before:bg-border-strong";
 
-const BADGE = "inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full text-xs/none font-medium";
-const SEAL = "flex size-4.5 items-center justify-center rounded-full";
+const BADGE = "inline-flex h-8 shrink-0 items-center gap-2 text-xs/none font-medium";
+
+// How much of the ring each match fills.
+const FILL = { strong: 1, good: 0.7, stretch: 0.35 } as const;
+
+function FitRing({ fill, check }: { fill: number; check: boolean }) {
+  return (
+    <span aria-hidden className="relative flex size-8 shrink-0 items-center justify-center">
+      <svg viewBox="0 0 32 32" className="absolute inset-0 size-8 -rotate-90">
+        <circle
+          cx={16}
+          cy={16}
+          r={13.5}
+          fill="none"
+          strokeWidth={2.5}
+          className="stroke-[#e3e8e5]"
+        />
+        {fill > 0 ? (
+          <circle
+            cx={16}
+            cy={16}
+            r={13.5}
+            fill="none"
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            pathLength={1}
+            strokeDasharray="1 1"
+            strokeDashoffset={1 - fill}
+            className="stroke-accent"
+          />
+        ) : null}
+      </svg>
+      {check ? <Check className="size-3.5 text-accent" strokeWidth={2.75} /> : null}
+    </span>
+  );
+}
 
 function MatchBadge({ match }: { match: JobMatch }) {
   const { card } = useMessages("jobs");
-  if (match.label === "strong") {
+  const label = match.label;
+  if (label === null) {
     return (
-      <span className={cn(BADGE, "bg-pass-soft pr-2.5 pl-1 text-pass-ink")}>
-        <span className={cn(SEAL, "bg-pass text-white shadow-[0_1px_1px_rgb(23_97_58/0.35)]")}>
-          <Check aria-hidden className="size-3" strokeWidth={3} />
-        </span>
-        {card.strong}
+      <span className={cn(BADGE, "text-subtle")}>
+        <FitRing fill={0} check={false} />
+        {card.noOverlap}
       </span>
     );
   }
-  if (match.label === "good") {
-    return (
-      <span className={cn(BADGE, "bg-surface-muted pr-2.5 pl-1 text-ink")}>
-        <span className={cn(SEAL, "bg-surface text-ink shadow-control ring-1 ring-ink/8")}>
-          <Check aria-hidden className="size-3" strokeWidth={2.75} />
-        </span>
-        {card.good}
-      </span>
-    );
-  }
-  if (match.label === "stretch") {
-    return (
-      <span className={cn(BADGE, "bg-surface-muted pr-2.5 pl-1 text-muted")}>
-        <span aria-hidden className={cn(SEAL, "border border-dashed border-border-strong")} />
-        {card.stretch}
-      </span>
-    );
-  }
-  return <span className={cn(BADGE, "bg-surface-muted px-2.5 text-muted")}>{card.noOverlap}</span>;
+  const words = { strong: card.strong, good: card.good, stretch: card.stretch }[label];
+  return (
+    <span
+      className={cn(
+        BADGE,
+        label === "strong" ? "text-pass-ink" : label === "good" ? "text-ink" : "text-muted",
+      )}
+    >
+      {words}
+      <FitRing fill={FILL[label]} check={label !== "stretch"} />
+    </span>
+  );
 }
 
 function SkillChips({
@@ -119,27 +145,22 @@ function SkillChips({
   const { shown, more } = skillList(items, max);
   if (shown.length === 0) return null;
   return (
-    <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3">
-      <p className="shrink-0 text-xs/7 font-medium text-subtle">{label}</p>
-      <ul className="flex flex-wrap gap-1.5">
+    <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+      <p className="shrink-0 font-mono text-[11px]/6 tracking-[0.02em] text-subtle">{label}</p>
+      <ul className="flex flex-wrap items-baseline gap-x-1 text-[0.8125rem]/6">
         {shown.map((skill) => (
           <li
             key={skill}
             className={cn(
-              "inline-flex h-7 max-w-full items-center gap-1 rounded-full px-2.5 text-xs/none",
-              found
-                ? "bg-surface-muted pl-2 font-medium text-ink"
-                : "border border-dashed border-border-strong/70 text-muted",
+              "max-w-full after:text-subtle after:content-[','] last:after:content-none",
+              found ? "font-medium text-pass-ink" : "text-muted",
             )}
           >
-            {found ? (
-              <Check aria-hidden className="size-3 shrink-0 text-pass" strokeWidth={2.75} />
-            ) : null}
-            <span className="truncate">{skill}</span>
+            <span>{skill}</span>
           </li>
         ))}
         {more > 0 ? (
-          <li className="inline-flex h-7 items-center px-1 text-xs/none text-subtle tabular-nums">
+          <li className="pl-1 text-xs/6 text-subtle tabular-nums">
             {fmt(card.andMore, { count: format.number(more) })}
           </li>
         ) : null}
@@ -203,7 +224,7 @@ export function JobCard({
 
   return (
     <li
-      className="motion-safe:animate-fade-in"
+      className="motion-safe:animate-fade-in [&:first-child>article]:rounded-t-[19px] [&:last-child>article]:rounded-b-[19px]"
       style={
         index < STAGGERED
           ? ({ animationDelay: `${index * STAGGER_MS}ms` } as CSSProperties)
@@ -213,16 +234,16 @@ export function JobCard({
       <article
         aria-labelledby={titleId}
         aria-describedby={reasonId}
-        className="flex flex-col gap-4 rounded-[20px] border border-border bg-surface p-4 shadow-[var(--sh-1)] transition-[translate,box-shadow,border-color] duration-200 ease-out hover:border-border-control hover:shadow-[var(--sh-2)] motion-safe:hover:-translate-y-0.5 sm:p-6"
+        className="flex flex-col gap-3.5 px-4 py-5 transition-colors duration-200 hover:bg-surface-hover/70 sm:px-6"
       >
         <div className="flex gap-3 sm:gap-4">
-          <CompanyMark name={job.company} size="lg" />
+          <CompanyMark name={job.company} size="md" />
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex items-start justify-between gap-3">
-              <p className="min-w-0 pt-0.5 text-sm/5 font-medium text-pretty text-muted">
+              <p className="min-w-0 pt-0.5 text-[0.8125rem]/5 font-medium text-pretty text-muted">
                 {job.company}
               </p>
-              <div className="-mt-0.5 flex shrink-0 flex-wrap justify-end gap-1.5 max-sm:hidden">
+              <div className="-mt-0.5 flex shrink-0 flex-wrap items-center justify-end gap-2 max-sm:hidden">
                 {badges}
               </div>
             </div>
@@ -230,13 +251,13 @@ export function JobCard({
               ref={titleRef}
               id={titleId}
               tabIndex={-1}
-              className="mt-0.5 text-lg/6 font-semibold tracking-tight text-pretty text-ink outline-none sm:text-xl/7"
+              className="mt-0.5 text-[1.0625rem]/6 font-semibold tracking-[-0.015em] text-pretty text-ink outline-none sm:text-lg/6"
             >
               {job.title}
             </h3>
             {/* Each part's dot sits in its own left padding, clipped at the line's start, so no line opens with one. */}
             <div className="mt-1.5 overflow-hidden">
-              <ul className="-ml-4 flex flex-wrap text-sm/6 text-muted">
+              <ul className="-ml-4 flex flex-wrap font-mono text-xs/6 text-muted">
                 {meta.map((part, at) => (
                   <li key={`${at}-${part}`} className={META_PART}>
                     {part}
@@ -269,15 +290,15 @@ export function JobCard({
                 ))}
               </ul>
             ) : null}
-            <div className="mt-3 flex flex-wrap gap-1.5 sm:hidden">{badges}</div>
+            <div className="mt-2 flex flex-wrap items-center gap-2 sm:hidden">{badges}</div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2.5 sm:pl-16">
+        <div className="flex flex-col gap-1.5 sm:pl-13">
           <p id={reasonId} className="sr-only">
             {job.match.reason}
           </p>
-          <div aria-hidden className="flex flex-col gap-2.5">
+          <div aria-hidden className="flex flex-col gap-1">
             {lead ? <p className="text-sm/6 text-pretty text-ink">{lead}</p> : null}
             <SkillChips label={card.found} items={job.match.found} max={FOUND_SHOWN} found />
             <SkillChips
@@ -295,7 +316,7 @@ export function JobCard({
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 sm:pl-16">
+        <div className="flex flex-wrap items-center gap-2 pt-1 sm:pl-13">
           {tailoredTitle ? (
             <Button size="sm" onClick={() => onOpenTailored(job)} className="max-sm:flex-1">
               {card.openTailored}

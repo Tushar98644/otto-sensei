@@ -293,7 +293,7 @@ function PackSheet({
 }) {
   const rows = Math.min(Math.max(questions, 2), 3);
   return (
-    <div aria-hidden className="relative h-36 overflow-hidden rounded-xl bg-surface-muted">
+    <div aria-hidden className="art-panel relative h-36 overflow-hidden rounded-[14px] tint-sky">
       <div className="absolute inset-x-[18%] top-5">
         <div className="absolute inset-0 rotate-3 rounded-xs bg-surface shadow-page transition duration-300 ease-out group-hover/art:rotate-6" />
         <div className="relative flex -rotate-1 flex-col gap-2 rounded-xs bg-surface p-3 shadow-page transition duration-300 ease-out group-hover/art:-translate-y-2 group-hover/art:shadow-page-lift">
@@ -346,8 +346,8 @@ export function PackCard({ pack, now, index }: { pack: PrepSummary; now: number;
             {fmt(t.cards.made, { day: formatDay(format, pack.createdAt, now || pack.createdAt) })}
           </span>
         }
-        className="w-full"
-        bodyClassName="flex flex-col p-2 transition duration-200 ease-out group-hover/art:shadow-page-lift has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+        className="w-full transition duration-200 ease-out group-hover/art:shadow-page-lift has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+        bodyClassName="flex flex-col p-2"
       >
         <PackSheet company={pack.company} questions={pack.questions} stories={pack.stories} />
         <div className="flex flex-1 flex-col gap-3 px-3 pt-4 pb-2">

@@ -42,7 +42,7 @@ export function EmailArt({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={cn("relative h-40 overflow-hidden rounded-xl bg-surface-muted", className)}
+      className={cn("art-panel relative h-40 overflow-hidden rounded-[14px] tint-sky", className)}
       style={{ "--otto-delay": "-2.2s" } as CSSProperties}
     >
       <div className="absolute top-1/2 right-3 grid w-40 -translate-y-1/2 grid-cols-2 gap-1.5">

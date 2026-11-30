@@ -12,7 +12,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { openFeaturePrompt } from "@/components/account/upgrade-prompt";
 import { ROUTES } from "@/components/site/routes";
-import { FolderCard } from "@/components/ui/folder-card";
 import { ProMark } from "@/components/ui/pro-mark";
 import { useMessages } from "@/i18n/client";
 import type { Resume } from "@/lib/resume/schema";
@@ -101,29 +100,30 @@ export function ActionCards({
           </li>
         ))}
       </ul>
-      <ul className="grid grid-cols-3 gap-x-5 max-md:hidden">
+      <ul className="grid grid-cols-3 gap-4 max-md:hidden">
         {items.map((item) => (
           <li
             key={item.tab}
-            className="group/action group/otto relative rounded-2xl has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+            className="group/action group/otto relative flex flex-col rounded-[20px] border border-border bg-surface p-2 shadow-[var(--sh-1)] transition-colors duration-200 hover:border-border-control has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
           >
-            <FolderCard tab={item.tab} className="h-full" bodyClassName="flex flex-col p-2">
-              {item.art}
-              <div className="px-2 pt-4 pb-2">
-                <ActionTarget
-                  target={item.target}
-                  className="inline-flex items-center gap-1.5 text-base/6 font-medium text-ink outline-none after:absolute after:inset-0 after:rounded-2xl"
-                >
-                  {item.title}
-                  {item.pro ? <ProMark /> : null}
-                  <ArrowRight
-                    aria-hidden
-                    className="size-4 text-muted transition-transform group-hover/action:translate-x-0.5 group-hover/action:text-ink"
-                  />
-                </ActionTarget>
-                <p className="mt-1 text-sm/6 text-muted">{item.detail}</p>
-              </div>
-            </FolderCard>
+            {item.art}
+            <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
+              <p className="font-mono text-[11px]/4 font-medium tracking-[0.08em] text-subtle uppercase">
+                {item.tab}
+              </p>
+              <ActionTarget
+                target={item.target}
+                className="mt-3 inline-flex flex-wrap items-center gap-x-1.5 text-lg/6 font-semibold tracking-[-0.02em] text-ink outline-none after:absolute after:inset-0 after:rounded-[20px]"
+              >
+                {item.title}
+                {item.pro ? <ProMark className="font-mono text-[11px] font-normal" /> : null}
+                <ArrowRight
+                  aria-hidden
+                  className="size-4 text-subtle transition-transform group-hover/action:translate-x-0.5 group-hover/action:text-ink"
+                />
+              </ActionTarget>
+              <p className="mt-1.5 text-sm/6 text-pretty text-muted">{item.detail}</p>
+            </div>
           </li>
         ))}
       </ul>

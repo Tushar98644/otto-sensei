@@ -434,10 +434,10 @@ export function ApplicationsBoard({
         </div>
       </div>
 
-      {/* 1.5rem, not 2rem: 100vw counts a classic scrollbar, which must not widen the page. */}
+      {/* 2rem, not the column's 2.5rem: 100vw counts a classic scrollbar, which must not widen the page. */}
       <div
         ref={scrollerRef}
-        className="md:-mr-8 md:overflow-x-auto md:pr-8 md:pb-3 lg:-mr-[calc(max(0px,(100vw-15rem-64rem)/2)+1.5rem)] lg:pr-[calc(max(0px,(100vw-15rem-64rem)/2)+1.5rem)]"
+        className="md:-mr-8 md:overflow-x-auto md:pr-8 md:pb-3 lg:-mr-[calc(max(0px,(100vw-15rem-66rem)/2)+2rem)] lg:pr-[calc(max(0px,(100vw-15rem-66rem)/2)+2rem)]"
       >
         <div className="flex flex-col md:w-max md:flex-row md:gap-3">
           {BOARD_COLUMNS.map((name) => column(name))}

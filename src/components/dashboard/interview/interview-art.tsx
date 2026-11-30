@@ -15,7 +15,7 @@ export function Stage({ className, children }: { className?: string; children: R
   return (
     <div
       aria-hidden
-      className={cn("relative overflow-hidden rounded-xl bg-surface-muted", className)}
+      className={cn("art-panel relative overflow-hidden rounded-[14px] tint-sky", className)}
       style={{ "--otto-delay": "-1.4s" } as CSSProperties}
     >
       {children}

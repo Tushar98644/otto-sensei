@@ -30,6 +30,7 @@ import { offerLabel } from "../plan-slip";
 import { useStudioActions } from "../use-studio-actions";
 import { useTargetWords } from "./use-target-words";
 import { useApplications } from "../applications/use-applications";
+import { PageHeader } from "../page-header";
 import {
   entryApplication,
   fieldsOfEntry,
@@ -407,24 +408,22 @@ export function LettersPage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div className="min-w-0">
-          <h1 className="font-display text-4xl/10 font-normal tracking-tight text-ink sm:text-5xl/13">
-            {page.title}
-          </h1>
-          <p className="mt-2 max-w-prose text-base/7 text-pretty text-muted">
-            {listed && entries.length > 0
-              ? fmt(page.tally, { kinds: kindsTally(counts, t, format) })
-              : page.intro}
-          </p>
-        </div>
-        {pro === true && listed && ownResume && (entries.length > 0 || showReady) ? (
-          <Button variant="secondary" onClick={() => compose("letter")}>
-            <PenLine aria-hidden />
-            {page.write}
-          </Button>
-        ) : null}
-      </header>
+      <PageHeader
+        title={page.title}
+        lead={
+          listed && entries.length > 0
+            ? fmt(page.tally, { kinds: kindsTally(counts, t, format) })
+            : page.intro
+        }
+        actions={
+          pro === true && listed && ownResume && (entries.length > 0 || showReady) ? (
+            <Button variant="secondary" onClick={() => compose("letter")}>
+              <PenLine aria-hidden />
+              {page.write}
+            </Button>
+          ) : null
+        }
+      />
 
       {(!listed || (entries.length === 0 && planLoading)) && writings.status !== "error" ? (
         <LoadingState />
