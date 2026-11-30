@@ -1,202 +1,252 @@
 [
   {
     "route": "/[lang]",
-    "initial_kb": 217,
-    "total_kb": 505
+    "initial_kb": 230,
+    "total_kb": 547
   },
   {
     "route": "/[lang]/acceptable-use",
-    "initial_kb": 207,
-    "total_kb": 364
+    "initial_kb": 223,
+    "total_kb": 394
   },
   {
     "route": "/[lang]/account",
-    "initial_kb": 338,
-    "total_kb": 502
+    "initial_kb": 369,
+    "total_kb": 553
   },
   {
     "route": "/[lang]/ats",
-    "initial_kb": 206,
-    "total_kb": 363
+    "initial_kb": 222,
+    "total_kb": 393
   },
   {
     "route": "/[lang]/ats/[system]",
-    "initial_kb": 211,
-    "total_kb": 368
+    "initial_kb": 227,
+    "total_kb": 398
   },
   {
     "route": "/[lang]/compare",
-    "initial_kb": 206,
-    "total_kb": 363
+    "initial_kb": 222,
+    "total_kb": 393
   },
   {
     "route": "/[lang]/compare/[competitor]",
-    "initial_kb": 206,
-    "total_kb": 363
+    "initial_kb": 222,
+    "total_kb": 393
+  },
+  {
+    "route": "/[lang]/cover-letter-generator",
+    "initial_kb": 222,
+    "total_kb": 393
   },
   {
     "route": "/[lang]/dashboard",
-    "initial_kb": 349,
-    "total_kb": 1515
+    "initial_kb": 375,
+    "total_kb": 1850
   },
   {
     "route": "/[lang]/dashboard/account",
-    "initial_kb": 375,
-    "total_kb": 1524
+    "initial_kb": 405,
+    "total_kb": 1848
   },
   {
     "route": "/[lang]/dashboard/applications",
-    "initial_kb": 328,
-    "total_kb": 1505
+    "initial_kb": 367,
+    "total_kb": 1836
   },
   {
     "route": "/[lang]/dashboard/applications/[id]",
-    "initial_kb": 308,
-    "total_kb": 1574
+    "initial_kb": 325,
+    "total_kb": 1909
   },
   {
     "route": "/[lang]/dashboard/applications/[id]/prep",
-    "initial_kb": 314,
-    "total_kb": 1482
+    "initial_kb": 328,
+    "total_kb": 1788
   },
   {
     "route": "/[lang]/dashboard/career-log",
-    "initial_kb": 312,
-    "total_kb": 1485
+    "initial_kb": 329,
+    "total_kb": 1797
   },
   {
     "route": "/[lang]/dashboard/career-log/check-in",
-    "initial_kb": 308,
-    "total_kb": 1476
+    "initial_kb": 325,
+    "total_kb": 1785
   },
   {
     "route": "/[lang]/dashboard/formats",
-    "initial_kb": 299,
-    "total_kb": 1467
+    "initial_kb": 313,
+    "total_kb": 1773
   },
   {
     "route": "/[lang]/dashboard/interview",
-    "initial_kb": 301,
-    "total_kb": 1475
+    "initial_kb": 325,
+    "total_kb": 1794
   },
   {
     "route": "/[lang]/dashboard/interview/[id]",
-    "initial_kb": 314,
-    "total_kb": 1482
+    "initial_kb": 328,
+    "total_kb": 1788
   },
   {
     "route": "/[lang]/dashboard/jobs",
-    "initial_kb": 341,
-    "total_kb": 1518
+    "initial_kb": 380,
+    "total_kb": 2130
   },
   {
     "route": "/[lang]/dashboard/letters",
-    "initial_kb": 316,
-    "total_kb": 1911
+    "initial_kb": 335,
+    "total_kb": 2228
   },
   {
     "route": "/[lang]/dashboard/portfolio",
-    "initial_kb": 296,
-    "total_kb": 1464
+    "initial_kb": 308,
+    "total_kb": 1768
   },
   {
     "route": "/[lang]/dashboard/resumes",
-    "initial_kb": 322,
-    "total_kb": 1474
+    "initial_kb": 342,
+    "total_kb": 1783
   },
   {
     "route": "/[lang]/dashboard/trash",
-    "initial_kb": 296,
-    "total_kb": 1464
+    "initial_kb": 309,
+    "total_kb": 1768
   },
   {
     "route": "/[lang]/extension/connect",
-    "initial_kb": 215,
-    "total_kb": 372
+    "initial_kb": 235,
+    "total_kb": 406
+  },
+  {
+    "route": "/[lang]/free-tools",
+    "initial_kb": 222,
+    "total_kb": 393
+  },
+  {
+    "route": "/[lang]/github-portfolio",
+    "initial_kb": 222,
+    "total_kb": 393
+  },
+  {
+    "route": "/[lang]/hiring-signals",
+    "initial_kb": 226,
+    "total_kb": 397
+  },
+  {
+    "route": "/[lang]/interview-prep",
+    "initial_kb": 222,
+    "total_kb": 393
+  },
+  {
+    "route": "/[lang]/job-application-tracker",
+    "initial_kb": 222,
+    "total_kb": 393
   },
   {
     "route": "/[lang]/job-match",
-    "initial_kb": 229,
-    "total_kb": 536
+    "initial_kb": 247,
+    "total_kb": 599
+  },
+  {
+    "route": "/[lang]/job-post-checker",
+    "initial_kb": 232,
+    "total_kb": 403
   },
   {
     "route": "/[lang]/login",
-    "initial_kb": 213,
-    "total_kb": 370
+    "initial_kb": 234,
+    "total_kb": 405
   },
   {
     "route": "/[lang]/login/[variant]",
-    "initial_kb": 213,
-    "total_kb": 370
+    "initial_kb": 234,
+    "total_kb": 405
+  },
+  {
+    "route": "/[lang]/portfolio-website-builder",
+    "initial_kb": 222,
+    "total_kb": 393
   },
   {
     "route": "/[lang]/pricing",
-    "initial_kb": 216,
-    "total_kb": 373
+    "initial_kb": 242,
+    "total_kb": 413
   },
   {
     "route": "/[lang]/privacy",
-    "initial_kb": 207,
-    "total_kb": 364
+    "initial_kb": 223,
+    "total_kb": 394
   },
   {
     "route": "/[lang]/refunds",
-    "initial_kb": 207,
-    "total_kb": 364
+    "initial_kb": 223,
+    "total_kb": 394
   },
   {
     "route": "/[lang]/reminder",
-    "initial_kb": 208,
-    "total_kb": 365
+    "initial_kb": 226,
+    "total_kb": 397
   },
   {
     "route": "/[lang]/resume-builder",
-    "initial_kb": 206,
-    "total_kb": 363
+    "initial_kb": 222,
+    "total_kb": 393
+  },
+  {
+    "route": "/[lang]/resume-bullet-checker",
+    "initial_kb": 236,
+    "total_kb": 560
+  },
+  {
+    "route": "/[lang]/resume-checker",
+    "initial_kb": 241,
+    "total_kb": 554
   },
   {
     "route": "/[lang]/resume-examples",
-    "initial_kb": 206,
-    "total_kb": 363
+    "initial_kb": 222,
+    "total_kb": 393
   },
   {
     "route": "/[lang]/resume-examples/[role]",
-    "initial_kb": 209,
-    "total_kb": 478
+    "initial_kb": 226,
+    "total_kb": 774
   },
   {
     "route": "/[lang]/resume-templates",
-    "initial_kb": 209,
-    "total_kb": 380
+    "initial_kb": 228,
+    "total_kb": 412
   },
   {
     "route": "/[lang]/s/[slug]",
-    "initial_kb": 219,
-    "total_kb": 773
+    "initial_kb": 229,
+    "total_kb": 795
   },
   {
     "route": "/[lang]/studio",
-    "initial_kb": 303,
-    "total_kb": 1291
+    "initial_kb": 329,
+    "total_kb": 1400
   },
   {
     "route": "/[lang]/terms",
-    "initial_kb": 207,
-    "total_kb": 364
+    "initial_kb": 223,
+    "total_kb": 394
   },
   {
     "route": "/_global-error",
-    "initial_kb": 187,
+    "initial_kb": 183,
     "total_kb": 340
   },
   {
     "route": "/_not-found",
-    "initial_kb": 206,
-    "total_kb": 363
+    "initial_kb": 204,
+    "total_kb": 365
   },
   {
     "route": "/p/[slug]",
-    "initial_kb": 218,
-    "total_kb": 605
+    "initial_kb": 233,
+    "total_kb": 635
   }
 ]
