@@ -6,14 +6,13 @@ import { CheckResumeLink } from "./check-resume-link";
 import { HOME_ANCHORS, type HomeContext, loadHomeContext } from "./context";
 import s from "./hero.module.css";
 import { HeroCards } from "./hero-cards";
-import p from "./hero-panes.module.css";
 import {
   ChromePane,
   CheckPane,
   type HeroMessages,
+  HomePane,
   JobsPane,
   OttoMark,
-  TodayPane,
 } from "./hero-panes";
 import { HeroPhone } from "./hero-phone";
 import { HeroTabList, HeroTabPanel, HeroTabs } from "./hero-tabs";
@@ -22,9 +21,9 @@ import { SAMPLE, TAB_KEYS, type TabKey } from "./sample";
 import ui from "./ui.module.css";
 
 const TAB_ICONS: Record<TabKey, IconName> = {
-  today: "today",
+  home: "house",
   check: "scan",
-  jobs: "pin",
+  jobs: "search",
   chrome: "puzzle",
 };
 
@@ -66,15 +65,15 @@ function HeroStage({ t, ctx }: { t: HeroMessages; ctx: HomeContext }) {
               </div>
               <div className={s.panes}>
                 <HeroTabPanel index={0}>
-                  <TodayPane t={t} />
+                  <HomePane t={t} />
                 </HeroTabPanel>
-                <HeroTabPanel index={1} className={p.mv}>
+                <HeroTabPanel index={1}>
                   <CheckPane t={t} />
                 </HeroTabPanel>
-                <HeroTabPanel index={2} className={p.mv}>
+                <HeroTabPanel index={2}>
                   <JobsPane t={t} ctx={ctx} />
                 </HeroTabPanel>
-                <HeroTabPanel index={3} className={p.mv}>
+                <HeroTabPanel index={3}>
                   <ChromePane t={t} />
                 </HeroTabPanel>
               </div>
@@ -126,7 +125,7 @@ export async function HomeHero() {
         </ul>
       </div>
       <HeroStage t={t} ctx={ctx} />
-      <HeroPhone t={t} />
+      <HeroPhone t={t} ctx={ctx} />
     </section>
   );
 }

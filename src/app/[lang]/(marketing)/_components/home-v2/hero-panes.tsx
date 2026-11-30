@@ -1,11 +1,11 @@
-import type { CSSProperties } from "react";
+import type { ReactNode } from "react";
 import { fmt } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages";
 import { rich } from "@/i18n/rich";
 import { cn } from "@/lib/utils";
 import type { HomeContext } from "./context";
 import p from "./hero-panes.module.css";
-import { Cursor, Icon, type IconName, MapBase } from "./icons";
+import { Icon, type IconName, MapBase } from "./icons";
 import { OTTO_MARK, SAMPLE } from "./sample";
 import ui from "./ui.module.css";
 
@@ -60,327 +60,266 @@ export function Fields({ rows, className }: { rows: readonly FieldRow[]; classNa
   );
 }
 
-export function MatchPill({ t, strong }: { t: HeroMessages; strong: boolean }) {
-  return (
-    <span className={cn(ui.pill, strong ? ui.pGreen : ui.pGrey, p.pill, strong && p.strong)}>
-      {strong ? t.match.strong : t.match.good}
-    </span>
-  );
+// The resume check's findings on the floating card: work history read, dates and skills to fix.
+export function checkRows(t: HeroMessages): FieldRow[] {
+  const f = t.check.fields;
+  return [
+    { ...f.work, state: "ok" },
+    { label: f.dates.label, value: f.dates.value, state: "warn" },
+    { label: f.skills.label, value: f.skills.value, state: "warn" },
+  ];
 }
 
-const NAV: readonly (readonly [keyof HeroMessages["app"]["nav"], IconName])[] = [
-  ["today", "today"],
-  ["jobs", "pin"],
+type NavKey = keyof HeroMessages["app"]["nav"];
+
+// The app's sidebar, in its order (dashboard nav.ts).
+const NAV: readonly (readonly [NavKey, IconName])[] = [
+  ["home", "house"],
   ["resumes", "file"],
-  ["applications", "board"],
-  ["prep", "mic"],
-  ["letters", "pen"],
+  ["jobs", "search"],
+  ["applications", "brief"],
+  ["letters", "mail"],
+  ["interview", "chat"],
+  ["portfolio", "globe"],
+  ["careerLog", "pen"],
 ];
 
-function AppSide({ t, on }: { t: HeroMessages; on: keyof HeroMessages["app"]["nav"] }) {
+function AppSide({ t, on }: { t: HeroMessages; on: NavKey }) {
   return (
     <div className={p.side}>
       <div className={p.brand}>
-        <OttoMark />
+        <OttoMark className={p.brandMark} />
         {SAMPLE.brand}
       </div>
-      <div className={p.search}>
-        <Icon name="search" />
-        {t.app.search}
-        <span className={cn(ui.kbd, p.kbd)}>⌘K</span>
+      <span className={cn(p.key, p.newKey)}>
+        <Icon name="plus" />
+        {t.app.newResume}
+        <Icon name="chev" className={p.down} />
+      </span>
+      <div className={p.nav}>
+        {NAV.map(([key, icon]) => (
+          <span key={key} className={cn(p.navI, key === on && p.on)}>
+            <Icon name={icon} />
+            {t.app.nav[key]}
+            {key === "resumes" ? <span className={p.count}>{SAMPLE.resumes}</span> : null}
+          </span>
+        ))}
       </div>
-      {NAV.map(([key, icon]) => (
-        <span key={key} className={cn(p.navI, key === on && p.on)}>
-          <Icon name={icon} />
-          {t.app.nav[key]}
-          {key === "today" ? <span className={p.count}>6</span> : null}
-        </span>
-      ))}
-      <div className={p.sideFoot}>
-        <div className={p.me}>
-          <span className={p.avatar}>{SAMPLE.initials}</span>
-          <div>
-            {SAMPLE.person}
-            <small>{t.app.plan}</small>
-          </div>
+      <div className={p.me}>
+        <span className={p.avatar}>{SAMPLE.initial}</span>
+        <div>
+          {SAMPLE.person}
+          <small>{SAMPLE.email}</small>
         </div>
       </div>
     </div>
   );
 }
 
-function Head({ date, title, lede }: { date: string; title: string; lede: string }) {
+// The sidebar on the canvas, the page on a raised white sheet beside it.
+function AppFrame({ t, on, children }: { t: HeroMessages; on: NavKey; children: ReactNode }) {
   return (
-    <div>
-      <div className={p.date}>{date}</div>
-      <div className={p.title}>{title}</div>
-      <div className={p.lede}>{rich(lede)}</div>
+    <div className={p.app} aria-hidden="true">
+      <AppSide t={t} on={on} />
+      <div className={p.sheet}>
+        <div className={p.page}>{children}</div>
+      </div>
     </div>
   );
 }
 
-const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
-
-export function TodayPane({ t }: { t: HeroMessages }) {
-  const { today, jobs } = t;
-  const stats = [
-    { icon: "pin", ...today.stats.matches, value: "6" },
-    { icon: "file", ...today.stats.review, value: "3" },
-    { icon: "mail", ...today.stats.followUps, value: "2" },
-    {
-      icon: "cal",
-      label: today.stats.interview.label,
-      value: today.stats.interview.time,
-      note: C.woodgrove,
-    },
-  ] as const;
-  const rows = [
-    { co: C.northwind, title: jobs.northwind.title, place: jobs.northwind.place, strong: true },
-    { co: C.fabrikam, title: jobs.fabrikam.long, place: jobs.fabrikam.place, strong: true },
-    { co: C.tailspin, title: jobs.tailspin.title, place: jobs.tailspin.place, strong: false },
-  ];
+export function HomeHead({ t }: { t: HeroMessages }) {
+  const { home } = t;
   return (
     <>
-      <p className="sr-only">{today.sr}</p>
-      <div className={p.app} aria-hidden="true">
-        <AppSide t={t} on="today" />
-        <div className={p.main}>
-          <div className={p.head}>
-            <Head
-              date={today.date}
-              title={fmt(today.hello, { name: SAMPLE.first })}
-              lede={today.ready}
-            />
-          </div>
-          <div className={p.stats}>
-            {stats.map((stat) => (
-              <div key={stat.label} className={p.stat}>
-                <div className={p.statL}>
-                  <Icon name={stat.icon} />
-                  {stat.label}
-                </div>
-                <div className={p.statV}>
-                  {stat.value}
-                  <small>{stat.note}</small>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className={p.grid}>
-            <div className={p.panel}>
-              <div className={p.panelH}>
-                <div>
-                  <b>{today.top.title}</b>
-                  <span className={p.note}>{today.top.note}</span>
-                </div>
-                <span className={p.more}>
-                  {today.top.all}
-                  <Icon name="arrow" />
-                </span>
-              </div>
-              {rows.map((row, index) => (
-                <div key={row.co} className={p.job}>
-                  <span className={p.co}>{row.co.charAt(0)}</span>
-                  <div>
-                    <div className={p.jobT}>
-                      {row.title}
-                      <MatchPill t={t} strong={row.strong} />
-                    </div>
-                    <div className={p.jobM}>
-                      {row.co} · {row.place}
-                    </div>
-                  </div>
-                  <div className={p.jobA}>
-                    <span className={cn(ui.abtn, index === 0 && ui.pri)}>{today.review}</span>
-                    {index === 0 ? <Cursor className={p.cursor} /> : null}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className={p.panel}>
-              <div className={p.panelH}>
-                <b>{today.map.title}</b>
-                <span className={ui.abtn}>{today.map.open}</span>
-              </div>
-              <div className={p.mapWrap}>
-                <svg className={p.map} viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
-                  <MapBase />
-                  {(
-                    [
-                      [186, 92, 1, 0.5],
-                      [300, 118, 3, 0.62],
-                      [96, 150, 2, 0.74],
-                    ] as const
-                  ).map(([x, y, rank, d]) => (
-                    <g key={rank} className={p.pin} style={delay(d)}>
-                      <circle cx={x} cy={y} r="12" className={p.pinTop} />
-                      <text x={x} y={y + 4} className={p.pinN}>
-                        {rank}
-                      </text>
-                    </g>
-                  ))}
-                  {(
-                    [
-                      [248, 58, 0.86],
-                      [350, 176, 0.92],
-                      [150, 208, 0.98],
-                    ] as const
-                  ).map(([x, y, d]) => (
-                    <circle
-                      key={x}
-                      cx={x}
-                      cy={y}
-                      r="6.5"
-                      className={cn(p.pin, p.pinNew)}
-                      style={delay(d)}
-                    />
-                  ))}
-                  {(
-                    [
-                      [62, 92],
-                      [330, 40],
-                      [232, 232],
-                    ] as const
-                  ).map(([x, y]) => (
-                    <circle key={x} cx={x} cy={y} r="5" className={p.pinSaved} />
-                  ))}
-                </svg>
-              </div>
-              <div className={p.legend}>
-                <span>
-                  <i className={p.kTop} />
-                  {today.map.top}
-                </span>
-                <span>
-                  <i className={p.kNew} />
-                  {today.map.fresh}
-                </span>
-                <span>
-                  <i />
-                  {today.map.saved}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className={p.eyebrow}>
+        <OttoMark className={p.eyeMark} />
+        <span>
+          <b>{SAMPLE.otto}</b> · {home.meta}
+        </span>
       </div>
+      <div className={p.h1}>{home.title}</div>
+      <div className={cn(p.h1, p.phrase)}>{home.phrase}</div>
     </>
   );
 }
 
-function Paper({ t }: { t: HeroMessages }) {
-  const { zones } = t.check;
-  const bar = (width?: string) => <div className={p.pb} style={width ? { width } : undefined} />;
+// The Home page's lead card: the interview on a calendar page, then the step and its key.
+export function UpNext({ t }: { t: HeroMessages }) {
+  const { home } = t;
   return (
-    <div className={p.paper}>
-      <div className={p.zone}>
-        <span className={p.zoneL}>{zones.name}</span>
-        <div className={cn(p.pb, p.n)} />
-        {bar("72%")}
-      </div>
-      <div className={p.zone}>
-        <span className={p.zoneL}>{zones.work}</span>
-        <div className={cn(p.pb, p.h)} />
-        {bar()}
-        {bar("88%")}
-        {bar("64%")}
-        {bar()}
-        {bar("78%")}
-      </div>
-      <div className={cn(p.zone, p.meh)}>
-        <span className={p.zoneL}>{zones.dates}</span>
-        {bar("46%")}
-        {bar("38%")}
-      </div>
-      <div className={cn(p.zone, p.bad)}>
-        <span className={p.zoneL}>{zones.table}</span>
-        <div className={cn(p.pb, p.h)} />
-        <div className={p.tbl}>
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
+    <div className={cn(p.bez, p.lead)}>
+      <div className={cn(p.art, p.sky, p.leadArt)}>
+        <div className={p.cal}>
+          <b>{home.month}</b>
+          <span>1</span>
+          <small>{home.weekday}</small>
         </div>
+        <OttoMark className={p.artOtto} />
       </div>
-      <div className={cn(p.pb, p.h)} />
-      {bar("70%")}
-      <div className={p.scanline} />
+      <div className={p.leadB}>
+        <span className={p.upNext}>{home.upNext}</span>
+        <span className={p.when}>{home.when}</span>
+        <div className={p.leadT}>{fmt(home.step, { company: C.woodgrove })}</div>
+        <div className={p.leadS}>{home.role}</div>
+        <span className={p.key}>
+          {home.start}
+          <Icon name="arrow" />
+        </span>
+      </div>
     </div>
   );
 }
 
-// The resume check's five rows; short values fit the phone.
-export function checkRows(t: HeroMessages, short = false): FieldRow[] {
-  const f = t.check.fields;
-  return [
-    { ...f.contact, state: "ok" },
-    { ...f.work, state: "ok" },
-    { ...f.titles, state: "ok" },
-    { label: f.dates.label, value: short ? f.dates.short : f.dates.value, state: "warn" },
-    { label: f.skills.label, value: short ? f.skills.short : f.skills.value, state: "warn" },
-  ];
+const TOOLS = [
+  { key: "check", tint: p.mint, art: 1 },
+  { key: "tailor", tint: p.sand, art: 1 },
+  { key: "formats", tint: p.sky, art: 3 },
+] as const;
+
+export function HomePane({ t }: { t: HeroMessages }) {
+  const { home } = t;
+  return (
+    <>
+      <p className="sr-only">{home.sr}</p>
+      <AppFrame t={t} on="home">
+        <HomeHead t={t} />
+        <UpNext t={t} />
+        <div className={p.tools}>
+          {TOOLS.map((tool) => (
+            <div key={tool.key} className={p.bez}>
+              <div className={cn(p.art, p.toolArt, tool.tint)}>
+                {Array.from({ length: tool.art }, (_, index) => (
+                  <i key={index} className={tool.key === "tailor" ? p.post : p.doc} />
+                ))}
+              </div>
+              <div className={p.toolB}>
+                <span className={p.km}>{home.tools[tool.key].tab}</span>
+                <span className={p.toolT}>
+                  {home.tools[tool.key].title}
+                  <Icon name="arrow" />
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </AppFrame>
+    </>
+  );
 }
 
+// The resume check's "Otto says" line: what it read, then the two flags.
+export function CheckSays({ t }: { t: HeroMessages }) {
+  const { check } = t;
+  return (
+    <div className={p.says}>
+      <OttoMark className={p.saysMark} />
+      <div>
+        <div className={p.saysMeta}>
+          <b>{SAMPLE.otto}</b> · {check.read}
+        </div>
+        <div className={p.saysT}>{check.says}</div>
+        <div className={p.flags}>
+          <span className={p.flagWarn}>
+            <Icon name="alert" />
+            {check.toFix}
+          </span>
+          <span className={p.flagOk}>
+            <Icon name="check" />
+            {check.passed}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function FixFirst({ t }: { t: HeroMessages }) {
+  const { first } = t.check;
+  return (
+    <div className={p.first}>
+      <b>{first.title}</b>
+      <span className={p.firstNote}>{first.note}</span>
+      {[first.skills, first.dates].map((fix, index) => (
+        <div key={fix.title} className={p.fixRow}>
+          <span className={p.num}>{index + 1}</span>
+          <div>
+            <b>{fix.title}</b>
+            <span>{fix.detail}</span>
+          </div>
+          <span className={ui.abtn}>
+            {first.show}
+            <Icon name="arrow" />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// What a recruiter notices, beside what hiring software reads.
+export function CheckCols({ t }: { t: HeroMessages }) {
+  const { check } = t;
+  const { reads } = check;
+  return (
+    <div className={p.cols}>
+      <div>
+        <b className={p.colH}>{check.notices.title}</b>
+        <div className={p.notice}>
+          <Icon name="alert" />
+          {check.notices.line}
+          <Icon name="chev" />
+        </div>
+      </div>
+      <div className={p.reads}>
+        <div className={p.readsH}>
+          <b>{reads.title}</b>
+          <span>{reads.meta}</span>
+        </div>
+        <ol className={p.readsT}>
+          <li>{SAMPLE.person}</li>
+          <li>{t.home.role}</li>
+          <li>{fmt(reads.contact, { email: SAMPLE.email })}</li>
+          <li className={p.caps}>{reads.work}</li>
+          <li>{reads.role}</li>
+          <li>{reads.line}</li>
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+// The studio's Recruiter view (step 2 of 5): no sidebar, a step bar, Otto's read and what software reads.
 export function CheckPane({ t }: { t: HeroMessages }) {
   const { check } = t;
-  const fix = check.lineFix;
   return (
     <>
       <p className="sr-only">{check.sr}</p>
-      <div className={p.app} aria-hidden="true">
-        <AppSide t={t} on="resumes" />
-        <div className={p.main}>
-          <div className={p.head}>
-            <Head
-              date={fmt(check.file, { file: SAMPLE.file })}
-              title={check.title}
-              lede={check.lede}
-            />
-            <div className={p.acts}>
-              <span className={ui.abtn}>{check.keep}</span>
-              <span className={cn(ui.abtn, ui.pri)}>
-                {check.fix}
-                <Icon name="arrow" />
-              </span>
-            </div>
-          </div>
-          <div className={p.ck}>
-            <Paper t={t} />
-            <div className={p.ckR}>
-              <div className={p.panel}>
-                <div className={p.panelH}>
-                  <b>{check.reads}</b>
-                  <span className={cn(ui.pill, ui.pGrey, p.pill)}>{t.sample.tag}</span>
-                </div>
-                <Fields rows={checkRows(t)} className={p.ckf} />
-              </div>
-              <div className={p.panel}>
-                <div className={p.panelH}>
-                  <div>
-                    <b>{fix.title}</b>
-                    <span className={p.note}>{fix.section}</span>
-                  </div>
-                  <span className={cn(ui.abtn, ui.pri)}>{fix.use}</span>
-                </div>
-                <div className={p.lfmB}>
-                  <div className={p.lfRow}>
-                    <span className={p.lfK}>{fix.before}</span>
-                    <span>
-                      <s>{fix.old}</s>
-                    </span>
-                  </div>
-                  <div className={p.lfRow}>
-                    <span className={cn(p.lfK, p.g)}>{fix.after}</span>
-                    <span>
-                      {rich(fix.fixed, { b: (chunk) => <span className={p.ask}>{chunk}</span> })}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className={cn(p.app, p.studio)} aria-hidden="true">
+        <div className={p.stBar}>
+          <span className={p.brand}>
+            <OttoMark className={p.brandMark} />
+            {SAMPLE.brand}
+          </span>
+          <span className={p.picker}>
+            <Icon name="file" />
+            {SAMPLE.file}
+            <Icon name="chev" className={p.down} />
+          </span>
+          <span className={p.avatar}>{SAMPLE.initial}</span>
+        </div>
+        <ol className={p.stepper}>
+          {Object.values(check.steps).map((step, index) => (
+            <li key={step} className={cn(index === 0 && p.done, index === 1 && p.on)}>
+              <span>{index === 0 ? <Icon name="check" /> : index + 1}</span>
+              {step}
+            </li>
+          ))}
+        </ol>
+        <div className={p.stBody}>
+          <CheckSays t={t} />
+          <FixFirst t={t} />
+          <CheckCols t={t} />
         </div>
       </div>
     </>
@@ -396,19 +335,72 @@ export function jobsLine(t: HeroMessages, ctx: Pick<HomeContext, "openJobs" | "j
   return parts.length > 0 ? parts.join(" · ") : t.jobsView.ranked;
 }
 
+export function MatchPill({ t, strong }: { t: HeroMessages; strong: boolean }) {
+  return (
+    <span className={cn(p.fit, strong && p.strong)}>
+      <i />
+      {strong ? t.match.strong : t.match.good}
+    </span>
+  );
+}
+
+// The ranked list's card: Otto's count, what it looks for, then each job with the reason it fits.
+export function JobList({ t }: { t: HeroMessages }) {
+  const { jobsView, jobs } = t;
+  const rows = [
+    { co: C.northwind, ...jobs.northwind, strong: true },
+    { co: C.fabrikam, ...jobs.fabrikam, strong: true },
+    { co: C.tailspin, ...jobs.tailspin, strong: false },
+  ];
+  return (
+    <div className={p.card}>
+      <div className={p.found}>
+        <div className={p.foundT}>
+          <OttoMark />
+          <span>{rich(jobsView.found)}</span>
+        </div>
+        <div className={p.looking}>
+          {jobsView.looking}
+          {Object.values(jobsView.chips).map((chip) => (
+            <span key={chip}>{chip}</span>
+          ))}
+        </div>
+      </div>
+      {rows.map((row, index) => (
+        <div key={row.co} className={p.job}>
+          <span className={p.co}>{index + 1}</span>
+          <div>
+            <div className={p.jobT}>{row.title}</div>
+            <div className={p.jobM}>
+              <b>{row.co}</b> · {row.place}
+            </div>
+            <div className={p.why}>{row.why}</div>
+            <div className={p.acts}>
+              <span className={p.key}>
+                <Icon name="scan" />
+                {jobsView.tailor}
+              </span>
+              <span className={ui.abtn}>{jobsView.save}</span>
+            </div>
+          </div>
+          <MatchPill t={t} strong={row.strong} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Numbered pins match the list's ranks; rank 0 is another new match, drawn as a green dot.
 const MAP_PINS = [
-  { kind: "saved", left: "14%", top: "16%" },
-  { kind: "fresh", left: "84%", top: "14%" },
-  { kind: "top", left: "46%", top: "46%", rank: 1 },
-  { kind: "saved", left: "90%", top: "56%" },
-  { kind: "fresh", left: "20%", top: "64%" },
-  { kind: "top", left: "70%", top: "70%", rank: 2 },
-  { kind: "top", left: "32%", top: "84%", rank: 3 },
-  { kind: "fresh", left: "62%", top: "90%" },
+  { left: "82%", top: "16%", rank: 0 },
+  { left: "44%", top: "46%", rank: 1 },
+  { left: "18%", top: "62%", rank: 0 },
+  { left: "70%", top: "64%", rank: 2 },
+  { left: "34%", top: "82%", rank: 3 },
+  { left: "60%", top: "90%", rank: 0 },
 ] as const;
 
-const PIN_CLASS = { saved: p.saved, fresh: p.fresh, top: p.top };
-
+// The Jobs page: its header, then the ranked list beside the map.
 export function JobsPane({
   t,
   ctx,
@@ -417,75 +409,55 @@ export function JobsPane({
   ctx: Pick<HomeContext, "openJobs" | "jobsUpdated">;
 }) {
   const { jobsView, jobs } = t;
-  const rows = [
-    { co: C.northwind, ...jobs.northwind, strong: true },
-    { co: C.fabrikam, ...jobs.fabrikam, strong: true },
-    { co: C.tailspin, ...jobs.tailspin, strong: false },
-    { co: C.adatum, ...jobs.adatum, strong: false },
-  ];
   return (
     <>
       <p className="sr-only">{jobsView.sr}</p>
-      <div className={p.app} aria-hidden="true">
-        <AppSide t={t} on="jobs" />
-        <div className={p.main}>
-          <div className={p.head}>
-            <Head date={jobsLine(t, ctx)} title={jobsView.title} lede={jobsView.lede} />
-            <div className={p.vt}>
-              <span>
-                <Icon name="board" />
-                {jobsView.list}
-              </span>
-              <span className={p.on}>
-                <Icon name="pin" />
-                {jobsView.map}
-              </span>
+      <AppFrame t={t} on="jobs">
+        <div className={p.head}>
+          <div>
+            <div className={p.eyebrow}>
+              {jobsView.eyebrow} · {jobsLine(t, ctx)}
             </div>
+            <div className={p.h1}>{jobsView.title}</div>
+            <div className={p.lede}>{jobsView.lede}</div>
           </div>
-          <div className={p.jm}>
-            <div className={p.panel}>
-              <div className={p.jlTop}>
-                <div className={p.chips}>
-                  {Object.values(jobsView.chips).map((chip) => (
-                    <span key={chip}>{chip}</span>
-                  ))}
-                </div>
-              </div>
-              {rows.map((row) => (
-                <div key={row.co} className={p.job}>
-                  <span className={p.co}>{row.co.charAt(0)}</span>
-                  <div>
-                    <div className={p.jobT}>{row.title}</div>
-                    <div className={p.jobM}>
-                      {row.co} · {row.place}
-                    </div>
-                    <span className={p.why}>{row.why}</span>
-                  </div>
-                  <MatchPill t={t} strong={row.strong} />
-                </div>
-              ))}
-            </div>
-            <div className={cn(p.panel, p.jmMap)}>
-              <svg className={p.map} viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
-                <MapBase />
-              </svg>
-              {MAP_PINS.map((pin) => (
-                <i
-                  key={`${pin.left}${pin.top}`}
-                  className={cn(p.hp, PIN_CLASS[pin.kind])}
-                  style={{ left: pin.left, top: pin.top }}
-                >
-                  {"rank" in pin ? pin.rank : null}
-                </i>
-              ))}
-              <div className={p.tip} style={{ left: "46%", top: "calc(46% - 22px)" }}>
-                <b>{C.northwind}</b>
-                <span>{jobs.northwind.title}</span>
-              </div>
-            </div>
+          <div className={p.seg}>
+            <span>
+              <Icon name="list" />
+              {jobsView.list}
+            </span>
+            <span className={p.on}>
+              <Icon name="map" />
+              {jobsView.map}
+            </span>
           </div>
         </div>
-      </div>
+        <div className={p.split}>
+          <JobList t={t} />
+          <div className={cn(p.card, p.mapCard)}>
+            <svg className={p.map} viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+              <MapBase />
+            </svg>
+            {MAP_PINS.map((pin) => (
+              <i
+                key={`${pin.left}${pin.top}`}
+                className={cn(p.hp, pin.rank > 0 ? p.top : p.fresh, pin.rank === 1 && p.best)}
+                style={{ left: pin.left, top: pin.top }}
+              >
+                {pin.rank > 0 ? pin.rank : null}
+              </i>
+            ))}
+            <div className={p.tip} style={{ left: "44%", top: "calc(46% - 22px)" }}>
+              <b>{C.northwind}</b>
+              <span>{jobs.northwind.title}</span>
+            </div>
+            <span className={p.zoom}>
+              <i>+</i>
+              <i>−</i>
+            </span>
+          </div>
+        </div>
+      </AppFrame>
     </>
   );
 }

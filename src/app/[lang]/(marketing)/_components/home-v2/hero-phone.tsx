@@ -2,73 +2,77 @@ import type { ReactNode } from "react";
 import { fmt } from "@/i18n/format";
 import { rich } from "@/i18n/rich";
 import { cn } from "@/lib/utils";
+import type { HomeContext } from "./context";
 import s from "./hero.module.css";
 import p from "./hero-panes.module.css";
-import { checkRows, Fields, type HeroMessages, OttoMark } from "./hero-panes";
+import {
+  CheckCols,
+  CheckSays,
+  Fields,
+  FixFirst,
+  type HeroMessages,
+  HomeHead,
+  JobList,
+  jobsLine,
+  OttoMark,
+  UpNext,
+} from "./hero-panes";
 import { HeroTabList, HeroTabPanel, HeroTabs } from "./hero-tabs";
-import { Icon, type IconName } from "./icons";
 import { SAMPLE, TAB_KEYS } from "./sample";
 
 const C = SAMPLE.companies;
+
+// The app's phone tab bar, first four pages.
+const PHONE_NAV = ["home", "resumes", "jobs", "applications"] as const;
 
 function PhonePane({
   t,
   index,
   sr,
-  name,
-  date,
-  title,
-  lede,
+  on,
   children,
 }: {
   t: HeroMessages;
   index: number;
   sr: string;
-  name: string;
-  date: string;
-  title: string;
-  lede: string;
+  on?: (typeof PHONE_NAV)[number];
   children: ReactNode;
 }) {
   return (
-    <HeroTabPanel index={index} className={index > 0 ? p.mv : undefined}>
+    <HeroTabPanel index={index}>
       <p className="sr-only">{sr}</p>
-      <div aria-hidden="true">
+      <div className={p.ptScreen} aria-hidden="true">
         <div className={p.ptTop}>
           <div className={p.brand}>
-            <OttoMark />
-            {name}
+            <OttoMark className={p.brandMark} />
+            {SAMPLE.brand}
           </div>
           <span className={s.sample}>{t.sample.data}</span>
         </div>
-        <div className={p.ptBody}>
-          <div className={p.date}>{date}</div>
-          <div className={p.ptH}>{title}</div>
-          <p className={p.ptSub}>{rich(lede)}</p>
-          {children}
-        </div>
+        {on ? (
+          <div className={p.ptNav}>
+            {PHONE_NAV.map((key) => (
+              <span key={key} className={cn(key === on && p.on)}>
+                {t.app.nav[key]}
+              </span>
+            ))}
+          </div>
+        ) : null}
+        <div className={p.ptBody}>{children}</div>
       </div>
     </HeroTabPanel>
   );
 }
 
-// Below 900px the window gives way to a phone card with its own four tabs.
-export function HeroPhone({ t }: { t: HeroMessages }) {
-  const { phone, today } = t;
-  const todayItems: readonly { icon: IconName; title: string; note: string }[] = [
-    { icon: "pin", ...phone.today.matches },
-    { icon: "mail", ...phone.today.followUps },
-    {
-      icon: "cal",
-      title: phone.today.interview.title,
-      note: fmt(phone.today.interview.note, { company: C.woodgrove }),
-    },
-  ];
-  const picks = [
-    { co: C.northwind, ...t.jobs.northwind },
-    { co: C.fabrikam, ...t.jobs.fabrikam },
-    { co: C.tailspin, ...t.jobs.tailspin },
-  ];
+// Below 900px the window gives way to a phone card with its own four tabs: the same pages, as the app draws them on a phone.
+export function HeroPhone({
+  t,
+  ctx,
+}: {
+  t: HeroMessages;
+  ctx: Pick<HomeContext, "openJobs" | "jobsUpdated">;
+}) {
+  const { phone, check, jobsView } = t;
   return (
     <HeroTabs className={s.phone}>
       <HeroTabList
@@ -78,73 +82,29 @@ export function HeroPhone({ t }: { t: HeroMessages }) {
       />
       <div className={s.ptBezel}>
         <div className={cn(s.ptCard, s.panes)}>
-          <PhonePane
-            t={t}
-            index={0}
-            sr={phone.today.sr}
-            name={t.tabs.long.today}
-            date={today.date}
-            title={fmt(today.hello, { name: SAMPLE.first })}
-            lede={phone.today.ready}
-          >
-            <ul className={p.ptList}>
-              {todayItems.map((item) => (
-                <li key={item.icon}>
-                  <span className={p.ic}>
-                    <Icon name={item.icon} />
-                  </span>
-                  <div>
-                    <b>{item.title}</b>
-                    <small>{item.note}</small>
-                  </div>
-                  <Icon name="chev" className={p.go} />
-                </li>
-              ))}
-            </ul>
+          <PhonePane t={t} index={0} sr={phone.home.sr} on="home">
+            <HomeHead t={t} />
+            <UpNext t={t} />
           </PhonePane>
-          <PhonePane
-            t={t}
-            index={1}
-            sr={phone.check.sr}
-            name={t.check.title}
-            date={fmt(t.check.file, { file: SAMPLE.file })}
-            title={phone.check.title}
-            lede={phone.check.lede}
-          >
-            <Fields rows={checkRows(t, true)} className={p.ptF} />
+          <PhonePane t={t} index={1} sr={phone.check.sr}>
+            <div className={p.ptStep}>
+              {check.stepOf} · <b>{check.steps.review}</b>
+            </div>
+            <CheckSays t={t} />
+            <FixFirst t={t} />
+            <CheckCols t={t} />
           </PhonePane>
-          <PhonePane
-            t={t}
-            index={2}
-            sr={phone.jobs.sr}
-            name={t.app.nav.jobs}
-            date={t.jobsView.ranked}
-            title={phone.jobs.title}
-            lede={phone.jobs.lede}
-          >
-            <ul className={cn(p.fields, p.ptJ)}>
-              {picks.map((job) => (
-                <li key={job.co}>
-                  <span className={p.co}>{job.co.charAt(0)}</span>
-                  <div>
-                    <b>{job.title}</b>
-                    <small>
-                      {job.co} · {job.why}
-                    </small>
-                  </div>
-                </li>
-              ))}
-            </ul>
+          <PhonePane t={t} index={2} sr={phone.jobs.sr} on="jobs">
+            <div className={p.eyebrow}>
+              {jobsView.eyebrow} · {jobsLine(t, ctx)}
+            </div>
+            <div className={p.h1}>{jobsView.title}</div>
+            <JobList t={t} />
           </PhonePane>
-          <PhonePane
-            t={t}
-            index={3}
-            sr={fmt(phone.chrome.sr, { site: SAMPLE.site })}
-            name={t.tabs.long.chrome}
-            date={SAMPLE.site}
-            title={t.jobs.northwind.title}
-            lede={phone.chrome.lede}
-          >
+          <PhonePane t={t} index={3} sr={fmt(phone.chrome.sr, { site: SAMPLE.site })}>
+            <div className={p.eyebrow}>{SAMPLE.site}</div>
+            <div className={p.ptH}>{t.jobs.northwind.title}</div>
+            <p className={p.ptSub}>{rich(phone.chrome.lede)}</p>
             <Fields
               className={p.ptF}
               rows={[
@@ -158,6 +118,7 @@ export function HeroPhone({ t }: { t: HeroMessages }) {
                 { label: t.chrome.steps.visa, value: t.chrome.needs, state: "you" },
               ]}
             />
+            <div className={p.opNote}>{rich(t.chrome.never)}</div>
           </PhonePane>
         </div>
       </div>

@@ -315,6 +315,8 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "tabs.short.chrome",
     "check.zones.dates",
     "check.fields.dates.label",
+    "app.nav.portfolio",
+    "jobsView.chips.level",
   ]),
   de: new Set([
     "filters.km",
@@ -441,6 +443,13 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "chrome.steps.links",
     "check.sheet.name",
     "jobs.filter",
+    "tabs.long.jobs",
+    "tabs.short.jobs",
+    "app.nav.jobs",
+    "app.nav.portfolio",
+    "check.reads.contact",
+    "jobsView.title",
+    "jobsView.chips.level",
   ]),
 };
 

@@ -8,9 +8,8 @@ import { Icon } from "./icons";
 import { SAMPLE } from "./sample";
 import ui from "./ui.module.css";
 
-// The two cards floating over the Today window; they hide when another tab is open.
+// The two cards floating over the Home window; they hide when another tab is open.
 export function HeroCards({ t }: { t: HeroMessages }) {
-  const [, work, , dates, skills] = checkRows(t);
   return (
     <>
       <div className={cn(s.float, s.fLeft)} aria-hidden="true">
@@ -25,7 +24,7 @@ export function HeroCards({ t }: { t: HeroMessages }) {
             </div>
             <span className={cn(ui.pill, ui.pGrey, p.pill)}>{t.sample.tag}</span>
           </div>
-          <Fields rows={[work, dates, skills].filter((row) => row !== undefined)} />
+          <Fields rows={checkRows(t)} />
           <div className={p.fcFoot}>
             <span>{rich(t.cards.toFix)}</span>
             <span className={cn(ui.abtn, ui.pri)}>

@@ -5,8 +5,7 @@ export const SAMPLE = {
   brand: BRAND.name,
   otto: BRAND.shortName,
   person: "Maya Chen",
-  first: "Maya",
-  initials: "MC",
+  initial: "M",
   email: "maya.chen@example.com",
   file: "maya-chen.pdf",
   site: "careers.northwind.example",
@@ -14,21 +13,21 @@ export const SAMPLE = {
     northwind: "Northwind",
     fabrikam: "Fabrikam",
     tailspin: "Tailspin",
-    adatum: "Adatum",
     woodgrove: "Woodgrove",
   },
-  // The url bar per tab: Today, Resume check, Jobs map, Otto for Chrome.
+  resumes: 3,
+  // The url bar per tab: Home, Resume check, Jobs, Otto for Chrome (the app's real paths).
   urls: [
-    "ottosensei.com/today",
-    "ottosensei.com/resumes/check",
-    "ottosensei.com/jobs?view=map",
+    "ottosensei.com/dashboard",
+    "ottosensei.com/studio",
+    "ottosensei.com/dashboard/jobs",
     "careers.northwind.example/apply",
   ],
   fillStep: "7 / 12",
 } as const;
 
 // The hero's four tabs, in order: their words live under tabs.long and tabs.short.
-export const TAB_KEYS = ["today", "check", "jobs", "chrome"] as const;
+export const TAB_KEYS = ["home", "check", "jobs", "chrome"] as const;
 
 export type TabKey = (typeof TAB_KEYS)[number];
 
