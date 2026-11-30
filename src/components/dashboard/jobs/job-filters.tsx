@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { useFormat, useMessages } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
+import { placeLabel } from "@/lib/job-feed/looking-for";
 import type { JobFilters, WorkMode } from "@/lib/job-feed/types";
 import { resumeTitle } from "@/lib/resume/ops";
 import type { Resume } from "@/lib/resume/schema";
@@ -179,7 +180,7 @@ function useChipLabel(memory: FilterMemory, filters: JobFilters, country: string
             ? areaLabel(memory.area, regionName)
             : "";
       case "country":
-        return country ? (regionName?.(country) ?? country) : "";
+        return country ? placeLabel(`c:${country}`, undefined, regionName) : "";
       case "distance":
         return fmt(t.withinKm, { count: km });
       case "nearMe":
@@ -343,7 +344,7 @@ export function JobFiltersBar({
 
       {view === "matches" && movedTo ? (
         <p role="status" className="text-sm/6 text-muted">
-          {fmt(t.movedTo, { place: regionName?.(movedTo) ?? movedTo })}{" "}
+          {fmt(t.movedTo, { place: placeLabel(`c:${movedTo}`, undefined, regionName) })}{" "}
           <button type="button" onClick={onUndoMove} className={TEXT_BUTTON}>
             {page.undo}
           </button>
