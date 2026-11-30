@@ -171,7 +171,7 @@ export function PracticeMode({ prep, target, storageKey, startAt, onClose }: Pra
       className="m-0 size-full max-h-none max-w-none overflow-y-auto bg-background p-0 text-ink"
     >
       <div className="flex min-h-full flex-col">
-        <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm">
+        <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm lg:top-2.5">
           <div className="mx-auto flex h-16 w-full max-w-4xl items-center gap-3 px-4 sm:px-8">
             {company ? <CompanyMark name={company} size="sm" /> : null}
             <div className="min-w-0 flex-1">
