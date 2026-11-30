@@ -1,7 +1,4 @@
 /* The live map in the home page's Jobs map look (home-v2/hero-panes.module.css .hp, .tip): ranked pins and a white tip. */
-.map {
-  background: var(--surface-2);
-}
 
 /* Over MapLibre's own sheet, which loads unlayered, so these need its class plus ours. */
 .map :global(.maplibregl-popup-content) {
@@ -45,16 +42,19 @@
   border-radius: 50%;
   font: 600 12px/1 var(--sans);
   color: var(--surface);
-  background: var(--ink);
+  background: var(--brand);
   box-shadow:
     0 0 0 2.5px var(--surface),
-    0 4px 10px -2px rgba(11, 18, 15, 0.3);
+    0 4px 10px -2px rgba(14, 59, 46, 0.35);
   cursor: pointer;
   transition: scale 0.15s ease-out;
 }
 .rank:hover,
 .rank[data-active] {
   scale: 1.15;
+}
+.rank[data-active] {
+  background: var(--accent-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

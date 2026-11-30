@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-// Shared with menus outside the dashboard shell, which offer Search only where a palette is mounted.
+// Opens only where a palette is mounted (the dashboard shell); ⌘K or Ctrl K asks for it.
 let open = false;
 let hosts = 0;
 const listeners = new Set<() => void>();
@@ -19,15 +19,10 @@ function subscribe(listener: () => void) {
 }
 
 const onServer = () => false;
-const noChanges = () => () => {};
 
 export function setCommandPaletteOpen(next: boolean): void {
   open = next && hosts > 0;
   notify();
-}
-
-export function openCommandPalette(): void {
-  setCommandPaletteOpen(true);
 }
 
 export function registerCommandPalette(): () => void {
@@ -44,28 +39,14 @@ export function useCommandPaletteOpen(): boolean {
   return useSyncExternalStore(subscribe, () => open, onServer);
 }
 
-export function useCommandPaletteAvailable(): boolean {
-  return useSyncExternalStore(subscribe, () => hosts > 0, onServer);
-}
-
 export function isApplePlatform(platform: string): boolean {
   return /mac|iphone|ipad|ipod/i.test(platform);
 }
 
 export function applePlatform(): boolean {
   const agent = navigator as Navigator & { userAgentData?: { platform?: string } };
-  return isApplePlatform(agent.userAgentData?.platform || navigator.platform || navigator.userAgent);
-}
-
-export function commandPaletteShortcut(apple: boolean): string {
-  return apple ? "⌘K" : "Ctrl K";
-}
-
-export function useCommandPaletteShortcut(): string {
-  return useSyncExternalStore(
-    noChanges,
-    () => commandPaletteShortcut(applePlatform()),
-    () => "",
+  return isApplePlatform(
+    agent.userAgentData?.platform || navigator.platform || navigator.userAgent,
   );
 }
 

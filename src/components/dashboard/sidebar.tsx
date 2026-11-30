@@ -1,55 +1,36 @@
 "use client";
 
-import {
-  ChevronsUpDown,
-  CircleArrowUp,
-  CreditCard,
-  LifeBuoy,
-  LogOut,
-  Search,
-  SlidersHorizontal,
-  UserRound,
-} from "lucide-react";
+import { ChevronsUpDown } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { AccountAvatar, AccountHeader } from "@/components/account/account-header";
-import { useSignedOutNote } from "@/components/account/use-sign-in-words";
-import { errorMessage } from "@/components/account/errors";
+import { AccountAvatar } from "@/components/account/account-header";
+import { AccountMenuButton } from "@/components/account/account-menu-button";
 import { useProTools } from "@/components/account/pro-tools";
 import { LazyUpgradeDialog } from "@/components/account/lazy-dialogs";
-import { patchMe, refreshMe, type Me } from "@/components/account/use-me";
+import type { Me } from "@/components/account/use-me";
 import { FeedbackButton } from "@/components/feedback/feedback-button";
 import { NotificationBell } from "@/components/notifications/notification-bell";
-import { accountSectionHref } from "@/components/setup/links";
 import { ROUTES } from "@/components/site/routes";
 import { OttoIcon } from "@/components/site-v2/brand";
-import { Menu } from "@/components/ui/menu";
 import { ProMark } from "@/components/ui/pro-mark";
 import { Spinner } from "@/components/ui/spinner";
-import { toast } from "@/components/ui/toast";
 import { BRAND } from "@/config/brand";
-import { nextPlan, PLANS } from "@/config/plans";
+import { nextPlan } from "@/config/plans";
 import { useFormat, useMessages } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import type { SessionUser } from "@/lib/auth/types";
 import { useStudioStore } from "@/lib/store/resume-store";
-import { signOutAndRelease } from "@/lib/sync/use-cloud-sync";
 import { cn } from "@/lib/utils";
-import { openCommandPalette, useCommandPaletteShortcut } from "./command-palette-store";
 import { FocusMusicToggle } from "./focus-music/focus-music-toggle";
 import { useHoverIntent, useSettled } from "./hover-intent";
-import type { DashboardMessages } from "./i18n";
 import { NewResumeMenu } from "./new-resume-menu";
 import { LinkPending } from "./link-pending";
 import { APP_NAV, APP_NAV_FOOTER, isCurrent, showsProMark, type AppNavItem } from "./nav";
-import { offerLabel } from "./plan-slip";
 import { preloadPageCode } from "./page-code";
 import { prefetchPageData } from "./prefetch";
 import { SidebarPlan } from "./sidebar-plan";
 import type { StudioActions } from "./use-studio-actions";
-
-type Upgrade = { label: string; open: () => void };
 
 // The 215px row can't fit the wordmark and two 44px keys, so they stay 36px on touch screens too.
 const CHROME_KEY = "pointer-coarse:size-9";
@@ -76,16 +57,6 @@ export function Sidebar({
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const next = nextPlan(user.plan);
   const nextOnSale = next !== null && (me?.billing.offer[next].length ?? 0) > 0;
-  const upgrade: Upgrade | null =
-    next && nextOnSale
-      ? {
-          label:
-            user.plan === "free"
-              ? offerLabel(me?.billing.trial === true, t)
-              : fmt(t.shell.upgradeTo, { plan: PLANS[next].name }),
-          open: () => setUpgradeOpen(true),
-        }
-      : null;
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col overflow-y-auto pt-4 pr-2.5 pb-3 pl-3 lg:flex">
@@ -139,7 +110,27 @@ export function Sidebar({
           <FeedbackButton className={QUIET_ROW} />
         </div>
         <SidebarPlan user={user} me={me} onUpgrade={() => setUpgradeOpen(true)} />
-        <AccountRow user={user} upgrade={upgrade} t={t} />
+        <AccountMenuButton
+          user={user}
+          me={me}
+          triggerClassName="flex h-13 w-full items-center gap-2.5 rounded-xl px-2 text-left transition-[background-color,box-shadow] hover:bg-ink/[0.045] aria-expanded:bg-surface aria-expanded:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06)]"
+          trigger={({ signingOut, plan }) => (
+            <>
+              <AccountAvatar email={user.email} className="size-8 text-[13px]" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm/5 font-medium text-ink">{user.email}</span>
+                <span className="mt-0.5 block truncate font-mono text-[11px]/4 tracking-[0.02em] text-subtle">
+                  {plan}
+                </span>
+              </span>
+              {signingOut ? (
+                <Spinner className="text-muted" />
+              ) : (
+                <ChevronsUpDown aria-hidden className="size-4 shrink-0 text-muted" />
+              )}
+            </>
+          )}
+        />
       </div>
       {nextOnSale ? <LazyUpgradeDialog open={upgradeOpen} onOpenChange={setUpgradeOpen} /> : null}
     </aside>
@@ -209,109 +200,6 @@ function SidebarLink({
       ) : null}
       {pro ? <ProMark className="font-mono text-[11px] font-normal text-subtle/80" /> : null}
     </Link>
-  );
-}
-
-function planLine(user: SessionUser, t: DashboardMessages): string {
-  if (user.plan === "free") return t.shell.freePlan;
-  const name = PLANS[user.plan].name;
-  return user.trialEndsAt ? fmt(t.shell.trialPlan, { plan: name }) : name;
-}
-
-function AccountRow({
-  user,
-  upgrade,
-  t,
-}: {
-  user: SessionUser;
-  upgrade: Upgrade | null;
-  t: DashboardMessages;
-}) {
-  const router = useRouter();
-  const [signingOut, setSigningOut] = useState(false);
-  const shortcut = useCommandPaletteShortcut();
-  const signedOutNote = useSignedOutNote();
-
-  async function signOut() {
-    setSigningOut(true);
-    // Also clears the account's backed-up resumes from this browser, for shared computers.
-    const signedOut = await signOutAndRelease(user.id).catch((error: unknown) => {
-      setSigningOut(false);
-      toast({ title: t.shell.signOutFailed, description: errorMessage(error), variant: "error" });
-      return null;
-    });
-    if (!signedOut) return;
-    patchMe({ user: null, usage: null, period: null });
-    toast({ title: t.shell.signedOut, description: signedOutNote(signedOut.kept) });
-    void refreshMe();
-  }
-
-  return (
-    <Menu
-      label={t.shell.accountMenu}
-      triggerLabel={fmt(t.shell.accountMenuFor, { email: user.email })}
-      triggerClassName="flex h-13 w-full items-center gap-2.5 rounded-xl px-2 text-left transition-[background-color,box-shadow] hover:bg-ink/[0.045] aria-expanded:bg-surface aria-expanded:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06)]"
-      className="w-64"
-      compact
-      header={<AccountHeader email={user.email} plan={planLine(user, t)} />}
-      trigger={
-        <>
-          <AccountAvatar email={user.email} className="size-8 text-[13px]" />
-          <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm/5 font-medium text-ink">{user.email}</span>
-            <span className="mt-0.5 block truncate font-mono text-[11px]/4 tracking-[0.02em] text-subtle">
-              {planLine(user, t)}
-            </span>
-          </span>
-          {signingOut ? (
-            <Spinner className="text-muted" />
-          ) : (
-            <ChevronsUpDown aria-hidden className="size-4 shrink-0 text-muted" />
-          )}
-        </>
-      }
-      items={[
-        ...(upgrade
-          ? [
-              { label: upgrade.label, icon: CircleArrowUp, onSelect: upgrade.open },
-              "separator" as const,
-            ]
-          : []),
-        {
-          label: t.shell.search,
-          icon: Search,
-          shortcut: shortcut || undefined,
-          onSelect: openCommandPalette,
-        },
-        {
-          label: t.shell.account,
-          icon: UserRound,
-          onSelect: () => router.push(ROUTES.dashboardAccount),
-        },
-        {
-          label: t.shell.workRights,
-          icon: SlidersHorizontal,
-          onSelect: () => router.push(accountSectionHref("work")),
-        },
-        {
-          label: t.shell.pricing,
-          icon: CreditCard,
-          onSelect: () => router.push(ROUTES.pricing),
-        },
-        {
-          label: fmt(t.shell.help, { email: BRAND.supportEmail }),
-          icon: LifeBuoy,
-          onSelect: () => window.location.assign(`mailto:${BRAND.supportEmail}`),
-        },
-        "separator",
-        {
-          label: signingOut ? t.shell.signingOut : t.shell.signOut,
-          icon: LogOut,
-          disabled: signingOut,
-          onSelect: () => void signOut(),
-        },
-      ]}
-    />
   );
 }
 

@@ -186,17 +186,24 @@ test.describe("account tabs", () => {
     await openTab(page, "Profile");
 
     const trigger = page.getByRole("button", { name: `Account menu for ${user.email}` });
-    const item = page.getByRole("menuitem", { name: "Work rights & preferences" });
-    // The menu only opens once the page has hydrated, so an early click can do nothing.
-    await expect(async () => {
-      if (!(await item.isVisible())) await trigger.click();
-      await expect(item).toBeVisible({ timeout: 1_000 });
-    }).toPass();
-    await item.click();
+    const choose = async (name: string | RegExp) => {
+      const item = page.getByRole("menuitem", { name });
+      // The menu only opens once the page has hydrated, so an early click can do nothing.
+      await expect(async () => {
+        if (!(await item.isVisible())) await trigger.click();
+        await expect(item).toBeVisible({ timeout: 1_000 });
+      }).toPass();
+      await item.click();
+    };
 
-    await expect(page).toHaveURL(/\/dashboard\/account#work-profile$/);
+    await choose("Settings");
+    await expect(page).toHaveURL(/\/dashboard\/account\?tab=preferences$/);
     await expect(accountTab(page, "Preferences")).toHaveAttribute("aria-selected", "true");
-    const card = region(page, "Where you can work");
+
+    await choose(/^Plan & billing/);
+    await expect(page).toHaveURL(/\/dashboard\/account#plan$/);
+    await expect(accountTab(page, "Plan & billing")).toHaveAttribute("aria-selected", "true");
+    const card = region(page, /^Your plan: /);
     await expect(card).toBeFocused();
     await expect(card).toBeInViewport();
   });

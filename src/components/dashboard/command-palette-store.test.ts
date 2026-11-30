@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { commandPaletteShortcut, isApplePlatform, isPaletteShortcut } from "./command-palette-store";
+import { isApplePlatform, isPaletteShortcut } from "./command-palette-store";
 
 const key = (over: Partial<Parameters<typeof isPaletteShortcut>[0]> = {}) => ({
   key: "k",
@@ -38,14 +38,12 @@ describe("isPaletteShortcut", () => {
   });
 });
 
-describe("commandPaletteShortcut", () => {
-  it("names the keys the way each platform prints them", () => {
+describe("isApplePlatform", () => {
+  it("tells Apple platforms, which use ⌘ for the shortcut, from the rest", () => {
     expect(isApplePlatform("MacIntel")).toBe(true);
     expect(isApplePlatform("macOS")).toBe(true);
     expect(isApplePlatform("iPhone")).toBe(true);
     expect(isApplePlatform("Win32")).toBe(false);
     expect(isApplePlatform("Linux x86_64")).toBe(false);
-    expect(commandPaletteShortcut(true)).toBe("⌘K");
-    expect(commandPaletteShortcut(false)).toBe("Ctrl K");
   });
 });

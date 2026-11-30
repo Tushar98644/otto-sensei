@@ -64,6 +64,7 @@ export default {
       other: "Was liegt dir auf dem Herzen?",
     },
     note: "Deine Nachricht",
+    needHelp: "Brauchst du Hilfe? Schreib an <link>{email}</link>.",
     tooShort: "Schreib noch ein paar Wörter.",
     sent: "Danke. Deine Nachricht wurde gesendet.",
   },

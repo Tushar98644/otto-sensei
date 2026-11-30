@@ -15,26 +15,38 @@ export function AccountAvatar({ email, className }: { email: string; className?:
   );
 }
 
-// The top of the account menus: who is signed in and on which plan, over a hairline. Spans only, so it can sit in a role="menu".
+// The top of the account menus: who is signed in and on which plan. Spans only, so it can sit in a role="menu".
 export function AccountHeader({
   email,
   plan,
+  planNote,
   label,
 }: {
   email: string;
   plan: string;
-  label?: string;
+  // Follows the plan after a dot: the days left in a trial.
+  planNote?: string | null;
+  label: string;
 }) {
+  const name = email.split("@")[0] || email;
   return (
-    <span className="-mx-1.5 -mt-1.5 mb-1.5 flex items-center gap-3 border-b border-border px-4 pt-3.5 pb-3">
-      <AccountAvatar email={email} className="size-9 text-sm" />
+    <span title={email} className="flex items-center gap-2.5 px-2 py-1.5">
+      <AccountAvatar email={email} className="size-8 text-[13px]" />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-sm/5 font-medium text-ink">
-          {label ? <span className="sr-only">{label} </span> : null}
-          {email}
+        <span className="truncate text-[13.5px]/5 font-semibold tracking-[-0.006em] text-ink">
+          <span className="sr-only">
+            {label} {email}
+          </span>
+          <span aria-hidden>{name}</span>
         </span>
-        <span className="mt-0.5 truncate font-mono text-[11px]/4 tracking-[0.02em] text-subtle">
+        <span className="truncate text-xs/4 text-muted">
           {plan}
+          {planNote ? (
+            <>
+              <span aria-hidden> · </span>
+              {planNote}
+            </>
+          ) : null}
         </span>
       </span>
     </span>

@@ -61,6 +61,7 @@ export default {
       other: "Qu'as-tu en tête ?",
     },
     note: "Ton message",
+    needHelp: "Besoin d'aide ? Écris à <link>{email}</link>.",
     tooShort: "Écris quelques mots de plus.",
     sent: "Merci. Ton message a été envoyé.",
   },

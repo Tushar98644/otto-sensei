@@ -21,11 +21,14 @@ export type MenuAction = {
   icon?: LucideIcon;
   description?: string;
   onSelect: () => void;
-  tone?: "default" | "danger";
+  // muted: quieter ink, as for Sign out.
+  tone?: "default" | "danger" | "muted";
   checked?: boolean;
   disabled?: boolean;
   pro?: boolean;
   shortcut?: string;
+  // A few quiet green words at the row's end, as "Try Pro" on the plan row.
+  hint?: string;
 };
 
 export type MenuEntry = MenuAction | "separator";
@@ -40,7 +43,7 @@ export type MenuProps = {
   align?: "start" | "end";
   // Shown above the items as plain text (the account menu's who-and-plan block).
   header?: ReactNode;
-  // 36px rows at regular weight, as in the sidebar.
+  // 32px rows with 15px icons, as in the account menus.
   compact?: boolean;
   className?: string;
 };
@@ -54,9 +57,10 @@ const onClient = () => true;
 const onServer = () => false;
 
 const ITEM =
-  "flex w-full items-center gap-2.5 px-2.5 text-left text-sm text-ink transition-colors -outline-offset-2 disabled:pointer-events-none disabled:text-subtle pointer-coarse:min-h-11";
-const ROOMY = "min-h-10 rounded-lg py-2 hover:bg-ink/5";
-const COMPACT = "min-h-9 rounded-[9px] py-1.5 hover:bg-ink/[0.045]";
+  "flex w-full items-center text-left text-ink transition-colors disabled:pointer-events-none disabled:text-subtle pointer-coarse:min-h-11";
+const ROOMY = "min-h-10 gap-2.5 rounded-lg px-2.5 py-2 text-sm -outline-offset-2 hover:bg-ink/5";
+const COMPACT =
+  "group min-h-8 gap-2.5 rounded-lg px-2 py-1.5 text-[13.5px]/5 hover:bg-ink/[0.045] focus-visible:bg-ink/[0.045] focus-visible:outline-[1.5px] focus-visible:-outline-offset-[1.5px] focus-visible:outline-ink/30";
 
 export function Menu({
   label,
@@ -182,7 +186,7 @@ export function Menu({
                 <div
                   key={`separator-${index}`}
                   role="separator"
-                  className="-mx-1.5 my-1.5 h-px bg-border"
+                  className={cn("-mx-1.5 my-1.5 h-px", compact ? "bg-ink/[0.06]" : "bg-border")}
                 />
               ) : (
                 <MenuItemButton
@@ -210,6 +214,7 @@ function MenuItemButton({
 }) {
   const radio = action.checked !== undefined;
   const danger = action.tone === "danger";
+  const muted = action.tone === "muted";
   const Icon = action.icon;
   return (
     <button
@@ -225,15 +230,20 @@ function MenuItemButton({
         compact ? COMPACT : ROOMY,
         action.description && "items-start",
         danger && "text-fail-ink hover:bg-fail-soft",
+        muted && "text-muted hover:text-ink focus-visible:text-ink",
       )}
     >
       {Icon ? (
         <Icon
           aria-hidden
           className={cn(
-            "size-4 shrink-0",
+            "shrink-0",
+            // 2 of 24 at 15px draws a 1.25px line, like the icons on the public pages.
+            compact
+              ? "size-[15px] stroke-2 group-hover:text-ink group-focus-visible:text-ink"
+              : "size-4",
             action.description && "mt-0.5",
-            danger ? "text-fail" : compact ? "text-subtle" : "text-muted",
+            danger ? "text-fail" : "text-muted",
           )}
         />
       ) : null}
@@ -245,6 +255,12 @@ function MenuItemButton({
           </span>
         ) : null}
       </span>
+      {action.hint ? (
+        <span className="shrink-0 text-xs/4 font-medium text-pass">
+          <span className="sr-only">, </span>
+          {action.hint}
+        </span>
+      ) : null}
       {action.pro ? <ProMark className={cn(action.description && "mt-0.5")} /> : null}
       {action.shortcut ? (
         <Kbd aria-hidden className="pointer-coarse:hidden">
@@ -272,10 +288,12 @@ function place(trigger: HTMLElement | null, panel: HTMLElement | null, align: "s
     panel.style.top = "auto";
     panel.style.bottom = `${viewportHeight - rect.top + OFFSET_PX}px`;
     panel.style.maxHeight = `${above}px`;
+    panel.style.setProperty("--menu-rise", "4px");
   } else {
     panel.style.bottom = "auto";
     panel.style.top = `${rect.bottom + OFFSET_PX}px`;
     panel.style.maxHeight = `${below}px`;
+    panel.style.setProperty("--menu-rise", "-4px");
   }
   if (align === "end") {
     const right = Math.max(GUTTER_PX, viewportWidth - rect.right);

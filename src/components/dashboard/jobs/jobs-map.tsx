@@ -20,14 +20,15 @@ import { cn } from "@/lib/utils";
 import { locate } from "./geolocate";
 import { serverFocus, type JobFocus } from "./job-focus";
 import styles from "./jobs-map.module.css";
+import { LAND, tintStyle } from "./map-tint";
 import { useRegionName } from "./near-filter";
 import { cityLabel, MAP_PANEL_HEIGHT } from "./view";
 
 // OpenFreeMap: free vector tiles with no key (docs/third-party-notices.md, "Map").
 const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
-// The site-v2 tokens (--ink, --ink-3, --accent, --surface): MapLibre paints can't read CSS variables.
+// The site-v2 tokens (--ink, --accent, --surface) and a soft slate: MapLibre paints can't read CSS variables.
 const INK = "#0b120f";
-const INK_3 = "#6b736f";
+const SLATE = "#8593a0";
 const ACCENT = "#1a9a5e";
 const SURFACE = "#ffffff";
 const LISTED = 12;
@@ -170,7 +171,6 @@ export default function JobsMap({
     if (!element) return;
     const map = new maplibregl.Map({
       container: element,
-      style: STYLE_URL,
       center: [10, 30],
       zoom: 1.4,
       attributionControl: { compact: true },
@@ -184,6 +184,7 @@ export default function JobsMap({
         "CooperativeGesturesHandler.MobileHelpText": words.twoFingers,
       },
     });
+    map.setStyle(STYLE_URL, { transformStyle: tintStyle });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     mapRef.current = map;
     const tip = new maplibregl.Popup({
@@ -203,7 +204,7 @@ export default function JobsMap({
         clusterMaxZoom: 11,
         clusterProperties: { roles: ["+", ["get", "roles"]] },
       });
-      // White counts with a soft shadow, so the numbered pins stay the darkest marks.
+      // White counts in a green ring with a soft shadow, so the numbered pins stay the darkest marks.
       map.addLayer({
         id: "cluster-shadow",
         type: "circle",
@@ -224,9 +225,8 @@ export default function JobsMap({
         filter: ["has", "point_count"],
         paint: {
           "circle-color": SURFACE,
-          "circle-stroke-color": INK,
-          "circle-stroke-opacity": 0.12,
-          "circle-stroke-width": 1,
+          "circle-stroke-color": ACCENT,
+          "circle-stroke-width": 1.5,
           "circle-radius": ["step", ["get", "point_count"], 14, 10, 17, 50, 21, 200, 25],
         },
       });
@@ -242,14 +242,14 @@ export default function JobsMap({
         },
         paint: { "text-color": INK },
       });
-      // Hiring now in the accent, like the home page's fresh pins; the rest a quiet grey.
+      // Hiring now in the accent, like the home page's fresh pins; the rest a quiet slate.
       map.addLayer({
         id: "company",
         type: "circle",
         source: "companies",
         filter: ["!", ["has", "point_count"]],
         paint: {
-          "circle-color": ["case", ["get", "hiring"], ACCENT, INK_3],
+          "circle-color": ["case", ["get", "hiring"], ACCENT, SLATE],
           "circle-stroke-color": SURFACE,
           "circle-stroke-width": 2.5,
           "circle-radius": ["interpolate", ["linear"], ["get", "roles"], 1, 5, 10, 7, 50, 9],
@@ -413,7 +413,7 @@ export default function JobsMap({
       ) : null}
       <div className="flex flex-col overflow-hidden rounded-[20px] border border-border bg-surface shadow-(--sh-1)">
         <div className={cn("relative", MAP_PANEL_HEIGHT)}>
-          <div ref={holder} className={cn(styles.map, "size-full")} />
+          <div ref={holder} className={cn(styles.map, "size-full")} style={{ background: LAND }} />
           <Button
             variant="secondary"
             size="sm"
