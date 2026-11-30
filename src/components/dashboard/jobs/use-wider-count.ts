@@ -4,6 +4,7 @@ import { skipToken, useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api/client";
 import type { WorkProfile } from "@/lib/eligibility/profile";
 import type { JobMatchesRequestBody } from "@/lib/job-feed/types";
+import { useAppQueryClient } from "@/lib/queries/client";
 import { queryKeys } from "@/lib/queries/keys";
 
 // Below this many matches the page asks how many the same search finds anywhere.
@@ -21,6 +22,7 @@ export function useWiderCount(
   workProfile: WorkProfile | null,
   ask: boolean,
 ): number | null {
+  const client = useAppQueryClient();
   const wider =
     ask && body?.lookingFor && body.lookingFor.place !== "anywhere"
       ? {
@@ -30,13 +32,16 @@ export function useWiderCount(
           lookingFor: { ...body.lookingFor, place: "anywhere" as const },
         }
       : null;
-  const query = useQuery({
-    queryKey: queryKeys.jobsAnywhere(userId ?? "", wider, workProfile),
-    queryFn:
-      wider && userId
-        ? () => api.jobMatches(wider, { prefetch: true }).then((res) => res.matching)
-        : skipToken,
-    staleTime: WIDER_STALE_MS,
-  });
+  const query = useQuery(
+    {
+      queryKey: queryKeys.jobsAnywhere(userId ?? "", wider, workProfile),
+      queryFn:
+        wider && userId
+          ? () => api.jobMatches(wider, { prefetch: true }).then((res) => res.matching)
+          : skipToken,
+      staleTime: WIDER_STALE_MS,
+    },
+    client,
+  );
   return wider ? (query.data ?? null) : null;
 }
