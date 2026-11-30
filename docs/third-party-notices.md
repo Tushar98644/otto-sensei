@@ -172,6 +172,7 @@ name, country and rounded position in the answers that need one.
 | Data | Version | Owner | Licence | Source |
 |---|---|---|---|---|
 | GeoNames `cities15000` | As downloaded 2026-11-25 (34,246 places) | GeoNames | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [download.geonames.org/export/dump](https://download.geonames.org/export/dump/) |
+| GeoNames `admin1CodesASCII.txt` | As downloaded 2026-11-30 (2,763 regions kept) | GeoNames | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [download.geonames.org/export/dump](https://download.geonames.org/export/dump/) |
 
 Credit line (shown on the Jobs tab's map): "City data © GeoNames (CC BY 4.0)."
 
@@ -179,7 +180,9 @@ What Otto changed: only the id, name, ASCII name, country, first-level region, p
 position are kept (alternate names, time zones and the rest are dropped); positions are rounded to
 two decimal places (about 1 km); places are ordered by population. English and local names job posts
 use that GeoNames files under another ("Bangalore", "Cologne", "NYC") are added in
-`src/lib/geo/geocode.ts`.
+`src/lib/geo/geocode.ts`. The Jobs filter's states and regions come from `admin1CodesASCII.txt`,
+built by `scripts/geo-areas.ts` into `src/lib/geo/areas.json`: only regions a listed city is in, with
+their code, name and ASCII name, ordered by the people in their cities.
 
 **Not used: the Y Combinator company list.** The public list at
 [yc-oss/api](https://github.com/yc-oss/api) (checked 2026-11-25) has no licence: the repository

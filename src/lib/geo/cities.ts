@@ -105,6 +105,21 @@ export function cityIdsNear(point: { lat: number; lng: number }, km: number): nu
   return near.sort((a, b) => a[0] - b[0]).map(([, id]) => id);
 }
 
+const inArea = new Map<string, number[]>();
+
+// The ids of every city in a first-level region (a state, province or nation), the most people first.
+export function cityIdsIn(country: string, admin: string): number[] {
+  const key = `${country}.${admin}`;
+  let ids = inArea.get(key);
+  if (!ids) {
+    ids = load()
+      .list.filter((city) => city.country === country && city.admin === admin)
+      .map((city) => city.id);
+    inArea.set(key, ids);
+  }
+  return ids;
+}
+
 // Cities whose name starts with the words typed, the most people first.
 export function searchCities(query: string, limit: number): City[] {
   const key = cityKey(query);

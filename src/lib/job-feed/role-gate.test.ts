@@ -79,6 +79,17 @@ describe("the role gate", () => {
     expect(roleGate({ occupation: null, family: null })).toBeNull();
     expect(gateAllows(null, readTitle("Anything at all"))).toBe(true);
   });
+
+  it("lets Any engineering role keep a job whose title names no kind but whose occupation is engineering", () => {
+    const engineering = roleGate({ occupation: null, family: "engineering" });
+    expect(readTitle("Director of IT").family).toBeNull();
+    expect(allowed(engineering, "Director of IT")).toBe(true);
+    expect(gateAllows(engineering, { family: null, occupation: "15-1252.00" })).toBe(true);
+    // Support's own code, not engineering's wider "15-1".
+    expect(gateAllows(engineering, { family: null, occupation: "15-1232.00" })).toBe(false);
+    expect(gateAllows(engineering, { family: null, occupation: "41-3091.00" })).toBe(false);
+    expect(gateAllows(engineering, { family: null, occupation: null })).toBe(false);
+  });
 });
 
 const DAY = 24 * 60 * 60 * 1_000;

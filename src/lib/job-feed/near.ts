@@ -1,16 +1,22 @@
-import { cityById, cityIdsNear } from "@/lib/geo/cities";
+import { cityById, cityIdsIn, cityIdsNear } from "@/lib/geo/cities";
 import type { JobFilters } from "./types";
 
-// The cities a distance filter keeps, as GeoNames ids; null when none is asked, empty when its city is unknown.
-export function nearCityIds(near: JobFilters["near"]): number[] | null {
-  if (!near) return null;
+function idsNear(near: NonNullable<JobFilters["near"]>): number[] {
+  const city = near.city !== null ? cityById(near.city) : null;
+  // A city with no distance asked keeps that city's own jobs.
+  if (city && near.km === null) return [city.id];
   const point =
-    near.city !== null
-      ? cityById(near.city)
-      : near.lat !== null && near.lng !== null
-        ? { lat: near.lat, lng: near.lng }
-        : null;
-  return point ? cityIdsNear(point, near.km) : [];
+    city ?? (near.lat !== null && near.lng !== null ? { lat: near.lat, lng: near.lng } : null);
+  return point && near.km !== null ? cityIdsNear(point, near.km) : [];
+}
+
+// The cities a place or distance filter keeps, as GeoNames ids; null when none is asked, empty when its place is unknown.
+export function nearCityIds(filters: Pick<JobFilters, "near" | "area">): number[] | null {
+  const near = filters.near ? idsNear(filters.near) : null;
+  const area = filters.area ? cityIdsIn(filters.area.country, filters.area.admin) : null;
+  if (near === null || area === null) return near ?? area;
+  const inArea = new Set(area);
+  return near.filter((id) => inArea.has(id));
 }
 
 // A point from the browser is never kept, so a list near one isn't cached either.

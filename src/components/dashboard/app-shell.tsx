@@ -76,7 +76,7 @@ export function AppShell({
           <SheetFrame />
           <main
             id="main"
-            className="mx-auto w-full max-w-[66rem] flex-1 px-4 pt-6 pb-16 sm:px-8 lg:px-12 lg:pt-16 lg:has-[[data-workspace]]:max-w-none lg:has-[[data-workspace]]:p-0"
+            className="mx-auto w-full max-w-[66rem] flex-1 px-4 pt-6 pb-16 sm:px-8 lg:px-12 lg:pt-16 lg:has-[[data-workspace]]:max-w-none lg:has-[[data-workspace]]:p-0 xl:has-[[data-wide]]:max-w-[96rem]"
           >
             {children}
           </main>

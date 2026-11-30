@@ -1,5 +1,5 @@
 import { neighboursOf, occupationCodes } from "./occupations";
-import { familyOfOccupation } from "./roles";
+import { familyOfOccupation, narrowestFamily } from "./roles";
 import type { RoleFamily } from "./types";
 
 // The kinds of work a role may be matched with, however many skills another job shares: the role's
@@ -47,6 +47,8 @@ export type RoleGate = {
   codes: readonly string[];
   // Without codes, or for a job no occupation was read for, its kind of role must be this one.
   family: RoleFamily | null;
+  // For a role named only by its kind: the occupations of that kind, for jobs whose title named no kind.
+  kin: readonly string[];
 };
 
 const startsAny = (code: string, prefixes: readonly string[]) =>
@@ -65,6 +67,17 @@ function allowedCodes(target: string): readonly string[] {
   return codes;
 }
 
+const kinds = new Map<RoleFamily, readonly string[]>();
+
+function kinOf(family: RoleFamily): readonly string[] {
+  let codes = kinds.get(family);
+  if (!codes) {
+    codes = occupationCodes().filter((code) => narrowestFamily(code) === family);
+    kinds.set(family, codes);
+  }
+  return codes;
+}
+
 // "Any role", with no occupation and no kind, lets the skills decide, as before.
 export function roleGate(role: {
   occupation: string | null;
@@ -74,9 +87,10 @@ export function roleGate(role: {
     return {
       codes: allowedCodes(role.occupation),
       family: role.family ?? familyOfOccupation(role.occupation),
+      kin: [],
     };
   }
-  return role.family ? { codes: [], family: role.family } : null;
+  return role.family ? { codes: [], family: role.family, kin: kinOf(role.family) } : null;
 }
 
 export function gateAllows(
@@ -85,5 +99,7 @@ export function gateAllows(
 ): boolean {
   if (!gate) return true;
   if (gate.codes.length > 0 && job.occupation) return gate.codes.includes(job.occupation);
-  return Boolean(job.family) && job.family === gate.family;
+  if (job.family) return job.family === gate.family;
+  // "IT Director" names no kind, but its occupation is an engineering one.
+  return job.occupation ? gate.kin.includes(job.occupation) : false;
 }

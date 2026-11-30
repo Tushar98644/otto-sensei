@@ -191,11 +191,17 @@ export function MapSkeleton() {
 export function NoFilterMatches({ onClear }: { onClear: () => void }) {
   const { page } = useMessages("jobs");
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
-      <p className="flex items-center gap-2.5 text-sm/6 text-muted">
-        <SearchX aria-hidden className="size-4 shrink-0 text-subtle" />
-        {page.noFilterMatches}
-      </p>
+    <div className="flex flex-col items-center gap-3 px-4 py-10 text-center sm:px-5">
+      <span
+        aria-hidden
+        className="flex size-10 items-center justify-center rounded-xl bg-(--surface-2) text-muted shadow-(--ring)"
+      >
+        <SearchX className="size-4.5" />
+      </span>
+      <div className="flex flex-col gap-1">
+        <p className="text-[0.9375rem]/6 font-medium text-ink">{page.noFilterMatches}</p>
+        <p className="text-sm/6 text-muted">{page.noFilterHint}</p>
+      </div>
       <Button variant="secondary" size="sm" onClick={onClear}>
         {page.clearFilters}
       </Button>

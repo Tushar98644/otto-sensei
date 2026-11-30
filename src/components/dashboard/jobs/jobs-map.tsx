@@ -1,8 +1,12 @@
 "use client";
 
 import { skipToken, useQuery } from "@tanstack/react-query";
-import { LocateFixed } from "lucide-react";
-import maplibregl, { type GeoJSONSource, type MapLayerMouseEvent } from "maplibre-gl";
+import { LocateFixed, Maximize2 } from "lucide-react";
+import maplibregl, {
+  type ExpressionSpecification,
+  type GeoJSONSource,
+  type MapLayerMouseEvent,
+} from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { errorMessage } from "@/components/account/errors";
@@ -31,14 +35,33 @@ const INK = "#0b120f";
 const SLATE = "#8593a0";
 const ACCENT = "#1a9a5e";
 const SURFACE = "#ffffff";
+const HAIRLINE = "rgba(11, 18, 15, 0.2)";
 const LISTED = 12;
+// A picked job's city fills the map; clusters split a step before it.
+const CITY_ZOOM = 11;
+const CLUSTER_MAX_ZOOM = CITY_ZOOM - 1;
+// A count bubble of 22 to 26 px: "727" fits, and it never hides the city under it.
+const CLUSTER_RADIUS: ExpressionSpecification = ["step", ["get", "roles"], 11, 100, 12, 1000, 13];
+const CLUSTER_COUNT: ExpressionSpecification = [
+  "case",
+  [">=", ["get", "roles"], 1000],
+  ["concat", ["to-string", ["round", ["/", ["get", "roles"], 1000]]], "k"],
+  ["to-string", ["get", "roles"]],
+];
+const FRAME_PADDING = { top: 88, bottom: 56, left: 48, right: 56 };
 // Numbered pins for the list's first companies; more would crowd one city.
 const RANKED = 10;
 const TIP_OFFSET = { rank: 18, dot: 10 };
 const MAP_STALE_MS = 5 * 60_000;
 
 // What the map needs of each job in the list beside it.
-export type MapJob = { id: string; company: string; title: string; location: string };
+export type MapJob = {
+  id: string;
+  company: string;
+  title: string;
+  location: string;
+  remote?: boolean;
+};
 
 type JobsMapProps = {
   userId: string;
@@ -71,7 +94,18 @@ function featuresOf(pins: readonly MapPin[], place: (pin: MapPin) => string) {
   };
 }
 
-// Each listed job's company pin (the one in its city, else its biggest), numbered by its best-placed job.
+// A job's company pin: the one in its city, else the company's biggest.
+function pinOf(byCompany: ReadonlyMap<string, MapPin[]>, job: MapJob): MapPin | null {
+  const options = byCompany.get(companyKey(job.company));
+  if (!options) return null;
+  const place = job.location.toLowerCase();
+  return (
+    options.find((option) => place.includes(option.city.name.toLowerCase())) ??
+    options.reduce((best, option) => (option.roles > best.roles ? option : best))
+  );
+}
+
+// Each listed job's company pin, numbered by its best-placed job.
 function rankPins(pins: readonly MapPin[], jobs: readonly MapJob[], firstRank: number) {
   const byCompany = new Map<string, MapPin[]>();
   for (const pin of pins) {
@@ -83,13 +117,11 @@ function rankPins(pins: readonly MapPin[], jobs: readonly MapJob[], firstRank: n
   const ranked: Ranked[] = [];
   const atPin = new Map<MapPin, Ranked>();
   const byJob = new Map<string, Ranked>();
+  const pinById = new Map<string, MapPin>();
   jobs.forEach((job, index) => {
-    const options = byCompany.get(companyKey(job.company));
-    if (!options) return;
-    const place = job.location.toLowerCase();
-    const pin =
-      options.find((option) => place.includes(option.city.name.toLowerCase())) ??
-      options.reduce((best, option) => (option.roles > best.roles ? option : best));
+    const pin = pinOf(byCompany, job);
+    if (!pin) return;
+    pinById.set(job.id, pin);
     let entry = atPin.get(pin);
     if (!entry) {
       if (ranked.length >= RANKED) return;
@@ -100,7 +132,21 @@ function rankPins(pins: readonly MapPin[], jobs: readonly MapJob[], firstRank: n
     entry.jobIds.push(job.id);
     byJob.set(job.id, entry);
   });
-  return { ranked, byJob };
+  return { ranked, byJob, pinById };
+}
+
+const stillMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function frame(map: maplibregl.Map, points: readonly [number, number][], duration: number) {
+  if (points.length === 0) return;
+  const bounds = new maplibregl.LngLatBounds();
+  for (const point of points) bounds.extend(point);
+  // More room on top for the tip over the highest pin, and below for the map's credits.
+  map.fitBounds(bounds, {
+    padding: FRAME_PADDING,
+    maxZoom: 9,
+    duration: stillMotion() ? 0 : duration,
+  });
 }
 
 function tipBox(title: string, line: string): HTMLElement {
@@ -130,6 +176,7 @@ export default function JobsMap({
   const mapRef = useRef<maplibregl.Map | null>(null);
   const tipRef = useRef<maplibregl.Popup | null>(null);
   const markersRef = useRef(new Map<Ranked, maplibregl.Marker>());
+  const haloRef = useRef<maplibregl.Marker | null>(null);
   // While a company dot is hovered its own tip shows; leaving it brings the row's tip back.
   const onDot = useRef(false);
   const showActive = useRef<() => void>(() => {});
@@ -145,7 +192,6 @@ export default function JobsMap({
   const store = focus ?? NO_FOCUS;
   const pointed = useSyncExternalStore(store.subscribe, store.get, serverFocus);
   const activeId = pointed.hover ?? pointed.picked ?? jobs[0]?.id ?? null;
-  const picked = pointed.hover === null && pointed.picked !== null;
 
   const query = useQuery(
     {
@@ -165,6 +211,18 @@ export default function JobsMap({
     [data, jobs, firstRank],
   );
   const words = t.map.controls;
+  const pickedJob = jobs.find((job) => job.id === pointed.picked) ?? null;
+  // A picked job with no pin keeps the map where it is and says why.
+  const pinNote =
+    pickedJob && data && !ranked.pinById.has(pickedJob.id)
+      ? pickedJob.remote
+        ? t.map.remoteJob
+        : t.map.noPin
+      : null;
+  const flight = useRef({ pointed, ranked });
+  useEffect(() => {
+    flight.current = { pointed, ranked };
+  });
 
   useEffect(() => {
     const element = holder.current;
@@ -174,6 +232,7 @@ export default function JobsMap({
       center: [10, 30],
       zoom: 1.4,
       attributionControl: { compact: true },
+      // Page scroll stays the page's until a click into the map or Ctrl/⌘ asks for the map.
       cooperativeGestures: true,
       locale: {
         "NavigationControl.ZoomIn": words.zoomIn,
@@ -200,11 +259,11 @@ export default function JobsMap({
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
         cluster: true,
-        clusterRadius: 44,
-        clusterMaxZoom: 11,
+        clusterRadius: 36,
+        clusterMaxZoom: CLUSTER_MAX_ZOOM,
         clusterProperties: { roles: ["+", ["get", "roles"]] },
       });
-      // White counts in a green ring with a soft shadow, so the numbered pins stay the darkest marks.
+      // Small white bubbles with a hairline that count the jobs there, so the numbered pins stay the boldest marks.
       map.addLayer({
         id: "cluster-shadow",
         type: "circle",
@@ -212,10 +271,10 @@ export default function JobsMap({
         filter: ["has", "point_count"],
         paint: {
           "circle-color": INK,
-          "circle-opacity": 0.12,
-          "circle-blur": 0.6,
-          "circle-translate": [0, 2],
-          "circle-radius": ["step", ["get", "point_count"], 17, 10, 20, 50, 24, 200, 28],
+          "circle-opacity": 0.1,
+          "circle-blur": 0.5,
+          "circle-translate": [0, 1],
+          "circle-radius": ["+", 1, CLUSTER_RADIUS],
         },
       });
       map.addLayer({
@@ -225,9 +284,9 @@ export default function JobsMap({
         filter: ["has", "point_count"],
         paint: {
           "circle-color": SURFACE,
-          "circle-stroke-color": ACCENT,
-          "circle-stroke-width": 1.5,
-          "circle-radius": ["step", ["get", "point_count"], 14, 10, 17, 50, 21, 200, 25],
+          "circle-stroke-color": HAIRLINE,
+          "circle-stroke-width": 1,
+          "circle-radius": CLUSTER_RADIUS,
         },
       });
       map.addLayer({
@@ -236,9 +295,10 @@ export default function JobsMap({
         source: "companies",
         filter: ["has", "point_count"],
         layout: {
-          "text-field": ["get", "point_count_abbreviated"],
+          "text-field": CLUSTER_COUNT,
           "text-font": ["Noto Sans Bold"],
-          "text-size": 12,
+          "text-size": 11,
+          "text-allow-overlap": true,
         },
         paint: { "text-color": INK },
       });
@@ -284,16 +344,34 @@ export default function JobsMap({
         )
         .addTo(map);
     });
-    map.on("mouseleave", "company", () => {
-      map.getCanvas().style.cursor = "";
-      onDot.current = false;
-      showActive.current();
+    // A bubble says how many jobs it holds and that a click opens it up.
+    map.on("mouseenter", "clusters", (event: MapLayerMouseEvent) => {
+      map.getCanvas().style.cursor = "pointer";
+      const feature = event.features?.[0];
+      if (!feature || feature.geometry.type !== "Point") return;
+      onDot.current = true;
+      tip
+        .setOffset(TIP_OFFSET.dot + 4)
+        .setLngLat(feature.geometry.coordinates as [number, number])
+        .setDOMContent(
+          tipBox(format.plural(t.map.here, Number(feature.properties?.roles)), t.map.zoomHint),
+        )
+        .addTo(map);
     });
-    for (const layer of ["clusters"]) {
-      map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
-      map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
+    for (const layer of ["company", "clusters"]) {
+      map.on("mouseleave", layer, () => {
+        map.getCanvas().style.cursor = "";
+        onDot.current = false;
+        showActive.current();
+      });
     }
+    const restore = () => map.cooperativeGestures.enable();
+    map.on("mousedown", () => map.cooperativeGestures.disable());
+    element.addEventListener("mouseleave", restore);
     return () => {
+      element.removeEventListener("mouseleave", restore);
+      haloRef.current?.remove();
+      haloRef.current = null;
       tip.remove();
       map.remove();
       mapRef.current = null;
@@ -309,20 +387,28 @@ export default function JobsMap({
     if (!ready || !map) return;
     (map.getSource("companies") as GeoJSONSource | undefined)?.setData(geojson);
     // Framed on the list's own companies when there are a few, else on every pin.
-    const framed =
+    frame(
+      map,
       ranked.ranked.length >= 2
         ? ranked.ranked.map(({ pin }) => [pin.lng, pin.lat] as [number, number])
-        : geojson.features.map((feature) => feature.geometry.coordinates as [number, number]);
-    if (framed.length === 0) return;
-    const bounds = new maplibregl.LngLatBounds();
-    for (const point of framed) bounds.extend(point);
-    // More room on top for the tip over the highest pin, and below for the map's credits.
-    map.fitBounds(bounds, {
-      padding: { top: 88, bottom: 80, left: 48, right: 56 },
-      maxZoom: 9,
-      duration: 600,
-    });
+        : geojson.features.map((feature) => feature.geometry.coordinates as [number, number]),
+      600,
+    );
   }, [ready, geojson, ranked]);
+
+  // A picked row flies the map to its pin, close enough to see the city; a row with no pin leaves it be.
+  useEffect(() => {
+    const map = mapRef.current;
+    const { pointed: now, ranked: pins } = flight.current;
+    const pin = now.picked ? pins.pinById.get(now.picked) : undefined;
+    if (!ready || !map || now.turn === 0 || !pin) return;
+    const target = {
+      center: [pin.lng, pin.lat] as [number, number],
+      zoom: Math.max(map.getZoom(), CITY_ZOOM),
+    };
+    if (stillMotion()) map.jumpTo(target);
+    else map.flyTo({ ...target, duration: 900 });
+  }, [ready, pointed.turn]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -360,30 +446,46 @@ export default function JobsMap({
     const tip = tipRef.current;
     if (!ready || !map || !tip) return;
     const entry = activeId ? (ranked.byJob.get(activeId) ?? null) : null;
+    const pin = activeId ? (ranked.pinById.get(activeId) ?? null) : null;
     const job = jobs.find((item) => item.id === activeId);
     for (const [pinEntry, marker] of markersRef.current) {
       const element = marker.getElement();
       element.firstElementChild?.toggleAttribute("data-active", pinEntry === entry);
       element.style.zIndex = pinEntry === entry ? "1" : "";
     }
+    // Past the numbered pins, a job's own pin gets a ring of its own.
+    haloRef.current?.remove();
+    haloRef.current = null;
+    if (pin && !entry) {
+      const element = document.createElement("div");
+      element.setAttribute("aria-hidden", "true");
+      element.className = styles.halo ?? "";
+      haloRef.current = new maplibregl.Marker({ element }).setLngLat([pin.lng, pin.lat]).addTo(map);
+    }
     const apply = () => {
-      if (!entry || !job) {
+      if (!pin || !job) {
         tip.remove();
         return;
       }
       tip
-        .setOffset(TIP_OFFSET.rank)
-        .setLngLat([entry.pin.lng, entry.pin.lat])
+        .setOffset(entry ? TIP_OFFSET.rank : TIP_OFFSET.dot)
+        .setLngLat([pin.lng, pin.lat])
         .setDOMContent(tipBox(job.company, job.title))
         .addTo(map);
     };
     showActive.current = apply;
     if (!onDot.current) apply();
-    if (entry && picked && !map.getBounds().contains([entry.pin.lng, entry.pin.lat])) {
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      map.easeTo({ center: [entry.pin.lng, entry.pin.lat], duration: still ? 0 : 500 });
-    }
-  }, [ready, ranked, jobs, activeId, picked]);
+  }, [ready, ranked, jobs, activeId]);
+
+  function showAll() {
+    const map = mapRef.current;
+    if (!map) return;
+    frame(
+      map,
+      geojson.features.map((feature) => feature.geometry.coordinates as [number, number]),
+      700,
+    );
+  }
 
   function goToMe() {
     setLocating(true);
@@ -414,18 +516,38 @@ export default function JobsMap({
       <div className="flex flex-col overflow-hidden rounded-[20px] border border-border bg-surface shadow-(--sh-1)">
         <div className={cn("relative", MAP_PANEL_HEIGHT)}>
           <div ref={holder} className={cn(styles.map, "size-full")} style={{ background: LAND }} />
-          <Button
-            variant="secondary"
-            size="sm"
-            loading={locating}
-            onClick={goToMe}
-            className="absolute top-3 left-3 z-10 h-8 px-2.5 text-[0.8125rem] shadow-(--sh-2)"
-          >
-            <LocateFixed aria-hidden />
-            {t.map.myLocation}
-          </Button>
+          <div className="absolute top-3 left-3 z-10 flex flex-wrap gap-2 pr-14">
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={showAll}
+              disabled={geojson.features.length === 0}
+              className="h-8 px-2.5 text-[0.8125rem] shadow-(--sh-2)"
+            >
+              <Maximize2 aria-hidden />
+              {t.map.showAll}
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              loading={locating}
+              onClick={goToMe}
+              className="h-8 px-2.5 text-[0.8125rem] shadow-(--sh-2)"
+            >
+              <LocateFixed aria-hidden />
+              {t.map.myLocation}
+            </Button>
+          </div>
+          {pinNote ? (
+            <p
+              role="status"
+              className="absolute bottom-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-lg bg-surface px-3 py-1.5 text-xs/5 text-muted shadow-[var(--ring),var(--sh-2)]"
+            >
+              {pinNote}
+            </p>
+          ) : null}
         </div>
-        <div className="flex flex-col gap-0.5 border-t border-border px-4 py-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-t border-border px-4 py-2.5">
           <p className="text-xs/5 text-muted" aria-live="polite">
             {query.isPending && body ? (
               <span className="inline-flex items-center gap-2">
@@ -441,7 +563,7 @@ export default function JobsMap({
               t.map.none
             ) : null}
           </p>
-          <p className="text-[11px]/4 text-subtle">{t.map.credit}</p>
+          <p className="text-[11px]/5 text-subtle">{t.map.credit}</p>
         </div>
       </div>
       {denied ? (

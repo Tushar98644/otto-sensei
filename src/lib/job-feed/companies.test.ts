@@ -86,7 +86,7 @@ async function titlesWith(filters: Partial<JobFilters>) {
     {
       ...QUERY,
       filters: { ...DEFAULT_FILTERS, ...filters },
-      near: nearCityIds({ ...DEFAULT_FILTERS, ...filters }.near),
+      near: nearCityIds({ ...DEFAULT_FILTERS, ...filters }),
     },
     counts,
     NOW,
@@ -143,6 +143,16 @@ describe("job cities and companies", () => {
     ]);
     expect(await titlesWith({ near: { city: null, lat: 48.14, lng: 11.58, km: 10 } })).toEqual([
       "Backend Engineer 2",
+    ]);
+    // A city with no distance keeps its own jobs; a state keeps every city in it.
+    expect(await titlesWith({ near: { city: berlin, lat: null, lng: null, km: null } })).toEqual([
+      "Backend Engineer 1",
+    ]);
+    expect(await titlesWith({ area: { country: "DE", admin: "02" } })).toEqual([
+      "Backend Engineer 2",
+    ]);
+    expect(await titlesWith({ area: { country: "DE", admin: "11" } })).toEqual([
+      "Backend Engineer g1",
     ]);
     expect(await titlesWith({ workMode: "hybrid" })).toEqual(["Backend Engineer 2"]);
     expect(await titlesWith({ workMode: "onsite" })).toEqual([

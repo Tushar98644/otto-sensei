@@ -13,7 +13,7 @@ import type { JobFilters, LookingForChoice } from "@/lib/job-feed/types";
 import { useAppQueryClient } from "@/lib/queries/client";
 import type { FilterMemory, Point } from "./filter-memory";
 import { useRegionName } from "./near-filter";
-import { cityLabel } from "./view";
+import { areaLabel, cityLabel } from "./view";
 
 // Kept in step with JOB_ALERTS in lib/job-feed/alerts.ts.
 const MOST = 5;
@@ -74,7 +74,13 @@ export function JobAlerts({
   const name = [
     role || words.anyRole,
     filters.q,
-    memory.nearCity && !point ? cityLabel(memory.nearCity, regionName) : "",
+    point
+      ? ""
+      : memory.nearCity
+        ? cityLabel(memory.nearCity, regionName)
+        : memory.area
+          ? areaLabel(memory.area, regionName)
+          : "",
     filters.remote ? t.filters.remoteMode : filters.workMode ? t.filters[filters.workMode] : "",
   ]
     .filter(Boolean)

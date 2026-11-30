@@ -362,6 +362,21 @@ export function familyOfOccupation(occupation: string): RoleFamily | null {
   );
 }
 
+// A job's kind of role from its occupation alone, by the longest code it starts with: "15-1232" is support, not engineering's "15-1".
+export function narrowestFamily(occupation: string): RoleFamily | null {
+  let best: RoleFamily | null = null;
+  let length = 0;
+  for (const family of FAMILY_ORDER) {
+    for (const prefix of PICKED_KIND[family]) {
+      if (prefix.length > length && occupation.startsWith(prefix)) {
+        best = family;
+        length = prefix.length;
+      }
+    }
+  }
+  return best;
+}
+
 const DIRECTOR =
   /\b(?:director|head of|vp|vice president|chief|cto|ceo|coo|cfo|cmo|cpo|founding (?:lead|head))\b/;
 const PEOPLE_MANAGER =

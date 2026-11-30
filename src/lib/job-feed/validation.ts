@@ -73,17 +73,29 @@ export const LookingForChoiceSchema = z.object({
 // ~1 km: a point from the browser is rounded before it leaves, and again here; it is never stored.
 const roundPoint = (value: number) => Math.round(value * 100) / 100;
 
-// Within `km` of a city (a GeoNames id) or of the person's own rounded point.
+// In a city (a GeoNames id), or within `km` of it or of the person's own rounded point.
 const NearSchema = z
   .object({
     city: z.number().int().positive().max(2_147_483_647).nullable().default(null),
     lat: z.number().min(-90).max(90).transform(roundPoint).nullable().default(null),
     lng: z.number().min(-180).max(180).transform(roundPoint).nullable().default(null),
-    km: z.literal([...NEAR_KM]),
+    km: z
+      .literal([...NEAR_KM])
+      .nullable()
+      .default(null),
   })
   .refine((near) => near.city !== null || (near.lat !== null && near.lng !== null), {
     message: "Pick a city or use your location.",
+  })
+  .refine((near) => near.city !== null || near.km !== null, {
+    message: "Pick how far from you.",
   });
+
+// A state, province or nation by its GeoNames codes ("US" and "CA", "IN" and "19").
+const AreaSchema = z.object({
+  country: z.string().regex(/^[A-Z]{2}$/),
+  admin: z.string().regex(/^[A-Za-z0-9]{1,20}$/),
+});
 
 export const JobFiltersSchema = z.object({
   q: z.string().trim().max(100).default(""),
@@ -99,6 +111,7 @@ export const JobFiltersSchema = z.object({
   workMode: z.enum(WORK_MODES).nullable().default(null),
   hiring: z.boolean().default(false),
   near: NearSchema.nullable().default(null),
+  area: AreaSchema.nullable().default(null),
 });
 
 export const JobMatchesRequestSchema = z.object({

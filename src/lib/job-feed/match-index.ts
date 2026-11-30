@@ -638,7 +638,8 @@ async function scoredOpenings(
       gate.codes.length > 0
         ? sql`(case when l.occ <> 0 then l.occ = any(${intArray(gate.codes.map(packOccupation))}::int[])
             else l.family = ${gateFamily} end)`
-        : sql`l.family = ${gateFamily}`,
+        : sql`(l.family = ${gateFamily} or (l.family = 0
+            and l.occ = any(${intArray(gate.kin.map(packOccupation))}::int[])))`,
     );
   }
   if (query.interns === false) conditions.push(sql`l.level <> 0`);

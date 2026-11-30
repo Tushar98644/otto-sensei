@@ -7,13 +7,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { useFormat, useMessages } from "@/i18n/client";
+import { fmt } from "@/i18n/format";
 import type { JobFilters, WorkMode } from "@/lib/job-feed/types";
 import { resumeTitle } from "@/lib/resume/ops";
 import type { Resume } from "@/lib/resume/schema";
 import { cn } from "@/lib/utils";
-import { activeFilterCount, type FilterMemory, type Point } from "./filter-memory";
-import { NearFilter } from "./near-filter";
+import { filterChips, type FilterChip, type FilterMemory, type Point } from "./filter-memory";
+import { LocationFilter, useRegionName } from "./near-filter";
 import type { JobView } from "./use-job-matches";
+import { areaLabel, cityLabel } from "./view";
 
 export type JobLayout = "list" | "map";
 
@@ -25,6 +27,9 @@ const TRACK =
 const SEGMENT =
   "flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-[0.8125rem] font-medium text-muted -outline-offset-2 transition-colors hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[var(--ring),var(--sh-1)] pointer-coarse:h-10 [&>svg]:size-3.5";
 const CHECKBOX = "flex min-h-11 items-center gap-2 text-sm text-ink";
+// The Looking for line's chips (looking-for-card.tsx), each with its own way out.
+const CHIP =
+  "inline-flex min-h-8 max-w-full items-center gap-0.5 rounded-lg bg-(--surface-2) py-0.5 pr-0.5 pl-2.5 text-[0.8125rem] font-medium text-ink shadow-[inset_0_0_0_1px_var(--line)] pointer-coarse:min-h-10";
 
 // List or Map, in the page header like the home page's Jobs map pane.
 export function LayoutToggle({
@@ -140,8 +145,81 @@ export type JobFiltersBarProps = {
   memory: FilterMemory;
   point: Point | null;
   onPoint: (point: Point | null) => void;
+  onCountry: ((code: string) => void) | null;
+  onClear: () => void;
   alerts?: ReactNode;
 };
+
+function useChipLabel(memory: FilterMemory, filters: JobFilters) {
+  const { filters: t } = useMessages("jobs");
+  const format = useFormat();
+  const regionName = useRegionName();
+  const km = format.number(filters.near?.km ?? 0);
+  return (chip: FilterChip): string => {
+    switch (chip.id) {
+      case "place":
+        return memory.nearCity
+          ? cityLabel(memory.nearCity, regionName)
+          : memory.area
+            ? areaLabel(memory.area, regionName)
+            : "";
+      case "distance":
+        return fmt(t.withinKm, { count: km });
+      case "nearMe":
+        return fmt(t.nearYou, { count: km });
+      case "mode":
+        return filters.workMode ? t[filters.workMode] : "";
+      case "posted":
+        return filters.postedWithin === 7 ? t.last7 : t.last30;
+      case "hiring":
+        return t.hiringChip;
+      case "eligible":
+        return t.eligibleChip;
+    }
+  };
+}
+
+// Every filter that narrows the list, each removable, and one way back to none.
+function ActiveFilters({
+  chips,
+  label,
+  onRemove,
+  onClear,
+}: {
+  chips: readonly FilterChip[];
+  label: (chip: FilterChip) => string;
+  onRemove: (chip: FilterChip) => void;
+  onClear: () => void;
+}) {
+  const { filters: t, page } = useMessages("jobs");
+  return (
+    <div role="group" aria-label={t.active} className="flex flex-wrap items-center gap-1.5">
+      {chips.map((chip) => {
+        const text = label(chip);
+        return (
+          <span key={chip.id} className={CHIP}>
+            <span className="truncate">{text}</span>
+            <button
+              type="button"
+              aria-label={fmt(t.removeFilter, { filter: text })}
+              onClick={() => onRemove(chip)}
+              className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/6 hover:text-ink pointer-coarse:size-9"
+            >
+              <X aria-hidden className="size-3.5" />
+            </button>
+          </span>
+        );
+      })}
+      <button
+        type="button"
+        onClick={onClear}
+        className="inline-flex min-h-8 items-center rounded-lg px-2 text-[0.8125rem] font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:bg-ink/5 pointer-coarse:min-h-10"
+      >
+        {page.clearFilters}
+      </button>
+    </div>
+  );
+}
 
 export function JobFiltersBar({
   resumes,
@@ -157,13 +235,17 @@ export function JobFiltersBar({
   memory,
   point,
   onPoint,
+  onCountry,
+  onClear,
   alerts,
 }: JobFiltersBarProps) {
   const { filters: t } = useMessages("jobs");
   const format = useFormat();
   const ids = useId();
   const [open, setOpen] = useState(false);
-  const active = activeFilterCount(filters);
+  const chips = filterChips(filters);
+  const active = chips.length;
+  const chipLabel = useChipLabel(memory, filters);
   const mode = filters.remote ? "remote" : (filters.workMode ?? "");
 
   function changeMode(value: string) {
@@ -227,6 +309,18 @@ export function JobFiltersBar({
         ) : null}
       </div>
 
+      {view === "matches" && active > 0 ? (
+        <ActiveFilters
+          chips={chips}
+          label={chipLabel}
+          onRemove={(chip) => {
+            if (chip.dropPoint) onPoint(null);
+            onFilters(chip.clear);
+          }}
+          onClear={onClear}
+        />
+      ) : null}
+
       <div id={`${ids}-panel`}>
         {view === "matches" && open ? (
           <div className="grid gap-x-6 gap-y-3 rounded-xl bg-(--surface-2) p-4 shadow-[inset_0_0_0_1px_var(--line)] motion-safe:animate-fade-in sm:grid-cols-2 sm:p-5">
@@ -274,12 +368,14 @@ export function JobFiltersBar({
                 </Select>
               </div>
             ) : null}
-            <NearFilter
+            <LocationFilter
               city={memory.nearCity}
+              area={memory.area}
               km={memory.nearKm}
               point={point}
               onChange={onFilters}
               onPoint={onPoint}
+              onCountry={onCountry}
             />
             <div className="flex flex-wrap gap-x-6 sm:col-span-2">
               <label className={CHECKBOX}>

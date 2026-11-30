@@ -54,11 +54,16 @@ export type JobCardProps = {
   asking?: boolean;
   onAnswer?: (job: MatchedJob, answer: AskedAppliedAnswer) => void;
   onNotFit?: (job: MatchedJob, reason: NotFitReason) => void;
-  // Aim the map at this row: while the pointer is on it, and once it's clicked or focused.
+  // Aim the map at this row: while the pointer is on it, and once it's clicked or reached by keyboard.
   onHover?: (job: MatchedJob | null) => void;
   onPick?: (job: MatchedJob) => void;
+  // The row the map is showing.
+  selected?: boolean;
   index?: number;
 };
+
+// A click on one of the card's own controls does that control's job, not the map's.
+const CONTROL = "a, button, input, select, textarea, [role='menuitem'], [role='dialog']";
 
 // The same caps as the reason sentence, so the chips never show more than it says.
 const FOUND_SHOWN = 5;
@@ -193,6 +198,7 @@ export function JobCard({
   onNotFit,
   onHover,
   onPick,
+  selected = false,
   index = 0,
 }: JobCardProps) {
   const t = useMessages("jobs");
@@ -237,9 +243,25 @@ export function JobCard({
         aria-describedby={reasonId}
         onMouseEnter={onHover ? () => onHover(job) : undefined}
         onMouseLeave={onHover ? () => onHover(null) : undefined}
-        onFocus={onPick ? () => onPick(job) : undefined}
-        onClick={onPick ? () => onPick(job) : undefined}
-        className="flex flex-col gap-3.5 px-4 py-4 transition-colors duration-200 hover:bg-(--surface-2) has-focus-visible:bg-(--surface-2) sm:px-5 sm:py-5"
+        onFocus={
+          onPick
+            ? (event) => {
+                if (event.target.matches(":focus-visible")) onPick(job);
+              }
+            : undefined
+        }
+        onClick={
+          onPick
+            ? (event) => {
+                if (!(event.target as Element).closest(CONTROL)) onPick(job);
+              }
+            : undefined
+        }
+        data-selected={selected || undefined}
+        className={cn(
+          "flex flex-col gap-3.5 px-4 py-4 transition-colors duration-200 hover:bg-(--surface-2) has-focus-visible:bg-(--surface-2) data-selected:bg-(--surface-2) data-selected:shadow-[inset_3px_0_0_var(--accent)] sm:px-5 sm:py-5",
+          onPick && "cursor-pointer",
+        )}
       >
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4">
           <span

@@ -443,7 +443,7 @@ export function poolQueryOf(
     gate: roleGate(lookingFor),
     interns: person.seniority === "intern",
     langs,
-    near: nearCityIds(filters.near),
+    near: nearCityIds(filters),
   };
 }
 

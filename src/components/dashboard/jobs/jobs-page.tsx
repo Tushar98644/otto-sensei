@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { errorMessage } from "@/components/account/errors";
 import { useProTools, useTryProLabel } from "@/components/account/pro-tools";
 import { openFeaturePrompt } from "@/components/account/upgrade-prompt";
@@ -21,7 +21,7 @@ import type { Format } from "@/i18n/intl";
 import { cn } from "@/lib/utils";
 import type { JobMatchesResponse, MatchedJob } from "@/lib/api/types";
 import { isProfileStarted } from "@/lib/eligibility/profile";
-import { regionNamesFor, searchingLine } from "@/lib/job-feed/looking-for";
+import { acceptedPlaces, regionNamesFor, searchingLine } from "@/lib/job-feed/looking-for";
 import { MAX_JOB_PAGE, NO_CHOICE, type LookingForChoice } from "@/lib/job-feed/types";
 import { resumeTitle } from "@/lib/resume/ops";
 import { jobsWorkPromptShows } from "@/lib/setup/checklist";
@@ -37,7 +37,7 @@ import { CLEARED, searchedOrNarrowed, type FilterMemory, type Point } from "./fi
 import { JobAlerts } from "./job-alerts";
 import { JobFiltersBar, LayoutToggle, type JobLayout } from "./job-filters";
 import { keepLayout, usePreferredLayout } from "./layout-memory";
-import { createJobFocus } from "./job-focus";
+import { createJobFocus, serverFocus } from "./job-focus";
 import { JobsArt } from "./jobs-art";
 import { LazyCompanyPanel } from "./lazy-company-panel";
 import {
@@ -124,6 +124,12 @@ export function JobsPage() {
   const [point, setPoint] = useState<Point | null>(null);
   const [company, setCompany] = useState<string | null>(null);
   const [focus] = useState(createJobFocus);
+  // Only a picked row redraws the list; hovering one only moves the map's tip.
+  const pickedId = useSyncExternalStore(
+    focus.subscribe,
+    () => focus.get().picked,
+    () => serverFocus().picked,
+  );
 
   const resumeId = matchingResumeId(resumes, memory.resumeId);
   const resume = resumes.find((item) => item.id === resumeId) ?? null;
@@ -153,11 +159,12 @@ export function JobsPage() {
   const pageJobIds = useMemo(() => data?.jobs.map((job) => job.id) ?? null, [data]);
   const mapJobs = useMemo(
     () =>
-      (data?.jobs ?? []).map(({ id, company: name, title, location }) => ({
+      (data?.jobs ?? []).map(({ id, company: name, title, location, remote }) => ({
         id,
         company: name,
         title,
         location,
+        remote,
       })),
     [data],
   );
@@ -197,6 +204,19 @@ export function JobsPage() {
   function changeFilters(next: Partial<FilterMemory>) {
     rememberFilters(userId, next);
     setPage(1);
+    // A city or state outside the Looking for line's place would find nothing, so the place follows it.
+    const country = next.nearCity?.country ?? next.area?.country;
+    const places = lookingFor ? acceptedPlaces(lookingFor.place) : null;
+    if (country && places && !places.includes(country)) void changeCountry(country);
+  }
+
+  function clearFilters() {
+    changeFilters(CLEARED);
+    setPoint(null);
+  }
+
+  function changeCountry(code: string) {
+    return changeLookingFor({ ...choice, place: `c:${code}` });
   }
 
   function changePoint(next: Point | null) {
@@ -228,7 +248,7 @@ export function JobsPage() {
   }
 
   function changeLayout(next: JobLayout) {
-    focus.set({ hover: null });
+    focus.set({ hover: null, picked: null });
     setPicked(next);
     keepLayout(next);
   }
@@ -309,12 +329,7 @@ export function JobsPage() {
       <LoadingRows />
     ) : data.jobs.length === 0 ? (
       filtered && view === "matches" ? (
-        <NoFilterMatches
-          onClear={() => {
-            changeFilters(CLEARED);
-            setPoint(null);
-          }}
-        />
+        <NoFilterMatches onClear={clearFilters} />
       ) : null
     ) : (
       <>
@@ -355,6 +370,7 @@ export function JobsPage() {
                 }
                 onHover={showMap ? (target) => focus.set({ hover: target?.id ?? null }) : undefined}
                 onPick={showMap ? (target) => focus.set({ picked: target.id }) : undefined}
+                selected={showMap && pickedId === job.id}
               />
             );
           })}
@@ -363,7 +379,7 @@ export function JobsPage() {
     );
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-8">
+    <div data-wide={showMap || undefined} className="flex flex-col gap-6 sm:gap-8">
       <JobsHeader
         status={
           <JobsStatus tab={view === "saved" ? t.page.savedTab : t.page.matchesTab} meta={meta} />
@@ -390,7 +406,8 @@ export function JobsPage() {
       <div
         className={cn(
           "flex flex-col gap-4",
-          showMap && "xl:grid xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:items-start xl:gap-6",
+          showMap &&
+            "xl:grid xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:items-start xl:gap-6 min-[100rem]:grid-cols-[36rem_minmax(0,1fr)]",
         )}
       >
         <div
@@ -456,6 +473,8 @@ export function JobsPage() {
                     memory={memory}
                     point={point}
                     onPoint={changePoint}
+                    onCountry={work.status === "ready" ? (code) => void changeCountry(code) : null}
+                    onClear={clearFilters}
                     alerts={
                       pro === true && userId ? (
                         <JobAlerts

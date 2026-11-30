@@ -2,6 +2,7 @@ import {
   DEFAULT_FILTERS,
   NEAR_KM,
   WORK_MODES,
+  type AreaOption,
   type CityOption,
   type JobFilters,
   type NearKm,
@@ -15,12 +16,15 @@ export type FilterMemory = {
   resumeId: string | null;
   workMode: WorkMode | null;
   hiring: boolean;
-  // A city is kept; the person's own location never is (it lives in the page while it's open).
+  // A city or a state is kept; the person's own location never is (it lives in the page while it's open).
   nearCity: CityOption | null;
-  nearKm: NearKm;
+  area: AreaOption | null;
+  // How far from the city or from the person; none keeps the city's own jobs.
+  nearKm: NearKm | null;
 };
 
-const DEFAULT_NEAR_KM: NearKm = 25;
+// "Near me" always measures a distance; this is it until the person picks another.
+export const POINT_KM: NearKm = 25;
 
 export const NO_MEMORY: FilterMemory = {
   q: "",
@@ -30,7 +34,8 @@ export const NO_MEMORY: FilterMemory = {
   workMode: null,
   hiring: false,
   nearCity: null,
-  nearKm: DEFAULT_NEAR_KM,
+  area: null,
+  nearKm: null,
 };
 
 // Kept in step with JobFiltersSchema's longest search.
@@ -52,10 +57,22 @@ function cityOf(raw: unknown): CityOption | null {
   return name && country !== null && admin !== null ? { id, name, country, admin } : null;
 }
 
+function areaOf(raw: unknown): AreaOption | null {
+  if (!raw || typeof raw !== "object") return null;
+  const value = raw as Record<string, unknown>;
+  const name = text(value.name, NAME_CHARS);
+  const country = text(value.country, 2);
+  const admin = text(value.admin, 20);
+  return name && country && /^[A-Z]{2}$/.test(country) && admin && /^[A-Za-z0-9]+$/.test(admin)
+    ? { country, admin, name }
+    : null;
+}
+
 export function parseFilterMemory(raw: unknown): FilterMemory {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return NO_MEMORY;
   const value = raw as Record<string, unknown>;
   const resumeId = value.resumeId;
+  const nearCity = cityOf(value.nearCity);
   return {
     q: typeof value.q === "string" ? value.q.trim().slice(0, QUERY_CHARS) : "",
     postedWithin: value.postedWithin === 7 || value.postedWithin === 30 ? value.postedWithin : null,
@@ -68,10 +85,11 @@ export function parseFilterMemory(raw: unknown): FilterMemory {
       ? (value.workMode as WorkMode)
       : null,
     hiring: value.hiring === true,
-    nearCity: cityOf(value.nearCity),
+    nearCity,
+    area: nearCity ? null : areaOf(value.area),
     nearKm: (NEAR_KM as readonly unknown[]).includes(value.nearKm)
       ? (value.nearKm as NearKm)
-      : DEFAULT_NEAR_KM,
+      : null,
   };
 }
 
@@ -83,7 +101,7 @@ export const roundPoint = (point: Point): Point => ({
   lng: Math.round(point.lng * 100) / 100,
 });
 
-// Role, level and place come from the Looking for line, so the request never narrows by them.
+// Role, level and country come from the Looking for line, so the request never narrows by them.
 export function memoryFilters(
   memory: FilterMemory,
   {
@@ -93,10 +111,12 @@ export function memoryFilters(
   }: { remote: boolean; profileReady: boolean; point?: Point | null },
 ): JobFilters {
   const near = point
-    ? { city: null, ...roundPoint(point), km: memory.nearKm }
+    ? { city: null, ...roundPoint(point), km: memory.nearKm ?? POINT_KM }
     : memory.nearCity
       ? { city: memory.nearCity.id, lat: null, lng: null, km: memory.nearKm }
       : null;
+  const area =
+    !near && memory.area ? { country: memory.area.country, admin: memory.area.admin } : null;
   return {
     ...DEFAULT_FILTERS,
     q: memory.q,
@@ -106,6 +126,7 @@ export function memoryFilters(
     workMode: remote ? null : memory.workMode,
     hiring: memory.hiring,
     near,
+    area,
   };
 }
 
@@ -116,28 +137,38 @@ export function searchedOrNarrowed(filters: JobFilters): boolean {
     filters.eligibleOnly ||
     filters.workMode !== null ||
     filters.hiring ||
-    filters.near !== null
+    filters.near !== null ||
+    filters.area !== null
   );
 }
 
-export function activeFilterCount(filters: JobFilters): number {
-  return [
-    filters.postedWithin !== null,
-    filters.remote || filters.workMode !== null,
-    filters.eligibleOnly,
-    filters.hiring,
-    filters.near !== null,
-  ].filter(Boolean).length;
+// One removable chip per filter that narrows the list; remote-only shows in the Looking for line instead.
+export type FilterChipId =
+  "place" | "distance" | "nearMe" | "mode" | "posted" | "hiring" | "eligible";
+export type FilterChip = { id: FilterChipId; clear: Partial<FilterMemory>; dropPoint?: true };
+
+export function filterChips(filters: JobFilters): FilterChip[] {
+  const chips: FilterChip[] = [];
+  const near = filters.near;
+  if (near && near.city === null) chips.push({ id: "nearMe", clear: {}, dropPoint: true });
+  else if (near) {
+    chips.push({ id: "place", clear: { nearCity: null, nearKm: null } });
+    if (near.km !== null) chips.push({ id: "distance", clear: { nearKm: null } });
+  } else if (filters.area) chips.push({ id: "place", clear: { area: null } });
+  if (filters.workMode) chips.push({ id: "mode", clear: { workMode: null } });
+  if (filters.postedWithin !== null) chips.push({ id: "posted", clear: { postedWithin: null } });
+  if (filters.hiring) chips.push({ id: "hiring", clear: { hiring: false } });
+  if (filters.eligibleOnly) chips.push({ id: "eligible", clear: { eligibleOnly: false } });
+  return chips;
 }
 
-export const CLEARED: Pick<
-  FilterMemory,
-  "q" | "postedWithin" | "eligibleOnly" | "workMode" | "hiring" | "nearCity"
-> = {
+export const CLEARED: Omit<FilterMemory, "resumeId"> = {
   q: "",
   postedWithin: null,
   eligibleOnly: false,
   workMode: null,
   hiring: false,
   nearCity: null,
+  area: null,
+  nearKm: null,
 };

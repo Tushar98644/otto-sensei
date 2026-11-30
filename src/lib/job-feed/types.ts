@@ -189,7 +189,9 @@ export type JobMapResponse = { ok: true; pins: MapPin[]; openings: number; place
 export type CompanyJobsResponse = { ok: true; company: CompanySnapshot; jobs: FeedJob[] };
 
 export type CityOption = CityLabel & { id: number };
-export type CitySearchResponse = { ok: true; cities: CityOption[] };
+// A first-level region (a state, province or nation) by its GeoNames codes.
+export type AreaOption = { country: string; admin: string; name: string };
+export type CitySearchResponse = { ok: true; cities: CityOption[]; areas: AreaOption[] };
 
 export type MatchedJob = FeedJob & {
   match: JobMatch;
@@ -247,6 +249,7 @@ export const DEFAULT_FILTERS: JobFilters = {
   workMode: null,
   hiring: false,
   near: null,
+  area: null,
 };
 export type JobMatchesRequestBody = z.input<typeof JobMatchesRequestSchema>;
 

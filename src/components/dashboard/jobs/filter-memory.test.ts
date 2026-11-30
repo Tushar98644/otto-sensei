@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_FILTERS } from "@/lib/job-feed/types";
 import {
-  activeFilterCount,
   CLEARED,
+  filterChips,
   memoryFilters,
   NO_MEMORY,
   parseFilterMemory,
+  POINT_KM,
   searchedOrNarrowed,
 } from "./filter-memory";
 
@@ -31,6 +32,18 @@ describe("parseFilterMemory", () => {
     expect(
       parseFilterMemory({ workMode: "space", nearCity: { id: -1, name: "X" }, nearKm: 7 }),
     ).toEqual(NO_MEMORY);
+  });
+
+  it("keeps a state, a city with no distance, and never both a city and a state", () => {
+    const area = { country: "US", admin: "CA", name: "California" };
+    const city = { id: 5391959, name: "San Francisco", country: "US", admin: "CA" };
+    expect(parseFilterMemory({ area })).toEqual({ ...NO_MEMORY, area });
+    expect(parseFilterMemory({ nearCity: city, nearKm: null })).toEqual({
+      ...NO_MEMORY,
+      nearCity: city,
+    });
+    expect(parseFilterMemory({ nearCity: city, area }).area).toBeNull();
+    expect(parseFilterMemory({ area: { country: "usa", admin: "CA", name: "X" } }).area).toBeNull();
   });
 
   it("drops anything stored badly, so a broken entry opens the defaults", () => {
@@ -77,9 +90,26 @@ describe("memoryFilters", () => {
       }).near,
     ).toEqual({ city: null, lat: 52.52, lng: 13.4, km: 10 });
     expect(
+      memoryFilters(
+        { ...memory, nearKm: null },
+        { remote: false, profileReady: true, point: { lat: 52.5, lng: 13.4 } },
+      ).near?.km,
+    ).toBe(POINT_KM);
+    expect(
       memoryFilters({ ...memory, workMode: "onsite" }, { remote: true, profileReady: true })
         .workMode,
     ).toBeNull();
+  });
+
+  it("asks for a city's own jobs when no distance is picked, and for a state on its own", () => {
+    const city = { id: 2950159, name: "Berlin", country: "DE", admin: "16" };
+    const area = { country: "DE", admin: "02", name: "Bavaria" };
+    expect(
+      memoryFilters({ ...memory, nearCity: city }, { remote: false, profileReady: true }).near,
+    ).toEqual({ city: city.id, lat: null, lng: null, km: null });
+    const inState = memoryFilters({ ...memory, area }, { remote: false, profileReady: true });
+    expect(inState.area).toEqual({ country: "DE", admin: "02" });
+    expect(inState.near).toBeNull();
   });
 
   it("asks for jobs you can take only once there's a work profile to check them against", () => {
@@ -87,13 +117,38 @@ describe("memoryFilters", () => {
   });
 });
 
-describe("filter counts", () => {
-  it("counts what sits behind Filters, not the search box", () => {
-    expect(activeFilterCount(DEFAULT_FILTERS)).toBe(0);
-    expect(activeFilterCount({ ...DEFAULT_FILTERS, q: "react" })).toBe(0);
+describe("filter chips", () => {
+  it("shows one chip per filter, not the search box or remote, which the Looking for line shows", () => {
+    expect(filterChips(DEFAULT_FILTERS)).toEqual([]);
+    expect(filterChips({ ...DEFAULT_FILTERS, q: "react", remote: true })).toEqual([]);
     expect(
-      activeFilterCount({ ...DEFAULT_FILTERS, postedWithin: 7, remote: true, eligibleOnly: true }),
-    ).toBe(3);
+      filterChips({
+        ...DEFAULT_FILTERS,
+        postedWithin: 7,
+        workMode: "onsite",
+        eligibleOnly: true,
+      }).map((chip) => chip.id),
+    ).toEqual(["mode", "posted", "eligible"]);
+  });
+
+  it("clears a place and its distance apart, and near me in one go", () => {
+    const city = { city: 2950159, lat: null, lng: null };
+    expect(filterChips({ ...DEFAULT_FILTERS, near: { ...city, km: null } })).toEqual([
+      { id: "place", clear: { nearCity: null, nearKm: null } },
+    ]);
+    expect(filterChips({ ...DEFAULT_FILTERS, near: { ...city, km: 25 } })).toEqual([
+      { id: "place", clear: { nearCity: null, nearKm: null } },
+      { id: "distance", clear: { nearKm: null } },
+    ]);
+    expect(
+      filterChips({ ...DEFAULT_FILTERS, near: { city: null, lat: 52.5, lng: 13.4, km: 25 } }),
+    ).toEqual([{ id: "nearMe", clear: {}, dropPoint: true }]);
+    expect(
+      filterChips({ ...DEFAULT_FILTERS, area: { country: "DE", admin: "02" }, hiring: true }),
+    ).toEqual([
+      { id: "place", clear: { area: null } },
+      { id: "hiring", clear: { hiring: false } },
+    ]);
   });
 
   it("calls a list narrowed by a search or a filter, but not by remote, which you chose above", () => {
@@ -101,6 +156,9 @@ describe("filter counts", () => {
     expect(searchedOrNarrowed({ ...DEFAULT_FILTERS, q: "react" })).toBe(true);
     expect(searchedOrNarrowed({ ...DEFAULT_FILTERS, postedWithin: 7 })).toBe(true);
     expect(searchedOrNarrowed({ ...DEFAULT_FILTERS, eligibleOnly: true })).toBe(true);
+    expect(searchedOrNarrowed({ ...DEFAULT_FILTERS, area: { country: "US", admin: "CA" } })).toBe(
+      true,
+    );
     expect(
       searchedOrNarrowed(
         memoryFilters({ ...NO_MEMORY, ...CLEARED }, { remote: true, profileReady: true }),

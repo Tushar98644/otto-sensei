@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cityById, cityIdsNear, cityKey, distanceKm, searchCities } from "./cities";
+import { areaOf, searchAreas } from "./areas";
+import { cityById, cityIdsIn, cityIdsNear, cityKey, distanceKm, searchCities } from "./cities";
 import { geocode } from "./geocode";
 
 const place = (location: string, countries: string[] = []) => {
@@ -86,5 +87,15 @@ describe("cities", () => {
     expect(first?.country).toBe("GB");
     expect(searchCities("l", 5)).toEqual([]);
     expect(cityById(first!.id)).toEqual(first);
+  });
+
+  it("finds a state by its name and every city in it", () => {
+    const [karnataka] = searchAreas("karna", 3);
+    expect(karnataka).toEqual({ country: "IN", admin: "19", name: "Karnataka" });
+    expect(areaOf("US", "CA")?.name).toBe("California");
+    const bengaluru = geocode("Bengaluru, India", ["IN"])!;
+    expect(cityIdsIn("IN", "19")).toContain(bengaluru.id);
+    expect(cityIdsIn("IN", "19")).not.toContain(geocode("Mumbai, India", ["IN"])!.id);
+    expect(searchAreas("c", 3)).toEqual([]);
   });
 });

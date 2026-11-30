@@ -5,13 +5,14 @@ import { applicationForJob, copyForJob } from "@/lib/applications/thread";
 import { countryName } from "@/lib/eligibility/places";
 import type { RegionName } from "@/lib/job-feed/looking-for";
 import { SOURCE_INFO } from "@/lib/job-feed/sources";
-import type { CityLabel, FeedJob, JobMatch } from "@/lib/job-feed/types";
+import type { AreaOption, CityLabel, FeedJob, JobMatch } from "@/lib/job-feed/types";
 import type { Resume } from "@/lib/resume/schema";
 import { DAY_MS } from "@/lib/time";
 import type { JobsMessages } from "../i18n";
 
 // The map's height, shared with its loading place; beside the list it fits the first screen with its foot.
-export const MAP_PANEL_HEIGHT = "h-112 sm:h-128 xl:h-[clamp(22rem,calc(100dvh-30rem),40rem)]";
+// Beside the list the map takes what the first screen has left under the page's header.
+export const MAP_PANEL_HEIGHT = "h-112 sm:h-128 xl:h-[clamp(24rem,calc(100dvh-26rem),52rem)]";
 
 export function defaultResumeId(resumes: readonly Resume[]): string | null {
   const newest = (list: readonly Resume[]) =>
@@ -136,6 +137,11 @@ export function checkedLabel(
 export function cityLabel(city: CityLabel, regionName?: RegionName): string {
   if (city.country === "US" && /^[A-Z]{2}$/.test(city.admin)) return `${city.name}, ${city.admin}`;
   return `${city.name}, ${(regionName ?? countryName)(city.country)}`;
+}
+
+// "California, United States", "Karnataka, India".
+export function areaLabel(area: Pick<AreaOption, "name" | "country">, regionName?: RegionName) {
+  return `${area.name}, ${(regionName ?? countryName)(area.country)}`;
 }
 
 // "27,000+": a round figure that stays true as the count moves, like lib/job-feed/counts.

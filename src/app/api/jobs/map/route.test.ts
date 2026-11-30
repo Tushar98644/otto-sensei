@@ -129,4 +129,10 @@ describe("the Jobs tab's map and company panel", () => {
     const body = (await res.json()) as CitySearchResponse;
     expect(body.cities[0]).toMatchObject({ name: "Munich", country: "DE" });
   });
+
+  it("finds states and regions by name too", async () => {
+    const res = await cities(new Request("http://localhost/api/jobs/cities?q=califor"));
+    const body = (await res.json()) as CitySearchResponse;
+    expect(body.areas[0]).toEqual({ country: "US", admin: "CA", name: "California" });
+  });
 });
