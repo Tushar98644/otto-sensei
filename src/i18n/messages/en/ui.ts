@@ -46,6 +46,7 @@ export default {
     button: "Send feedback",
     title: "Send feedback",
     description: "Tell us what broke or what would help. We also see which page you sent it from.",
+    needHelp: "Need a hand? Email <link>{email}</link>.",
     cancel: "Cancel",
     send: "Send",
     about: "What is it about?",

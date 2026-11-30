@@ -7,6 +7,8 @@ import { Dialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
+import { BRAND } from "@/config/brand";
+import { rich } from "@/i18n/rich";
 import { api } from "@/lib/api/client";
 import { FEEDBACK_KINDS, FEEDBACK_LIMITS, type FeedbackKind } from "@/lib/feedback/types";
 import { useMessages } from "@/i18n/client";
@@ -102,6 +104,22 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
             data-autofocus
           />
         </Field>
+        <p className="text-[13px]/5 text-muted">
+          {rich(
+            t.needHelp,
+            {
+              link: (chunk) => (
+                <a
+                  href={`mailto:${BRAND.supportEmail}`}
+                  className="font-medium text-ink underline decoration-ink/25 underline-offset-2 hover:decoration-ink"
+                >
+                  {chunk}
+                </a>
+              ),
+            },
+            { email: BRAND.supportEmail },
+          )}
+        </p>
       </form>
     </Dialog>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Check, type LucideIcon } from "lucide-react";
+import { Check, type LucideIcon } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -18,19 +18,17 @@ import { ProMark } from "./pro-mark";
 
 export type MenuAction = {
   label: string;
-  // The accessible name when it says more than the label (the help row's email address).
-  ariaLabel?: string;
   icon?: LucideIcon;
   description?: string;
   onSelect: () => void;
-  // accent: a green icon for the one plan row; muted: quieter ink, as for Sign out.
-  tone?: "default" | "danger" | "accent" | "muted";
+  // muted: quieter ink, as for Sign out.
+  tone?: "default" | "danger" | "muted";
   checked?: boolean;
   disabled?: boolean;
   pro?: boolean;
   shortcut?: string;
-  // Leaves the app (a mail link): a small arrow at the end of the row.
-  external?: boolean;
+  // A few quiet green words at the row's end, as "Try Pro" on the plan row.
+  hint?: string;
 };
 
 export type MenuEntry = MenuAction | "separator";
@@ -45,7 +43,7 @@ export type MenuProps = {
   align?: "start" | "end";
   // Shown above the items as plain text (the account menu's who-and-plan block).
   header?: ReactNode;
-  // 32px rows, 14px icons and plain mono key hints, as in the sidebar's account menu.
+  // 32px rows with 15px icons, as in the account menus.
   compact?: boolean;
   className?: string;
 };
@@ -62,7 +60,7 @@ const ITEM =
   "flex w-full items-center text-left text-ink transition-colors disabled:pointer-events-none disabled:text-subtle pointer-coarse:min-h-11";
 const ROOMY = "min-h-10 gap-2.5 rounded-lg px-2.5 py-2 text-sm -outline-offset-2 hover:bg-ink/5";
 const COMPACT =
-  "min-h-8 gap-2.5 rounded-lg px-2 py-1.5 text-[13.5px]/5 hover:bg-ink/[0.045] focus-visible:bg-ink/[0.045] focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ink/20";
+  "group min-h-8 gap-2.5 rounded-lg px-2 py-1.5 text-[13.5px]/5 hover:bg-ink/[0.045] focus-visible:bg-ink/[0.045] focus-visible:outline-[1.5px] focus-visible:-outline-offset-[1.5px] focus-visible:outline-ink/30";
 
 export function Menu({
   label,
@@ -223,7 +221,6 @@ function MenuItemButton({
       type="button"
       role={radio ? "menuitemradio" : "menuitem"}
       aria-checked={radio ? action.checked : undefined}
-      aria-label={action.ariaLabel}
       tabIndex={-1}
       data-menu-item=""
       disabled={action.disabled}
@@ -241,9 +238,12 @@ function MenuItemButton({
           aria-hidden
           className={cn(
             "shrink-0",
-            compact ? "size-3.5 stroke-[1.5]" : "size-4",
+            // 2 of 24 at 15px draws a 1.25px line, like the icons on the public pages.
+            compact
+              ? "size-[15px] stroke-2 group-hover:text-ink group-focus-visible:text-ink"
+              : "size-4",
             action.description && "mt-0.5",
-            danger ? "text-fail" : action.tone === "accent" ? "text-pass" : "text-muted",
+            danger ? "text-fail" : "text-muted",
           )}
         />
       ) : null}
@@ -255,21 +255,17 @@ function MenuItemButton({
           </span>
         ) : null}
       </span>
+      {action.hint ? (
+        <span className="shrink-0 text-xs/4 font-medium text-pass">
+          <span className="sr-only">, </span>
+          {action.hint}
+        </span>
+      ) : null}
       {action.pro ? <ProMark className={cn(action.description && "mt-0.5")} /> : null}
-      {action.shortcut && compact ? (
-        <kbd
-          aria-hidden
-          className="font-mono text-[11.5px] tracking-[0.04em] text-subtle pointer-coarse:hidden"
-        >
-          {action.shortcut}
-        </kbd>
-      ) : action.shortcut ? (
+      {action.shortcut ? (
         <Kbd aria-hidden className="pointer-coarse:hidden">
           {action.shortcut}
         </Kbd>
-      ) : null}
-      {action.external ? (
-        <ArrowUpRight aria-hidden className="size-3.5 shrink-0 stroke-[1.5] text-subtle" />
       ) : null}
       {radio ? (
         <Check

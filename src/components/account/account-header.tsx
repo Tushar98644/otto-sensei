@@ -26,22 +26,20 @@ export function AccountHeader({
   plan: string;
   // Follows the plan after a dot: the days left in a trial.
   planNote?: string | null;
-  label?: string;
+  label: string;
 }) {
   const name = email.split("@")[0] || email;
   return (
-    <span className="flex items-center gap-3 px-2 pt-2 pb-2.5">
-      <AccountAvatar
-        email={email}
-        className="size-9 text-[15px] shadow-[0_0_0_1px_rgb(11_18_15/0.06),0_0_0_4px_rgb(11_18_15/0.035)]"
-      />
+    <span title={email} className="flex items-center gap-2.5 px-2 py-1.5">
+      <AccountAvatar email={email} className="size-8 text-[13px]" />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-sm/5 font-semibold tracking-[-0.006em] text-ink">
-          {label ? <span className="sr-only">{label} </span> : null}
-          {name}
+        <span className="truncate text-[13.5px]/5 font-semibold tracking-[-0.006em] text-ink">
+          <span className="sr-only">
+            {label} {email}
+          </span>
+          <span aria-hidden>{name}</span>
         </span>
-        <span className="truncate text-[12.5px]/[18px] text-muted">{email}</span>
-        <span className="mt-0.5 truncate text-xs/4 text-subtle">
+        <span className="truncate text-xs/4 text-muted">
           {plan}
           {planNote ? (
             <>

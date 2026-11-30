@@ -60,6 +60,7 @@ export default {
       other: "O que você tem em mente?",
     },
     note: "Sua mensagem",
+    needHelp: "Precisa de ajuda? Escreva para <link>{email}</link>.",
     tooShort: "Escreva mais algumas palavras.",
     sent: "Obrigado. Sua mensagem foi enviada.",
   },
