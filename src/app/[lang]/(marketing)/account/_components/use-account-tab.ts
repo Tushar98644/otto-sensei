@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   anchorOf,
   DEFAULT_TAB,
@@ -15,6 +15,22 @@ import {
 type NavigationTarget = { navigation?: EventTarget };
 type ScrollTarget = { id: string; at: number };
 
+const SETTLE_MS = 2000;
+const PERSON_SCROLLS = ["wheel", "touchmove", "keydown", "pointerdown"] as const;
+
+// Cards above can still be loading and push the section down, so it stays in view until the page settles or the person scrolls.
+function keepInView(target: HTMLElement) {
+  const observer = new ResizeObserver(() => target.scrollIntoView({ block: "start" }));
+  const stop = () => {
+    observer.disconnect();
+    window.clearTimeout(timer);
+    for (const name of PERSON_SCROLLS) window.removeEventListener(name, stop);
+  };
+  const timer = window.setTimeout(stop, SETTLE_MS);
+  for (const name of PERSON_SCROLLS) window.addEventListener(name, stop, { passive: true });
+  observer.observe(document.body);
+}
+
 function scrollToSection(id: string) {
   const target = document.getElementById(id);
   if (!target) return;
@@ -22,6 +38,7 @@ function scrollToSection(id: string) {
   target.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" });
   if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
   target.focus({ preventScroll: true });
+  keepInView(target);
 }
 
 export function useAccountTab(): [AccountTab, (tab: AccountTab) => void] {
@@ -33,7 +50,6 @@ export function useAccountTab(): [AccountTab, (tab: AccountTab) => void] {
       typeof window === "undefined" ? "" : window.location.hash,
     ),
   );
-  const opened = useRef(tab);
   const [seen, setSeen] = useState(asked);
   const [scrollTo, setScrollTo] = useState<ScrollTarget | null>(null);
   if (asked !== seen) {
@@ -43,20 +59,19 @@ export function useAccountTab(): [AccountTab, (tab: AccountTab) => void] {
 
   // The page can open before the router writes the anchor into the address, and a link from the sidebar can land while it's open.
   useEffect(() => {
-    const follow = (mounting: boolean) => {
+    const follow = () => {
       const id = anchorOf(window.location.hash);
       const next = tabForAnchor(id);
       if (!next) return;
       setTab(next);
-      // The first anchor of a page load is scrolled to by the page itself once its tab is open.
-      if (!mounting || next !== opened.current) setScrollTo({ id, at: Date.now() });
+      setScrollTo({ id, at: Date.now() });
     };
-    const onChange = () => follow(false);
+    const onChange = () => follow();
     const navigation = (window as NavigationTarget).navigation;
     window.addEventListener("hashchange", onChange);
     window.addEventListener("popstate", onChange);
     navigation?.addEventListener("currententrychange", onChange);
-    const mount = window.setTimeout(() => follow(true), 0);
+    const mount = window.setTimeout(follow, 0);
     return () => {
       window.clearTimeout(mount);
       window.removeEventListener("hashchange", onChange);
