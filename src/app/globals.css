@@ -569,6 +569,16 @@
   --tint-dot: rgb(47 90 128 / 0.11);
 }
 
+/* The app's popovers (menus, the bell, the account panel): a white sheet on a hairline with a soft layered shadow. */
+@utility pop-surface {
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgb(11 18 15 / 0.08),
+    0 1px 2px rgb(11 18 15 / 0.05),
+    0 8px 20px -8px rgb(11 18 15 / 0.14),
+    0 28px 56px -24px rgb(11 18 15 / 0.2);
+}
+
 /* The app's keys and fields, drawn as the public pages' (site-v2 kit .btnPri, .btnGhost, .input). */
 @utility key-brand {
   border-color: transparent;

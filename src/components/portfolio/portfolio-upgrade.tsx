@@ -47,11 +47,11 @@ export function PortfolioUpgrade({
   const url = usePortfolioUrl(slug).replace(/^https?:\/\//, "") || portfolioPath(slug);
 
   return (
-    <section className="rounded-3xl bg-surface px-5 py-8 sm:px-8 sm:py-10 app:border app:border-border">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl">
+    <section className="flex flex-col">
+      <div className="flex flex-col gap-2 rounded-[20px] border border-border bg-surface p-2 shadow-[var(--sh-1)] lg:flex-row">
+        <div className="max-w-2xl flex-1 px-3 pt-4 pb-3 sm:px-6 sm:pt-6 sm:pb-6">
           <Eyebrow className="mb-3">{up.eyebrow}</Eyebrow>
-          <h2 className="font-sans text-2xl/8 font-medium tracking-tight text-ink">
+          <h2 className="font-sans text-2xl/8 font-semibold tracking-[-0.025em] text-ink">
             {portfolio ? up.offlineTitle : up.title}
           </h2>
           <p className="mt-2 text-base/7 text-pretty text-muted">
@@ -78,11 +78,11 @@ export function PortfolioUpgrade({
             </li>
           </ul>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 lg:items-end">
-          <Button size="lg" onClick={() => setOpen(true)} className="w-full sm:w-auto">
+        <div className="art-panel relative flex flex-col justify-end gap-3 overflow-hidden rounded-[14px] p-5 tint-mint sm:p-6 lg:w-80 lg:shrink-0">
+          <Button size="lg" onClick={() => setOpen(true)} className="w-full">
             {tryLabel}
           </Button>
-          <p className="text-sm/5 text-subtle">
+          <p className="text-sm/5 text-pretty text-muted">
             {trial
               ? fmt(up.trial, {
                   price: trialPriceIn(format),
@@ -96,7 +96,7 @@ export function PortfolioUpgrade({
 
       <OttoNote
         size="sm"
-        className="mt-8"
+        className="mt-10"
         message={
           !own
             ? words.otto.previewsSample

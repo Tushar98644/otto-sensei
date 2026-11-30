@@ -1,9 +1,9 @@
 "use client";
 
-import { Bell } from "lucide-react";
+import { ArrowRight, Bell } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ToggleEvent } from "react";
-import { OttoNote } from "@/components/mascot/otto-note";
+import { OttoMark } from "@/components/site/otto-mark";
 import { ROUTES } from "@/components/site/routes";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { lazyModule, useLazy } from "@/components/ui/lazy";
@@ -20,6 +20,10 @@ export type NotificationBellProps = {
   className?: string;
 };
 
+// The header's link to the tracker: a quiet text key.
+const HEADER_KEY =
+  "-mr-2 flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-[13px] font-medium text-muted transition-colors hover:bg-ink/[0.045] hover:text-ink pointer-coarse:h-11";
+
 // The list sits in a closed popover, so its rows load when idle or when it opens.
 const notificationList = lazyModule(() => import("./notification-list"));
 // With a "How did it go?" row, the list shows once its actions are in too.
@@ -30,6 +34,8 @@ const listWithOutcome = lazyModule(() =>
 const GUTTER_PX = 16;
 const OFFSET_PX = 8;
 const MIN_HEIGHT_PX = 160;
+// Under this width an end-aligned panel spans the screen between the gutters, so rows keep their width.
+const PHONE_MAX_PX = 640;
 
 export function NotificationBell({
   align = "start",
@@ -103,7 +109,10 @@ export function NotificationBell({
           {unread > 0 ? (
             <span
               aria-hidden
-              className="absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[0.625rem]/4 font-semibold text-white tabular-nums ring-2 ring-surface-muted"
+              className={cn(
+                "absolute -top-1.5 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 font-mono text-[0.625rem]/4 font-medium text-white tabular-nums ring-2",
+                size === "sm" ? "ring-(--canvas)" : "ring-surface",
+              )}
             >
               {unread > 9 ? "9+" : unread}
             </span>
@@ -120,30 +129,42 @@ export function NotificationBell({
         tabIndex={-1}
         onBeforeToggle={handleBeforeToggle}
         onToggle={handleToggle}
-        className="inset-auto m-0 w-80 animate-pop overflow-y-auto overscroll-contain rounded-xl bg-surface p-1.5 text-ink shadow-float ring-1 ring-ink/6 focus-visible:outline-none"
+        className="inset-auto m-0 w-90 animate-pop overflow-y-auto overscroll-contain pop-surface bg-surface text-ink focus-visible:outline-none"
       >
-        <h2 id={titleId} className="px-2.5 pt-1.5 pb-2 font-sans text-sm/5 font-semibold text-ink">
-          {t.title}
-        </h2>
+        <div className="sticky top-0 z-10 flex h-13 items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur-sm">
+          <h2 id={titleId} className="font-sans text-[15px]/5 font-semibold tracking-[-0.01em]">
+            {t.title}
+          </h2>
+          {notifications.status === "ready" && notifications.items.length > 0 ? (
+            <Link href={ROUTES.dashboardApplications} onClick={close} className={HEADER_KEY}>
+              {t.openApplications}
+              <ArrowRight aria-hidden className="size-3.5" />
+            </Link>
+          ) : null}
+        </div>
         {notifications.status === "loading" ? (
           <PanelSkeleton />
         ) : notifications.status === "error" ? (
-          <div className="flex flex-col items-start gap-2 px-2.5 pb-2.5">
+          <div className="flex flex-col items-start gap-3 px-4 py-4">
             <p className="text-sm/6 text-muted">{t.loadFailed}</p>
             <Button size="sm" variant="secondary" onClick={notifications.retry}>
               {t.tryAgain}
             </Button>
           </div>
         ) : notifications.items.length === 0 ? (
-          <OttoNote size="sm" live={false} className="px-2.5 pb-2.5" message={t.empty}>
+          <div className="flex flex-col items-center px-6 pt-7 pb-6 text-center">
+            <span className="art-panel relative flex size-14 items-center justify-center overflow-hidden rounded-2xl tint-mint">
+              <OttoMark className="size-9" />
+            </span>
+            <p className="mt-4 max-w-64 text-sm/6 text-pretty text-muted">{t.empty}</p>
             <Link
               href={ROUTES.dashboardApplications}
               onClick={close}
-              className={buttonClasses({ variant: "secondary", size: "sm" })}
+              className={buttonClasses({ variant: "secondary", size: "sm", className: "mt-4" })}
             >
               {t.openApplications}
             </Link>
-          </OttoNote>
+          </div>
         ) : list ? (
           <list.NotificationList
             items={notifications.items}
@@ -161,10 +182,16 @@ export function NotificationBell({
 
 function PanelSkeleton() {
   return (
-    <div aria-busy="true" className="flex flex-col gap-3 px-2.5 pt-1 pb-3">
-      <Skeleton className="h-4 w-3/4" />
-      <Skeleton className="h-4 w-full" />
-      <Skeleton className="h-4 w-2/3" />
+    <div aria-busy="true" className="flex flex-col divide-y divide-border">
+      {[0, 1, 2].map((row) => (
+        <div key={row} className="flex items-center gap-3 px-4 py-3">
+          <Skeleton className="size-8 shrink-0 rounded-[9px]" />
+          <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <Skeleton className="h-3.5 w-3/4" />
+            <Skeleton className="h-3 w-full" />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -177,7 +204,8 @@ function place(trigger: HTMLElement | null, panel: HTMLElement | null, align: "s
   panel.style.top = `${top}px`;
   panel.style.maxHeight = `${Math.max(MIN_HEIGHT_PX, window.innerHeight - top - GUTTER_PX)}px`;
   if (align === "end") {
-    const right = Math.max(GUTTER_PX, viewportWidth - rect.right);
+    const right =
+      viewportWidth < PHONE_MAX_PX ? GUTTER_PX : Math.max(GUTTER_PX, viewportWidth - rect.right);
     panel.style.right = `${right}px`;
     panel.style.left = "auto";
     panel.style.maxWidth = `${viewportWidth - right - GUTTER_PX}px`;

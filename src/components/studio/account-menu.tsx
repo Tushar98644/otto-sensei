@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { AccountHeader } from "@/components/account/account-header";
 import { useSignedOutNote } from "@/components/account/use-sign-in-words";
 import { refreshMe, useMe } from "@/components/account/use-me";
 import {
@@ -21,7 +22,6 @@ import {
 import { LazyFeedbackDialog } from "@/components/feedback/lazy-feedback-dialog";
 import { accountSectionHref } from "@/components/setup/links";
 import { ROUTES } from "@/components/site/routes";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -35,8 +35,9 @@ import type { SessionUser } from "@/lib/auth/types";
 import { signOutAndRelease } from "@/lib/sync/use-cloud-sync";
 import { Popover, usePopover } from "./popover";
 
+// 36px rows at regular weight, as in the sidebar's account menu (44px on touch screens).
 const ITEM =
-  "flex h-10 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-sm font-medium text-ink transition-colors -outline-offset-2 hover:bg-ink/5 disabled:opacity-60 pointer-coarse:h-11";
+  "flex h-9 w-full items-center gap-2.5 rounded-[9px] px-2.5 text-left text-sm text-ink transition-colors -outline-offset-2 hover:bg-ink/[0.045] disabled:opacity-60 pointer-coarse:h-11 [&>svg]:size-4 [&>svg]:text-subtle";
 
 export type AccountMenuProps = {
   onSignIn: () => void;
@@ -78,7 +79,7 @@ export function AccountMenu({ onSignIn }: AccountMenuProps) {
             {user.email.trim().charAt(0) || <UserRound className="size-4" />}
           </span>
         }
-        className="w-72"
+        className="w-72 app:pop-surface"
       >
         <AccountPanel user={user} onFeedback={() => setFeedbackOpen(true)} />
       </Popover>
@@ -110,15 +111,12 @@ function AccountPanel({ user, onFeedback }: { user: SessionUser; onFeedback: () 
   }
 
   return (
-    <div className="flex flex-col gap-1">
-      <div className="flex flex-col gap-2 px-3 pt-2 pb-3">
-        <p className="text-xs text-muted">{t.signedInAs}</p>
-        <p className="truncate text-sm font-medium text-ink">{user.email}</p>
-        <Badge variant={user.plan === "free" ? "neutral" : "ink"}>
-          {fmt(t.plan, { plan: plan.name })}
-        </Badge>
-      </div>
-      <Separator />
+    <div className="flex flex-col">
+      <AccountHeader
+        email={user.email}
+        plan={fmt(t.plan, { plan: plan.name })}
+        label={t.signedInAs}
+      />
       {searchable ? (
         <button
           type="button"
@@ -128,24 +126,24 @@ function AccountPanel({ user, onFeedback }: { user: SessionUser; onFeedback: () 
             openCommandPalette();
           }}
         >
-          <Search className="size-4 text-muted" aria-hidden />
+          <Search aria-hidden />
           {t.search}
         </button>
       ) : null}
       <Link href={ROUTES.dashboard} className={ITEM} onClick={close}>
-        <LayoutDashboard className="size-4 text-muted" aria-hidden />
+        <LayoutDashboard aria-hidden />
         {t.dashboard}
       </Link>
       <Link href={ROUTES.dashboardAccount} className={ITEM} onClick={close}>
-        <UserRound className="size-4 text-muted" aria-hidden />
+        <UserRound aria-hidden />
         {t.account}
       </Link>
       <Link href={accountSectionHref("work")} className={ITEM} onClick={close}>
-        <SlidersHorizontal className="size-4 text-muted" aria-hidden />
+        <SlidersHorizontal aria-hidden />
         {t.work}
       </Link>
       <a href={`mailto:${BRAND.supportEmail}`} className={ITEM} onClick={close}>
-        <LifeBuoy className="size-4 text-muted" aria-hidden />
+        <LifeBuoy aria-hidden />
         {fmt(t.help, { email: BRAND.supportEmail })}
       </a>
       <button
@@ -156,15 +154,12 @@ function AccountPanel({ user, onFeedback }: { user: SessionUser; onFeedback: () 
           onFeedback();
         }}
       >
-        <MessageSquare className="size-4 text-muted" aria-hidden />
+        <MessageSquare aria-hidden />
         {t.feedback}
       </button>
+      <Separator className="-mx-1.5 my-1.5 w-auto" />
       <button type="button" className={ITEM} onClick={signOut} disabled={signingOut}>
-        {signingOut ? (
-          <Spinner className="text-muted" />
-        ) : (
-          <LogOut className="size-4 text-muted" aria-hidden />
-        )}
+        {signingOut ? <Spinner className="text-muted" /> : <LogOut aria-hidden />}
         {signingOut ? t.signingOut : t.signOut}
       </button>
     </div>

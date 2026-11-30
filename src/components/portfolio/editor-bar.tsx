@@ -57,7 +57,7 @@ export function EditorBar({ portfolio, onPreview }: EditorBarProps) {
     <header className="flex flex-col gap-3 lg:gap-1">
       <div className="flex items-center gap-x-6 gap-y-3">
         <div className="flex min-w-0 flex-1 flex-col gap-2 lg:flex-row lg:items-center lg:gap-5">
-          <h1 className="font-display text-4xl/10 font-normal tracking-tight text-ink lg:text-3xl/9">
+          <h1 className="text-[2rem]/10 font-semibold tracking-[-0.035em] text-ink lg:text-[1.75rem]/9">
             {words.title}
           </h1>
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-sm/5 text-subtle">

@@ -105,14 +105,14 @@ export function PortfolioEditor({ portfolio, resumes, offer, onOfferDone }: Port
   return (
     <div
       data-workspace
-      className="flex flex-col gap-5 max-lg:pb-24 lg:h-dvh lg:gap-4 lg:px-6 lg:pt-4 lg:pb-6"
+      className="flex flex-col gap-5 max-lg:pb-24 lg:h-dvh lg:gap-4 lg:pt-7.5 lg:pr-7.5 lg:pb-7.5 lg:pl-5"
     >
       <EditorBar portfolio={portfolio} onPreview={expand} />
 
       <div className="flex flex-col gap-6 lg:min-h-0 lg:flex-1 lg:flex-row">
         <div
           ref={panelRef}
-          className="flex scroll-mt-29 flex-col rounded-2xl bg-surface lg:min-h-0 lg:w-88 lg:shrink-0 xl:w-104 2xl:w-md app:border app:border-border"
+          className="flex scroll-mt-29 flex-col rounded-2xl border border-border bg-surface shadow-[var(--sh-1)] lg:min-h-0 lg:w-88 lg:shrink-0 xl:w-104 2xl:w-md"
         >
           <Tabs value={tab} onValueChange={changeTab} className="gap-0 lg:min-h-0 lg:flex-1">
             {/* Pinned under the phone's app bar (h-14 plus its section strip, 116px). */}

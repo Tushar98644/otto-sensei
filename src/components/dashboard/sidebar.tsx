@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { AccountAvatar, AccountHeader } from "@/components/account/account-header";
 import { useSignedOutNote } from "@/components/account/use-sign-in-words";
 import { errorMessage } from "@/components/account/errors";
 import { useProTools } from "@/components/account/pro-tools";
@@ -101,7 +102,12 @@ export function Sidebar({
         </Link>
         <div className="flex items-center">
           <FocusMusicToggle className={CHROME_KEY} />
-          <NotificationBell className={CHROME_KEY} />
+          <NotificationBell
+            className={cn(
+              CHROME_KEY,
+              "aria-expanded:bg-surface aria-expanded:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06)]",
+            )}
+          />
         </div>
       </div>
 
@@ -251,14 +257,11 @@ function AccountRow({
       triggerLabel={fmt(t.shell.accountMenuFor, { email: user.email })}
       triggerClassName="flex h-13 w-full items-center gap-2.5 rounded-xl px-2 text-left transition-[background-color,box-shadow] hover:bg-ink/[0.045] aria-expanded:bg-surface aria-expanded:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06)]"
       className="w-64"
+      compact
+      header={<AccountHeader email={user.email} plan={planLine(user, t)} />}
       trigger={
         <>
-          <span
-            aria-hidden
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#d6ecdf] to-[#9fd3b6] text-[13px] font-semibold text-primary uppercase shadow-[var(--ring)]"
-          >
-            {user.email.trim().charAt(0)}
-          </span>
+          <AccountAvatar email={user.email} className="size-8 text-[13px]" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm/5 font-medium text-ink">{user.email}</span>
             <span className="mt-0.5 block truncate font-mono text-[11px]/4 tracking-[0.02em] text-subtle">

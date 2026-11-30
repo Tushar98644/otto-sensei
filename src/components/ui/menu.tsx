@@ -38,6 +38,10 @@ export type MenuProps = {
   triggerId?: string;
   items: readonly MenuEntry[];
   align?: "start" | "end";
+  // Shown above the items as plain text (the account menu's who-and-plan block).
+  header?: ReactNode;
+  // 36px rows at regular weight, as in the sidebar.
+  compact?: boolean;
   className?: string;
 };
 
@@ -50,7 +54,9 @@ const onClient = () => true;
 const onServer = () => false;
 
 const ITEM =
-  "flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm text-ink transition-colors -outline-offset-2 hover:bg-ink/5 disabled:pointer-events-none disabled:text-subtle pointer-coarse:min-h-11";
+  "flex w-full items-center gap-2.5 px-2.5 text-left text-sm text-ink transition-colors -outline-offset-2 disabled:pointer-events-none disabled:text-subtle pointer-coarse:min-h-11";
+const ROOMY = "min-h-10 rounded-lg py-2 hover:bg-ink/5";
+const COMPACT = "min-h-9 rounded-[9px] py-1.5 hover:bg-ink/[0.045]";
 
 export function Menu({
   label,
@@ -60,6 +66,8 @@ export function Menu({
   triggerId,
   items,
   align = "start",
+  header,
+  compact = false,
   className,
 }: MenuProps) {
   const menuId = useId();
@@ -163,10 +171,11 @@ export function Menu({
         onToggle={handleToggle}
         onKeyDown={handlePanelKeyDown}
         className={cn(
-          "inset-auto m-0 min-w-56 animate-pop overflow-y-auto overscroll-contain rounded-xl bg-surface p-1.5 text-ink shadow-float ring-1 ring-ink/6",
+          "inset-auto m-0 min-w-56 animate-pop overflow-y-auto overscroll-contain rounded-xl bg-surface p-1.5 text-ink shadow-float ring-1 ring-ink/6 app:pop-surface",
           className,
         )}
       >
+        {open && header ? <div role="none">{header}</div> : null}
         {open
           ? items.map((entry, index) =>
               entry === "separator" ? (
@@ -176,7 +185,12 @@ export function Menu({
                   className="-mx-1.5 my-1.5 h-px bg-border"
                 />
               ) : (
-                <MenuItemButton key={entry.label} action={entry} onSelect={() => select(entry)} />
+                <MenuItemButton
+                  key={entry.label}
+                  action={entry}
+                  compact={compact}
+                  onSelect={() => select(entry)}
+                />
               ),
             )
           : null}
@@ -185,7 +199,15 @@ export function Menu({
   );
 }
 
-function MenuItemButton({ action, onSelect }: { action: MenuAction; onSelect: () => void }) {
+function MenuItemButton({
+  action,
+  compact,
+  onSelect,
+}: {
+  action: MenuAction;
+  compact: boolean;
+  onSelect: () => void;
+}) {
   const radio = action.checked !== undefined;
   const danger = action.tone === "danger";
   const Icon = action.icon;
@@ -200,6 +222,7 @@ function MenuItemButton({ action, onSelect }: { action: MenuAction; onSelect: ()
       onClick={onSelect}
       className={cn(
         ITEM,
+        compact ? COMPACT : ROOMY,
         action.description && "items-start",
         danger && "text-fail-ink hover:bg-fail-soft",
       )}
@@ -210,12 +233,12 @@ function MenuItemButton({ action, onSelect }: { action: MenuAction; onSelect: ()
           className={cn(
             "size-4 shrink-0",
             action.description && "mt-0.5",
-            danger ? "text-fail" : "text-muted",
+            danger ? "text-fail" : compact ? "text-subtle" : "text-muted",
           )}
         />
       ) : null}
       <span className="min-w-0 flex-1">
-        <span className="block font-medium">{action.label}</span>
+        <span className={cn("block", !compact && "font-medium")}>{action.label}</span>
         {action.description ? (
           <span className={cn("block text-xs/5", danger ? "text-fail-ink" : "text-muted")}>
             {action.description}
