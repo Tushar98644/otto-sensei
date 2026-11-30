@@ -48,6 +48,7 @@ export default {
     workRights: "Autorização de trabalho e preferências",
     pricing: "Planos e preços",
     help: "Ajuda: {email}",
+    helpLabel: "Ajuda",
     signOut: "Sair",
     signingOut: "Saindo…",
     signOutFailed: "Não foi possível sair da sua conta",

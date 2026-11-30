@@ -48,6 +48,7 @@ export default {
     workRights: "Arbeitserlaubnis & Präferenzen",
     pricing: "Tarife und Preise",
     help: "Hilfe: {email}",
+    helpLabel: "Hilfe",
     signOut: "Abmelden",
     signingOut: "Wird abgemeldet…",
     signOutFailed: "Abmelden hat nicht geklappt",

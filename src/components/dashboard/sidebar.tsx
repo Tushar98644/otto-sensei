@@ -24,6 +24,7 @@ import { NotificationBell } from "@/components/notifications/notification-bell";
 import { accountSectionHref } from "@/components/setup/links";
 import { ROUTES } from "@/components/site/routes";
 import { OttoIcon } from "@/components/site-v2/brand";
+import { useNow } from "@/components/studio/use-now";
 import { Menu } from "@/components/ui/menu";
 import { ProMark } from "@/components/ui/pro-mark";
 import { Spinner } from "@/components/ui/spinner";
@@ -43,7 +44,7 @@ import type { DashboardMessages } from "./i18n";
 import { NewResumeMenu } from "./new-resume-menu";
 import { LinkPending } from "./link-pending";
 import { APP_NAV, APP_NAV_FOOTER, isCurrent, showsProMark, type AppNavItem } from "./nav";
-import { offerLabel } from "./plan-slip";
+import { offerLabel, trialLeft } from "./plan-slip";
 import { preloadPageCode } from "./page-code";
 import { prefetchPageData } from "./prefetch";
 import { SidebarPlan } from "./sidebar-plan";
@@ -231,6 +232,8 @@ function AccountRow({
   const [signingOut, setSigningOut] = useState(false);
   const shortcut = useCommandPaletteShortcut();
   const signedOutNote = useSignedOutNote();
+  const format = useFormat();
+  const now = useNow();
 
   async function signOut() {
     setSigningOut(true);
@@ -251,9 +254,15 @@ function AccountRow({
       label={t.shell.accountMenu}
       triggerLabel={fmt(t.shell.accountMenuFor, { email: user.email })}
       triggerClassName="flex h-13 w-full items-center gap-2.5 rounded-xl px-2 text-left transition-[background-color,box-shadow] hover:bg-ink/[0.045] aria-expanded:bg-surface aria-expanded:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06)]"
-      className="w-64"
+      className="w-68 animate-menu-in"
       compact
-      header={<AccountHeader email={user.email} plan={planLine(user, t)} />}
+      header={
+        <AccountHeader
+          email={user.email}
+          plan={planLine(user, t)}
+          planNote={trialLeft(user, now, t.plan, format)}
+        />
+      }
       trigger={
         <>
           <AccountAvatar email={user.email} className="size-8 text-[13px]" />
@@ -271,18 +280,7 @@ function AccountRow({
         </>
       }
       items={[
-        ...(upgrade
-          ? [
-              { label: upgrade.label, icon: CircleArrowUp, onSelect: upgrade.open },
-              "separator" as const,
-            ]
-          : []),
-        {
-          label: t.shell.search,
-          icon: Search,
-          shortcut: shortcut || undefined,
-          onSelect: openCommandPalette,
-        },
+        "separator",
         {
           label: t.shell.account,
           icon: UserRound,
@@ -293,20 +291,41 @@ function AccountRow({
           icon: SlidersHorizontal,
           onSelect: () => router.push(accountSectionHref("work")),
         },
+        "separator",
+        ...(upgrade
+          ? [
+              {
+                label: upgrade.label,
+                icon: CircleArrowUp,
+                tone: "accent" as const,
+                onSelect: upgrade.open,
+              },
+            ]
+          : []),
         {
           label: t.shell.pricing,
           icon: CreditCard,
           onSelect: () => router.push(ROUTES.pricing),
         },
+        "separator",
         {
-          label: fmt(t.shell.help, { email: BRAND.supportEmail }),
+          label: t.shell.search,
+          icon: Search,
+          shortcut: shortcut || undefined,
+          onSelect: openCommandPalette,
+        },
+        {
+          label: t.shell.helpLabel,
+          ariaLabel: fmt(t.shell.help, { email: BRAND.supportEmail }),
           icon: LifeBuoy,
+          external: true,
           onSelect: () => window.location.assign(`mailto:${BRAND.supportEmail}`),
         },
         "separator",
         {
           label: signingOut ? t.shell.signingOut : t.shell.signOut,
           icon: LogOut,
+          tone: "muted",
           disabled: signingOut,
           onSelect: () => void signOut(),
         },

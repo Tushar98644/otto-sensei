@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowUpRight,
   LayoutDashboard,
   LifeBuoy,
   LogIn,
@@ -19,6 +20,7 @@ import {
   openCommandPalette,
   useCommandPaletteAvailable,
 } from "@/components/dashboard/command-palette-store";
+import { trialLeft } from "@/components/dashboard/plan-slip";
 import { LazyFeedbackDialog } from "@/components/feedback/lazy-feedback-dialog";
 import { accountSectionHref } from "@/components/setup/links";
 import { ROUTES } from "@/components/site/routes";
@@ -29,15 +31,19 @@ import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { BRAND } from "@/config/brand";
 import { PLANS } from "@/config/plans";
-import { useMessages } from "@/i18n/client";
+import { useFormat, useMessages } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import type { SessionUser } from "@/lib/auth/types";
 import { signOutAndRelease } from "@/lib/sync/use-cloud-sync";
+import { cn } from "@/lib/utils";
 import { Popover, usePopover } from "./popover";
+import { useNow } from "./use-now";
 
-// 36px rows at regular weight, as in the sidebar's account menu (44px on touch screens).
+// 32px rows with 14px icons, as in the sidebar's account menu (44px on touch screens).
 const ITEM =
-  "flex h-9 w-full items-center gap-2.5 rounded-[9px] px-2.5 text-left text-sm text-ink transition-colors -outline-offset-2 hover:bg-ink/[0.045] disabled:opacity-60 pointer-coarse:h-11 [&>svg]:size-4 [&>svg]:text-subtle";
+  "flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13.5px]/5 text-ink transition-colors hover:bg-ink/[0.045] focus-visible:bg-ink/[0.045] focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ink/20 disabled:opacity-60 pointer-coarse:h-11";
+const ICON = "size-3.5 shrink-0 stroke-[1.5] text-muted";
+const SEPARATOR = "-mx-1.5 my-1.5 w-auto bg-ink/[0.06]";
 
 export type AccountMenuProps = {
   onSignIn: () => void;
@@ -79,7 +85,7 @@ export function AccountMenu({ onSignIn }: AccountMenuProps) {
             {user.email.trim().charAt(0) || <UserRound className="size-4" />}
           </span>
         }
-        className="w-72 app:pop-surface"
+        className="w-68 animate-menu-in [--menu-rise:-4px] app:pop-surface"
       >
         <AccountPanel user={user} onFeedback={() => setFeedbackOpen(true)} />
       </Popover>
@@ -95,6 +101,9 @@ function AccountPanel({ user, onFeedback }: { user: SessionUser; onFeedback: () 
   const plan = PLANS[user.plan];
   const t = useAccountMenuCopy();
   const signedOutNote = useSignedOutNote();
+  const format = useFormat();
+  const now = useNow();
+  const trial = trialLeft(user, now, t, format);
 
   async function signOut() {
     setSigningOut(true);
@@ -114,9 +123,24 @@ function AccountPanel({ user, onFeedback }: { user: SessionUser; onFeedback: () 
     <div className="flex flex-col">
       <AccountHeader
         email={user.email}
-        plan={fmt(t.plan, { plan: plan.name })}
+        plan={fmt(trial ? t.trialPlan : t.plan, { plan: plan.name })}
+        planNote={trial}
         label={t.signedInAs}
       />
+      <Separator className={SEPARATOR} />
+      <Link href={ROUTES.dashboard} className={ITEM} onClick={close}>
+        <LayoutDashboard aria-hidden className={ICON} />
+        {t.dashboard}
+      </Link>
+      <Link href={ROUTES.dashboardAccount} className={ITEM} onClick={close}>
+        <UserRound aria-hidden className={ICON} />
+        {t.account}
+      </Link>
+      <Link href={accountSectionHref("work")} className={ITEM} onClick={close}>
+        <SlidersHorizontal aria-hidden className={ICON} />
+        {t.work}
+      </Link>
+      <Separator className={SEPARATOR} />
       {searchable ? (
         <button
           type="button"
@@ -126,25 +150,19 @@ function AccountPanel({ user, onFeedback }: { user: SessionUser; onFeedback: () 
             openCommandPalette();
           }}
         >
-          <Search aria-hidden />
+          <Search aria-hidden className={ICON} />
           {t.search}
         </button>
       ) : null}
-      <Link href={ROUTES.dashboard} className={ITEM} onClick={close}>
-        <LayoutDashboard aria-hidden />
-        {t.dashboard}
-      </Link>
-      <Link href={ROUTES.dashboardAccount} className={ITEM} onClick={close}>
-        <UserRound aria-hidden />
-        {t.account}
-      </Link>
-      <Link href={accountSectionHref("work")} className={ITEM} onClick={close}>
-        <SlidersHorizontal aria-hidden />
-        {t.work}
-      </Link>
-      <a href={`mailto:${BRAND.supportEmail}`} className={ITEM} onClick={close}>
-        <LifeBuoy aria-hidden />
-        {fmt(t.help, { email: BRAND.supportEmail })}
+      <a
+        href={`mailto:${BRAND.supportEmail}`}
+        aria-label={fmt(t.help, { email: BRAND.supportEmail })}
+        className={ITEM}
+        onClick={close}
+      >
+        <LifeBuoy aria-hidden className={ICON} />
+        <span className="flex-1">{t.helpLabel}</span>
+        <ArrowUpRight aria-hidden className="size-3.5 shrink-0 stroke-[1.5] text-subtle" />
       </a>
       <button
         type="button"
@@ -154,12 +172,21 @@ function AccountPanel({ user, onFeedback }: { user: SessionUser; onFeedback: () 
           onFeedback();
         }}
       >
-        <MessageSquare aria-hidden />
+        <MessageSquare aria-hidden className={ICON} />
         {t.feedback}
       </button>
-      <Separator className="-mx-1.5 my-1.5 w-auto" />
-      <button type="button" className={ITEM} onClick={signOut} disabled={signingOut}>
-        {signingOut ? <Spinner className="text-muted" /> : <LogOut aria-hidden />}
+      <Separator className={SEPARATOR} />
+      <button
+        type="button"
+        className={cn(ITEM, "text-muted hover:text-ink focus-visible:text-ink")}
+        onClick={signOut}
+        disabled={signingOut}
+      >
+        {signingOut ? (
+          <Spinner className="size-3.5 text-muted" />
+        ) : (
+          <LogOut aria-hidden className={ICON} />
+        )}
         {signingOut ? t.signingOut : t.signOut}
       </button>
     </div>

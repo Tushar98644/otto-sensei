@@ -116,6 +116,7 @@
   --animate-fade-out: fade-out 250ms ease-in forwards;
   --animate-reveal-late: reveal-late 200ms ease-out 12s backwards;
   --animate-pop: pop 200ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  --animate-menu-in: menu-in 120ms cubic-bezier(0.2, 0, 0, 1) backwards;
   --animate-draw: draw 700ms ease-out backwards;
   --animate-highlight-in: highlight-in 300ms ease-out backwards;
 
@@ -196,6 +197,14 @@
     from {
       opacity: 0;
       transform: scale(0.96);
+    }
+  }
+
+  /* Slides 4px out from the trigger: up from a panel above it, down (--menu-rise: -4px) below it. */
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--menu-rise, 4px));
     }
   }
 
