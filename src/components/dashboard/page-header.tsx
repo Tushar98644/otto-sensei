@@ -11,20 +11,7 @@ const LEAD = "mt-4 max-w-[38rem] text-base/7 text-pretty text-muted sm:text-[1.0
 export const CARD_LABEL =
   "font-mono text-[11px]/4 font-medium tracking-[0.08em] text-subtle uppercase";
 
-// The hatched gap between a page's sections, out to the side rails, with crosses where they meet.
-export function SectionBand({ className }: { className?: string }) {
-  return (
-    <div
-      aria-hidden
-      className={cn(
-        "relative -mx-(--app-px) h-5 shrink-0 border-y border-border hatch lg:rail-cross lg:h-7",
-        className,
-      )}
-    />
-  );
-}
-
-// A page's title block: the display title, its dim second phrase or a lead, actions at the end, then the band.
+// A page's title block: the display title, its dim second phrase or a lead, actions at the end.
 export function PageHeader({
   title,
   phrase,
@@ -48,7 +35,7 @@ export function PageHeader({
 }) {
   return (
     <header className={cn("flex flex-col", className)}>
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pb-8 lg:pb-12">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pb-2 lg:pb-4">
         <div className="flex min-w-0 flex-[1_1_28rem] flex-col">
           {before}
           {eyebrow ? <div className="mb-4">{eyebrow}</div> : null}
@@ -65,7 +52,6 @@ export function PageHeader({
           <div className="flex flex-wrap items-center gap-2 max-sm:w-full">{actions}</div>
         ) : null}
       </div>
-      <SectionBand />
     </header>
   );
 }

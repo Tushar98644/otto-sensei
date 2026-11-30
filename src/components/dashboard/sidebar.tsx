@@ -53,6 +53,12 @@ type Upgrade = { label: string; open: () => void };
 // The 215px row can't fit the wordmark and two 44px keys, so they stay 36px on touch screens too.
 const CHROME_KEY = "pointer-coarse:size-9";
 
+// The current page's row: a white pill raised off the canvas.
+const RAISED =
+  "bg-surface shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06),0_6px_14px_-8px_rgb(11_18_15/0.16)]";
+
+const QUIET_ROW = "rounded-[10px] font-normal hover:bg-ink/[0.045] [&>svg]:text-subtle";
+
 export function Sidebar({
   user,
   me,
@@ -81,15 +87,15 @@ export function Sidebar({
       : null;
 
   return (
-    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col overflow-y-auto border-r border-border bg-surface px-3 pt-4 pb-3 lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col overflow-y-auto pt-4 pr-2.5 pb-3 pl-3 lg:flex">
       <div className="flex items-center justify-between">
         <Link
           href={ROUTES.dashboard}
           aria-label={fmt(t.shell.brandHome, { brand: BRAND.name })}
-          className="flex h-10 items-center gap-2.5 rounded-lg px-2"
+          className="flex h-10 items-center gap-2.5 rounded-lg px-1.5"
         >
           <BrandIcon />
-          <span className="text-[15px]/none font-semibold tracking-[-0.015em] whitespace-nowrap text-ink">
+          <span className="font-display text-base/none font-semibold tracking-[-0.022em] whitespace-nowrap text-ink">
             {BRAND.name}
           </span>
         </Link>
@@ -99,9 +105,9 @@ export function Sidebar({
         </div>
       </div>
 
-      <NewResumeMenu actions={actions} className="mt-5 h-10 w-full" />
+      <NewResumeMenu actions={actions} className="mt-6 h-10 w-full" />
 
-      <nav aria-label={t.shell.nav} className="mt-6 flex flex-col gap-0.5">
+      <nav aria-label={t.shell.nav} className="mt-6 flex flex-col gap-1">
         {APP_NAV.map((item) => (
           <SidebarLink
             key={item.href}
@@ -115,7 +121,7 @@ export function Sidebar({
       </nav>
 
       <div className="mt-auto flex flex-col gap-3 pt-6">
-        <div className="flex flex-col gap-0.5">
+        <div className="flex flex-col gap-0.5 border-t border-ink/[0.07] pt-3">
           <nav aria-label={t.shell.morePages} className="flex flex-col gap-0.5">
             {APP_NAV_FOOTER.map((item) => (
               <SidebarLink
@@ -129,7 +135,7 @@ export function Sidebar({
               />
             ))}
           </nav>
-          <FeedbackButton className="font-normal" />
+          <FeedbackButton className={QUIET_ROW} />
         </div>
         <SidebarPlan user={user} me={me} onUpgrade={() => setUpgradeOpen(true)} />
         <AccountRow user={user} upgrade={upgrade} t={t} />
@@ -173,13 +179,16 @@ function SidebarLink({
       aria-current={current ? "page" : undefined}
       data-tour={item.tour}
       className={cn(
-        "flex h-9 shrink-0 items-center gap-2.5 rounded-lg px-2.5 text-sm tracking-[-0.006em] transition-colors",
+        "group flex h-9 shrink-0 items-center gap-2.5 rounded-[10px] px-2.5 text-sm tracking-[-0.006em] transition-[background-color,color,box-shadow] duration-150",
         quiet ? "font-normal" : "font-medium",
-        current ? "bg-pass-soft text-pass-ink" : "text-muted hover:bg-surface-muted hover:text-ink",
+        current ? cn("text-ink", RAISED) : "text-muted hover:bg-ink/[0.045] hover:text-ink",
       )}
     >
       <item.icon
-        className={cn("size-4", current ? "text-accent" : "text-subtle")}
+        className={cn(
+          "size-4 transition-colors",
+          current ? "text-pass" : "text-subtle group-hover:text-muted",
+        )}
         strokeWidth={current ? 2.25 : 2}
         aria-hidden
       />
@@ -189,7 +198,7 @@ function SidebarLink({
         <span
           className={cn(
             "font-mono text-[11px] tabular-nums",
-            current ? "text-pass-ink" : "text-subtle",
+            current ? "text-muted" : "text-subtle",
           )}
         >
           <span className="sr-only">(</span>
@@ -240,7 +249,7 @@ function AccountRow({
     <Menu
       label={t.shell.accountMenu}
       triggerLabel={fmt(t.shell.accountMenuFor, { email: user.email })}
-      triggerClassName="flex h-12 w-full items-center gap-2.5 rounded-lg px-2 text-left transition-colors hover:bg-ink/5 aria-expanded:bg-ink/5"
+      triggerClassName="flex h-13 w-full items-center gap-2.5 rounded-xl px-2 text-left transition-[background-color,box-shadow] hover:bg-ink/[0.045] aria-expanded:bg-surface aria-expanded:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06)]"
       className="w-64"
       trigger={
         <>
@@ -252,7 +261,9 @@ function AccountRow({
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm/5 font-medium text-ink">{user.email}</span>
-            <span className="block truncate text-xs/4 text-subtle">{planLine(user, t)}</span>
+            <span className="mt-0.5 block truncate font-mono text-[11px]/4 tracking-[0.02em] text-subtle">
+              {planLine(user, t)}
+            </span>
           </span>
           {signingOut ? (
             <Spinner className="text-muted" />

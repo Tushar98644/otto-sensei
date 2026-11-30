@@ -569,40 +569,6 @@
   --tint-dot: rgb(47 90 128 / 0.11);
 }
 
-/* The public pages' hatched gap (home-v2 .hatch). */
-@utility hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 8px,
-    var(--line, #e7ebe9) 8px 9px
-  );
-}
-
-/* Crosses where a band's rules meet the app's side rails (home-v2 .xr). */
-@utility rail-cross {
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    top: -6px;
-    bottom: -6px;
-    z-index: 1;
-    width: 11px;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--cross), var(--cross)) 5px 0 / 1px 11px no-repeat,
-      linear-gradient(var(--cross), var(--cross)) 0 5px / 11px 1px no-repeat,
-      linear-gradient(var(--cross), var(--cross)) 5px 100% / 1px 11px no-repeat,
-      linear-gradient(var(--cross), var(--cross)) 0 calc(100% - 5px) / 11px 1px no-repeat;
-  }
-  &::before {
-    left: -6.5px;
-  }
-  &::after {
-    right: -6.5px;
-  }
-}
-
 /* The app's keys and fields, drawn as the public pages' (site-v2 kit .btnPri, .btnGhost, .input). */
 @utility key-brand {
   border-color: transparent;

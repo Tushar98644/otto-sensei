@@ -25,8 +25,10 @@ import { BrandIcon } from "./sidebar";
 
 // flex-auto, not flex-1: sized by its label, so "Applications" fits beside the others at 360px.
 const SEGMENT =
-  "relative flex h-10 min-w-0 flex-auto items-center justify-center gap-2 rounded-lg px-2 text-sm font-medium transition-colors -outline-offset-2 max-sm:px-1 max-sm:text-xs";
-const CURRENT = "bg-pass-soft text-pass-ink";
+  "relative flex h-10 min-w-0 flex-auto items-center justify-center gap-2 rounded-[10px] px-2 text-sm font-medium transition-[background-color,color,box-shadow] -outline-offset-2 max-sm:px-1 max-sm:text-xs";
+// The sidebar's current row: a white pill raised off the tinted track.
+const CURRENT =
+  "bg-surface text-ink shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06),0_4px_10px_-6px_rgb(11_18_15/0.14)]";
 const IDLE = "text-muted hover:text-ink aria-expanded:text-ink";
 
 export function MobileBar({ user }: { user: SessionUser }) {
@@ -37,7 +39,7 @@ export function MobileBar({ user }: { user: SessionUser }) {
   const moreCurrent = PHONE_MORE.find((item) => isCurrent(item, pathname));
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface lg:hidden">
+    <header className="sticky top-0 z-30 border-b border-ink/[0.07] bg-surface lg:hidden">
       <div className="flex h-14 items-center justify-between gap-2 px-4 sm:px-8">
         <Link
           href={ROUTES.dashboard}
@@ -45,7 +47,7 @@ export function MobileBar({ user }: { user: SessionUser }) {
           className="flex h-11 items-center gap-2.5 rounded-lg pr-1"
         >
           <BrandIcon />
-          <span className="text-[15px]/none font-semibold tracking-[-0.015em] whitespace-nowrap text-ink">
+          <span className="font-display text-base/none font-semibold tracking-[-0.022em] whitespace-nowrap text-ink">
             {BRAND.name}
           </span>
         </Link>
@@ -55,8 +57,8 @@ export function MobileBar({ user }: { user: SessionUser }) {
           <AccountMenu onSignIn={() => router.push(loginHref(pathname))} />
         </div>
       </div>
-      <nav aria-label={shell.nav} className="px-3 pb-2 sm:px-7">
-        <div className="flex gap-1">
+      <nav aria-label={shell.nav} className="px-3 pb-2.5 sm:px-7">
+        <div className="flex gap-0.5 rounded-[13px] bg-(--canvas) p-[3px]">
           {PHONE_TABS.map((item) => (
             <PhoneTab key={item.href} item={item} user={user} current={isCurrent(item, pathname)} />
           ))}

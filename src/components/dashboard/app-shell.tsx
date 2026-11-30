@@ -71,12 +71,12 @@ export function AppShell({
     <SessionUserProvider userId={initialUser.id} plan={initialUser.plan} me={initialMe}>
       <div data-app-shell className={cn("flex min-h-dvh bg-surface-muted", className)}>
         <Sidebar user={current} me={me} actions={actions} />
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col bg-(--bg)">
           <MobileBar user={current} />
-          {/* The public pages' side rails run down the page column; --app-px lets a band reach them. */}
+          <SheetFrame />
           <main
             id="main"
-            className="mx-auto w-full max-w-[66rem] flex-1 px-(--app-px) pt-6 pb-16 [--app-px:--spacing(4)] sm:[--app-px:--spacing(8)] lg:border-x lg:border-border lg:pt-14 lg:[--app-px:--spacing(10)] lg:has-[[data-workspace]]:max-w-none lg:has-[[data-workspace]]:border-x-0 lg:has-[[data-workspace]]:p-0"
+            className="mx-auto w-full max-w-[66rem] flex-1 px-4 pt-6 pb-16 sm:px-8 lg:px-12 lg:pt-16 lg:has-[[data-workspace]]:max-w-none lg:has-[[data-workspace]]:p-0"
           >
             {children}
           </main>
@@ -90,5 +90,17 @@ export function AppShell({
         <PauseOffscreenLoops />
       </div>
     </SessionUserProvider>
+  );
+}
+
+// From lg the page column reads as a raised sheet inset on the canvas: its rim and the canvas around it are painted over the page, so the window still scrolls.
+function SheetFrame() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-y-0 right-0 left-60 z-20 hidden overflow-hidden lg:block"
+    >
+      <div className="absolute inset-y-2.5 right-2.5 left-0 rounded-[15px] shadow-[inset_0_0_0_1px_rgb(11_18_15/0.075),0_1px_2px_rgb(11_18_15/0.05),0_12px_32px_-14px_rgb(11_18_15/0.14),0_0_0_200vmax_var(--canvas)]" />
+    </div>
   );
 }

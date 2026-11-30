@@ -27,7 +27,7 @@ import { useUpNext } from "./home/use-up-next";
 import { useBriefSettled } from "./interview/today-brief";
 import { recentResumes } from "./library";
 import { NewResumeMenu } from "./new-resume-menu";
-import { PageHeader, SectionBand } from "./page-header";
+import { PageHeader } from "./page-header";
 import { resumeSections } from "./page-code";
 import { useStudioActions } from "./use-studio-actions";
 
@@ -121,7 +121,6 @@ export function DashboardHome() {
           ) : null}
           {parts ? <parts.SkillGapCard /> : null}
 
-          {loading || resumes.length > 0 ? <SectionBand /> : null}
           {loading || resumes.length > 0 ? (
             <section aria-labelledby="recent-heading" className="flex flex-col gap-5">
               <div className="flex items-baseline justify-between gap-3">
