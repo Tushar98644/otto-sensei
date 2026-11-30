@@ -56,7 +56,9 @@ function NotificationRow({
         aria-hidden
         className={cn(
           "mt-1.5 size-2 shrink-0 rounded-full",
-          isNew ? "bg-primary" : "bg-transparent",
+          isNew
+            ? "bg-(--accent) shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_18%,transparent)]"
+            : "bg-[color-mix(in_srgb,var(--accent)_32%,transparent)]",
         )}
       />
       <span className="min-w-0 flex-1">
