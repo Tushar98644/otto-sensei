@@ -74,7 +74,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
       <form id={formId} onSubmit={submit} noValidate className="flex flex-col gap-5">
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-medium text-ink">{t.about}</legend>
-          <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface-muted p-1">
+          <div className="grid grid-cols-3 gap-1 rounded-xl bg-surface-muted p-1 app:gap-0.5 app:rounded-[13px] app:bg-(--canvas) app:p-[3px]">
             {FEEDBACK_KINDS.map((value) => (
               <label key={value} className="relative min-w-0">
                 <input
@@ -85,7 +85,7 @@ export function FeedbackDialog({ open, onOpenChange }: FeedbackDialogProps) {
                   onChange={() => setKind(value)}
                   className="peer sr-only"
                 />
-                <span className="flex h-11 cursor-pointer items-center justify-center rounded-lg px-2 text-center text-sm font-medium text-muted transition-colors peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-control peer-checked:ring-1 peer-checked:ring-ink/5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink hover:text-ink">
+                <span className="flex h-11 cursor-pointer items-center justify-center rounded-lg px-2 text-center text-sm font-medium text-muted transition-colors peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-control peer-checked:ring-1 peer-checked:ring-ink/5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink hover:text-ink app:h-10 app:rounded-[10px] app:peer-checked:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06),0_4px_10px_-6px_rgb(11_18_15/0.14)] app:peer-checked:ring-0 app:peer-focus-visible:outline-(--accent)">
                   {t.kinds[value]}
                 </span>
               </label>

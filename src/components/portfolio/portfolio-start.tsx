@@ -26,7 +26,7 @@ function NoResumes() {
   const words = useMessages("portfolio");
   const actions = useStudioActions();
   return (
-    <section className="flex flex-col items-center rounded-3xl bg-surface px-6 py-12 text-center sm:py-16 app:border app:border-border">
+    <section className="flex flex-col items-center rounded-[20px] border border-border bg-surface px-6 py-12 text-center shadow-[var(--sh-1)] sm:py-16">
       <Otto pose="wave" size={128} title={words.start.waving} className="size-28 sm:size-32" />
       <h2 className="mt-6 font-sans text-lg/7 font-medium text-ink">{words.start.noResume}</h2>
       <p className="mt-2 max-w-md text-sm/6 text-pretty text-muted">{words.otto.noResumes}</p>
@@ -57,10 +57,10 @@ export function PortfolioStart({ candidates }: { candidates: readonly Resume[] }
   };
 
   return (
-    <section className="rounded-3xl bg-surface px-5 py-8 sm:px-8 sm:py-10 app:border app:border-border">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <section className="flex flex-col">
+      <div className="flex flex-col gap-6 rounded-[20px] border border-border bg-surface px-5 py-7 shadow-[var(--sh-1)] sm:px-8 sm:py-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <h2 className="font-sans text-2xl/8 font-medium tracking-tight text-ink">
+          <h2 className="font-sans text-2xl/8 font-semibold tracking-[-0.025em] text-ink">
             {words.start.title}
           </h2>
           <p className="mt-2 text-base/7 text-pretty text-muted">{words.start.intro}</p>
@@ -85,7 +85,7 @@ export function PortfolioStart({ candidates }: { candidates: readonly Resume[] }
 
       <OttoNote
         size="sm"
-        className="mt-8"
+        className="mt-10"
         message={choice.source === "own" ? words.otto.pick : words.otto.pickThin}
       />
 

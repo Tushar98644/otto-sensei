@@ -85,7 +85,7 @@ export const PortfolioPreview = memo(function PortfolioPreview({
         <div
           role="group"
           aria-label={words.width}
-          className="flex gap-1 rounded-xl bg-surface-strong p-1"
+          className="flex gap-0.5 rounded-[13px] bg-(--canvas) p-[3px]"
         >
           {WIDTHS.map(({ value, Icon }) => (
             <button
@@ -93,7 +93,7 @@ export const PortfolioPreview = memo(function PortfolioPreview({
               type="button"
               aria-pressed={width === value}
               onClick={() => setPicked(value)}
-              className="flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted -outline-offset-2 hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-control motion-safe:transition-colors"
+              className="flex h-8 items-center gap-1.5 rounded-[10px] px-3 text-sm font-medium text-muted -outline-offset-2 hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink aria-pressed:shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06),0_4px_10px_-6px_rgb(11_18_15/0.14)] motion-safe:transition-colors"
             >
               <Icon aria-hidden className="size-4" />
               {words[value]}
@@ -115,7 +115,7 @@ export const PortfolioPreview = memo(function PortfolioPreview({
             "flex min-h-0 flex-col overflow-hidden bg-surface",
             phone
               ? "w-full max-w-97.5 rounded-4xl shadow-card ring-1 ring-ink/10"
-              : "w-full rounded-2xl shadow-card",
+              : "w-full rounded-2xl shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.05),0_16px_32px_-20px_rgb(11_18_15/0.22)]",
           )}
         >
           {phone ? null : (

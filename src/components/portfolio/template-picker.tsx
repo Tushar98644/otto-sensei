@@ -30,7 +30,7 @@ export function TemplatePicker({ value, onChange, own, disabled = false }: Templ
         {templateGroups(PORTFOLIO_TEMPLATE_IDS).map((group) => (
           <div key={group.id} className="flex flex-col gap-3">
             <Eyebrow>{picker.groups[group.id]}</Eyebrow>
-            <div className="grid grid-cols-2 gap-3 @xl:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2.5 @xl:grid-cols-3">
               {group.ids.map((id) => {
                 const { name } = PORTFOLIO_TEMPLATE_INFO[id];
                 const selected = id === value;
@@ -38,8 +38,10 @@ export function TemplatePicker({ value, onChange, own, disabled = false }: Templ
                   <label
                     key={id}
                     className={cn(
-                      "relative flex cursor-pointer flex-col gap-2 rounded-xl p-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink motion-safe:transition-colors",
-                      selected ? "bg-surface-muted ring-1 ring-ink" : "hover:bg-surface-hover",
+                      "group/card relative flex cursor-pointer flex-col rounded-2xl border bg-surface p-1.5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--accent) motion-safe:transition-[border-color,box-shadow]",
+                      selected
+                        ? "border-accent shadow-[0_0_0_1px_var(--accent),0_0_0_4px_var(--accent-soft)]"
+                        : "border-border shadow-[var(--sh-1)] hover:border-border-control",
                     )}
                   >
                     <input
@@ -50,22 +52,26 @@ export function TemplatePicker({ value, onChange, own, disabled = false }: Templ
                       onChange={() => onChange(id)}
                       className="sr-only"
                     />
-                    <TemplatePreview
-                      id={id}
-                      sample={choice.sample}
-                      sizes="(min-width: 1024px) 200px, 45vw"
-                      className="rounded-lg"
-                    />
-                    <span className="flex items-center justify-between gap-2 px-0.5">
-                      <span className="text-sm/5 font-medium text-ink">{name}</span>
+                    <span className="art-panel relative block overflow-hidden rounded-[11px] px-2.5 pt-2.5 tint-sky">
+                      <TemplatePreview
+                        id={id}
+                        sample={choice.sample}
+                        sizes="(min-width: 1024px) 200px, 45vw"
+                        className="-mb-3 rounded-t-md rounded-b-none shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_8px_16px_-10px_rgb(11_18_15/0.3)] ring-0 transition-[translate] duration-300 ease-out group-hover/card:-translate-y-0.5"
+                      />
+                    </span>
+                    <span className="flex items-center justify-between gap-2 px-1.5 pt-2.5">
+                      <span className="text-sm/5 font-semibold tracking-[-0.006em] text-ink">
+                        {name}
+                      </span>
                       {selected ? (
-                        <span className="flex items-center gap-1 text-xs/4 text-muted">
-                          <Check aria-hidden className="size-3.5 text-ink" />
+                        <span className="text-accent-ink flex items-center gap-1 text-xs/4 font-medium">
+                          <Check aria-hidden className="size-3.5" />
                           {picker.inUse}
                         </span>
                       ) : null}
                     </span>
-                    <span className="line-clamp-2 px-0.5 text-xs/5 text-muted">
+                    <span className="mx-1.5 mt-0.5 mb-1.5 line-clamp-2 text-xs/5 text-muted">
                       {words.templates[id]}
                     </span>
                   </label>

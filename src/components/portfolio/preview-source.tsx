@@ -86,7 +86,10 @@ export function PreviewSourceSwitch({
     <div
       role="group"
       aria-label={words.group}
-      className={cn("flex shrink-0 items-center rounded-full bg-surface-muted p-0.5", className)}
+      className={cn(
+        "flex shrink-0 items-center gap-0.5 rounded-[11px] bg-(--canvas) p-[3px]",
+        className,
+      )}
     >
       {OPTIONS.map(({ value, label }) => (
         <button
@@ -95,8 +98,9 @@ export function PreviewSourceSwitch({
           aria-pressed={source === value}
           onClick={() => setPreviewSource(value)}
           className={cn(
-            "rounded-full px-2.5 py-1 text-xs/4 font-medium whitespace-nowrap text-muted transition-colors hover:text-ink",
-            source === value && "bg-surface text-ink shadow-xs",
+            "rounded-lg px-2.5 py-1 text-xs/4 font-medium whitespace-nowrap text-muted transition-[color,background-color,box-shadow] hover:text-ink",
+            source === value &&
+              "bg-surface text-ink shadow-[0_0_0_1px_rgb(11_18_15/0.07),0_1px_2px_rgb(11_18_15/0.06),0_4px_10px_-6px_rgb(11_18_15/0.14)]",
           )}
         >
           {words[label]}
