@@ -56,6 +56,22 @@ const nextConfig: NextConfig = {
     return [
       { source: "/jobs", destination: "/#jobs", permanent: true },
       { source: "/jobs/:path*", destination: "/#jobs", permanent: true },
+      // The fresher example became the new grad example; /en goes straight to the unprefixed page.
+      {
+        source: "/resume-examples/fresher",
+        destination: "/resume-examples/new-grad",
+        permanent: true,
+      },
+      {
+        source: "/en/resume-examples/fresher",
+        destination: "/resume-examples/new-grad",
+        permanent: true,
+      },
+      {
+        source: "/:lang(es|pt-br|fr|de)/resume-examples/fresher",
+        destination: "/:lang/resume-examples/new-grad",
+        permanent: true,
+      },
     ];
   },
 };

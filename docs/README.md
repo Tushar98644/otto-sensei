@@ -31,6 +31,12 @@ Every document about the project lives in this folder. The repo root keeps only 
 | [google-calendar.md](google-calendar.md) | Plan for writing interviews into Google Calendar (not built yet) |
 | [evals.md](evals.md) | AI feature evals: running them, the report, adding a suite |
 
+## Marketing
+
+| Doc | What it covers |
+| --- | --- |
+| [blog-topics.md](blog-topics.md) | The first 15 blog articles, ranked, with target searches, rivals and outlines |
+
 ## Legal
 
 | Doc | What it covers |

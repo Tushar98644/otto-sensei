@@ -153,5 +153,5 @@ export const backendDeveloper = {
         "Any plain, one-column format. This example uses Minimal, which comes with Pro; Classic and Compact are free and read just as cleanly.",
     },
   ],
-  related: ["software-engineer", "data-scientist", "fresher"],
+  related: ["software-engineer", "data-scientist", "new-grad"],
 } as const satisfies RoleExample;

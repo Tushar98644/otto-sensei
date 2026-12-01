@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { LEGAL_LAST_UPDATED, PRIVACY_LAST_UPDATED, ROUTES } from "@/components/site/routes";
 import { getDb } from "@/db/client";
 import { users } from "@/db/schema";
+import { DEFAULT_LOCALE, ENABLED_LOCALES, localeSegment } from "@/i18n/config";
 import { createUser, resetDb, setPlan } from "@/lib/auth/test-helpers";
 import { createPortfolio, updatePortfolio } from "@/lib/portfolio/records";
 import { sampleResume } from "@/lib/portfolio/testing";
@@ -20,6 +21,7 @@ import {
 } from "@/lib/seo-pages/paths";
 import { AI_CRAWLERS } from "@/lib/seo/crawlers";
 import { absoluteUrl } from "@/lib/seo/urls";
+import nextConfig from "../../next.config";
 import { GET as getFullText } from "./llms-full.txt/route";
 import { GET } from "./llms.txt/route";
 import portfolioSitemap from "./p/sitemap";
@@ -61,7 +63,7 @@ const COMPARISONS = [
 ];
 const EXAMPLES = [
   "software-engineer",
-  "fresher",
+  "new-grad",
   "data-analyst",
   "frontend-developer",
   "backend-developer",
@@ -335,5 +337,38 @@ describe("portfolio sitemap", () => {
     const owner = await publish("maya@example.com", "Maya Chen", true);
     await (await getDb()).update(users).set({ plan: "free" }).where(eq(users.id, owner.id));
     expect(await portfolioSitemap()).toEqual([]);
+  });
+});
+
+describe("redirects", () => {
+  it("sends the old fresher example to the new grad one in every language, in one hop", async () => {
+    const rules = (await nextConfig.redirects?.()) ?? [];
+    // Enough of Next's path syntax for these rules: a named group like :lang(es|de).
+    const follow = (path: string) => {
+      for (const rule of rules) {
+        const source = rule.source.replace(/:(\w+)\(([^)]+)\)/g, "(?<$1>$2)");
+        const match = new RegExp(`^${source}$`).exec(path);
+        if (!match) continue;
+        const to = rule.destination.replace(
+          /:(\w+)/g,
+          (_, key: string) => match.groups?.[key] ?? "",
+        );
+        return { to, permanent: rule.permanent };
+      }
+    };
+    for (const locale of ENABLED_LOCALES) {
+      const prefix = locale === DEFAULT_LOCALE ? "" : `/${localeSegment(locale)}`;
+      expect(follow(`${prefix}/resume-examples/fresher`), locale).toEqual({
+        to: `${prefix}/resume-examples/new-grad`,
+        permanent: true,
+      });
+    }
+    expect(follow("/en/resume-examples/fresher")).toEqual({
+      to: "/resume-examples/new-grad",
+      permanent: true,
+    });
+    const slugs = ROLE_EXAMPLES.map((example) => example.slug);
+    expect(slugs).toContain("new-grad");
+    expect(slugs).not.toContain("fresher");
   });
 });

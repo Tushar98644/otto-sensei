@@ -162,5 +162,5 @@ export const softwareEngineer = {
         "No. Recruiters in India ask for current CTC, expected CTC and notice period in the application form or on the first call. Keep the resume for your work; give those numbers when asked.",
     },
   ],
-  related: ["backend-developer", "frontend-developer", "fresher"],
+  related: ["backend-developer", "frontend-developer", "new-grad"],
 } as const satisfies RoleExample;

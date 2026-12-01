@@ -101,7 +101,7 @@ export default {
     },
     audiencesTitle: "À qui ça s'adresse",
     audiences: {
-      freshers: {
+      newGrads: {
         title: "Jeunes diplômés et étudiants",
         text: "Mets la formation en premier, présente tes projets comme des expériences et tiens-toi à une page. L'<link>exemple jeune diplômé</link> montre la structure pour un B.Tech ou tout autre diplôme, et la vérification comme les PDF ne coûtent rien.",
       },
@@ -162,7 +162,7 @@ export default {
         answer:
           "Personne ne peut le promettre, car chaque employeur configure son logiciel de recrutement à sa manière. Otto te montre le texte qu'un logiciel extrait de ton fichier et signale ce qui pose souvent problème, comme les colonnes, les tableaux, les icônes et les zones de texte. Les <link>guides ATS</link> montrent ce que l'on sait du fonctionnement des logiciels courants.",
       },
-      freshers: {
+      newGrads: {
         question: "Est-ce adapté aux jeunes diplômés ?",
         answer:
           "Oui. Pars de l'exemple jeune diplômé ou d'une page blanche, mets la formation en premier et tiens-toi à une page. {freeFormats} sont tous deux gratuits et conviennent à un premier CV.",

@@ -1,6 +1,6 @@
 import type { ExampleWords } from "../../../examples";
 
-export const fresher: ExampleWords<"fresher"> = {
+export const newGrad: ExampleWords<"new-grad"> = {
   role: "Recién egresado",
   card: "Un egresado de ciencias de la computación con una pasantía y dos proyectos, en una página.",
   description:

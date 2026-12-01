@@ -12,11 +12,11 @@ import { dataScientist } from "./data-scientist";
 import { devopsEngineer } from "./devops-engineer";
 import { digitalMarketing } from "./digital-marketing";
 import { financialAnalyst } from "./financial-analyst";
-import { fresher } from "./fresher";
 import { frontendDeveloper } from "./frontend-developer";
 import { graphicDesigner } from "./graphic-designer";
 import { hr } from "./hr";
 import { marketingManager } from "./marketing-manager";
+import { newGrad } from "./new-grad";
 import { operationsManager } from "./operations-manager";
 import { productManager } from "./product-manager";
 import { projectManager } from "./project-manager";
@@ -39,11 +39,11 @@ const examples: ExampleTranslation = {
   "devops-engineer": devopsEngineer,
   "digital-marketing": digitalMarketing,
   "financial-analyst": financialAnalyst,
-  fresher,
   "frontend-developer": frontendDeveloper,
   "graphic-designer": graphicDesigner,
   hr,
   "marketing-manager": marketingManager,
+  "new-grad": newGrad,
   "operations-manager": operationsManager,
   "product-manager": productManager,
   "project-manager": projectManager,
