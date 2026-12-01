@@ -54,7 +54,7 @@ export default async function ResumeTemplatesPage() {
   const t = await getMessages("resumeTemplates");
   const product = await getMessages("product");
   const seo = await getMessages("seo");
-  const { templates } = await getMessages("formats");
+  const { templates, gallery } = await getMessages("formats");
   const { pro } = await getMessages("app");
   const content = templatesContent(t, format, href);
   const formats: readonly PreviewFormat[] = TEMPLATE_LIST.map((info) => ({
@@ -68,6 +68,7 @@ export default async function ResumeTemplatesPage() {
     close: t.close,
     imageAlt: t.imageAlt,
     pro: pro.comesWith,
+    gallery,
   };
   return (
     <div className={PAGE_CLASSES}>
@@ -121,17 +122,22 @@ export default async function ResumeTemplatesPage() {
                   <h3 id={titleId} className={k.ct}>
                     {info.name}
                   </h3>
-                  <PreviewFormatButton id={info.id} name={info.name} label={t.preview}>
-                    <span className={cn(k.pnl, "mt-3 block h-56 overflow-hidden px-6 pt-6")}>
-                      <FormatImage
-                        info={info}
-                        sizes={IMAGE_SIZES}
-                        loading="lazy"
-                        alt={fmt(t.imageAlt, { name: info.name })}
-                        className="shadow-page transition-[translate,box-shadow] duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-page-lift"
-                      />
-                    </span>
-                  </PreviewFormatButton>
+                  <span
+                    className={cn(
+                      k.pnl,
+                      "mt-3 block h-56 overflow-hidden px-6 pt-6 has-[[data-format-failed]]:z-10",
+                    )}
+                  >
+                    <FormatImage
+                      info={info}
+                      sizes={IMAGE_SIZES}
+                      loading="lazy"
+                      alt={fmt(t.imageAlt, { name: info.name })}
+                      words={gallery}
+                      className="shadow-page transition-[translate,box-shadow] duration-300 ease-out group-hover:-translate-y-1 group-hover:shadow-page-lift"
+                    />
+                  </span>
+                  <PreviewFormatButton id={info.id} name={info.name} label={t.preview} />
                   <p className="mt-3 text-[15px]/6 font-medium text-pretty text-ink">
                     {info.bestFor}
                   </p>

@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { preloadFormatPreview } from "@/components/formats/format-image";
-import { FormatPreviewDialog } from "@/components/formats/format-preview-dialog";
+import { FormatPreviewDialog, type GalleryWords } from "@/components/formats/format-preview-dialog";
 import { ROUTES } from "@/components/site/routes";
 import { SiteButton } from "@/components/site-v2/button";
 import { Icon } from "@/components/site-v2/icons";
@@ -83,15 +83,13 @@ export type PreviewFormatButtonProps = {
   name: string;
   // "See the full {name} page" in the page's language.
   label?: string;
-  children: ReactNode;
 };
 
-// Its hit area stretches over the whole card (the nearest positioned parent).
+// Its hit area stretches over the whole card (the nearest positioned parent), so it comes after the picture.
 export function PreviewFormatButton({
   id,
   name,
   label = "See the full {name} page",
-  children,
 }: PreviewFormatButtonProps) {
   const preload = () => preloadFormatPreview(id);
   return (
@@ -100,18 +98,23 @@ export function PreviewFormatButton({
       aria-label={fmt(label, { name })}
       aria-haspopup="dialog"
       onPointerEnter={preload}
+      onPointerDown={preload}
       onFocus={preload}
       onClick={() => showPreview(id)}
-      className="block w-full cursor-zoom-in text-left outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-3 focus-visible:after:outline-(--accent)"
-    >
-      {children}
-    </button>
+      className="absolute inset-0 cursor-zoom-in outline-none focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-(--accent)"
+    />
   );
 }
 
 export type PreviewFormat = { info: TemplateInfo; pro: boolean; description: string };
 
-export type FormatPreviewLabels = { use: string; close: string; imageAlt: string; pro: string };
+export type FormatPreviewLabels = {
+  use: string;
+  close: string;
+  imageAlt: string;
+  pro: string;
+  gallery: GalleryWords;
+};
 
 export type FormatPreviewHostProps = {
   formats: readonly PreviewFormat[];
@@ -125,6 +128,7 @@ export function FormatPreviewHost({ formats, labels }: FormatPreviewHostProps) {
     () => null,
   );
   const shown = formats.find((format) => format.info.id === id) ?? null;
+  const order = formats.map((format) => format.info.id);
   const { opening, prepare, open } = useOpenFormat();
   useEffect(() => {
     if (id) prepare();
@@ -136,11 +140,14 @@ export function FormatPreviewHost({ formats, labels }: FormatPreviewHostProps) {
       info={shown?.info ?? null}
       pro={shown?.pro ?? false}
       onClose={() => showPreview(null)}
+      order={order}
+      onShow={showPreview}
       actionLabel={labels?.use ?? "Use this format"}
       closeLabel={labels?.close}
       imageAlt={labels?.imageAlt}
       description={shown?.description}
       proLabel={labels?.pro}
+      gallery={labels?.gallery}
       ready={opening === null}
       opening={opening !== null}
       onUse={(info) => void open(info.id)}

@@ -212,6 +212,7 @@ async function main() {
         );
         console.log(`${pdf.name}: ${file} (${(drawn.inked * 100).toFixed(1)}% ink)`);
       }
+      // Browsers keep these a week: bump VERSION in src/components/formats/format-image-sources.ts.
       for (const width of WEBP_WIDTHS) {
         await sharp(join(OUT_DIR, `${pdf.id}@2x.png`))
           .resize({ width })

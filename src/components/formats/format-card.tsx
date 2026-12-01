@@ -12,6 +12,7 @@ import { CARD_SIZES, FormatImage, preloadFormatPreview } from "./format-image";
 
 export type FormatCardProps = {
   info: TemplateInfo;
+  imageLoading?: "lazy" | "eager";
   inUse: boolean;
   pro?: boolean;
   actionLabel: string;
@@ -23,6 +24,7 @@ export type FormatCardProps = {
 
 export function FormatCard({
   info,
+  imageLoading,
   inUse,
   pro = false,
   actionLabel,
@@ -39,6 +41,7 @@ export function FormatCard({
     <article
       aria-labelledby={titleId}
       onPointerEnter={preview}
+      onPointerDown={preview}
       onFocus={preview}
       className="group/format h-full"
     >
@@ -55,20 +58,23 @@ export function FormatCard({
         className="h-full"
         bodyClassName="flex flex-col gap-4 p-4"
       >
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden
-          onClick={onPreview}
-          className="art-panel relative h-48 cursor-zoom-in overflow-hidden rounded-[14px] px-5 pt-5 tint-sky"
-        >
+        <div className="art-panel relative h-48 overflow-hidden rounded-[14px] px-5 pt-5 tint-sky">
           <FormatImage
             info={info}
             sizes={CARD_SIZES}
+            loading={imageLoading}
             alt={fmt(t.alt, { name: info.name })}
             className="shadow-page transition-[translate,box-shadow] duration-300 ease-out group-hover/format:-translate-y-1 group-hover/format:shadow-page-lift"
           />
-        </button>
+          {/* Last, so it covers the lifting page; a failed picture's placeholder sits above it. */}
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-hidden
+            onClick={onPreview}
+            className="absolute inset-0 cursor-zoom-in"
+          />
+        </div>
         <p className="flex-1 text-sm/6 text-pretty text-ink">{words.templates[info.id].bestFor}</p>
         <div className="flex items-center gap-1">
           <Button

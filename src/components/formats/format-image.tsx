@@ -1,26 +1,59 @@
-import { preload } from "react-dom";
+"use client";
+
+import { ImageOff } from "lucide-react";
+import { useCallback, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useWordsOr } from "@/i18n/client";
 import type { TemplateInfo } from "@/lib/pdf/templates";
 import type { TemplateId } from "@/lib/resume/schema";
 import { cn } from "@/lib/utils";
-
-const WIDTH = 1200;
-const HEIGHT = 1553;
-const WIDTHS = [400, 600, 800, 1200] as const;
+import {
+  afterError,
+  cardSource,
+  FIRST_TRY,
+  FORMAT_IMAGE_HEIGHT,
+  FORMAT_IMAGE_WIDTH,
+  loadedBroken,
+  previewSrc,
+  tryAgain,
+  type ImageTry,
+} from "./format-image-sources";
 
 export const CARD_SIZES = "(min-width: 1280px) 18rem, (min-width: 640px) 45vw, 100vw";
-export const PREVIEW_SIZES = "(min-width: 672px) 36rem, 90vw";
 
-function srcOf(id: TemplateId, width: number): string {
-  return `/formats/${id}-${width}.webp`;
-}
+const warmed = new Set<string>();
 
-function srcSetOf(id: TemplateId): string {
-  return WIDTHS.map((width) => `${srcOf(id, width)} ${width}w`).join(", ");
-}
-
-// Uses the dialog's srcset and sizes so the browser fetches the exact file the dialog shows.
+// Fetches the dialog's sharp page ahead, on intent, so opening or stepping shows it at once.
 export function preloadFormatPreview(id: TemplateId): void {
-  preload(srcOf(id, WIDTH), { as: "image", imageSrcSet: srcSetOf(id), imageSizes: PREVIEW_SIZES });
+  const src = previewSrc(id, FIRST_TRY);
+  if (!src || typeof window === "undefined" || warmed.has(src)) return;
+  warmed.add(src);
+  const image = new Image();
+  image.decoding = "async";
+  image.onerror = () => warmed.delete(src);
+  image.src = src;
+}
+
+export type ImageWords = { failed: string; tryAgain: string };
+
+export function useImageWords(given?: ImageWords): () => ImageWords {
+  const formats = useWordsOr("formats");
+  return () => formats(given, ({ gallery }) => gallery);
+}
+
+// Steps to the next try only for the request that failed, so a late or doubled error can't skip one.
+export function useImageTries(): {
+  tried: ImageTry;
+  failedAt: (at: ImageTry) => void;
+  retry: () => void;
+} {
+  const [tried, setTried] = useState(FIRST_TRY);
+  const failedAt = useCallback(
+    (at: ImageTry) => setTried((now) => (now === at ? afterError(now) : now)),
+    [],
+  );
+  const retry = useCallback(() => setTried(tryAgain), []);
+  return { tried, failedAt, retry };
 }
 
 export type FormatImageProps = {
@@ -30,6 +63,8 @@ export type FormatImageProps = {
   loading?: "lazy" | "eager";
   // The page's words for "Page 1 of a sample resume in the … format"; English where none are given.
   alt?: string;
+  // Pages without a provider pass these.
+  words?: ImageWords;
   className?: string;
 };
 
@@ -39,20 +74,50 @@ export function FormatImage({
   decoding = "async",
   loading,
   alt,
+  words,
   className,
 }: FormatImageProps) {
   const label = alt ?? `Page 1 of a sample resume in the ${info.name} format`;
+  const { tried, failedAt, retry } = useImageTries();
+  const wordsFor = useImageWords(words);
+  const source = cardSource(info.id, tried);
+  const failed = () => failedAt(tried);
+  const watch = (image: HTMLImageElement | null) => {
+    if (image && loadedBroken(image)) failed();
+  };
+
+  if (!source) {
+    const t = wordsFor();
+    return (
+      <div
+        data-format-failed=""
+        className={cn(
+          "relative z-10 flex aspect-[1200/1553] w-full flex-col items-center gap-2 bg-surface px-4 pt-7 text-center",
+          className,
+        )}
+      >
+        <ImageOff aria-hidden className="size-5 text-subtle" />
+        <p className="text-sm/5 text-muted">{t.failed}</p>
+        <Button size="sm" variant="secondary" onClick={retry}>
+          {t.tryAgain}
+        </Button>
+      </div>
+    );
+  }
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP; the preload must match this srcset
+    // eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP with its own fallbacks
     <img
-      src={srcOf(info.id, WIDTH)}
-      srcSet={srcSetOf(info.id)}
-      sizes={sizes}
-      width={WIDTH}
-      height={HEIGHT}
+      key={source.src}
+      ref={watch}
+      src={source.src}
+      srcSet={source.srcSet}
+      sizes={source.srcSet ? sizes : undefined}
+      width={FORMAT_IMAGE_WIDTH}
+      height={FORMAT_IMAGE_HEIGHT}
       decoding={decoding}
       loading={loading}
       alt={label}
+      onError={failed}
       className={cn("h-auto w-full bg-surface", className)}
     />
   );

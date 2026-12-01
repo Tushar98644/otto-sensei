@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async headers() {
-    // Kept a week without asking again, so a changed file in these folders needs a new name.
+    // Kept a week without asking again, so a changed file in these folders needs a new name (formats: a new ?v=).
     const assetCache = [
       { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
     ];
@@ -49,6 +49,7 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       { source: "/brand/:file*", headers: assetCache },
       { source: "/brands/:file*", headers: assetCache },
+      { source: "/formats/:file*", headers: assetCache },
       { source: "/icon.svg", headers: assetCache },
     ];
   },

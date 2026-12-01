@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 import { useProTools } from "@/components/account/pro-tools";
 import { resumeLabel } from "@/components/studio/resume-label";
 import { Select } from "@/components/ui/select";
@@ -9,24 +9,12 @@ import { rich } from "@/i18n/rich";
 import { isProTemplate, TEMPLATE_INFO, TEMPLATE_LIST, templateOf } from "@/lib/pdf/templates";
 import type { Resume, TemplateId } from "@/lib/resume/schema";
 import { FormatCard } from "./format-card";
-import { preloadFormatPreview } from "./format-image";
 import { FormatPreviewDialog } from "./format-preview-dialog";
 import { useApplyFormat } from "./use-apply-format";
 
-function preloadAllPreviews(): void {
-  for (const info of TEMPLATE_LIST) preloadFormatPreview(info.id);
-}
-
-function usePreloadPreviewsWhenIdle(): void {
-  useEffect(() => {
-    if ("requestIdleCallback" in window) {
-      const handle = requestIdleCallback(preloadAllPreviews, { timeout: 2000 });
-      return () => cancelIdleCallback(handle);
-    }
-    const handle = setTimeout(preloadAllPreviews, 1000);
-    return () => clearTimeout(handle);
-  }, []);
-}
+const ORDER = TEMPLATE_LIST.map((info) => info.id);
+// The first row shows at once on any screen; the rest wait until they're scrolled near.
+const EAGER_CARDS = 3;
 
 export function FormatsGallery() {
   const { ready, resumes, target, pick, opening, apply } = useApplyFormat();
@@ -35,7 +23,6 @@ export function FormatsGallery() {
   const current = target ? templateOf(target) : null;
   const t = useMessages("formats").gallery;
   const actionFor = (id: TemplateId) => (id === current ? t.download : t.use);
-  usePreloadPreviewsWhenIdle();
 
   return (
     <div className="flex flex-col gap-6">
@@ -55,10 +42,11 @@ export function FormatsGallery() {
         )}
       </div>
       <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-        {TEMPLATE_LIST.map((info) => (
+        {TEMPLATE_LIST.map((info, index) => (
           <li key={info.id}>
             <FormatCard
               info={info}
+              imageLoading={index < EAGER_CARDS ? undefined : "lazy"}
               inUse={current === info.id}
               pro={free && isProTemplate(info.id)}
               actionLabel={actionFor(info.id)}
@@ -74,6 +62,9 @@ export function FormatsGallery() {
         info={previewId ? TEMPLATE_INFO[previewId] : null}
         pro={previewId ? free && isProTemplate(previewId) : false}
         onClose={() => setPreviewId(null)}
+        order={ORDER}
+        onShow={setPreviewId}
+        resume={ready ? target : null}
         actionLabel={previewId ? actionFor(previewId) : t.use}
         ready={ready && opening === null}
         opening={opening !== null && opening === previewId}
