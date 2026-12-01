@@ -234,10 +234,21 @@ describe("lookupPromo", () => {
   });
 
   it("drops a remembered code once its expiry passes", async () => {
-    dodo.discounts.push({ code: "SOON", amount: 2000, expires_at: "2026-12-01T12:02:00.000Z" });
-    expect(await lookupPromo("SOON", NOW)).not.toBeNull();
-    expect(await lookupPromo("SOON", NOW + 3 * MINUTE)).toBeNull();
-    expect(dodo.callsTo("GET /discounts/code/")).toHaveLength(1);
+    // The fake Dodo judges expiry by the real clock, so pin it to NOW or the test starts failing after that date.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(NOW);
+    try {
+      dodo.discounts.push({
+        code: "SOON",
+        amount: 2000,
+        expires_at: new Date(NOW + 2 * MINUTE).toISOString(),
+      });
+      expect(await lookupPromo("SOON", NOW)).not.toBeNull();
+      expect(await lookupPromo("SOON", NOW + 3 * MINUTE)).toBeNull();
+      expect(dodo.callsTo("GET /discounts/code/")).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("is null, with a warning and nothing remembered, when Dodo fails", async () => {
