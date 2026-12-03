@@ -379,7 +379,7 @@ export default {
       anyJob: {
         question: "Does it work for any job?",
         answer:
-          "Yes, from your first job to senior roles, in any field. Tailoring works with any job post you paste in. Otto reads resumes written in English best. The <link>resume examples</link> show {count} jobs, from freshers to sales.",
+          "Yes, from your first job to senior roles, in any field. Tailoring works with any job post you paste in. Otto reads resumes written in English best. The <link>resume examples</link> show {count} jobs, from new grads to sales.",
       },
     },
   },

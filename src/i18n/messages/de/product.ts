@@ -101,7 +101,7 @@ export default {
     },
     audiencesTitle: "Für wen es ist",
     audiences: {
-      freshers: {
+      newGrads: {
         title: "Berufseinsteiger und Studierende",
         text: "Setz die Ausbildung an den Anfang, beschreibe Projekte wie Jobs und bleib bei einer Seite. Das <link>Beispiel für Berufseinsteiger</link> zeigt den Aufbau für einen B.Tech oder jeden anderen Abschluss, und Prüfen und PDFs kosten nichts.",
       },
@@ -162,7 +162,7 @@ export default {
         answer:
           "Das kann niemand versprechen, weil jeder Arbeitgeber sein Bewerbermanagementsystem anders einrichtet. Otto zeigt dir den Text, den ein System aus deiner Datei zieht, und markiert, was oft schiefgeht, etwa Spalten, Tabellen, Icons und Textfelder. Die <link>ATS-Ratgeber</link> zeigen, was gängige Systeme bekanntermaßen tun.",
       },
-      freshers: {
+      newGrads: {
         question: "Eignet er sich für Berufseinsteiger?",
         answer:
           "Ja. Starte mit dem Beispiel für Berufseinsteiger oder einer leeren Seite, setz die Ausbildung an den Anfang und bleib bei einer Seite. {freeFormats} sind beide kostenlos und passen zu einem ersten Lebenslauf.",

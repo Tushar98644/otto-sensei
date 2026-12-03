@@ -1,20 +1,20 @@
 import type { RoleExample } from "../types";
 
-export const fresher = {
-  slug: "fresher",
-  role: "Fresher",
+export const newGrad = {
+  slug: "new-grad",
+  role: "New grad",
   occupation: "15-1252.00",
   titles: ["Trainee Software Engineer", "Associate Software Engineer", "Software Engineer Trainee"],
-  updated: "2026-11-24",
+  updated: "2026-12-01",
   card: "A computer science graduate with one internship and two projects, on one page.",
   description:
-    "A one-page fresher resume example for college graduates, with projects, internships and GPA done right, the skills to list, and mistakes to skip.",
+    "A one-page new grad resume example for college graduates, with projects, internships and GPA done right, the skills to list, and mistakes to skip.",
   intro:
-    "With no full-time job yet, a fresher resume runs on projects, internships, grades and proof that you finish things. This example is a computer science graduate applying for trainee and associate engineer roles, and the same shape works for any graduate.",
+    "With no full-time job yet, a new grad resume runs on projects, internships, grades and proof that you finish things. This example is a computer science graduate applying for entry-level and associate engineer roles, and the same shape works for any graduate.",
   person:
     "Noah is made up: a 2026 computer science graduate from Raleigh, with one internship and two projects. Names, colleges, companies and numbers are invented.",
   resume: {
-    title: "Fresher resume",
+    title: "New grad resume",
     template: "compact",
     sectionOrder: ["summary", "education", "experience", "projects", "skills", "certifications"],
     basics: {
@@ -98,7 +98,7 @@ export const fresher = {
         "Built a live bus tracker for 6 campus buses with a team of 3, now used by about 900 students each morning.",
     },
     {
-      weak: "Hardworking and passionate fresher eager to learn.",
+      weak: "Hardworking and passionate new grad eager to learn.",
       strong:
         "Fixed 14 bugs in the React dashboard, including a date bug that showed wrong delivery days to 3,000 users.",
     },
@@ -124,13 +124,13 @@ export const fresher = {
     },
     {
       title: "One page, no exceptions",
-      text: "Recruiters at campus drives and mass hiring read hundreds of fresher resumes. Keep it to one page; Compact fits more on it without shrinking the text.",
+      text: "Recruiters at career fairs and in campus hiring read hundreds of new grad resumes. Keep it to one page; Compact fits more on it without shrinking the text.",
     },
   ],
   mistakes: [
     {
       title: "An objective full of adjectives",
-      text: "“Hardworking and passionate fresher eager to learn” is on thousands of resumes. Otto's line check flags stock phrases like “hardworking”. Say the role you want and one thing you have built.",
+      text: "“Hardworking and passionate new grad eager to learn” is on thousands of resumes. Otto's line check flags stock phrases like “hardworking”. Say the role you want and one thing you have built.",
     },
     {
       title: "Personal details and a declaration",
@@ -143,17 +143,17 @@ export const fresher = {
   ],
   faq: [
     {
-      question: "What is the best resume format for freshers?",
+      question: "What is the best resume format for new grads?",
       answer:
         "One page, one column, with Education first, then internships, projects, skills and certifications. Classic and Compact both work and are free to download as PDFs.",
     },
     {
-      question: "Should a fresher put CGPA on the resume?",
+      question: "Should a new grad put their GPA on the resume?",
       answer:
-        "Yes, if it helps you. Many campus and trainee posts set a cut-off, so leaving it out can look like hiding it. Write it as your college does, such as 3.7/4.0 or 8.4/10.",
+        "Yes, if it helps you. Many campus and entry-level posts set a cutoff, so leaving it out can look like hiding it. Write it as your college does, such as 3.7/4.0 or 8.4/10.",
     },
     {
-      question: "Can I make a fresher resume with no internship?",
+      question: "Can I make a new grad resume with no internship?",
       answer:
         "Yes. Lead with two or three projects written like jobs, add hackathons, college clubs or freelance work with numbers, and keep Education at the top.",
     },

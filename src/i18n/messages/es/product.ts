@@ -101,7 +101,7 @@ export default {
     },
     audiencesTitle: "Para quién es",
     audiences: {
-      freshers: {
+      newGrads: {
         title: "Recién egresados y estudiantes",
         text: "Pon Educación primero, escribe los proyectos como si fueran empleos y mantenlo en una página. El <link>ejemplo para recién egresados</link> muestra la estructura para un B.Tech o cualquier otro graduado, y revisar y descargar PDF no cuesta nada.",
       },
@@ -162,7 +162,7 @@ export default {
         answer:
           "Nadie puede prometerlo, porque cada empleador configura su sistema de selección de forma distinta. Otto te muestra el texto que un sistema extrae de tu archivo y señala lo que suele fallar, como columnas, tablas, íconos y cuadros de texto. Las <link>guías de ATS</link> muestran lo que se sabe que hacen los sistemas comunes.",
       },
-      freshers: {
+      newGrads: {
         question: "¿Sirve para recién egresados?",
         answer:
           "Sí. Empieza con el ejemplo para recién egresados o con una página en blanco, pon Educación primero y mantenlo en una página. {freeFormats} son gratis y quedan bien en un primer currículum.",

@@ -49,7 +49,7 @@ export function builderContent(
       match: linkTo(SEO_PATHS.jobMatch),
     }),
     audiences: noteList(en.builder.audiences, t.audiences, values, {
-      freshers: linkTo(examplePath("fresher")),
+      newGrads: linkTo(examplePath("new-grad")),
     }),
     india: noteList(en.builder.india, t.india, values),
     faq: faqItems(en.builder.faq, t.faq, values, {

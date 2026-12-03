@@ -17,7 +17,7 @@ export default {
     title: "Resume examples",
     titleEm: "for {count} jobs.",
     intro:
-      "Complete resumes for jobs people search for most, in India and abroad, from software engineer to HR and freshers. Each one shows stronger lines, the skills to list and the mistakes to skip.",
+      "Complete resumes for jobs people search for most, in India and abroad, from software engineer to HR and new grads. Each one shows stronger lines, the skills to list and the mistakes to skip.",
     listTitle: "Examples",
     howTitle: "How these examples are made",
     how: {

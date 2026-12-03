@@ -101,7 +101,7 @@ export default {
     },
     audiencesTitle: "Para quem é",
     audiences: {
-      freshers: {
+      newGrads: {
         title: "Recém-formados e estudantes",
         text: "Coloque a Formação primeiro, escreva projetos como se fossem empregos e limite tudo a uma página. O <link>exemplo para recém-formados</link> mostra o formato para um B.Tech ou qualquer outra graduação, e revisar e baixar PDFs não custa nada.",
       },
@@ -162,7 +162,7 @@ export default {
         answer:
           "Ninguém pode prometer isso, porque cada empregador configura seu sistema de recrutamento de um jeito. O Otto mostra o texto que um sistema extrai do seu arquivo e aponta o que costuma dar errado, como colunas, tabelas, ícones e caixas de texto. Os <link>guias de ATS</link> mostram o que se sabe sobre o funcionamento dos sistemas mais comuns.",
       },
-      freshers: {
+      newGrads: {
         question: "Serve para recém-formados?",
         answer:
           "Sim. Comece do exemplo para recém-formados ou de uma página em branco, coloque a Formação primeiro e limite tudo a uma página. {freeFormats} são grátis e combinam com um primeiro currículo.",

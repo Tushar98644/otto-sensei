@@ -13,11 +13,11 @@ import { dataScientist } from "./roles/data-scientist";
 import { devopsEngineer } from "./roles/devops-engineer";
 import { digitalMarketing } from "./roles/digital-marketing";
 import { financialAnalyst } from "./roles/financial-analyst";
-import { fresher } from "./roles/fresher";
 import { frontendDeveloper } from "./roles/frontend-developer";
 import { graphicDesigner } from "./roles/graphic-designer";
 import { hr } from "./roles/hr";
 import { marketingManager } from "./roles/marketing-manager";
+import { newGrad } from "./roles/new-grad";
 import { operationsManager } from "./roles/operations-manager";
 import { productManager } from "./roles/product-manager";
 import { projectManager } from "./roles/project-manager";
@@ -38,7 +38,7 @@ export type {
 // A new role is one file in ./roles plus a line here; the tests hold it to the same bar.
 const EXAMPLES = [
   softwareEngineer,
-  fresher,
+  newGrad,
   dataAnalyst,
   frontendDeveloper,
   backendDeveloper,

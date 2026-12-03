@@ -99,9 +99,9 @@ export default {
     },
     audiencesTitle: "Who it's for",
     audiences: {
-      freshers: {
-        title: "Freshers and students",
-        text: "Put Education first, write projects like jobs, and keep it to one page. The <link>fresher example</link> shows the shape for a B.Tech or any other graduate, and checking and PDFs cost nothing.",
+      newGrads: {
+        title: "New grads and students",
+        text: "Put Education first, write projects like jobs, and keep it to one page. The <link>new grad example</link> shows the shape for a B.Tech or any other graduate, and checking and PDFs cost nothing.",
       },
       changing: {
         title: "Changing jobs",
@@ -138,7 +138,7 @@ export default {
       },
       marks: {
         title: "Show marks while they matter",
-        text: "For freshers, CGPA and Class XII marks still count, because many campus and trainee posts set a cut-off. After a few years of work, the degree and college are enough.",
+        text: "For new grads, CGPA and Class XII marks still count, because many campus and trainee posts set a cut-off. After a few years of work, the degree and college are enough.",
       },
     },
     examplesTitle: "Start from an example",
@@ -160,10 +160,10 @@ export default {
         answer:
           "Nobody can promise that, because every employer sets up its hiring system differently. Otto shows you the text a system pulls from your file and flags what often goes wrong, like columns, tables, icons and text boxes. The <link>ATS guides</link> show what common systems are known to do.",
       },
-      freshers: {
-        question: "Is it good for freshers?",
+      newGrads: {
+        question: "Is it good for new grads?",
         answer:
-          "Yes. Start from the fresher example or a blank page, put Education first, and keep it to one page. {freeFormats} are both free and suit a first resume.",
+          "Yes. Start from the new grad example or a blank page, put Education first, and keep it to one page. {freeFormats} are both free and suit a first resume.",
       },
       ctc: {
         question: "Should I put my CTC and notice period on my resume?",

@@ -144,5 +144,5 @@ export const customerSupport = {
         "Only if the job asks for them. If a post says rotational shifts, one line saying you have worked them answers the question before it is asked.",
     },
   ],
-  related: ["hr", "business-development", "fresher"],
+  related: ["hr", "business-development", "new-grad"],
 } as const satisfies RoleExample;
