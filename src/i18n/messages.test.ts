@@ -45,6 +45,7 @@ const filesIn = (locale: Locale) =>
 // Words that read the same in English and this language, by path within their namespace.
 const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
   es: new Set([
+    "tool.tones.formal",
     "filters.km",
     "families.marketing",
     "families.legal",
@@ -101,6 +102,7 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "tabs.short.chrome",
   ]),
   "pt-BR": new Set([
+    "tool.tones.formal",
     "filters.km",
     "families.design",
     "families.marketing",

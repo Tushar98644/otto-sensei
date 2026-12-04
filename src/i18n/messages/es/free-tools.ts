@@ -46,6 +46,10 @@ export default {
       name: "Calculadora de sueldo a pago por hora",
       text: "Convierte un sueldo anual en pago por hora, semana o mes, o un pago por hora en sueldo, con tus propias horas.",
     },
+    resignationLetter: {
+      name: "Generador de carta de renuncia",
+      text: "Escribe tu puesto, tu empresa y tu último día, elige un tono y copia una carta de renuncia breve y cordial.",
+    },
     githubPortfolio: {
       name: "De GitHub a portafolio",
       text: "Otto redacta líneas de proyecto a partir de tus repos públicos para un sitio de portafolio en tu propio enlace. Necesita una cuenta.",

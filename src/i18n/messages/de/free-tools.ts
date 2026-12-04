@@ -46,6 +46,10 @@ export default {
       name: "Gehalt-in-Stundenlohn-Rechner",
       text: "Rechne ein Jahresgehalt in Stunden-, Wochen- oder Monatslohn um, oder einen Stundenlohn in ein Gehalt, mit deinen eigenen Stunden.",
     },
+    resignationLetter: {
+      name: "Kündigungsschreiben-Generator",
+      text: "Gib Stelle, Firma und letzten Arbeitstag ein, wähle einen Ton und kopiere ein kurzes, höfliches Kündigungsschreiben.",
+    },
     githubPortfolio: {
       name: "Von GitHub zum Portfolio",
       text: "Otto entwirft Projektzeilen aus deinen öffentlichen Repos für eine Portfolio-Seite unter deinem eigenen Link. Braucht ein Konto.",

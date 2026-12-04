@@ -46,6 +46,7 @@ import product from "./product";
 import promo from "./promo";
 import resumeChecker from "./resume-checker";
 import resumeExamples from "./resume-examples";
+import resignationLetter from "./resignation-letter";
 import resumeTemplates from "./resume-templates";
 import salaryCalculator from "./salary-calculator";
 import seo from "./seo";
@@ -112,6 +113,7 @@ const en = {
   promo,
   resumeChecker,
   resumeExamples,
+  resignationLetter,
   resumeTemplates,
   salaryCalculator,
   seo,

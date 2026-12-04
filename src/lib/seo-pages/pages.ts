@@ -4,6 +4,7 @@ import { BRAND } from "@/config/brand";
 import type { Format } from "@/i18n/intl";
 import type { Messages } from "@/i18n/messages";
 import freeToolsEn from "@/i18n/messages/en/free-tools";
+import resignationLetterEn from "@/i18n/messages/en/resignation-letter";
 import salaryCalculatorEn from "@/i18n/messages/en/salary-calculator";
 import { FREE_TEMPLATES, PLANS, PRO_TRIAL } from "@/config/plans";
 import { pageKey } from "@/i18n/pages";
@@ -206,6 +207,13 @@ export const SALARY_CALCULATOR_PAGE: SeoPage = {
   lastModified: FREE_TOOLS_UPDATED,
 };
 
+export const RESIGNATION_LETTER_PAGE: SeoPage = {
+  path: SEO_PATHS.resignationLetter,
+  title: resignationLetterEn.meta.title,
+  description: resignationLetterEn.meta.description,
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
 export const JOB_POST_CHECKER_PAGE: SeoPage = {
   path: SEO_PATHS.jobPostChecker,
   ...fitTitle("Free job post checker: compare with similar open jobs"),
@@ -256,6 +264,7 @@ export const FREE_TOOL_PAGES: readonly SeoPage[] = [
   RESUME_CHECKER_PAGE,
   BULLET_CHECKER_PAGE,
   SALARY_CALCULATOR_PAGE,
+  RESIGNATION_LETTER_PAGE,
   JOB_POST_CHECKER_PAGE,
   HIRING_SIGNALS_PAGE,
 ];

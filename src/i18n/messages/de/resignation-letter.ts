@@ -1,0 +1,107 @@
+import type { Messages } from "..";
+import type { Translation } from "../../types";
+
+// The resignation letter generator page in German.
+export default {
+  meta: {
+    title: "Kündigungsschreiben-Generator, kostenlos",
+    description:
+      "Schreib dein Kündigungsschreiben in einer Minute: Stelle, Firma und letzten Arbeitstag eingeben, Ton wählen, kopieren. Kostenlos, ohne Konto, ohne KI.",
+  },
+  toolName: "Kündigungsschreiben-Generator von {brand}",
+  eyebrow: "Kostenlos, ohne Anmeldung",
+  title: "Schreib deine Kündigung",
+  titleEm: "und geh im Guten.",
+  intro:
+    "Gib ein paar Angaben ein, wähle einen Ton und kopiere ein kurzes, höfliches Schreiben zum Ausdrucken und Unterschreiben. Alles passiert in deinem Browser.",
+  tool: {
+    name: "Dein Name",
+    manager: "Name deiner Führungskraft (optional)",
+    company: "Firma",
+    role: "Deine Stelle",
+    lastDay: "Dein letzter Arbeitstag",
+    lastDayHint: "Prüf deine Kündigungsfrist im Vertrag. Gesetzlich sind es meist vier Wochen zum 15. oder Monatsende.",
+    reason: "Grund",
+    reasons: {
+      none: "Keinen nennen",
+      newJob: "Neue Stelle",
+      growth: "Berufliche Entwicklung",
+      relocation: "Umzug",
+      personal: "Persönliche Gründe",
+      study: "Studium oder Weiterbildung",
+    },
+    tone: "Ton",
+    tones: { formal: "Förmlich", warm: "Herzlich" },
+    help: "Hilfe bei der Übergabe anbieten",
+    result: {
+      title: "Dein Schreiben",
+      subject: "Betreff",
+      copy: "Schreiben kopieren",
+      copied: "Kopiert",
+      cantCopy: "Kopieren ging nicht. Markiere das Schreiben und kopiere es selbst.",
+    },
+    empty: "Gib Name, Firma, Stelle und letzten Arbeitstag ein, um dein Schreiben zu sehen.",
+  },
+  letter: {
+    subject: "Kündigung: {name}, {role}",
+    notice:
+      "hiermit kündige ich mein Arbeitsverhältnis als {role} bei {company} fristgerecht zum {lastDay}.",
+    reasons: {
+      newJob: "Ich habe eine neue Stelle angenommen, die für mich der richtige nächste Schritt ist.",
+      growth: "Ich habe mich entschieden, den nächsten Schritt in meiner beruflichen Entwicklung zu gehen.",
+      relocation: "Ich ziehe um und kann die Stelle deshalb nicht weiterführen.",
+      personal: "Ich gehe aus persönlichen Gründen.",
+      study: "Ich beginne ein Studium.",
+    },
+    help: "Gern helfe ich vor meinem Weggang bei der Übergabe, ob mit einer Beschreibung meiner Aufgaben oder bei der Einarbeitung meiner Nachfolge.",
+    formal: {
+      greeting: "Guten Tag {manager},",
+      greetingNoName: "Sehr geehrte Damen und Herren,",
+      thanks: "Für die Möglichkeiten in meiner Zeit bei {company} danke ich Ihnen.",
+      close: "Ich wünsche Ihnen und dem Team weiterhin viel Erfolg.",
+      signOff: "Mit freundlichen Grüßen",
+    },
+    warm: {
+      greeting: "Hallo {manager},",
+      greetingNoName: "Hallo zusammen,",
+      thanks:
+        "Danke für alles in meiner Zeit bei {company}. Ich habe von dir und dem Team viel gelernt und bin dankbar dafür.",
+      close: "Ich hoffe, wir bleiben in Kontakt.",
+      signOff: "Viele Grüße",
+    },
+  },
+  faqTitle: "Ein Kündigungsschreiben schreiben",
+  faq: {
+    include: {
+      question: "Was gehört in ein Kündigungsschreiben?",
+      answer:
+        "Dass du kündigst, welche Stelle und zu welchem Datum. Ein Dank und das Angebot, bei der Übergabe zu helfen, sind nett, aber kein Muss. Halte es kurz.",
+    },
+    reason: {
+      question: "Muss ich einen Grund nennen?",
+      answer:
+        "Nein. Ein Schreiben ohne Grund ist üblich und völlig in Ordnung. Wenn du einen nennst, dann in einem schlichten Satz und ohne Beschwerden.",
+    },
+    notice: {
+      question: "Welche Kündigungsfrist gilt?",
+      answer:
+        "Die aus deinem Vertrag oder Tarifvertrag. Ohne Regelung sind es in Deutschland vier Wochen zum 15. oder zum Monatsende. Prüf das, bevor du ein Datum einträgst.",
+    },
+    send: {
+      question: "Wie gebe ich die Kündigung ab?",
+      answer:
+        "In Deutschland muss sie auf Papier und eigenhändig unterschrieben sein. Eine E-Mail reicht nicht. Druck das Schreiben aus, unterschreib es und lass dir den Empfang bestätigen.",
+    },
+    stored: {
+      question: "Wird mein Schreiben gespeichert?",
+      answer:
+        "Nein. Das Schreiben entsteht in deinem Browser, und nichts, was du eingibst, verlässt ihn. Du brauchst kein Konto.",
+    },
+  },
+  closing: {
+    otto: "Otto, der Otter, liest einen Lebenslauf",
+    title: "Neue Stelle in Sicht? Mach deinen Lebenslauf bereit.",
+    cta: "Studio öffnen",
+    note: "Erstellen, Prüfen und PDF-Downloads sind kostenlos.",
+  },
+} satisfies Translation<Messages["resignationLetter"]>;

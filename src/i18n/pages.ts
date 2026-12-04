@@ -21,6 +21,7 @@ export const PAGE_NAMESPACES = {
   "/github-portfolio": ["githubPortfolio", "pricing"],
   "/resume-bullet-checker": ["bulletChecker", "lint", "studioEditor"],
   "/salary-to-hourly-calculator": ["salaryCalculator"],
+  "/resignation-letter-generator": ["resignationLetter"],
   // The sign-in form itself is the app's (src/components/account), translated with it.
   "/login": ["login", "account", "signIn"],
   "/privacy": ["legal"],

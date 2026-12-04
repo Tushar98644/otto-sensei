@@ -46,6 +46,10 @@ export default {
       name: "Calculadora de salário por hora",
       text: "Converta um salário anual em valor por hora, semana ou mês, ou um valor por hora em salário, com as suas horas.",
     },
+    resignationLetter: {
+      name: "Gerador de carta de demissão",
+      text: "Informe o seu cargo, a empresa e o último dia, escolha um tom e copie uma carta de pedido de demissão curta e educada.",
+    },
     githubPortfolio: {
       name: "Do GitHub ao portfólio",
       text: "O Otto escreve linhas de projeto a partir dos seus repositórios públicos para um site de portfólio no seu próprio link. Precisa de conta.",

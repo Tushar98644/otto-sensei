@@ -15,6 +15,7 @@ export const SEO_PATHS = {
   resumeChecker: "/resume-checker",
   bulletChecker: "/resume-bullet-checker",
   salaryCalculator: "/salary-to-hourly-calculator",
+  resignationLetter: "/resignation-letter-generator",
   jobPostChecker: "/job-post-checker",
   hiringSignals: "/hiring-signals",
   githubPortfolio: "/github-portfolio",
