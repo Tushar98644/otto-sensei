@@ -42,6 +42,10 @@ export default {
       name: "Ejemplos de currículum",
       text: "{count} ejemplos completos de currículum por puesto, cada uno con líneas más fuertes, habilidades y errores comunes.",
     },
+    salaryCalculator: {
+      name: "Calculadora de sueldo a pago por hora",
+      text: "Convierte un sueldo anual en pago por hora, semana o mes, o un pago por hora en sueldo, con tus propias horas.",
+    },
     githubPortfolio: {
       name: "De GitHub a portafolio",
       text: "Otto redacta líneas de proyecto a partir de tus repos públicos para un sitio de portafolio en tu propio enlace. Necesita una cuenta.",

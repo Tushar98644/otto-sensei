@@ -48,6 +48,7 @@ import promo from "./promo";
 import resumeChecker from "./resume-checker";
 import resumeExamples from "./resume-examples";
 import resumeTemplates from "./resume-templates";
+import salaryCalculator from "./salary-calculator";
 import seo from "./seo";
 import share from "./share";
 import shareLinks from "./share-links";
@@ -113,6 +114,7 @@ const fr: Translations = {
   resumeChecker,
   resumeExamples,
   resumeTemplates,
+  salaryCalculator,
   seo,
   share,
   shareLinks,

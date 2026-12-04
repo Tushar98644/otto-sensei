@@ -4,6 +4,7 @@ import { BRAND } from "@/config/brand";
 import type { Format } from "@/i18n/intl";
 import type { Messages } from "@/i18n/messages";
 import freeToolsEn from "@/i18n/messages/en/free-tools";
+import salaryCalculatorEn from "@/i18n/messages/en/salary-calculator";
 import { FREE_TEMPLATES, PLANS, PRO_TRIAL } from "@/config/plans";
 import { pageKey } from "@/i18n/pages";
 import { planPrice, trialPrice } from "@/lib/billing/prices";
@@ -110,9 +111,9 @@ export function pricingPage(trial: boolean): SeoPage {
 
 export const JOB_MATCH_PAGE: SeoPage = {
   path: SEO_PATHS.jobMatch,
-  title: "Free resume to job description match checker",
+  title: "Free resume checker with job description",
   description:
-    "Paste your resume and a job post or its link to see which skills and tools the post names, which your resume shows and which are missing. Free, no sign-in.",
+    "Free resume checker with a job description: paste your resume and a job post or its link to see which skills it names, which you show and what's missing.",
   lastModified: PRODUCT_PAGES_UPDATED,
 };
 
@@ -184,9 +185,9 @@ export const TOOL_PAGES: readonly SeoPage[] = [
 
 export const RESUME_CHECKER_PAGE: SeoPage = {
   path: SEO_PATHS.resumeChecker,
-  title: "Free resume checker: what hiring software sees",
+  title: "Free ATS resume checker, no sign-up",
   description:
-    "Upload a PDF or Word resume to see the text hiring software pulls from it and which file checks pass, could be better or fail. No account, no email.",
+    "Free ATS resume checker, no sign-up: upload a PDF or Word resume to see the text hiring software pulls from it and which file checks pass or fail.",
   lastModified: FREE_TOOLS_UPDATED,
 };
 
@@ -195,6 +196,13 @@ export const BULLET_CHECKER_PAGE: SeoPage = {
   title: "Free resume bullet point checker",
   description:
     "Paste your resume lines and see which start weak, miss a number or a result, use passive voice or lean on stock phrases. Free, in your browser, no sign-in.",
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+export const SALARY_CALCULATOR_PAGE: SeoPage = {
+  path: SEO_PATHS.salaryCalculator,
+  title: salaryCalculatorEn.meta.title,
+  description: salaryCalculatorEn.meta.description,
   lastModified: FREE_TOOLS_UPDATED,
 };
 
@@ -247,6 +255,7 @@ export const FREE_TOOLS_PAGE: SeoPage = {
 export const FREE_TOOL_PAGES: readonly SeoPage[] = [
   RESUME_CHECKER_PAGE,
   BULLET_CHECKER_PAGE,
+  SALARY_CALCULATOR_PAGE,
   JOB_POST_CHECKER_PAGE,
   HIRING_SIGNALS_PAGE,
 ];

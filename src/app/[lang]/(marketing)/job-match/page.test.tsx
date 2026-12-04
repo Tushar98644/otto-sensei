@@ -6,8 +6,8 @@ import JobMatchPage, { generateMetadata } from "./page";
 describe("the job match page", () => {
   it("has its own title, description, canonical and share card", async () => {
     const metadata = await generateMetadata();
-    expect(metadata.title).toBe("Free resume to job description match checker");
-    expect(metadata.description).toMatch(/which are missing. Free, no sign-in.$/);
+    expect(metadata.title).toBe("Free resume checker with job description");
+    expect(metadata.description).toMatch(/which you show and what's missing\.$/);
     expect(metadata.alternates?.canonical).toBe("/job-match");
     expect(metadata.openGraph).toMatchObject({ url: "/job-match" });
   });

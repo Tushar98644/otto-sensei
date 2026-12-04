@@ -8,6 +8,7 @@ import {
   RESUME_CHECKER_PAGE,
   RESUME_EXAMPLES_PAGE,
   RESUME_TEMPLATES_PAGE,
+  SALARY_CALCULATOR_PAGE,
   type SeoPage,
   isServed,
 } from "./pages";
@@ -30,6 +31,7 @@ export const HUB_TOOLS: readonly HubTool[] = [
   { id: "jobMatch", page: JOB_MATCH_PAGE, audience: "seekers", pro: false },
   { id: "resumeTemplates", page: RESUME_TEMPLATES_PAGE, audience: "seekers", pro: false },
   { id: "resumeExamples", page: RESUME_EXAMPLES_PAGE, audience: "seekers", pro: false },
+  { id: "salaryCalculator", page: SALARY_CALCULATOR_PAGE, audience: "seekers", pro: false },
   { id: "githubPortfolio", page: GITHUB_PORTFOLIO_PAGE, audience: "seekers", pro: true },
   { id: "jobPostChecker", page: JOB_POST_CHECKER_PAGE, audience: "hiring", pro: false },
   { id: "hiringSignals", page: HIRING_SIGNALS_PAGE, audience: "hiring", pro: false },

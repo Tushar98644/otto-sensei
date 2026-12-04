@@ -42,6 +42,10 @@ export default {
       name: "Exemples de CV",
       text: "{count} exemples de CV complets par métier, chacun avec des lignes plus fortes, des compétences et les erreurs courantes.",
     },
+    salaryCalculator: {
+      name: "Calculateur salaire en taux horaire",
+      text: "Convertis un salaire annuel en taux horaire, hebdomadaire ou mensuel, ou un taux horaire en salaire, selon tes heures.",
+    },
     githubPortfolio: {
       name: "De GitHub au portfolio",
       text: "Otto rédige des lignes de projet à partir de tes dépôts publics pour un site portfolio à ton propre lien. Il faut un compte.",

@@ -1,9 +1,9 @@
 // The free resume checker page (/resume-checker) and its tool; each check's own words are in file-checks.ts.
 export default {
   meta: {
-    title: "Free resume checker: what hiring software sees",
+    title: "Free ATS resume checker, no sign-up",
     description:
-      "Upload a PDF or Word resume to see the text hiring software pulls from it and which file checks pass, could be better or fail. No account, no email.",
+      "Free ATS resume checker, no sign-up: upload a PDF or Word resume to see the text hiring software pulls from it and which file checks pass or fail.",
   },
   toolName: "{brand} resume checker",
   eyebrow: "Free. No account, no email",

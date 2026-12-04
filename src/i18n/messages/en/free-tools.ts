@@ -39,6 +39,10 @@ export default {
       name: "Resume examples",
       text: "{count} full resume examples by job, each with stronger lines, skills and common mistakes.",
     },
+    salaryCalculator: {
+      name: "Salary to hourly calculator",
+      text: "Turn a salary into an hourly, weekly or monthly wage, or an hourly rate into a salary, with your own hours.",
+    },
     githubPortfolio: {
       name: "GitHub to portfolio",
       text: "Otto drafts project lines from your public repos for a portfolio site at your own link. Needs an account.",

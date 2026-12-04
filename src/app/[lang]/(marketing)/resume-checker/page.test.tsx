@@ -36,8 +36,8 @@ const jsonLd = (html: string) =>
 describe("the resume checker page", () => {
   it("has its own title, description, canonical and share card", async () => {
     const metadata = await generateMetadata();
-    expect(metadata.title).toBe("Free resume checker: what hiring software sees");
-    expect(metadata.description).toMatch(/No account, no email\.$/);
+    expect(metadata.title).toBe("Free ATS resume checker, no sign-up");
+    expect(metadata.description).toMatch(/which file checks pass or fail\.$/);
     expect(metadata.alternates?.canonical).toBe("/resume-checker");
     expect(metadata.openGraph).toMatchObject({ url: "/resume-checker" });
   });

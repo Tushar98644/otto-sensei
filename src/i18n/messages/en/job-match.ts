@@ -1,9 +1,9 @@
 // The job match page around the tool (P2); the tool's own words are in match-check.ts.
 export default {
   meta: {
-    title: "Free resume to job description match checker",
+    title: "Free resume checker with job description",
     description:
-      "Paste your resume and a job post or its link to see which skills and tools the post names, which your resume shows and which are missing. Free, no sign-in.",
+      "Free resume checker with a job description: paste your resume and a job post or its link to see which skills it names, which you show and what's missing.",
   },
   toolName: "{brand} job match check",
   eyebrow: "Free, no sign-in",

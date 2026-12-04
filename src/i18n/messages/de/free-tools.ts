@@ -42,6 +42,10 @@ export default {
       name: "Lebenslauf-Beispiele",
       text: "{count} vollständige Lebenslauf-Beispiele nach Beruf, jedes mit stärkeren Zeilen, Fähigkeiten und typischen Fehlern.",
     },
+    salaryCalculator: {
+      name: "Gehalt-in-Stundenlohn-Rechner",
+      text: "Rechne ein Jahresgehalt in Stunden-, Wochen- oder Monatslohn um, oder einen Stundenlohn in ein Gehalt, mit deinen eigenen Stunden.",
+    },
     githubPortfolio: {
       name: "Von GitHub zum Portfolio",
       text: "Otto entwirft Projektzeilen aus deinen öffentlichen Repos für eine Portfolio-Seite unter deinem eigenen Link. Braucht ein Konto.",
