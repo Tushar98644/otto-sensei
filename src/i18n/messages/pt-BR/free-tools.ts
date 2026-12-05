@@ -30,6 +30,10 @@ export default {
       name: "Verificador de linhas do currículo",
       text: "Cole as linhas do seu currículo para ver quais começam fracas, não têm número ou resultado, ou são longas demais.",
     },
+    aiResumeCheck: {
+      name: "Meu currículo parece feito por IA?",
+      text: "Cole seu currículo para ver as palavras e os hábitos que fazem ele parecer escrito por um chatbot, com o motivo de cada um.",
+    },
     jobMatch: {
       name: "Verificação de compatibilidade",
       text: "Cole seu currículo e uma vaga, ou o link dela, para ver quais habilidades da vaga seu currículo mostra.",

@@ -4,6 +4,7 @@ import { BRAND } from "@/config/brand";
 import type { Format } from "@/i18n/intl";
 import type { Messages } from "@/i18n/messages";
 import freeToolsEn from "@/i18n/messages/en/free-tools";
+import aiResumeCheckEn from "@/i18n/messages/en/ai-resume-check";
 import resignationLetterEn from "@/i18n/messages/en/resignation-letter";
 import salaryCalculatorEn from "@/i18n/messages/en/salary-calculator";
 import { FREE_TEMPLATES, PLANS, PRO_TRIAL } from "@/config/plans";
@@ -200,6 +201,13 @@ export const BULLET_CHECKER_PAGE: SeoPage = {
   lastModified: FREE_TOOLS_UPDATED,
 };
 
+export const AI_RESUME_CHECK_PAGE: SeoPage = {
+  path: SEO_PATHS.aiResumeCheck,
+  title: aiResumeCheckEn.meta.title,
+  description: aiResumeCheckEn.meta.description,
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
 export const SALARY_CALCULATOR_PAGE: SeoPage = {
   path: SEO_PATHS.salaryCalculator,
   title: salaryCalculatorEn.meta.title,
@@ -263,6 +271,7 @@ export const FREE_TOOLS_PAGE: SeoPage = {
 export const FREE_TOOL_PAGES: readonly SeoPage[] = [
   RESUME_CHECKER_PAGE,
   BULLET_CHECKER_PAGE,
+  AI_RESUME_CHECK_PAGE,
   SALARY_CALCULATOR_PAGE,
   RESIGNATION_LETTER_PAGE,
   JOB_POST_CHECKER_PAGE,

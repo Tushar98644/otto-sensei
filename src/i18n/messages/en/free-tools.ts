@@ -27,6 +27,10 @@ export default {
       name: "Resume bullet checker",
       text: "Paste your resume lines to see which start weak, lack a number or a result, or run too long.",
     },
+    aiResumeCheck: {
+      name: "Does my resume sound like AI?",
+      text: "Paste your resume to find the words and habits that make it read like a chatbot wrote it, with a reason for each.",
+    },
     jobMatch: {
       name: "Job match check",
       text: "Paste your resume and a job post or its link to see which of the post's skills your resume shows.",

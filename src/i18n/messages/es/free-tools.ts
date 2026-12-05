@@ -30,6 +30,10 @@ export default {
       name: "Revisor de líneas del currículum",
       text: "Pega las líneas de tu currículum para ver cuáles empiezan débiles, no tienen una cifra o un resultado, o son demasiado largas.",
     },
+    aiResumeCheck: {
+      name: "¿Mi currículum suena a IA?",
+      text: "Pega tu currículum para ver las palabras y hábitos que lo hacen sonar escrito por un chatbot, con el motivo de cada uno.",
+    },
     jobMatch: {
       name: "Verificación de compatibilidad",
       text: "Pega tu currículum y una oferta o su enlace para ver qué habilidades de la oferta muestra tu currículum.",

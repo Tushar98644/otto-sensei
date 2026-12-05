@@ -22,6 +22,7 @@ export const PAGE_NAMESPACES = {
   "/resume-bullet-checker": ["bulletChecker", "lint", "studioEditor"],
   "/salary-to-hourly-calculator": ["salaryCalculator"],
   "/resignation-letter-generator": ["resignationLetter"],
+  "/does-my-resume-sound-like-ai": ["aiResumeCheck"],
   // The sign-in form itself is the app's (src/components/account), translated with it.
   "/login": ["login", "account", "signIn"],
   "/privacy": ["legal"],

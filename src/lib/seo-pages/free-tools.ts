@@ -1,5 +1,6 @@
 import type { Messages } from "@/i18n/messages";
 import {
+  AI_RESUME_CHECK_PAGE,
   BULLET_CHECKER_PAGE,
   GITHUB_PORTFOLIO_PAGE,
   HIRING_SIGNALS_PAGE,
@@ -29,6 +30,7 @@ export type HubTool = {
 export const HUB_TOOLS: readonly HubTool[] = [
   { id: "resumeChecker", page: RESUME_CHECKER_PAGE, audience: "seekers", pro: false },
   { id: "bulletChecker", page: BULLET_CHECKER_PAGE, audience: "seekers", pro: false },
+  { id: "aiResumeCheck", page: AI_RESUME_CHECK_PAGE, audience: "seekers", pro: false },
   { id: "jobMatch", page: JOB_MATCH_PAGE, audience: "seekers", pro: false },
   { id: "resumeTemplates", page: RESUME_TEMPLATES_PAGE, audience: "seekers", pro: false },
   { id: "resumeExamples", page: RESUME_EXAMPLES_PAGE, audience: "seekers", pro: false },

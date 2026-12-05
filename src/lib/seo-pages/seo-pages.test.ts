@@ -647,6 +647,7 @@ describe("free tools hub", () => {
     "/free-tools",
     "/resume-checker",
     "/resume-bullet-checker",
+    "/does-my-resume-sound-like-ai",
     "/salary-to-hourly-calculator",
     "/resignation-letter-generator",
     "/job-post-checker",
@@ -678,6 +679,7 @@ describe("free tools hub", () => {
     expect(all.map((tool) => tool.id)).toEqual([
       "resumeChecker",
       "bulletChecker",
+      "aiResumeCheck",
       "jobMatch",
       "resumeTemplates",
       "resumeExamples",

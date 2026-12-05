@@ -30,6 +30,10 @@ export default {
       name: "Vérificateur de lignes de CV",
       text: "Colle les lignes de ton CV pour voir celles qui commencent mollement, n'ont ni chiffre ni résultat, ou sont trop longues.",
     },
+    aiResumeCheck: {
+      name: "Mon CV sonne-t-il comme une IA ?",
+      text: "Colle ton CV pour repérer les mots et tics qui font penser qu'un chatbot l'a écrit, avec une raison pour chacun.",
+    },
     jobMatch: {
       name: "Test de compatibilité",
       text: "Colle ton CV et une offre d'emploi ou son lien pour voir quelles compétences de l'offre ton CV montre.",

@@ -1,5 +1,6 @@
 import account from "./account";
 import accountMenu from "./account-menu";
+import aiResumeCheck from "./ai-resume-check";
 import api from "./api";
 import app from "./app";
 import applications from "./applications";
@@ -67,6 +68,7 @@ import workProfile from "./work-profile";
 const en = {
   account,
   accountMenu,
+  aiResumeCheck,
   api,
   app,
   applications,

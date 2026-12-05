@@ -30,6 +30,10 @@ export default {
       name: "Zeilen-Check für den Lebenslauf",
       text: "Füge deine Lebenslaufzeilen ein und sieh, welche schwach beginnen, keine Zahl oder kein Ergebnis haben oder zu lang sind.",
     },
+    aiResumeCheck: {
+      name: "Klingt mein Lebenslauf nach KI?",
+      text: "Füge deinen Lebenslauf ein und finde die Wörter und Muster, die nach Chatbot klingen, jeweils mit Begründung.",
+    },
     jobMatch: {
       name: "Job-Abgleich",
       text: "Füge deinen Lebenslauf und eine Stellenanzeige oder ihren Link ein und sieh, welche Fähigkeiten der Anzeige dein Lebenslauf zeigt.",
