@@ -29,7 +29,12 @@ import {
   comparePage,
   examplePage,
   isServed,
+  payAmountPage,
+  SALARY_CALCULATOR_PAGE,
+  TWO_WEEKS_NOTICE_PAGE,
 } from "./pages";
+import { amountMeta } from "@/lib/pay/amount-copy";
+import { PAY_AMOUNTS } from "@/lib/pay/amounts";
 import { OTTO_JOBS_MCP_PATH, SEO_PATHS } from "./paths";
 
 export type Link = { title: string; path: string; note: string };
@@ -82,6 +87,12 @@ export function freeToolLinks(): Link[] {
         path: tool.page.path,
         note: tool.page.description,
       })),
+    // A second page of the resignation tool, not a hub card of its own.
+    ...[TWO_WEEKS_NOTICE_PAGE].filter(isServed).map((page) => ({
+      title: page.title,
+      path: page.path,
+      note: page.description,
+    })),
   ];
 }
 
@@ -141,6 +152,14 @@ export function llmsTxt(base: string): string {
       note: "The guides, examples, comparisons, pricing, plan limits and FAQs from these pages, in one plain-text file.",
     },
   ];
+  // Each amount page's own answer, so an assistant can quote it.
+  const payAmounts: Link[] = isServed(SALARY_CALCULATOR_PAGE)
+    ? PAY_AMOUNTS.map((item) => {
+        const page = payAmountPage(item);
+        const { answer } = amountMeta(englishMessages().salaryCalculator.amount, item, "en");
+        return { title: page.title, path: page.path, note: `${answer} Before tax, at 40 hours a week.` };
+      })
+    : [];
   const examples: Link[] = [
     {
       title: "Resume examples",
@@ -176,6 +195,7 @@ export function llmsTxt(base: string): string {
     "",
     section("Free tools (no account)", freeToolLinks(), base),
     "",
+    ...(payAmounts.length ? [section("Pay amounts", payAmounts, base), ""] : []),
     section(
       "Otto for Chrome",
       [{ title: "Otto for Chrome", path: hubAnchor("chrome"), note: extensionNote() }],

@@ -54,6 +54,18 @@ export default {
       name: "Generador de carta de renuncia",
       text: "Escribe tu puesto, tu empresa y tu último día, elige un tono y copia una carta de renuncia breve y cordial.",
     },
+    noticePeriod: {
+      name: "Calculadora de preaviso",
+      text: "Indica el día en que renuncias y tu preaviso para ver tu último día de trabajo y los días laborables que quedan.",
+    },
+    interviewEmail: {
+      name: "Correos tras una entrevista",
+      text: "Escribe un agradecimiento tras la entrevista, un seguimiento si no responden o una consulta sobre tu candidatura, y cópialo.",
+    },
+    scamCheck: {
+      name: "¿Esta oferta es una estafa?",
+      text: "Pega una oferta o un mensaje de un reclutador para ver las señales de alerta de los empleos falsos y qué comprobar antes de responder.",
+    },
     githubPortfolio: {
       name: "De GitHub a portafolio",
       text: "Otto redacta líneas de proyecto a partir de tus repos públicos para un sitio de portafolio en tu propio enlace. Necesita una cuenta.",

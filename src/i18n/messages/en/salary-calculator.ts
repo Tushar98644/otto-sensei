@@ -75,6 +75,49 @@ export default {
       answer: "No. The sums run in your browser, and nothing you type leaves it. You don't need an account.",
     },
   },
+  common: {
+    title: "Common amounts",
+    hourly: "Hourly to yearly",
+    yearly: "Yearly to hourly",
+  },
+  amount: {
+    titleHour: "{amount} an hour is how much a year?",
+    titleYear: "{amount} a year is how much an hour?",
+    descriptionHour:
+      "{amount} an hour is {answer} a year at 40 hours a week. See what that comes to per day, week, two weeks and month, and at part-time hours, before tax.",
+    descriptionYear:
+      "{amount} a year is {answer} an hour at 40 hours a week. See what that comes to per day, week, two weeks and month, and at part-time hours, before tax.",
+    labelHour: "{amount} an hour",
+    labelYear: "{amount} a year",
+    answerHour: "{amount} an hour is {answer} a year.",
+    answerYear: "{amount} a year is {answer} an hour.",
+    basis: "Before tax, at 40 hours a week for 52 weeks: 2,080 hours a year.",
+    periodsTitle: "Every pay period",
+    hoursTitle: "At other hours a week",
+    hoursHead: "Hours a week",
+    hoursHour: "A year",
+    hoursYear: "An hour",
+    calcTitle: "Try your own hours and weeks",
+    nearbyTitle: "Nearby amounts",
+    back: "All amounts in the salary to hourly calculator",
+    faq: {
+      tax: {
+        question: "Is that before or after tax?",
+        answer:
+          "Before. Tax, insurance and retirement savings come out of it, and how much depends on where you live and how you're paid.",
+      },
+      partTime: {
+        questionHour: "How much is {amount} an hour part time?",
+        questionYear: "How much an hour is {amount} a year part time?",
+        answer: "At {hours} hours a week for 52 weeks, it's {answer}. The table above shows other hours.",
+      },
+      month: {
+        question: "How much is that a month?",
+        answer:
+          "{answer} a month, before tax. A year has 12 months and 52 weeks, so a month holds about 4.33 weeks of pay.",
+      },
+    },
+  },
   closing: {
     otto: "Otto the otter, reading a resume",
     title: "Aiming for a better rate? Start with your resume.",

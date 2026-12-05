@@ -25,6 +25,7 @@ import homeHero from "./home-hero";
 import homeTour from "./home-tour";
 import homeClose from "./home-close";
 import interview from "./interview";
+import interviewEmail from "./interview-email";
 import jobForm from "./job-form";
 import jobMatch from "./job-match";
 import jobPostChecker from "./job-post-checker";
@@ -36,6 +37,7 @@ import lint from "./lint";
 import login from "./login";
 import matchCheck from "./match-check";
 import matchReasons from "./match-reasons";
+import noticePeriod from "./notice-period";
 import onboarding from "./onboarding";
 import otto from "./otto";
 import portfolio from "./portfolio";
@@ -50,6 +52,7 @@ import resumeExamples from "./resume-examples";
 import resignationLetter from "./resignation-letter";
 import resumeTemplates from "./resume-templates";
 import salaryCalculator from "./salary-calculator";
+import scamCheck from "./scam-check";
 import seo from "./seo";
 import share from "./share";
 import shareLinks from "./share-links";
@@ -93,6 +96,7 @@ const en = {
   homeTour,
   homeClose,
   interview,
+  interviewEmail,
   jobForm,
   jobMatch,
   jobPostChecker,
@@ -104,6 +108,7 @@ const en = {
   login,
   matchCheck,
   matchReasons,
+  noticePeriod,
   onboarding,
   otto,
   portfolio,
@@ -118,6 +123,7 @@ const en = {
   resignationLetter,
   resumeTemplates,
   salaryCalculator,
+  scamCheck,
   seo,
   share,
   shareLinks,

@@ -54,6 +54,18 @@ export default {
       name: "Kündigungsschreiben-Generator",
       text: "Gib Stelle, Firma und letzten Arbeitstag ein, wähle einen Ton und kopiere ein kurzes, höfliches Kündigungsschreiben.",
     },
+    noticePeriod: {
+      name: "Kündigungsfrist-Rechner",
+      text: "Gib den Tag deiner Kündigung und deine Frist ein und sieh deinen letzten Arbeitstag und die verbleibenden Arbeitstage.",
+    },
+    interviewEmail: {
+      name: "E-Mails nach dem Vorstellungsgespräch",
+      text: "Schreib ein Dankeschön nach dem Gespräch, eine Nachfrage, wenn nichts kommt, oder eine Statusanfrage zu deiner Bewerbung.",
+    },
+    scamCheck: {
+      name: "Ist dieser Job ein Betrug?",
+      text: "Füge eine Stellenanzeige oder Recruiter-Nachricht ein und sieh die Warnzeichen falscher Jobs und was du vor einer Antwort prüfen solltest.",
+    },
     githubPortfolio: {
       name: "Von GitHub zum Portfolio",
       text: "Otto entwirft Projektzeilen aus deinen öffentlichen Repos für eine Portfolio-Seite unter deinem eigenen Link. Braucht ein Konto.",

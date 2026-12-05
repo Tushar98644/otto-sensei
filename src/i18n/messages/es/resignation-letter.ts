@@ -33,6 +33,7 @@ export default {
     tone: "Tono",
     tones: { formal: "Formal", warm: "Cercano" },
     help: "Ofrecer ayuda con el traspaso",
+    immediate: "Me voy de inmediato (con efecto inmediato)",
     result: {
       title: "Tu carta",
       subject: "Asunto",
@@ -46,6 +47,8 @@ export default {
     subject: "Renuncia: {name}, {role}",
     notice:
       "Por medio de la presente le comunico mi renuncia a mi puesto de {role} en {company}. Mi último día será el {lastDay}.",
+    noticeNow:
+      "Por medio de la presente le comunico mi renuncia a mi puesto de {role} en {company}, con efecto inmediato.",
     reasons: {
       newJob: "He aceptado un nuevo puesto que es el siguiente paso adecuado para mí.",
       growth: "He decidido dar el siguiente paso en mi carrera.",
@@ -68,6 +71,29 @@ export default {
         "Gracias por todo durante mi tiempo en {company}. He aprendido mucho de ti y del equipo, y lo agradezco de verdad.",
       close: "Espero que sigamos en contacto.",
       signOff: "Un abrazo,",
+    },
+  },
+  twoWeeks: {
+    meta: {
+      title: "Carta de renuncia con dos semanas de aviso",
+      description:
+        "Escribe tu carta de renuncia con dos semanas de aviso en un minuto: el último día ya está puesto, elige un tono y cópiala. Gratis, sin registro y sin IA.",
+    },
+    title: "Tu renuncia con dos semanas de aviso,",
+    titleEm: "escrita en un minuto.",
+    intro:
+      "Tu último día empieza a dos semanas de hoy. Ajústalo a tu preaviso, añade tu puesto y tu empresa, elige un tono y copia una carta breve y cordial.",
+    faq: {
+      what: {
+        question: "¿Basta con dos semanas de aviso?",
+        answer:
+          "Depende del país y del contrato. En España el preaviso habitual es de 15 días, y en otros países varía. Revisa tu contrato o convenio y pon tu fecha real.",
+      },
+      immediate: {
+        question: "¿Puedo renunciar con efecto inmediato?",
+        answer:
+          "Sí, pero sin preaviso la empresa puede descontarte los días que faltan del finiquito. Marca \"con efecto inmediato\" y la carta quita el último día.",
+      },
     },
   },
   faqTitle: "Cómo escribir una carta de renuncia",

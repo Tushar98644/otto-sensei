@@ -33,6 +33,7 @@ export default {
     tone: "Ton",
     tones: { formal: "Formel", warm: "Chaleureux" },
     help: "Proposer d'aider à la passation",
+    immediate: "Je demande à partir tout de suite (dispense de préavis)",
     result: {
       title: "Ta lettre",
       subject: "Objet",
@@ -46,6 +47,8 @@ export default {
     subject: "Démission : {name}, {role}",
     notice:
       "Par la présente, je vous informe de ma démission de mon poste de {role} chez {company}. Mon dernier jour sera le {lastDay}.",
+    noticeNow:
+      "Par la présente, je vous informe de ma démission de mon poste de {role} chez {company}, et vous demande de bien vouloir me dispenser de préavis.",
     reasons: {
       newJob: "J'ai accepté un nouveau poste qui est pour moi la bonne prochaine étape.",
       growth: "J'ai décidé de franchir une nouvelle étape dans ma carrière.",
@@ -68,6 +71,29 @@ export default {
         "Merci pour tout pendant mon temps chez {company}. J'ai beaucoup appris de toi et de l'équipe, merci pour ça.",
       close: "J'espère que nous resterons en contact.",
       signOff: "Bien à toi,",
+    },
+  },
+  twoWeeks: {
+    meta: {
+      title: "Lettre de démission avec préavis, gratuite",
+      description:
+        "Rédige ta lettre de démission avec préavis en une minute : dernier jour réglé à deux semaines, un ton, puis copie-la. Gratuit, sans inscription et sans IA.",
+    },
+    title: "Ta démission avec préavis,",
+    titleEm: "écrite en une minute.",
+    intro:
+      "Ton dernier jour commence à deux semaines d'aujourd'hui. Ajuste-le à ton préavis, indique ton poste et ton entreprise, choisis un ton et copie une lettre courte et polie.",
+    faq: {
+      what: {
+        question: "Deux semaines de préavis, ça suffit ?",
+        answer:
+          "Souvent non en France : le préavis va en général d'un à trois mois selon ta convention collective, et il est plus court en période d'essai. Vérifie et mets ta vraie date.",
+      },
+      immediate: {
+        question: "Puis-je partir tout de suite ?",
+        answer:
+          "Tu peux demander une dispense de préavis, mais l'employeur peut refuser. Coche \"dispense de préavis\" et la lettre en fait la demande au lieu de donner une date.",
+      },
     },
   },
   faqTitle: "Écrire une lettre de démission",

@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import { NoticePeriodTool } from "@/components/notice-period/notice-period-tool";
+import { JsonLd } from "@/components/site/json-ld";
+import { ROUTES } from "@/components/site/routes";
+import { BRAND } from "@/config/brand";
+import { fmt } from "@/i18n/format";
+import { getLocalize, localizedMetadata, requirePublished } from "@/i18n/publish";
+import { getLocale, getMessages } from "@/i18n/server";
+import { appUrl } from "@/lib/env";
+import { faqJsonLd, freeToolJsonLd } from "@/lib/seo/json-ld";
+import { NOTICE_PERIOD_PAGE } from "@/lib/seo-pages/pages";
+import { faqEntries } from "../_components/faq-list";
+import {
+  ClosingCta,
+  FaqSection,
+  FrameGap,
+  Frames,
+  ToolHero,
+  ToolStage,
+} from "../_components/section";
+import { noticePeriodFaq } from "./faq";
+
+const PATH = NOTICE_PERIOD_PAGE.path;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { meta } = await getMessages("noticePeriod");
+  return localizedMetadata({ title: meta.title, description: meta.description, path: PATH });
+}
+
+export default async function NoticePeriodPage() {
+  await requirePublished(PATH);
+  const t = await getMessages("noticePeriod");
+  const locale = await getLocale();
+  const href = await getLocalize();
+  const faq = noticePeriodFaq(t.faq);
+  const app = {
+    name: fmt(t.toolName, { brand: BRAND.name }),
+    path: href(PATH),
+    description: t.intro,
+  };
+  return (
+    <>
+      <JsonLd data={freeToolJsonLd(app, appUrl(), locale)} />
+      <JsonLd data={faqJsonLd(faqEntries(faq), locale)} />
+      <ToolHero eyebrow={t.eyebrow} title={t.title} titleEm={t.titleEm}>
+        {t.intro}
+      </ToolHero>
+      <Frames>
+        <ToolStage className="mx-auto max-w-3xl">
+          <NoticePeriodTool t={t.tool} locale={locale} />
+        </ToolStage>
+        <FrameGap />
+        <FaqSection id="notice-period-faq-title" title={t.faqTitle} items={faq} />
+        <FrameGap />
+      </Frames>
+      <ClosingCta
+        titleId="notice-period-end-title"
+        title={t.closing.title}
+        pose="read"
+        art={t.closing.otto}
+        href={ROUTES.studio}
+        action={t.closing.cta}
+        note={t.closing.note}
+        variant="ghost"
+      />
+    </>
+  );
+}

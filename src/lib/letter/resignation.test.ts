@@ -40,6 +40,13 @@ describe("resignationLetter", () => {
     expect(body).not.toMatch(/[{}]|\n\n\n/);
   });
 
+  it("leaves straight away without a last day when asked", () => {
+    const now = { ...input, lastDay: "", immediate: true };
+    expect(resignationReady(now)).toBe(true);
+    const { body } = resignationLetter(en.letter, now);
+    expect(body).toContain(en.letter.noticeNow.replace("{role}", "Data Analyst").replace("{company}", "Northwind"));
+  });
+
   it("is ready only with a name, company, role and last day", () => {
     expect(resignationReady(input)).toBe(true);
     expect(resignationReady({ ...input, role: "" })).toBe(false);

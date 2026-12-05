@@ -33,6 +33,7 @@ export default {
     tone: "Tom",
     tones: { formal: "Formal", warm: "Próximo" },
     help: "Oferecer ajuda na passagem do trabalho",
+    immediate: "Quero sair já (pedir dispensa do aviso prévio)",
     result: {
       title: "Sua carta",
       subject: "Assunto",
@@ -46,6 +47,8 @@ export default {
     subject: "Pedido de demissão: {name}, {role}",
     notice:
       "Venho por meio desta comunicar meu pedido de demissão do cargo de {role} na {company}. Meu último dia será {lastDay}.",
+    noticeNow:
+      "Venho por meio desta comunicar meu pedido de demissão do cargo de {role} na {company} e solicitar a dispensa do cumprimento do aviso prévio.",
     reasons: {
       newJob: "Aceitei uma nova oportunidade que é o próximo passo certo para mim.",
       growth: "Decidi dar o próximo passo na minha carreira.",
@@ -68,6 +71,29 @@ export default {
         "Agradeço por tudo durante meu tempo na {company}. Aprendi muito com você e com a equipe.",
       close: "Espero que a gente continue em contato.",
       signOff: "Um abraço,",
+    },
+  },
+  twoWeeks: {
+    meta: {
+      title: "Carta de demissão com aviso prévio, grátis",
+      description:
+        "Escreva sua carta de demissão com aviso prévio em um minuto: último dia já preenchido, escolha um tom e copie. Grátis, sem cadastro e sem IA.",
+    },
+    title: "Seu pedido com aviso prévio,",
+    titleEm: "escrito em um minuto.",
+    intro:
+      "O último dia começa duas semanas a partir de hoje. Ajuste ao seu aviso prévio, informe cargo e empresa, escolha um tom e copie uma carta curta e educada.",
+    faq: {
+      what: {
+        question: "Duas semanas de aviso bastam?",
+        answer:
+          "No Brasil, não: pela CLT, quem pede demissão cumpre 30 dias de aviso prévio, salvo acordo. Ajuste a data para o seu último dia real.",
+      },
+      immediate: {
+        question: "Posso sair sem cumprir o aviso?",
+        answer:
+          "Você pode pedir a dispensa, mas a empresa pode descontar os dias não cumpridos. Marque \"dispensa do aviso prévio\" e a carta faz o pedido no lugar da data.",
+      },
     },
   },
   faqTitle: "Como escrever um pedido de demissão",

@@ -18,6 +18,8 @@ export type ResignationInput = {
   reason: ResignationReason;
   tone: ResignationTone;
   help: boolean;
+  // Leaving straight away, so there is no last day to name.
+  immediate?: boolean;
 };
 
 export type ResignationWords = Messages["resignationLetter"]["letter"];
@@ -25,7 +27,8 @@ export type ResignationWords = Messages["resignationLetter"]["letter"];
 export type ResignationLetter = { subject: string; body: string };
 
 export function resignationReady(input: ResignationInput): boolean {
-  return [input.name, input.company, input.role, input.lastDay].every((value) => value.trim());
+  const needed = [input.name, input.company, input.role, ...(input.immediate ? [] : [input.lastDay])];
+  return needed.every((value) => value.trim());
 }
 
 export function resignationLetter(words: ResignationWords, input: ResignationInput): ResignationLetter {
@@ -41,7 +44,7 @@ export function resignationLetter(words: ResignationWords, input: ResignationInp
   const reason = input.reason === "none" ? "" : words.reasons[input.reason];
   const paragraphs = [
     fmt(greeting, values),
-    fmt(words.notice, values),
+    fmt(input.immediate ? words.noticeNow : words.notice, values),
     [reason, fmt(tone.thanks, values)].filter(Boolean).join(" "),
     input.help ? words.help : "",
     tone.close,

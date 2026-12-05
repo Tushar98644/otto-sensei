@@ -79,6 +79,49 @@ export default {
         "No. Las cuentas se hacen en tu navegador, y nada de lo que escribes sale de él. No necesitas una cuenta.",
     },
   },
+  common: {
+    title: "Cantidades frecuentes",
+    hourly: "De pago por hora a sueldo anual",
+    yearly: "De sueldo anual a pago por hora",
+  },
+  amount: {
+    titleHour: "{amount} la hora, ¿cuánto es al año?",
+    titleYear: "{amount} al año, ¿cuánto es por hora?",
+    descriptionHour:
+      "{amount} la hora son {answer} al año con 40 horas por semana. Mira cuánto es por día, semana, dos semanas y mes, y a tiempo parcial, en bruto.",
+    descriptionYear:
+      "{amount} al año son {answer} por hora con 40 horas por semana. Mira cuánto es por día, semana, dos semanas y mes, y a tiempo parcial, en bruto.",
+    labelHour: "{amount} la hora",
+    labelYear: "{amount} al año",
+    answerHour: "{amount} la hora son {answer} al año.",
+    answerYear: "{amount} al año son {answer} por hora.",
+    basis: "En bruto, con 40 horas por semana durante 52 semanas: 2.080 horas al año.",
+    periodsTitle: "Cada periodo de pago",
+    hoursTitle: "Con otras horas por semana",
+    hoursHead: "Horas por semana",
+    hoursHour: "Al año",
+    hoursYear: "Por hora",
+    calcTitle: "Prueba con tus propias horas y semanas",
+    nearbyTitle: "Cantidades cercanas",
+    back: "Todas las cantidades de la calculadora de sueldo",
+    faq: {
+      tax: {
+        question: "¿Es en bruto o en neto?",
+        answer:
+          "En bruto. Los impuestos, las cotizaciones y el ahorro para la jubilación salen de ahí, y cuánto depende de dónde vives y de cómo te pagan.",
+      },
+      partTime: {
+        questionHour: "¿Cuánto son {amount} la hora a tiempo parcial?",
+        questionYear: "¿Cuánto por hora son {amount} al año a tiempo parcial?",
+        answer: "Con {hours} horas por semana durante 52 semanas, son {answer}. La tabla de arriba muestra otras horas.",
+      },
+      month: {
+        question: "¿Cuánto es al mes?",
+        answer:
+          "{answer} al mes, en bruto. Un año tiene 12 meses y 52 semanas, así que un mes equivale a unas 4,33 semanas de sueldo.",
+      },
+    },
+  },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
     title: "¿Buscas cobrar más? Empieza por tu currículum.",

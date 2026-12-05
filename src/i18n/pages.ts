@@ -22,7 +22,11 @@ export const PAGE_NAMESPACES = {
   "/resume-bullet-checker": ["bulletChecker", "lint", "studioEditor"],
   "/salary-to-hourly-calculator": ["salaryCalculator"],
   "/resignation-letter-generator": ["resignationLetter"],
+  "/two-weeks-notice-letter": ["resignationLetter"],
   "/does-my-resume-sound-like-ai": ["aiResumeCheck"],
+  "/is-this-job-a-scam": ["scamCheck"],
+  "/interview-thank-you-email": ["interviewEmail"],
+  "/notice-period-calculator": ["noticePeriod"],
   // The sign-in form itself is the app's (src/components/account), translated with it.
   "/login": ["login", "account", "signIn"],
   "/privacy": ["legal"],
@@ -41,7 +45,13 @@ export type PageKey = keyof typeof PAGE_NAMESPACES;
 export const PAGE_KEYS = Object.keys(PAGE_NAMESPACES) as PageKey[];
 
 // The sections with pages under them; every other key is a single page.
-export const SECTION_KEYS: readonly PageKey[] = ["/login", "/resume-examples", "/ats", "/compare"];
+export const SECTION_KEYS: readonly PageKey[] = [
+  "/login",
+  "/resume-examples",
+  "/ats",
+  "/compare",
+  "/salary-to-hourly-calculator",
+];
 
 const SECTIONS: ReadonlySet<PageKey> = new Set(SECTION_KEYS);
 

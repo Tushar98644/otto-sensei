@@ -54,6 +54,18 @@ export default {
       name: "Générateur de lettre de démission",
       text: "Indique ton poste, ton entreprise et ton dernier jour, choisis un ton et copie une lettre de démission courte et polie.",
     },
+    noticePeriod: {
+      name: "Calculateur de préavis",
+      text: "Indique le jour de ta démission et ton préavis pour voir ton dernier jour de travail et les jours ouvrés restants.",
+    },
+    interviewEmail: {
+      name: "E-mails après un entretien",
+      text: "Rédige un remerciement après l'entretien, une relance sans réponse ou un point sur ta candidature, puis copie-le.",
+    },
+    scamCheck: {
+      name: "Cette offre est-elle une arnaque ?",
+      text: "Colle une offre ou un message de recruteur pour voir les signaux d'alerte des fausses offres et ce qu'il faut vérifier avant de répondre.",
+    },
     githubPortfolio: {
       name: "De GitHub au portfolio",
       text: "Otto rédige des lignes de projet à partir de tes dépôts publics pour un site portfolio à ton propre lien. Il faut un compte.",

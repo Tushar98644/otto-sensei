@@ -10,6 +10,7 @@ import { DEFAULT_LOCALE, ENABLED_LOCALES, localeSegment } from "@/i18n/config";
 import { createUser, resetDb, setPlan } from "@/lib/auth/test-helpers";
 import { createPortfolio, updatePortfolio } from "@/lib/portfolio/records";
 import { sampleResume } from "@/lib/portfolio/testing";
+import { PAY_AMOUNTS, payAmountPath } from "@/lib/pay/amounts";
 import { ATS_GUIDES, INDEXED_ATS_GUIDES, isIndexed } from "@/lib/seo-pages/ats";
 import { COMPETITORS } from "@/lib/seo-pages/compare";
 import { ROLE_EXAMPLES } from "@/lib/seo-pages/examples";
@@ -98,6 +99,7 @@ const FREE_TOOLS = [
   ...[GITHUB_PORTFOLIO_PAGE].filter(isServed).map((page) => page.path),
   "/free-tools",
   ...FREE_TOOL_PAGES.filter(isServed).map((page) => page.path),
+  ...PAY_AMOUNTS.map((item) => payAmountPath(item.slug)),
 ];
 const GUIDES = [
   "/resume-builder",
@@ -124,6 +126,7 @@ function pageFileFor(path: string): string | undefined {
     join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[system]", "page.tsx"),
     join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[competitor]", "page.tsx"),
     join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[role]", "page.tsx"),
+    join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[amount]", "page.tsx"),
   ];
   return candidates.find((file) => existsSync(file));
 }

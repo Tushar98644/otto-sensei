@@ -30,6 +30,7 @@ export default {
     tone: "Tone",
     tones: { formal: "Formal", warm: "Warm" },
     help: "Offer to help hand over my work",
+    immediate: "I'm leaving straight away (effective immediately)",
     result: {
       title: "Your letter",
       subject: "Email subject",
@@ -43,6 +44,8 @@ export default {
     subject: "Resignation: {name}, {role}",
     notice:
       "Please accept this letter as notice of my resignation from my role as {role} at {company}. My last day will be {lastDay}.",
+    noticeNow:
+      "Please accept this letter as notice of my resignation from my role as {role} at {company}, effective immediately.",
     reasons: {
       newJob: "I have accepted a new role that is the right next step for me.",
       growth: "I have decided to take the next step in my career.",
@@ -65,6 +68,29 @@ export default {
         "Thank you for everything during my time at {company}. I've learned a lot from you and the team, and I'm grateful for it.",
       close: "I hope we stay in touch.",
       signOff: "Best wishes,",
+    },
+  },
+  twoWeeks: {
+    meta: {
+      title: "Two weeks notice letter generator, free",
+      description:
+        "Write a two weeks notice letter in a minute: your last day is set two weeks out, pick a tone and a reason, then copy it. Free, no sign-up and no AI.",
+    },
+    title: "Your two weeks' notice,",
+    titleEm: "written in a minute.",
+    intro:
+      "Your last day starts two weeks from today. Add your role and company, pick a tone, and copy a short, polite letter. It's written in your browser.",
+    faq: {
+      what: {
+        question: "What is a two weeks' notice letter?",
+        answer:
+          "A short letter telling your employer you're resigning, with your last day two weeks out. Two weeks is the usual courtesy in the US, though most jobs there don't require it by law. Check your contract.",
+      },
+      immediate: {
+        question: "Can I resign effective immediately?",
+        answer:
+          "Often, in at-will US jobs, but it can cost you unused leave, a reference or a bonus, and some contracts require notice. Tick \"effective immediately\" above and the letter drops the last day.",
+      },
     },
   },
   faqTitle: "Writing a resignation letter",

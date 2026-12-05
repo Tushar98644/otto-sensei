@@ -5,8 +5,13 @@ import type { Format } from "@/i18n/intl";
 import type { Messages } from "@/i18n/messages";
 import freeToolsEn from "@/i18n/messages/en/free-tools";
 import aiResumeCheckEn from "@/i18n/messages/en/ai-resume-check";
+import interviewEmailEn from "@/i18n/messages/en/interview-email";
+import noticePeriodEn from "@/i18n/messages/en/notice-period";
 import resignationLetterEn from "@/i18n/messages/en/resignation-letter";
 import salaryCalculatorEn from "@/i18n/messages/en/salary-calculator";
+import scamCheckEn from "@/i18n/messages/en/scam-check";
+import { amountMeta } from "@/lib/pay/amount-copy";
+import { PAY_AMOUNTS, type PayAmount, payAmountPath } from "@/lib/pay/amounts";
 import { FREE_TEMPLATES, PLANS, PRO_TRIAL } from "@/config/plans";
 import { pageKey } from "@/i18n/pages";
 import { planPrice, trialPrice } from "@/lib/billing/prices";
@@ -222,6 +227,35 @@ export const RESIGNATION_LETTER_PAGE: SeoPage = {
   lastModified: FREE_TOOLS_UPDATED,
 };
 
+export const SCAM_CHECK_PAGE: SeoPage = {
+  path: SEO_PATHS.scamCheck,
+  title: scamCheckEn.meta.title,
+  description: scamCheckEn.meta.description,
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+// The resignation tool again, for the US search "two weeks notice letter", with the last day set two weeks out.
+export const TWO_WEEKS_NOTICE_PAGE: SeoPage = {
+  path: SEO_PATHS.twoWeeksNotice,
+  title: resignationLetterEn.twoWeeks.meta.title,
+  description: resignationLetterEn.twoWeeks.meta.description,
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+export const INTERVIEW_EMAIL_PAGE: SeoPage = {
+  path: SEO_PATHS.interviewEmail,
+  title: interviewEmailEn.meta.title,
+  description: interviewEmailEn.meta.description,
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
+export const NOTICE_PERIOD_PAGE: SeoPage = {
+  path: SEO_PATHS.noticePeriod,
+  title: noticePeriodEn.meta.title,
+  description: noticePeriodEn.meta.description,
+  lastModified: FREE_TOOLS_UPDATED,
+};
+
 export const JOB_POST_CHECKER_PAGE: SeoPage = {
   path: SEO_PATHS.jobPostChecker,
   ...fitTitle("Free job post checker: compare with similar open jobs"),
@@ -274,6 +308,10 @@ export const FREE_TOOL_PAGES: readonly SeoPage[] = [
   AI_RESUME_CHECK_PAGE,
   SALARY_CALCULATOR_PAGE,
   RESIGNATION_LETTER_PAGE,
+  TWO_WEEKS_NOTICE_PAGE,
+  NOTICE_PERIOD_PAGE,
+  INTERVIEW_EMAIL_PAGE,
+  SCAM_CHECK_PAGE,
   JOB_POST_CHECKER_PAGE,
   HIRING_SIGNALS_PAGE,
 ];
@@ -302,6 +340,11 @@ export function examplePage(example: RoleExample): SeoPage {
     description: example.description,
     lastModified: example.updated,
   };
+}
+
+export function payAmountPage(item: PayAmount): SeoPage {
+  const { title, description } = amountMeta(salaryCalculatorEn.amount, item, "en");
+  return { path: payAmountPath(item.slug), title, description, lastModified: FREE_TOOLS_UPDATED };
 }
 
 export function atsGuidePage(guide: AtsGuide): SeoPage {
@@ -336,6 +379,7 @@ export function seoPages(): SeoPage[] {
     ...[GITHUB_PORTFOLIO_PAGE].filter(isServed),
     FREE_TOOLS_PAGE,
     ...FREE_TOOL_PAGES.filter(isServed),
+    ...(isServed(SALARY_CALCULATOR_PAGE) ? PAY_AMOUNTS.map(payAmountPage) : []),
     RESUME_EXAMPLES_PAGE,
     ...ROLE_EXAMPLES.map(examplePage),
     RESUME_TEMPLATES_PAGE,

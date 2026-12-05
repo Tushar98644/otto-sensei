@@ -79,6 +79,49 @@ export default {
         "Non. Le calcul se fait dans ton navigateur, et rien de ce que tu saisis n'en sort. Tu n'as pas besoin de compte.",
     },
   },
+  common: {
+    title: "Montants courants",
+    hourly: "Taux horaire en salaire annuel",
+    yearly: "Salaire annuel en taux horaire",
+  },
+  amount: {
+    titleHour: "{amount} de l'heure, ça fait combien par an ?",
+    titleYear: "{amount} par an, ça fait combien de l'heure ?",
+    descriptionHour:
+      "{amount} de l'heure font {answer} par an à 40 heures par semaine. Vois le montant par jour, semaine, deux semaines et mois, et à temps partiel, en brut.",
+    descriptionYear:
+      "{amount} par an font {answer} de l'heure à 40 heures par semaine. Vois le montant par jour, semaine, deux semaines et mois, et à temps partiel, en brut.",
+    labelHour: "{amount} de l'heure",
+    labelYear: "{amount} par an",
+    answerHour: "{amount} de l'heure font {answer} par an.",
+    answerYear: "{amount} par an font {answer} de l'heure.",
+    basis: "En brut, à 40 heures par semaine sur 52 semaines : 2 080 heures par an.",
+    periodsTitle: "Chaque période de paie",
+    hoursTitle: "À d'autres horaires",
+    hoursHead: "Heures par semaine",
+    hoursHour: "Par an",
+    hoursYear: "De l'heure",
+    calcTitle: "Essaie avec tes propres heures et semaines",
+    nearbyTitle: "Montants proches",
+    back: "Tous les montants du calculateur de salaire",
+    faq: {
+      tax: {
+        question: "C'est en brut ou en net ?",
+        answer:
+          "En brut. Les impôts, cotisations et l'épargne retraite en sont retirés, et leur montant dépend de l'endroit où tu vis et de la façon dont tu es payé.",
+      },
+      partTime: {
+        questionHour: "Combien font {amount} de l'heure à temps partiel ?",
+        questionYear: "Combien de l'heure font {amount} par an à temps partiel ?",
+        answer: "À {hours} heures par semaine sur 52 semaines, cela fait {answer}. Le tableau ci-dessus montre d'autres horaires.",
+      },
+      month: {
+        question: "Combien ça fait par mois ?",
+        answer:
+          "{answer} par mois, en brut. Une année compte 12 mois et 52 semaines, donc un mois contient environ 4,33 semaines de paie.",
+      },
+    },
+  },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
     title: "Tu vises mieux payé ? Commence par ton CV.",

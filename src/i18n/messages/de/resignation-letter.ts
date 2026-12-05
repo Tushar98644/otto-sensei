@@ -33,6 +33,7 @@ export default {
     tone: "Ton",
     tones: { formal: "Förmlich", warm: "Herzlich" },
     help: "Hilfe bei der Übergabe anbieten",
+    immediate: "Ich möchte so bald wie möglich gehen",
     result: {
       title: "Dein Schreiben",
       subject: "Betreff",
@@ -46,6 +47,8 @@ export default {
     subject: "Kündigung: {name}, {role}",
     notice:
       "hiermit kündige ich mein Arbeitsverhältnis als {role} bei {company} fristgerecht zum {lastDay}.",
+    noticeNow:
+      "hiermit kündige ich mein Arbeitsverhältnis als {role} bei {company} zum nächstmöglichen Zeitpunkt.",
     reasons: {
       newJob: "Ich habe eine neue Stelle angenommen, die für mich der richtige nächste Schritt ist.",
       growth: "Ich habe mich entschieden, den nächsten Schritt in meiner beruflichen Entwicklung zu gehen.",
@@ -68,6 +71,29 @@ export default {
         "Danke für alles in meiner Zeit bei {company}. Ich habe von dir und dem Team viel gelernt und bin dankbar dafür.",
       close: "Ich hoffe, wir bleiben in Kontakt.",
       signOff: "Viele Grüße",
+    },
+  },
+  twoWeeks: {
+    meta: {
+      title: "Kündigungsschreiben mit Frist, kostenlos",
+      description:
+        "Schreib dein Kündigungsschreiben mit Frist in einer Minute: der letzte Tag steht zwei Wochen voraus, Ton wählen, kopieren. Kostenlos, ohne Konto, ohne KI.",
+    },
+    title: "Deine Kündigung mit Frist,",
+    titleEm: "in einer Minute geschrieben.",
+    intro:
+      "Dein letzter Tag steht zunächst zwei Wochen ab heute. Passe ihn an deine Frist an, gib Stelle und Firma ein, wähle einen Ton und kopiere ein kurzes, höfliches Schreiben.",
+    faq: {
+      what: {
+        question: "Reichen zwei Wochen Kündigungsfrist?",
+        answer:
+          "In Deutschland meist nicht: Ohne Regelung gelten vier Wochen zum 15. oder Monatsende, und in der Probezeit oft zwei Wochen. Prüf deinen Vertrag und trag dein echtes Datum ein.",
+      },
+      immediate: {
+        question: "Kann ich sofort gehen?",
+        answer:
+          "Eine fristlose Kündigung braucht einen wichtigen Grund. Sonst kannst du \"so bald wie möglich\" ankreuzen: Das Schreiben kündigt dann zum nächstmöglichen Zeitpunkt, oder ihr vereinbart einen Aufhebungsvertrag.",
+      },
     },
   },
   faqTitle: "Ein Kündigungsschreiben schreiben",

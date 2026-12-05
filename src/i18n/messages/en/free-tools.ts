@@ -51,6 +51,18 @@ export default {
       name: "Resignation letter generator",
       text: "Fill in your role, company and last day, pick a tone, and copy a short, polite resignation letter.",
     },
+    noticePeriod: {
+      name: "Notice period calculator",
+      text: "Enter the day you resign and your notice period to see your last working day and the working days left.",
+    },
+    interviewEmail: {
+      name: "Interview email generator",
+      text: "Write a thank-you after an interview, a follow-up when it goes quiet, or a check-in on your application, then copy it.",
+    },
+    scamCheck: {
+      name: "Is this job a scam?",
+      text: "Paste a job post or recruiter message to see the red flags fake jobs share, and what to check before you reply.",
+    },
     githubPortfolio: {
       name: "GitHub to portfolio",
       text: "Otto drafts project lines from your public repos for a portfolio site at your own link. Needs an account.",

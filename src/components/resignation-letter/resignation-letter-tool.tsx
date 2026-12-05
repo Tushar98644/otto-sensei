@@ -5,6 +5,7 @@ import { SiteButton } from "@/components/site-v2/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
+import { useLocalDay } from "@/lib/dates/use-local-day";
 import type { Locale } from "@/i18n/config";
 import { formatFor } from "@/i18n/intl";
 import type { Messages } from "@/i18n/messages";
@@ -30,10 +31,13 @@ export function ResignationLetterTool({
   t,
   words,
   locale,
+  startInDays,
 }: {
   t: Messages["resignationLetter"]["tool"];
   words: Messages["resignationLetter"]["letter"];
   locale: Locale;
+  // The two weeks' notice page starts the last day this many days from today.
+  startInDays?: number;
 }) {
   const [text, setText] = useState<Record<Text, string>>({
     name: "",
@@ -41,13 +45,16 @@ export function ResignationLetterTool({
     company: "",
     role: "",
   });
-  const [lastDay, setLastDay] = useState("");
+  const [picked, setLastDay] = useState<string | null>(null);
   const [reason, setReason] = useState<ResignationReason>("none");
   const [tone, setTone] = useState<ResignationTone>("formal");
   const [help, setHelp] = useState(true);
+  const [immediate, setImmediate] = useState(false);
+  const startDay = useLocalDay(startInDays ?? 0);
+  const lastDay = picked ?? (startInDays === undefined ? "" : startDay);
   const [copy, setCopy] = useState<"idle" | "done" | "failed">("idle");
 
-  const input = { ...text, lastDay: longDate(lastDay, locale), reason, tone, help };
+  const input = { ...text, lastDay: longDate(lastDay, locale), reason, tone, help, immediate };
   const letter = resignationReady(input) ? resignationLetter(words, input) : null;
   const edit = (key: Text) => (event: { target: { value: string } }) => {
     setText((now) => ({ ...now, [key]: event.target.value }));
@@ -80,7 +87,12 @@ export function ResignationLetterTool({
           <Input autoComplete="organization-title" value={text.role} onChange={edit("role")} />
         </Field>
         <Field label={t.lastDay} hint={t.lastDayHint}>
-          <Input type="date" value={lastDay} onChange={(event) => setLastDay(event.target.value)} />
+          <Input
+            type="date"
+            value={lastDay}
+            disabled={immediate}
+            onChange={(event) => setLastDay(event.target.value)}
+          />
         </Field>
         <div className="grid grid-cols-2 gap-4 self-start">
           <Field label={t.reason}>
@@ -106,6 +118,15 @@ export function ResignationLetterTool({
           </Field>
         </div>
       </div>
+      <label className="flex items-center gap-2 text-sm text-ink">
+        <input
+          type="checkbox"
+          className="size-4 accent-current"
+          checked={immediate}
+          onChange={(event) => setImmediate(event.target.checked)}
+        />
+        {t.immediate}
+      </label>
       <label className="flex items-center gap-2 text-sm text-ink">
         <input
           type="checkbox"

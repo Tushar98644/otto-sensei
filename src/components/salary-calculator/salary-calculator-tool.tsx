@@ -8,6 +8,7 @@ import { intlLocale, type Locale } from "@/i18n/config";
 import { fmt } from "@/i18n/format";
 import { formatFor } from "@/i18n/intl";
 import type { Messages } from "@/i18n/messages";
+import { LOCALE_CURRENCY, PAY_CURRENCIES, type PayCurrency } from "@/lib/pay/amount-copy";
 import {
   DEFAULT_SCHEDULE,
   PAY_PERIODS,
@@ -17,17 +18,6 @@ import {
   type PayPeriod,
   type WorkSchedule,
 } from "@/lib/pay/convert";
-
-export const PAY_CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "BRL", "INR"] as const;
-type PayCurrency = (typeof PAY_CURRENCIES)[number];
-
-const DEFAULT_CURRENCY: Record<Locale, PayCurrency> = {
-  en: "USD",
-  es: "EUR",
-  "pt-BR": "BRL",
-  fr: "EUR",
-  de: "EUR",
-};
 
 // Reads an amount the way the page's language writes it: the other mark and spaces only group digits.
 export function parseAmount(text: string, decimal: "." | "," = "."): number | null {
@@ -52,14 +42,17 @@ const SCHEDULE_KEYS = ["hoursPerWeek", "daysPerWeek", "weeksPerYear"] as const;
 export function SalaryCalculatorTool({
   t,
   locale,
+  initial,
 }: {
   t: Messages["salaryCalculator"]["tool"];
   locale: Locale;
+  // An amount page opens the calculator on its own amount, written the way the page's language writes numbers.
+  initial?: { amount: string; period: PayPeriod };
 }) {
   const format = formatFor(locale);
-  const [amount, setAmount] = useState("");
-  const [period, setPeriod] = useState<PayPeriod>("year");
-  const [currency, setCurrency] = useState<PayCurrency>(DEFAULT_CURRENCY[locale]);
+  const [amount, setAmount] = useState(initial?.amount ?? "");
+  const [period, setPeriod] = useState<PayPeriod>(initial?.period ?? "year");
+  const [currency, setCurrency] = useState<PayCurrency>(LOCALE_CURRENCY[locale]);
   const [schedule, setSchedule] = useState<Record<keyof WorkSchedule, string>>({
     hoursPerWeek: String(DEFAULT_SCHEDULE.hoursPerWeek),
     daysPerWeek: String(DEFAULT_SCHEDULE.daysPerWeek),

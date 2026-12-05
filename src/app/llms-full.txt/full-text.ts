@@ -1,3 +1,6 @@
+import { amountMeta, money } from "@/lib/pay/amount-copy";
+import { PAY_AMOUNTS } from "@/lib/pay/amounts";
+import { PAY_PERIODS, payIn } from "@/lib/pay/convert";
 import { ROUTES } from "@/components/site/routes";
 import { BRAND } from "@/config/brand";
 import { PLAN_ORDER, PLANS, isPaidPlan } from "@/config/plans";
@@ -56,6 +59,8 @@ import {
   examplePage,
   freeToolsCopy,
   isServed,
+  payAmountPage,
+  SALARY_CALCULATOR_PAGE,
 } from "@/lib/seo-pages/pages";
 import { SEO_PAGES_UPDATED } from "@/lib/seo-pages/paths";
 import { homeFaq } from "../[lang]/(marketing)/_components/faq";
@@ -370,6 +375,27 @@ function compareLines(base: string): string[] {
   ];
 }
 
+// One short block per pay amount page: its answer and every pay period, before tax.
+function payAmountLines(base: string): string[] {
+  if (!isServed(SALARY_CALCULATOR_PAGE)) return [];
+  const t = englishMessages().salaryCalculator;
+  return PAY_AMOUNTS.flatMap((item) => {
+    const page = payAmountPage(item);
+    const pay = payIn(item.amount, item.period);
+    const periods = PAY_PERIODS.map(
+      (period) => `${t.tool.result.rows[period]} ${money(pay[period], "en", period === "hour")}`,
+    ).join(", ");
+    return [
+      `### ${page.title}`,
+      "",
+      `Page: ${absoluteUrl(page.path, base)}`,
+      "",
+      `${amountMeta(t.amount, item, "en").answer} ${periods}. ${t.amount.basis}`,
+      "",
+    ];
+  });
+}
+
 export function llmsFullTxt(base: string, offer: BillingOffer): string {
   return [
     `# ${BRAND.name}: full text`,
@@ -384,6 +410,7 @@ export function llmsFullTxt(base: string, offer: BillingOffer): string {
     "",
     ...faqLines(jobMatchFaq(englishMessages().jobMatch.faq, formatFor("en"), (path) => path)),
     ...freeToolsLines(base),
+    ...payAmountLines(base),
     ...builderLines(base),
     ...toolLines(base),
     ...examplesLines(base),

@@ -79,6 +79,49 @@ export default {
         "Não. As contas são feitas no seu navegador, e nada do que você digita sai dele. Você não precisa de conta.",
     },
   },
+  common: {
+    title: "Valores comuns",
+    hourly: "De valor por hora para salário anual",
+    yearly: "De salário anual para valor por hora",
+  },
+  amount: {
+    titleHour: "{amount} por hora dá quanto por ano?",
+    titleYear: "{amount} por ano dá quanto por hora?",
+    descriptionHour:
+      "{amount} por hora dão {answer} por ano com 40 horas por semana. Veja quanto é por dia, semana, duas semanas e mês, e em meio período, valores brutos.",
+    descriptionYear:
+      "{amount} por ano dão {answer} por hora com 40 horas por semana. Veja quanto é por dia, semana, duas semanas e mês, e em meio período, valores brutos.",
+    labelHour: "{amount} por hora",
+    labelYear: "{amount} por ano",
+    answerHour: "{amount} por hora dão {answer} por ano.",
+    answerYear: "{amount} por ano dão {answer} por hora.",
+    basis: "Valores brutos, com 40 horas por semana durante 52 semanas: 2.080 horas por ano.",
+    periodsTitle: "Cada período de pagamento",
+    hoursTitle: "Com outras horas por semana",
+    hoursHead: "Horas por semana",
+    hoursHour: "Por ano",
+    hoursYear: "Por hora",
+    calcTitle: "Teste com as suas horas e semanas",
+    nearbyTitle: "Valores próximos",
+    back: "Todos os valores da calculadora de salário",
+    faq: {
+      tax: {
+        question: "Esse valor é bruto ou líquido?",
+        answer:
+          "Bruto. Impostos, INSS e previdência ainda saem dele, e quanto depende de onde você mora e de como você é pago.",
+      },
+      partTime: {
+        questionHour: "Quanto dão {amount} por hora em meio período?",
+        questionYear: "Quanto por hora dão {amount} por ano em meio período?",
+        answer: "Com {hours} horas por semana durante 52 semanas, dá {answer}. A tabela acima mostra outras horas.",
+      },
+      month: {
+        question: "Quanto dá por mês?",
+        answer:
+          "{answer} por mês, valor bruto. Um ano tem 12 meses e 52 semanas, então um mês tem cerca de 4,33 semanas de pagamento.",
+      },
+    },
+  },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
     title: "Quer ganhar mais? Comece pelo seu currículo.",

@@ -54,6 +54,18 @@ export default {
       name: "Gerador de carta de demissão",
       text: "Informe o seu cargo, a empresa e o último dia, escolha um tom e copie uma carta de pedido de demissão curta e educada.",
     },
+    noticePeriod: {
+      name: "Calculadora de aviso prévio",
+      text: "Informe o dia do pedido de demissão e o aviso prévio para ver seu último dia de trabalho e os dias úteis restantes.",
+    },
+    interviewEmail: {
+      name: "E-mails depois da entrevista",
+      text: "Escreva um agradecimento depois da entrevista, um follow-up quando não respondem ou uma consulta sobre sua candidatura.",
+    },
+    scamCheck: {
+      name: "Essa vaga é golpe?",
+      text: "Cole uma vaga ou mensagem de recrutador para ver os sinais de alerta de vagas falsas e o que conferir antes de responder.",
+    },
     githubPortfolio: {
       name: "Do GitHub ao portfólio",
       text: "O Otto escreve linhas de projeto a partir dos seus repositórios públicos para um site de portfólio no seu próprio link. Precisa de conta.",

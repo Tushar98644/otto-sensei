@@ -79,6 +79,49 @@ export default {
         "Nein. Die Rechnung läuft in deinem Browser, und nichts, was du eingibst, verlässt ihn. Du brauchst kein Konto.",
     },
   },
+  common: {
+    title: "Häufige Beträge",
+    hourly: "Stundenlohn in Jahresgehalt",
+    yearly: "Jahresgehalt in Stundenlohn",
+  },
+  amount: {
+    titleHour: "{amount} pro Stunde: wie viel im Jahr?",
+    titleYear: "{amount} im Jahr: wie viel pro Stunde?",
+    descriptionHour:
+      "{amount} pro Stunde sind {answer} im Jahr bei 40 Stunden pro Woche. Sieh den Betrag pro Tag, Woche, zwei Wochen und Monat und in Teilzeit, brutto.",
+    descriptionYear:
+      "{amount} im Jahr sind {answer} pro Stunde bei 40 Stunden pro Woche. Sieh den Betrag pro Tag, Woche, zwei Wochen und Monat und in Teilzeit, brutto.",
+    labelHour: "{amount} pro Stunde",
+    labelYear: "{amount} im Jahr",
+    answerHour: "{amount} pro Stunde sind {answer} im Jahr.",
+    answerYear: "{amount} im Jahr sind {answer} pro Stunde.",
+    basis: "Brutto, bei 40 Stunden pro Woche und 52 Wochen: 2.080 Stunden im Jahr.",
+    periodsTitle: "Jeder Zeitraum",
+    hoursTitle: "Bei anderen Wochenstunden",
+    hoursHead: "Stunden pro Woche",
+    hoursHour: "Im Jahr",
+    hoursYear: "Pro Stunde",
+    calcTitle: "Rechne mit deinen eigenen Stunden und Wochen",
+    nearbyTitle: "Beträge in der Nähe",
+    back: "Alle Beträge im Gehaltsrechner",
+    faq: {
+      tax: {
+        question: "Ist das brutto oder netto?",
+        answer:
+          "Brutto. Steuern, Sozialabgaben und Altersvorsorge gehen noch ab, und wie viel, hängt davon ab, wo du lebst und wie du bezahlt wirst.",
+      },
+      partTime: {
+        questionHour: "Wie viel sind {amount} pro Stunde in Teilzeit?",
+        questionYear: "Wie viel pro Stunde sind {amount} im Jahr in Teilzeit?",
+        answer: "Bei {hours} Stunden pro Woche und 52 Wochen sind es {answer}. Die Tabelle oben zeigt andere Stunden.",
+      },
+      month: {
+        question: "Wie viel ist das im Monat?",
+        answer:
+          "{answer} im Monat, brutto. Ein Jahr hat 12 Monate und 52 Wochen, also steckt in einem Monat der Lohn von etwa 4,33 Wochen.",
+      },
+    },
+  },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
     title: "Du willst mehr verdienen? Fang bei deinem Lebenslauf an.",
