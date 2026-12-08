@@ -104,7 +104,7 @@ describe("home hero", () => {
   it("reads its words in the page's language", async () => {
     setRootLang("de");
     const html = await render();
-    expect(html).toContain("Otto findet Jobs, die zu dir passen,");
+    expect(html).toContain("Jobs, die zu dir passen.");
     expect(html).toContain("Beispieldaten");
     expect(html).not.toContain(t.title.line1);
   });

@@ -49,11 +49,13 @@ await sharp(
       132,
       34,
       74,
-      PAPER(440, 280) + words(190, 130, 40, "Otto", "Your resume, on every job post", 15),
+      PAPER(440, 280) + words(190, 130, 40, "Otto", "Finds jobs. Fills the forms.", 15),
     ),
   ),
+  { density: 288 },
 )
-  .png()
+  .resize(440, 280, { kernel: "lanczos3" })
+  .png({ compressionLevel: 9 })
   .toFile(path.join(OUT, "promo-440x280.png"));
 await sharp(
   Buffer.from(
@@ -64,17 +66,12 @@ await sharp(
       150,
       130,
       PAPER(1400, 560) +
-        words(
-          520,
-          270,
-          96,
-          "Otto for Chrome",
-          "See how you match a job, right where you read it",
-          34,
-        ),
+        words(520, 270, 96, "Otto", "Finds jobs that fit you and fills the applications", 34),
     ),
   ),
+  { density: 288 },
 )
-  .png()
+  .resize(1400, 560, { kernel: "lanczos3" })
+  .png({ compressionLevel: 9 })
   .toFile(path.join(OUT, "promo-1400x560.png"));
 console.log(`icons: ${OUT}`);

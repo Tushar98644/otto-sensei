@@ -8,8 +8,8 @@ export default {
     text: "<b>Rellenar con Otto</b> en el formulario de solicitud",
   },
   title: {
-    line1: "Otto encuentra empleos que encajan contigo,",
-    line2: "y rellena las solicitudes por ti.",
+    line1: "Empleos a tu medida.",
+    line2: "Solicitudes ya rellenadas.",
   },
   sub: "Sube tu currículum una vez. Otto busca las vacantes y rellena los formularios. <b>Tú solo pulsas Enviar.</b>",
   cta: {

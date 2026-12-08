@@ -8,8 +8,8 @@ export default {
     text: "<b>Remplir avec Otto</b> sur le formulaire de candidature",
   },
   title: {
-    line1: "Otto trouve les offres faites pour toi,",
-    line2: "et remplit les candidatures à ta place.",
+    line1: "Des offres faites pour toi.",
+    line2: "Des candidatures déjà remplies.",
   },
   sub: "Ajoute ton CV une seule fois. Otto cherche les offres et remplit les formulaires. <b>Tu n'as plus qu'à cliquer sur Envoyer.</b>",
   cta: {

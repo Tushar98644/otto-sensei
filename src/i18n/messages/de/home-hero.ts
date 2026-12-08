@@ -8,8 +8,8 @@ export default {
     text: "<b>Mit Otto ausfüllen</b> im Bewerbungsformular",
   },
   title: {
-    line1: "Otto findet Jobs, die zu dir passen,",
-    line2: "und füllt die Bewerbungen für dich aus.",
+    line1: "Jobs, die zu dir passen.",
+    line2: "Bewerbungen schon ausgefüllt.",
   },
   sub: "Lade deinen Lebenslauf einmal hoch. Otto sucht die Jobs und füllt die Formulare aus. <b>Du klickst nur noch auf Absenden.</b>",
   cta: {

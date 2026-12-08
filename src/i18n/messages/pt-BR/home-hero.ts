@@ -8,8 +8,8 @@ export default {
     text: "<b>Preencher com o Otto</b> no formulário de candidatura",
   },
   title: {
-    line1: "O Otto encontra vagas que combinam com você,",
-    line2: "e preenche as candidaturas por você.",
+    line1: "Vagas que combinam com você.",
+    line2: "Candidaturas já preenchidas.",
   },
   sub: "Adicione seu currículo uma vez. O Otto busca as vagas e preenche os formulários. <b>Você só clica em Enviar.</b>",
   cta: {

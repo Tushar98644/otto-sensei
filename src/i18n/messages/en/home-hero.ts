@@ -4,7 +4,7 @@ export default {
     tag: "Chrome",
     text: "<b>Fill with Otto</b> on the application form",
   },
-  title: { line1: "Otto finds jobs that fit you,", line2: "and fills the applications for you." },
+  title: { line1: "Jobs that fit you.", line2: "Applications filled for you." },
   sub: "Add your resume once. Otto does the searching and the forms. <b>You just press Submit.</b>",
   cta: {
     add: "Add my resume",

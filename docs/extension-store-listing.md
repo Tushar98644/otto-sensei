@@ -36,9 +36,9 @@ Needs a free Otto Sensei account: the extension opens the connect page when you 
 
 ## Images
 
-| Asset                                         | File                                                                                                                                       |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Store icon, 128×128 (96×96 art, 16 px margin) | `icons/128.png`                                                                                                                            |
-| Small promo tile, 440×280                     | `icons/promo-440x280.png`                                                                                                                  |
-| Marquee promo tile, 1400×560 (optional)       | `icons/promo-1400x560.png`                                                                                                                 |
-| Screenshots, 1280×800                         | From the approved screenshots: the LinkedIn badge, the open panel, Naukri, the Greenhouse warning and the connect page, scaled to 1280×800 |
+| Asset                                         | File                                                                                                                                                                                                                                                  |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Store icon, 128×128 (96×96 art, 16 px margin) | `icons/128.png`                                                                                                                                                                                                                                       |
+| Small promo tile, 440×280                     | `icons/promo-440x280.png`                                                                                                                                                                                                                             |
+| Marquee promo tile, 1400×560 (optional)       | `icons/promo-1400x560.png`                                                                                                                                                                                                                            |
+| Screenshots, 1280×800                         | `screenshots/1-fill.png`, `2-match.png`, `3-rights.png`, `4-connect.png`, in that order (4K masters in `screenshots/4k/`). Raw shots come from `bun extension/scripts/store-shots.ts`, then each sits under a short headline on the paper background. |
