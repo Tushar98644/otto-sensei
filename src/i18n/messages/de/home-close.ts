@@ -3,33 +3,14 @@ import type { Translation } from "../../types";
 
 export default {
   cta: {
-    check: "Lebenslauf prüfen",
+    check: "Lebenslauf hinzufügen",
     continueWith: "Weiter mit {title}",
-  },
-  day: {
-    eyebrow: "Ein Tag mit Otto",
-    title: "Starte deinen Tag mit Jobs, die passen.",
-    dim: "Jeder nächste Schritt, entworfen, damit du ihn prüfst.",
-    lead: "<b>Jeden Tag eine kurze Liste.</b> Otto findet die Jobs, die zu dir passen, und entwirft die nächsten Schritte. Du prüfst jeden Entwurf, änderst, was du willst, und schickst ihn ab.",
-    sample: "Beispieltag",
-    steps: {
-      checked: { title: "Lebenslauf geprüft", text: "Zwei Zeilen verbessert" },
-      jobs: { title: "6 neue passende Jobs", text: "Top 3 angepasst" },
-      filled: { title: "Formular von {company} ausgefüllt", text: "Du hast auf Senden geklickt" },
-      interview: { title: "Interview bei {company}", text: "Vorbereitungspaket fertig" },
-    },
-    done: "Erledigt",
-    next: "Als Nächstes",
-    now: "Jetzt",
-    progress: "Heute erledigt <b>{done} von {total}</b>",
-    caption:
-      "Beispieldaten. Anpassen, Formulare ausfüllen und Vorbereitungspakete gehören zu {plans}.",
   },
   pricing: {
     eyebrow: "Preise",
     title: "Starte kostenlos.",
     dim: "Zahle erst, wenn die Jobsuche Fahrt aufnimmt.",
-    lead: "<b>{free} umfasst den Lebenslauf-Check und deine {matches} passendsten Jobs.</b> {pro} bringt Anpassungen, Anschreiben und Nachfass-Nachrichten.",
+    lead: "<b>{free} umfasst den Lebenslauf-Check und deine {matches} passendsten Jobs.</b> {pro} bringt jeden passenden Job, Mit Otto ausfüllen und Mit Otto entwerfen in Chrome sowie Anpassungen.",
     trialLead: "Teste {pro} {days} Tage lang für {price}.",
     compare: "Alle Pläne vergleichen",
     audience: {
@@ -56,9 +37,9 @@ export default {
         one: "<b>{count}</b> angepasster Lebenslauf",
         other: "<b>{count}</b> angepasste Lebensläufe",
       },
-      letters: "<b>{count}</b> Anschreiben, Nachfass-Nachrichten und Vorbereitungspakete",
+      fill: "<b>Mit Otto ausfüllen</b> und <b>Mit Otto entwerfen</b> in Bewerbungsformularen",
       everyMatch: "<b>Jeder</b> passende Job, mit Filtern",
-      proFiles: "{resumes}, Word-Dateien, Portfolio-Website",
+      proFiles: "{resumes} und Word-Dateien",
       everything: "Alles aus {plan}, und mehr:",
       resumes: { one: "{count} Lebenslauf", other: "{count} Lebensläufe" },
       templates: { one: "{count} Vorlage", other: "{count} Vorlagen" },
@@ -75,9 +56,10 @@ export default {
   },
   closing: {
     otterAlt: "Otto, der Otter",
-    title: "Wissen, was heute zu tun ist.",
-    lead: "Starte mit einem kostenlosen Lebenslauf-Check. <b>Keine Karte nötig.</b>",
-    sample: "Beispieltag ansehen",
+    title: "Lass Otto deinen nächsten Job finden.",
+    lead: "Lade deinen Lebenslauf einmal hoch und installiere dann die Erweiterung. <b>Keine Karte nötig.</b>",
+    add: "Lebenslauf hinzufügen",
+    extension: "Chrome-Erweiterung holen",
   },
   footer: {
     tagline: "Deine ganze Jobsuche an einem Ort. Otto entwirft. Du entscheidest.",

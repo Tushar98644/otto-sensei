@@ -3,16 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { formatFor } from "@/i18n/intl";
 import { loadMessages } from "@/i18n/messages";
-import { createSampleResume } from "@/lib/resume/sample";
-import { ActionCards } from "./home/action-cards";
+import { ExtensionStatus } from "./home/extension-status";
 import { interviewDay } from "./home/next-steps";
 import { formatDay, relativeTime } from "./i18n";
 import { LibraryToolbar } from "./library-toolbar";
 import { EN, inEnglish, inLocale } from "./messages-testing";
-import type { StudioActions } from "./use-studio-actions";
 
-vi.mock("./use-tailor-locked", () => ({ useTailorLocked: () => true }));
-vi.mock("@/components/account/upgrade-prompt", () => ({ openFeaturePrompt: vi.fn() }));
 vi.mock("next/link", () => ({
   default: ({ href, children }: { href: string; children: ReactNode }) => (
     <a href={href}>{children}</a>
@@ -23,9 +19,7 @@ const HOUR = 60 * 60 * 1000;
 const NOW = new Date(2026, 10, 22, 15).getTime();
 const noon = (day: number) => new Date(2026, 10, day, 12).getTime();
 
-const cards = () => (
-  <ActionCards actions={{} as StudioActions} latest={null} pageResume={createSampleResume(0)} />
-);
+const install = () => <ExtensionStatus status="missing" />;
 
 const toolbar = () => (
   <LibraryToolbar
@@ -40,12 +34,13 @@ const toolbar = () => (
 );
 
 describe("the dashboard in Spanish", () => {
-  it("draws the Home action cards from the Spanish messages", async () => {
-    const html = renderToStaticMarkup(await inLocale("es", cards()));
-    expect(html).toContain("Revisar un currículum");
-    expect(html).toContain("Adaptar a una oferta");
-    expect(html).toContain("Vista del reclutador");
-    expect(html).not.toContain("Check a resume");
+  it("draws Home's install step from the Spanish messages, linked to the store and the connect page", async () => {
+    const html = renderToStaticMarkup(await inLocale("es", install()));
+    expect(html).toContain("Instala la extensión");
+    expect(html).toContain("Agregar a Chrome");
+    expect(html).toContain('href="/extension/connect"');
+    expect(html).toContain("chromewebstore.google.com");
+    expect(html).not.toContain("Install the extension");
   });
 
   it("labels the library's filters, search and sort in Spanish", async () => {

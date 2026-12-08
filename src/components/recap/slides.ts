@@ -67,9 +67,9 @@ export function stepCopy(step: RecapStep): StepCopy {
   switch (step.kind) {
     case "prep":
       return {
-        title: `Prep for ${step.company}`,
-        detail: `Your interview is on ${DAY.format(step.at)}.`,
-        cta: "Prepare",
+        title: `Your ${step.company} interview`,
+        detail: `It's on ${DAY.format(step.at)}.`,
+        cta: "Open",
       };
     case "follow_up":
       return {

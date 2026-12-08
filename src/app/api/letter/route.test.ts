@@ -132,13 +132,16 @@ describe("POST /api/letter", () => {
     expect(await errorOf(res)).toEqual({
       code: "limit_reached",
       message:
-        "You've used this trial's 15 cover letters, outreach messages, answers and interview prep. Pro has 150 a month. Your full allowance starts on Jan 15.",
+        "You've used this trial's 15 cover letters, outreach messages and answers. Pro has 150 a month. Your full allowance starts on Jan 15.",
     });
   });
 
   it("rejects a post that's too short without spending a letter", async () => {
     const user = await signIn();
-    const res = await letter({ ...letterBody(), job: { text: "Apply now.", title: "", company: "" } });
+    const res = await letter({
+      ...letterBody(),
+      job: { text: "Apply now.", title: "", company: "" },
+    });
     expect(res.status).toBe(400);
     expect((await getUsage(user)).letter.used).toBe(0);
   });

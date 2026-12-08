@@ -1,4 +1,4 @@
-// Product and tool pages: resume builder, cover letters, tracker, interview prep, portfolio (P2).
+// Product and tool pages: resume builder and tracker (P2).
 export default {
   common: {
     breadcrumb: "Breadcrumb",
@@ -32,21 +32,9 @@ export default {
       title: "Compare Otto Sensei",
       text: "How Otto differs from {names}, from each product's own pages.",
     },
-    coverLetters: {
-      title: "AI cover letter generator",
-      text: "Cover letters, outreach messages and answers to application questions, from your resume and the job post.",
-    },
     tracker: {
       title: "Job application tracker",
       text: "Your applications on one board, with the resume you sent, follow-up reminders and interview dates.",
-    },
-    interviewPrep: {
-      title: "AI interview prep",
-      text: "Likely questions, stories from your own resume lines and questions to ask, for each interview.",
-    },
-    portfolio: {
-      title: "Portfolio website builder",
-      text: "A portfolio site made from your resume in one of {count} designs, hosted at your own link.",
     },
   },
   builder: {
@@ -193,100 +181,6 @@ export default {
       note: "Free, and no account needed.",
     },
   },
-  coverLetters: {
-    meta: {
-      title: "AI cover letter generator from your resume",
-      description:
-        "Otto writes cover letters, outreach and application answers from your resume and the job post, and flags any line it can't back up. Comes with {pro}.",
-    },
-    crumb: "Cover letter generator",
-    eyebrow: "Cover letters · {pro}",
-    title: "An AI cover letter generator",
-    titleEm: "that sticks to your facts.",
-    action: "Write a cover letter",
-    planNote:
-      "Comes with {pro}, {price} a month for {letters} letters, messages, answers and interview preps.",
-    check: {
-      title: "Check the match before you write",
-      text: "A letter lands better when your resume already shows what the post asks for. The job match check and the recruiter view are free, with no card.",
-    },
-    closing: {
-      title: "A letter for every job, from your own resume.",
-      art: "Otto the otter, pointing at a letter",
-    },
-    intro:
-      "Paste a job post or its link. Otto writes the cover letter from that post and your resume, and flags anything you should check before you send it.",
-    featuresTitle: "What Otto writes for you",
-    features: {
-      letter: {
-        title: "A cover letter for each job",
-        text: "Three short paragraphs: the role and your best fact for it, two or three results that match what the post asks for most, then why this job. The greeting and sign-off are added for you.",
-      },
-      answers: {
-        title: "Answers to application questions",
-        text: "Paste a question like “Why do you want to work here?” and Otto answers it from your resume. Anything only you know, such as a start date or salary, becomes a blank in brackets for you to fill in.",
-      },
-      outreach: {
-        title: "Outreach, follow-ups and thank-yous",
-        text: "A short email and a LinkedIn note for someone at the company, a follow-up when an application goes quiet, and a thank-you after an interview.",
-      },
-      facts: {
-        title: "Nothing made up",
-        text: "Otto writes only from your resume and the job post. If a draft has a number your resume doesn't, a stronger verb than your line uses or a stock phrase, he flags it for you to check.",
-      },
-      style: {
-        title: "Your tone, your spelling",
-        text: "Pick a tone ({tones}), a standard or shorter length, and US or UK spelling. Set it once and every letter follows it.",
-      },
-      send: {
-        title: "Ready to send",
-        text: "Copy it, open it as an email, or download it as a PDF or Word file. Each one is kept with the job it was written for.",
-      },
-    },
-    steps: {
-      job: {
-        title: "Pick the job",
-        text: "Choose a job you saved, an application on your board or a tailored copy of your resume. Or paste a job post or its link.",
-      },
-      kind: {
-        title: "Pick what to write",
-        text: "A cover letter, an answer to an application question or an outreach message. Otto writes it from your resume and the post.",
-      },
-      send: {
-        title: "Check it and send it",
-        text: "Read the draft, fix anything Otto flagged, then copy it, email it or download it.",
-      },
-    },
-    faq: {
-      free: {
-        question: "Is the AI cover letter generator free?",
-        answer:
-          "It comes with {pro} and {max}. {pro} is {price} a month and includes {letters} a month, shared across cover letters, outreach messages, answers and interview prep. On {free}, checking your resume, editing it and PDF downloads stay free. <link>See every plan</link>.",
-      },
-      madeUp: {
-        question: "Will Otto make things up?",
-        answer:
-          "No. He writes only from your resume and the job post, then checks the draft against both. A number your resume doesn't have, a stronger verb than your line uses or a stock phrase gets flagged, so you can fix it, or keep it if it's true.",
-      },
-      link: {
-        question: "Can it write from a job link?",
-        answer:
-          "Yes. Paste the link and Otto reads the post. If a site won't share it, paste the text of the post instead.",
-      },
-      tone: {
-        question: "Can I change the tone or length?",
-        answer:
-          "Yes. Pick a {tones} tone, a standard or shorter length, US or UK spelling, and your own sign-off. You can also leave Otto a note, such as “Mention I'm open to relocating.”",
-      },
-      why: {
-        question: "How does it answer “Why do you want to work here?”",
-        answer:
-          "Paste the question and pick the job. Otto answers from your resume and the post in a short paragraph or two. Anything only you know, like what draws you to the company, becomes a blank in brackets for you to fill in.",
-      },
-    },
-    // TONE_CHOICES in src/lib/writing-style/schema.ts, as they read inside a sentence.
-    tones: { natural: "natural", warm: "warm", direct: "direct", formal: "formal" },
-  },
   tracker: {
     meta: {
       title: "Job application tracker with email updates",
@@ -327,7 +221,7 @@ export default {
       },
       interviews: {
         title: "Interview dates",
-        text: "Add the interview day and time, then add it to your calendar with a reminder to practice the morning before.",
+        text: "Add the interview day and time, and Otto reminds you in the bell on the morning of it.",
       },
       emails: {
         title: "Updates from your job emails ({pro})",
@@ -377,191 +271,6 @@ export default {
         question: "Can I see which resume gets interviews?",
         answer:
           "Yes. Each application keeps the resume you sent, so the board counts the interviews and offers each version got. Once two versions have {minForRate} or more applications each, Otto compares their interview rates.",
-      },
-    },
-  },
-  interviewPrep: {
-    meta: {
-      title: "AI interview prep from your resume and the job",
-      description:
-        "Prep for each interview with likely questions, stories from your own resume lines and questions to ask. Technical roles also get a technical round.",
-    },
-    crumb: "Interview prep",
-    eyebrow: "Interview prep · {pro}",
-    title: "AI interview prep",
-    titleEm: "built from your own resume.",
-    action: "Prep for an interview",
-    planNote:
-      "Comes with {pro}, {price} a month for {letters} interview preps, letters, messages and answers.",
-    check: {
-      title: "See what the post asks for",
-      text: "The job match check lists the skills a post names and where your resume shows each one, a good place to start your prep. It's free, with no sign-in.",
-    },
-    closing: {
-      title: "Walk in knowing what you'll say.",
-      art: "Otto the otter, thinking about an interview question",
-    },
-    intro:
-      "Pick the job and the resume you sent. Otto builds your prep from both: the questions you're likely to get, stories from your own resume lines and questions to ask them.",
-    featuresTitle: "What's in each prep pack",
-    features: {
-      questions: {
-        title: "Likely questions, round by round",
-        text: "From the opening to the closing, each question says what the interviewer is checking, the points to hit and the follow-up to expect.",
-      },
-      stories: {
-        title: "Stories from your own lines",
-        text: "Each story starts from a line on your resume, told as situation, task, action and result. Anything your resume doesn't say stays a blank for you to fill, never made up.",
-      },
-      technical: {
-        title: "A technical round for technical roles",
-        text: "For {roles} kinds of role, from engineers and data scientists to product managers and designers: deep dives on your own work, core concepts for the role, and a design question, case or exercise. Each says what a strong answer covers and the mistakes to avoid.",
-      },
-      ask: {
-        title: "Questions to ask them",
-        text: "Four or five questions for the end of the interview, about the product, team or goals in the post. None about pay or time off.",
-      },
-      practice: {
-        title: "Practice mode",
-        text: "Otto plays the interviewer, one question at a time. Answer out loud with the mic or type, with a two-minute timer and your outline a tap away. Then run the ones you missed again.",
-      },
-      day: {
-        title: "Ready on the day",
-        text: "Add the interview to your calendar with a reminder to practice the morning before, or print the pack to read on the way.",
-      },
-    },
-    steps: {
-      job: {
-        title: "Pick the job",
-        text: "An application that reaches Interviewing waits with a Prepare button. Or start from any job's link, its post, or just the job title.",
-      },
-      setup: {
-        title: "Check the setup",
-        text: "Use the resume you sent. Otto picks the technical round from the job; change the role, or the level from {firstLevel} to {lastLevel}, if you like.",
-      },
-      practice: {
-        title: "Read, fill in, practice",
-        text: "Go through the questions and stories, fill each blank with your own facts, then run practice mode.",
-      },
-    },
-    faq: {
-      free: {
-        question: "Is the AI interview prep free?",
-        answer:
-          "It comes with {pro} and {max}. Each prep pack counts toward the same monthly allowance as cover letters and messages: {letters} a month on {pro} and {maxLetters} on {max}. {pro} is {price} a month.",
-      },
-      backUp: {
-        question: "Will it give me answers I can't back up?",
-        answer:
-          "No. Facts about you come only from your resume. Where an answer needs something your resume doesn't say, Otto leaves a question in brackets, like “[How many people used it?]”, for you to answer. In the technical round, general know-how is written as guidance, never as something you did.",
-      },
-      roles: {
-        question: "Which roles get a technical round?",
-        answer:
-          "{roles} kinds, from backend, frontend and AI/ML engineers to data analysts, product managers and designers. Otto picks one from the job title and post, and you can change it or turn it off.",
-      },
-      aloud: {
-        question: "Can I practice out loud?",
-        answer:
-          "Yes. In practice mode, press the mic and answer out loud, and your answer shows up as text. Mark each question as done or to practice again, and the notes you keep stay in your browser.",
-      },
-      noPost: {
-        question: "Can I prep without the job post?",
-        answer:
-          "Yes. Paste the whole post for sharper questions, or leave it out and Otto works from the job title.",
-      },
-    },
-    // PREP_LEVELS in src/lib/insights/prep-focus.ts, as they read inside a sentence.
-    levels: { junior: "junior", mid: "mid", senior: "senior", staff: "staff" },
-  },
-  portfolio: {
-    meta: {
-      title: "Resume to portfolio website in {designs} designs",
-      description:
-        "Turn your resume into a portfolio website. Pick one of {designs} designs, Otto fills it in from your resume, and we host it at your own link. Comes with {pro}.",
-    },
-    crumb: "Portfolio website builder",
-    eyebrow: "Portfolio · {pro}",
-    title: "From resume to portfolio website,",
-    titleEm: "hosted at your own link.",
-    action: "Make my portfolio",
-    planNote: "Comes with {pro}, {price} a month with hosting included.",
-    check: {
-      title: "Start from a resume that reads well",
-      text: "Your portfolio is built from your resume, so check it first: see what hiring software reads from your file, or match it to a job. Both are free.",
-    },
-    closing: {
-      title: "Your resume, as a site of its own.",
-      art: "Otto the otter, waving",
-    },
-    intro:
-      "Pick one of {designs} designs and Otto fills it in from your resume: your projects, work, skills and links. We host it at your own link, so there's nothing to set up.",
-    featuresTitle: "What you get",
-    features: {
-      designs: {
-        title: "{designs} designs",
-        text: "From one calm column to a dark page with big featured projects. Open each one full size with your own resume in it before you pick.",
-      },
-      filled: {
-        title: "Filled in from your resume",
-        text: "Otto drafts the about, projects, experience, skills, education and links from your resume. Edit any part, or hide a section you don't need.",
-      },
-      hosted: {
-        title: "Hosted at your own link",
-        text: "The page gets a link with your name in it, and we host it. Change the name later and the old link keeps working for {redirectDays} days.",
-      },
-      sync: {
-        title: "In step with your resume",
-        text: "With sync on, edits to your resume show on the page by themselves. Turn it off to update the page only when you're ready.",
-      },
-      private: {
-        title: "Private details stay off",
-        text: "Your email and phone start hidden, and search engines are asked to skip the page until you let them find it.",
-      },
-      views: {
-        title: "Views and GitHub",
-        text: "See how many times your page has been viewed. Connect GitHub and the page can show your GitHub numbers too.",
-      },
-    },
-    steps: {
-      pick: {
-        title: "Pick a resume and a design",
-        text: "See every design with your own resume in it, then pick one. Otto fills it in.",
-      },
-      check: {
-        title: "Check what Otto wrote",
-        text: "Edit the words, hide sections, and choose whether to show your email and phone.",
-      },
-      publish: {
-        title: "Publish and share",
-        text: "Nothing goes live until you publish. Then send the link to recruiters, or put it on your resume and LinkedIn.",
-      },
-    },
-    faq: {
-      free: {
-        question: "Is the portfolio website free?",
-        answer:
-          "Portfolios come with {pro} and {max}, hosting included. {pro} is {price} a month. If your plan ends, the page goes offline, but it and its settings are kept, so it comes back as it was when you return.",
-      },
-      code: {
-        question: "Do I need to code or buy hosting?",
-        answer:
-          "No. Otto builds the page from your resume and we host it. There's nothing to install and no domain to buy.",
-      },
-      google: {
-        question: "Will Google find my portfolio?",
-        answer:
-          "Only if you want it to. Until you turn on “Let search engines find it,” search engines are asked to keep the page out of their results.",
-      },
-      update: {
-        question: "What happens when I update my resume?",
-        answer:
-          "With sync on, the page picks up the change by itself. With sync off, Otto tells you the resume changed, and you update the page when you're ready.",
-      },
-      design: {
-        question: "Can I change the design later?",
-        answer:
-          "Yes. Switch to any of the {designs} designs whenever you like. Your page keeps its link and settings.",
       },
     },
   },

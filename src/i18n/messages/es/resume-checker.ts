@@ -78,13 +78,13 @@ export default {
     next: {
       question: "¿Qué pasa después de la revisión?",
       answer:
-        "Nada, salvo que tú quieras. “Corregir en el estudio” abre el estudio gratuito con tu archivo, donde puedes corregir líneas a mano o con Otto y descargar un PDF limpio. Adaptar a un empleo y las cartas de presentación vienen con Pro. Mira <link>qué incluye Pro</link>.",
+        "Nada, salvo que tú quieras. “Corregir en el estudio” abre el estudio gratuito con tu archivo, donde puedes corregir líneas a mano o con Otto y descargar un PDF limpio. Otto también encuentra cada día empleos que encajan con tu currículum. Mira <link>qué incluye Pro</link>.",
     },
   },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
-    title: "¿Tienes una oferta en mente?",
-    cta: "Comparar mi currículum con una oferta",
-    note: "La verificación de compatibilidad también es gratis, sin iniciar sesión.",
+    title: "¿Tu currículum está listo? Busca empleos que encajen.",
+    cta: "Ver empleos que encajan con tu currículum",
+    note: "Otto encuentra cada día empleos que encajan con tu currículum.",
   },
 } satisfies Translation<Messages["resumeChecker"]>;

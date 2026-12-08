@@ -93,8 +93,8 @@ export default {
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Écris le reste de ton CV avec Otto.",
-    cta: "Ouvrir le studio",
-    note: "Créer, vérifier et télécharger en PDF est gratuit.",
+    title: "Les lignes de ton CV sont prêtes ? Otto trouve des offres qui lui correspondent.",
+    cta: "Voir les offres qui correspondent à ton CV",
+    note: "Otto trouve chaque jour des offres qui correspondent à ton CV.",
   },
 } satisfies Translation<Messages["bulletChecker"]>;

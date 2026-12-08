@@ -41,20 +41,15 @@ describe("a heading's stressed phrase", () => {
   });
 
   it("loads no italic face: each heading's phrase takes the site-v2 class", async () => {
-    const [{ Hero }, { InterviewPrepShowcase }, { PortfolioShowcase }, { PricingTeaser }] =
-      await Promise.all([
-        import("./hero"),
-        import("./interview-prep-showcase"),
-        import("./portfolio-showcase"),
-        import("./pricing-teaser"),
-      ]);
+    const [{ Hero }, { PricingTeaser }] = await Promise.all([
+      import("./hero"),
+      import("./pricing-teaser"),
+    ]);
     expect(calls.filter((call) => styles(call).includes("italic"))).toEqual([]);
     const { home, pricing } = englishMessages();
     const props = { t: home, format: formatFor("en"), href: (path: string) => path };
     for (const node of [
       <Hero key="hero" {...props} jobCounts={JOB_COUNTS_FALLBACK} />,
-      <InterviewPrepShowcase key="interview" {...props} />,
-      <PortfolioShowcase key="portfolio" {...props} />,
       <PricingTeaser key="pricing" {...props} prices={priceCopy(pricing, props.format)} />,
     ]) {
       const found = ems(renderToStaticMarkup(node));

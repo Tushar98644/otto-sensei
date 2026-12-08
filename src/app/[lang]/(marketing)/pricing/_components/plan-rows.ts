@@ -9,7 +9,6 @@ import {
 } from "@/config/plans";
 import { fmt } from "@/i18n/format";
 import type { Format } from "@/i18n/intl";
-import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
 import { TEMPLATE_IDS } from "@/lib/resume/schema";
 import type { PricingMessages } from "../../_components/price-copy";
 
@@ -34,7 +33,26 @@ export function planRows(t: TableMessages, format: Format): PlanRowGroup[] {
     max: format.number(limit("max")),
   });
   const rows = t.rows;
+  const jobs: PlanRowGroup = {
+    title: t.groups.jobs,
+    rows: [
+      {
+        label: rows.matches,
+        cells: paid(
+          rows.allMatches,
+          fmt(rows.closestMatches, { count: format.number(FREE_JOB_MATCHES) }),
+        ),
+      },
+      { label: rows.filters, cells: paid(true) },
+      { label: rows.extension, cells: paid(true, true) },
+      { label: rows.fill, detail: rows.fillDetail, cells: paid(true) },
+      { label: rows.tracked, cells: perPlan(applicationLimit) },
+      { label: rows.reminders, cells: paid(true, true) },
+      { label: rows.hireFrom, cells: paid(true) },
+    ],
+  };
   return [
+    jobs,
     {
       title: t.groups.ai,
       rows: FEATURES.map((feature) => ({
@@ -61,29 +79,6 @@ export function planRows(t: TableMessages, format: Format): PlanRowGroup[] {
         { label: rows.pdf, cells: paid(true, true) },
         { label: rows.word, cells: paid(true) },
         { label: rows.share, cells: paid(true) },
-        {
-          label: rows.portfolio,
-          detail: fmt(rows.portfolioDetail, {
-            count: format.number(PORTFOLIO_TEMPLATE_IDS.length),
-          }),
-          cells: paid(true),
-        },
-      ],
-    },
-    {
-      title: t.groups.jobs,
-      rows: [
-        {
-          label: rows.matches,
-          cells: paid(
-            rows.allMatches,
-            fmt(rows.closestMatches, { count: format.number(FREE_JOB_MATCHES) }),
-          ),
-        },
-        { label: rows.filters, cells: paid(true) },
-        { label: rows.tracked, cells: perPlan(applicationLimit) },
-        { label: rows.reminders, cells: paid(true, true) },
-        { label: rows.hireFrom, cells: paid(true) },
       ],
     },
   ];

@@ -275,7 +275,5 @@ export default {
     openIt: ": open this application",
     everything: "See everything for this job",
     writeLetter: "Write the cover letter",
-    openPrep: "Open interview prep",
-    prepare: "Prepare for the interview",
   },
 } as const;

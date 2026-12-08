@@ -17,8 +17,7 @@ export default {
   features: {
     fix: "corrections de ligne",
     tailor: "versions adaptées",
-    letter:
-      "lettres de motivation, messages de prise de contact, réponses et préparations aux entretiens",
+    letter: "lettres de motivation, messages de prise de contact et réponses",
     import: "lectures par l'IA d'un CV importé",
     draft: "brouillons Créer avec Otto",
     github: "brouillons de projets GitHub",
@@ -48,7 +47,6 @@ export default {
     letter: "Otto écrit ta lettre de motivation.",
     answer: "Otto rédige ta réponse.",
     outreach: "Otto écrit ton message.",
-    interview: "Otto prépare ton dossier pour l'entretien.",
     draft: "Otto écrit ton premier brouillon.",
     githubLookup: "Otto cherche ton travail public sur GitHub.",
     github: "Otto transforme ton travail GitHub en lignes de projet.",

@@ -172,7 +172,7 @@ function renderAll() {
     saved: render(view({ saved: true, error: null }), "card"),
     rate: render(view({ saved: true, askRating: true }), "card"),
     failed: render(view({ error: "Something went wrong." }), "card"),
-    busy: render(view({ busy: "save", access: { ...view().access, tailor: false } }), "card"),
+    busy: render(view({ busy: "save" }), "card"),
     allFound: render(
       view({
         match: {

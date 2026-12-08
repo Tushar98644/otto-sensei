@@ -6,8 +6,7 @@ export default {
   comesWithPro: {
     fix: "Más correcciones de línea vienen con Pro.",
     tailor: "Adaptar viene con Pro.",
-    letter:
-      "Las cartas, los mensajes de contacto, las respuestas y la preparación para entrevistas vienen con Pro.",
+    letter: "Las cartas, los mensajes de contacto y las respuestas vienen con Pro.",
     import: "La lectura con IA de archivos subidos viene con Pro.",
     draft: "Crear borradores conmigo viene con Pro.",
     github: "Los borradores desde GitHub vienen con Pro.",
@@ -20,14 +19,13 @@ export default {
     jobs: "Los filtros, los empleos guardados y todas las coincidencias vienen con Pro.",
     share: "Los enlaces para compartir vienen con Pro.",
     eligibility: "Revisar desde dónde puede contratar un empleo viene con Pro.",
-    portfolio: "Un sitio de portafolio con tu propio enlace viene con Pro.",
   },
   resumes: { one: "{count} currículum", other: "{count} currículums" },
   applications: { one: "{count} postulación", other: "{count} postulaciones" },
   labels: {
     fix: "correcciones de línea",
     tailor: "versiones adaptadas",
-    letter: "cartas, respuestas y preparaciones",
+    letter: "cartas, mensajes y respuestas",
     import: "lecturas con IA",
     draft: "borradores",
     github: "borradores de GitHub",

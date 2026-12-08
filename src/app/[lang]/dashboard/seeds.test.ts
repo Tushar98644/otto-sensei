@@ -2,9 +2,8 @@ import { randomUUID } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MAX_RESUMES_PER_USER } from "@/config/plans";
 import { getDb } from "@/db/client";
-import { applications, notifications, writings } from "@/db/schema";
+import { applications, writings } from "@/db/schema";
 import { GET as listApplications } from "@/app/api/applications/route";
-import { GET as readCareerLog } from "@/app/api/career-log/route";
 import { GET as readEmailTracking } from "@/app/api/email-tracking/route";
 import { GET as readNotifications } from "@/app/api/notifications/route";
 import { GET as readWorkProfile } from "@/app/api/profile/route";
@@ -60,14 +59,12 @@ describe("dashboardSeeds", () => {
     );
     expect(await seeds.savedPosts).toEqual(await routeJson(readSavedPosts()));
     expect(await seeds.emailTracking).toEqual(await routeJson(readEmailTracking()));
-    expect(await seeds.careerLog).toEqual(await routeJson(readCareerLog()));
   });
 
   it("asks for the shell's and the shared reads everywhere, and only the page's own besides", async () => {
     const user = await signIn();
     const everywhere: SeedKey[] = [
       "accountSetup",
-      "interviewPacks",
       "notifications",
       "reminderSettings",
       "resumeVersions",
@@ -79,22 +76,15 @@ describe("dashboardSeeds", () => {
     expect(keysOf(dashboardSeeds(user, "/dashboard/jobs"))).toEqual(
       [...everywhere, "applications", "applicationsNext"].sort(),
     );
-    expect(keysOf(dashboardSeeds(user, "/dashboard/portfolio"))).toEqual(
-      [...everywhere, "githubConnection", "portfolio"].sort(),
-    );
     expect(keysOf(dashboardSeeds(user, "/dashboard/applications"))).toEqual(
       [
         ...everywhere,
         "applications",
         "applicationsNext",
-        "careerLog",
         "emailTracking",
         "savedPosts",
         "writings",
       ].sort(),
-    );
-    expect(keysOf(dashboardSeeds(user, "/dashboard/career-log/check-in?month=2026-10"))).toEqual(
-      [...everywhere, "careerLog"].sort(),
     );
   });
 
@@ -104,33 +94,16 @@ describe("dashboardSeeds", () => {
       "/dashboard",
       "/dashboard/resumes",
       "/dashboard/jobs",
-      "/dashboard/letters",
       "/dashboard/applications",
-      "/dashboard/applications/a1/prep",
-      "/dashboard/interview",
-      "/dashboard/interview/a1",
+      "/dashboard/applications/a1",
     ]) {
       expect(keysOf(dashboardSeeds(user, path))).toContain("applications");
     }
-    for (const path of [
-      "/dashboard/account",
-      "/dashboard/portfolio",
-      "/dashboard/career-log",
-      "/dashboard/trash",
-      "/dashboard/formats",
-      "/dashboard/interviews",
-    ]) {
+    for (const path of ["/dashboard/account", "/dashboard/trash", "/dashboard/applicationsx"]) {
       expect(keysOf(dashboardSeeds(user, path))).not.toContain("applications");
     }
-    for (const path of ["/dashboard/letters", "/dashboard/applications"]) {
-      expect(keysOf(dashboardSeeds(user, path))).toContain("writings");
-    }
-    for (const path of [
-      "/dashboard",
-      "/dashboard/resumes",
-      "/dashboard/jobs",
-      "/dashboard/interview",
-    ]) {
+    expect(keysOf(dashboardSeeds(user, "/dashboard/applications"))).toContain("writings");
+    for (const path of ["/dashboard", "/dashboard/resumes", "/dashboard/jobs"]) {
       expect(keysOf(dashboardSeeds(user, path))).not.toContain("writings");
     }
   });
@@ -211,35 +184,10 @@ describe("dashboardSeeds", () => {
   it("leaves out the reads a Free account's pages never make", async () => {
     const user = await signIn("free");
     const home = keysOf(dashboardSeeds(user, "/dashboard"));
-    for (const key of [
-      "reminderSettings",
-      "savedJobs",
-      "writings",
-      "letteredApplications",
-      "interviewPacks",
-    ]) {
+    for (const key of ["reminderSettings", "savedJobs", "writings", "letteredApplications"]) {
       expect(home).not.toContain(key);
     }
-    expect(keysOf(dashboardSeeds(user, "/dashboard/portfolio"))).not.toContain("portfolio");
-    expect(keysOf(dashboardSeeds(user, "/dashboard/letters"))).toContain("writings");
-  });
-
-  it("brings Home the career log only while the bell has the check-in card's note", async () => {
-    const user = await signIn();
-    expect(await dashboardSeeds(user, "/dashboard").careerLog).toBeNull();
-    await (await getDb()).insert(notifications).values({
-      id: crypto.randomUUID(),
-      userId: user.id,
-      kind: "career_checkin",
-      title: "Your November check-in",
-      body: "",
-      link: "/dashboard/career-log/check-in?month=2026-11",
-      createdAt: Date.now(),
-    });
-    expect(await dashboardSeeds(user, "/dashboard").careerLog).toEqual(
-      await routeJson(readCareerLog()),
-    );
-    expect(keysOf(dashboardSeeds(user, "/dashboard/jobs"))).not.toContain("careerLog");
+    expect(keysOf(dashboardSeeds(user, "/dashboard/applications"))).toContain("writings");
   });
 
   it("answers null when the route would refuse, so the browser asks for itself", async () => {

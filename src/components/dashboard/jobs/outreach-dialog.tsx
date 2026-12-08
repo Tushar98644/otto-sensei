@@ -22,7 +22,7 @@ import { api } from "@/lib/api/client";
 import { resumeTitle } from "@/lib/resume/ops";
 import { emptyResume, type Resume } from "@/lib/resume/schema";
 import type { Writing } from "@/lib/writings/schema";
-import { titleOnlyPost } from "../applications/prep/prep-start";
+import { titleOnlyPost } from "./title-only-post";
 import { useStudioActions } from "../use-studio-actions";
 import { OutreachFields, OutreachSaveStatus } from "./outreach-fields";
 import { outreachKey, outreachLookup, type OutreachJob } from "./outreach-saved";

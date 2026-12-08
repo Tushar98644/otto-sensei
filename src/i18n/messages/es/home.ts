@@ -4,12 +4,53 @@ import type { Translation } from "../../types";
 // The home page, in Spanish.
 export default {
   meta: {
-    title: "Revisor y creador de currículum ATS gratis, con IA",
+    title: "Empleos a tu medida y solicitudes rellenadas",
     description:
-      "Revisa y crea tu currículum ATS gratis con la IA de Otto, más vacantes según tu currículum, seguimiento de postulaciones, preparación para entrevistas y portafolio.",
+      "Sube tu currículum una vez. Otto encuentra cada día empleos a tu medida en webs de empresas, y su extensión de Chrome rellena la solicitud. Tú pulsas Enviar.",
+  },
+  // The home page's Job Matches row and the two set-up steps.
+  focus: {
+    jobs: {
+      eyebrow: "Empleos para ti",
+      title: "Empleos que encajan con tu currículum,",
+      dim: "nuevos cada día.",
+      body: "Otto lee cada día las páginas de empleo de las empresas y ordena las vacantes nuevas según tu currículum, las que mejor encajan primero. Cada resultado dice en una línea por qué encaja contigo.",
+      count: "{count} vacantes abiertas, actualizado el {date}.",
+      countOnly: "{count} vacantes abiertas.",
+      points: {
+        direct:
+          "De páginas de empleo de empresas y fuentes públicas, con enlace a la oferta original",
+        reason: "Las que mejor encajan primero, cada una con un motivo breve",
+        filters: "Tu puesto, tu nivel y tu ubicación, o solo remoto",
+      },
+      link: "Ver mis empleos para ti",
+      caption: "La página real de Empleos en Otto.",
+      play: "Reproducir",
+      pause: "Pausa",
+    },
+    setup: {
+      eyebrow: "Se configura una vez",
+      title: "Dos pasos.",
+      dim: "Después, Otto busca por ti.",
+      note: "{free} muestra tus {matches} empleos más afines. Rellenar con Otto viene con {pro} y {max}.",
+      resume: {
+        step: "Paso 1",
+        title: "Añade tu currículum",
+        body: "Sube un archivo PDF o Word. Otto lo lee una vez y lo usa para cada resultado y cada formulario.",
+        alt: "La primera lectura de Otto de un currículum subido",
+        link: "Añadir mi currículum",
+      },
+      extension: {
+        step: "Paso 2",
+        title: "Instala Otto para Chrome",
+        body: "Abre una oferta de empleo para ver cómo encaja tu currículum. En la solicitud, pulsa Rellenar con Otto.",
+        alt: "Otto para Chrome: mira cómo encajas en un empleo, justo donde lo lees",
+        link: "Instalar la extensión de Chrome",
+      },
+    },
   },
   cta: {
-    check: "Revisar mi currículum",
+    check: "Añadir mi currículum",
     continueWith: "Seguir con {title}",
   },
   hero: {
@@ -182,40 +223,6 @@ export default {
       },
     },
   },
-  interviewPrep: {
-    eyebrow: "Preparación para entrevistas · Pro",
-    title: "Qué te van a preguntar,",
-    titleEm: "y qué vas a responder.",
-    intro:
-      "Para cada entrevista, Otto lee la oferta de empleo y tu currículum y escribe una guía de preparación para ese empleo. Luego la practicas en voz alta, con Otto haciendo las preguntas.",
-    caption:
-      "Una guía real para una entrevista de diseñador de producto en Northwind: las preguntas probables, una historia del currículum, la ronda de oficio de diseño y el modo práctica.",
-    points: {
-      questions: {
-        title: "Preguntas probables, ronda por ronda",
-        text: "De la apertura al cierre, cada pregunta dice qué está evaluando el entrevistador, los puntos que debes tocar y la repregunta que puedes esperar. Luego vienen preguntas para que hagas tú.",
-      },
-      stories: {
-        title: "Historias a partir de tus propias líneas",
-        text: "Cada historia parte de una línea de tu currículum, contada como situación, tarea, acción y resultado. Lo que tu currículum no dice queda en blanco para que lo completes, nunca inventado.",
-      },
-      craft: {
-        title: "Una ronda sobre tu oficio, y luego práctica",
-        text: "Los puestos técnicos tienen una ronda técnica sobre tus proyectos, conceptos clave y diseño de sistemas. Diseñadores y gerentes de producto tienen una sobre su oficio. Luego Otto hace de entrevistador, una pregunta a la vez.",
-      },
-    },
-    also: {
-      title: "También en Otto",
-      letters: {
-        label: "Cartas",
-        text: "Cartas de presentación, mensajes de contacto y respuestas a preguntas de postulación, escritos solo a partir de tu currículum y la oferta de empleo.",
-      },
-      careerLog: {
-        label: "Bitácora profesional",
-        text: "Una nota de un minuto sobre tu trabajo cada mes, gratis en todos los planes. En Pro, Otto convierte las notas en líneas de currículum con tus propias cifras.",
-      },
-    },
-  },
   extension: {
     eyebrow: "Otto para Chrome",
     eyebrowSoon: "Otto para Chrome · muy pronto",
@@ -288,23 +295,6 @@ export default {
     newTab: "(se abre en una pestaña nueva)",
     comingSoon: "Muy pronto",
     notInStore: "Todavía no está en Chrome Web Store.",
-  },
-  portfolio: {
-    eyebrow: "Portafolio · lo alojamos por ti",
-    title: "Un portafolio de verdad,",
-    titleEm: "en tu propio enlace.",
-    intro:
-      "No es tu currículum convertido en página web. Elige uno de {count} diseños y Otto lo llena con tus proyectos, experiencia, textos y enlaces. Nosotros lo alojamos, así que no tienes nada que configurar. {offer}",
-    offer: "Viene con Pro.",
-    offerTrial: "Viene con Pro, y puedes empezar con una prueba de {days} días.",
-    templates: {
-      paper:
-        "Dibujado a mano: tu nombre en marcador sobre un zorro junto al mar, tarjetas entintadas y subrayados ondulados, de día o de noche.",
-      gazette:
-        "Tu página como un periódico de 1926: una cabecera en letra gótica, tu titular, columnas con filetes y una cinta de noticias.",
-      reel: "Un título enorme que gira sobre una esfera 3D, y luego cada proyecto en el marco de un dispositivo.",
-    },
-    link: "Crear mi portafolio",
   },
   wontDo: {
     title: "Lo que Otto no hará",

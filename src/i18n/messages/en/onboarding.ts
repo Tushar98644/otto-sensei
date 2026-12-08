@@ -30,18 +30,18 @@ export default {
       title: "Up next",
       none: "What to do next, most important first. Each row goes once it's done.",
       steps: {
-        one: "What to do next, most important first. Your {count} setup step ticks itself off.",
+        one: "Resume, role and place, the extension, then your matches. The {count} step ticks itself off.",
         other:
-          "What to do next, most important first. Your {count} setup steps tick themselves off.",
+          "Resume, role and place, the extension, then your matches. The {count} steps tick themselves off.",
       },
     },
-    actions: {
-      title: "Start here",
-      body: "Check a file, tailor a resume to one job, or try a new format.",
+    matches: {
+      title: "Your new matches",
+      body: "Jobs that fit your resume, best first. Otto looks for new ones every day.",
     },
-    library: {
-      title: "Your resumes",
-      body: "Every resume and tailored copy lives here. Search by name or company.",
+    extension: {
+      title: "The Chrome extension",
+      body: "It shows your match on any job post. Fill with Otto then fills the application.",
     },
     jobs: {
       title: "Jobs for you",
@@ -49,19 +49,7 @@ export default {
     },
     applications: {
       title: "Applications",
-      body: "Log each job you apply to on a board. Its letter and interview prep stay linked.",
-    },
-    interview: {
-      title: "Interview prep",
-      body: "For each interview: likely questions, stories from your own resume lines, and questions to ask.",
-    },
-    portfolio: {
-      title: "Portfolio",
-      body: "Turn your resume into a portfolio site, hosted for you at your own link.",
-    },
-    "win-rate": {
-      title: "What's working",
-      body: "Log the jobs you apply to. I'll show which resume gets you interviews.",
+      body: "Your board fills itself from Jobs and the extension. Move each job along as you hear back.",
     },
   },
 } as const;

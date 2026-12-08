@@ -92,7 +92,7 @@ export default {
       immediate: {
         question: "Puis-je partir tout de suite ?",
         answer:
-          "Tu peux demander une dispense de préavis, mais l'employeur peut refuser. Coche \"dispense de préavis\" et la lettre en fait la demande au lieu de donner une date.",
+          'Tu peux demander une dispense de préavis, mais l\'employeur peut refuser. Coche "dispense de préavis" et la lettre en fait la demande au lieu de donner une date.',
       },
     },
   },
@@ -126,8 +126,8 @@ export default {
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Un nouveau poste en vue ? Prépare ton CV.",
-    cta: "Ouvrir le studio",
-    note: "Créer, vérifier et télécharger en PDF est gratuit.",
+    title: "Pas encore de nouveau poste ? Vois les offres qui correspondent à ton CV.",
+    cta: "Voir les offres qui correspondent à ton CV",
+    note: "Otto trouve chaque jour des offres qui correspondent à ton CV.",
   },
 } satisfies Translation<Messages["resignationLetter"]>;

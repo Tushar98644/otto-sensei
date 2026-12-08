@@ -27,7 +27,7 @@ describe("the public pages' nav", () => {
     expect(main).toContain(`href="${SEO_PATHS.freeTools}">Free tools<`);
     expect(main).toContain(`href="${ROUTES.pricing}">Pricing<`);
     expect(html).toMatch(/href="\/login"[^>]*>Sign in</);
-    expect(html).toMatch(/href="\/studio"[^>]*>Check my resume</);
+    expect(html).toMatch(/href="\/studio"[^>]*>Add my resume</);
     expect(html).toMatch(/<a [^>]*href="\/"[^>]*><img [^>]*alt=""[^>]*\/?>Otto Sensei<\/a>/);
   });
 
@@ -55,6 +55,6 @@ describe("the public pages' nav", () => {
     expect(html).toContain(">Produkt<");
     expect(html).toContain(`href="${href(SEO_PATHS.freeTools)}"`);
     expect(html).toContain(`href="${href(ROUTES.pricing)}"`);
-    expect(html).toContain(">Lebenslauf prüfen<");
+    expect(html).toContain(">Lebenslauf hinzufügen<");
   });
 });

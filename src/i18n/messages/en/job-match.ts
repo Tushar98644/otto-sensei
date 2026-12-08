@@ -51,8 +51,8 @@ export default {
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "See what the software sees.",
-    cta: "Check my resume",
-    note: "Checking and PDFs are free. Pro and Max add more help from Otto.",
+    title: "See your match on any job post.",
+    cta: "Add Otto to Chrome",
+    note: "The extension shows your match on any job post and fills in the application.",
   },
 } as const;

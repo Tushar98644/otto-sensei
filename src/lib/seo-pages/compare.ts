@@ -54,7 +54,7 @@ const maxMonthly = planPrice("max", "month");
 const OTTO_SIDE = {
   what: {
     answer: "A full job-hunt pipeline",
-    detail: `Check and build your resume, then find open jobs ranked for it. Pro adds a tailored copy, cover letter and outreach for each job, up to ${applicationLimit("pro").toLocaleString("en-US")} applications that update from your email, interview prep and a portfolio site.`,
+    detail: `Check and build your resume, then find open jobs ranked for it every day. A Chrome extension shows your match on any job post and fills in the application.`,
   },
   score: {
     answer: "No made-up score",
@@ -62,11 +62,11 @@ const OTTO_SIDE = {
   },
   free: {
     answer: `${pluralize(resumeLimit("free"), "resume")}, no card`,
-    detail: `Check, fix and download it as a PDF in ${freeFormats}, with ${fixes} line fixes a month from Otto, your ${FREE_JOB_MATCHES} closest job matches and ${pluralize(applicationLimit("free"), "tracked application")}.`,
+    detail: `Check, fix and download it as a PDF in ${freeFormats}, with ${fixes} line fixes a month from Otto, and your ${FREE_JOB_MATCHES} closest job matches.`,
   },
   paid: {
     answer: `Pro: ${proMonthly} a month`,
-    detail: `Max: ${maxMonthly} a month, for more AI help, resumes and tracked applications. Cancel anytime.`,
+    detail: `Max: ${maxMonthly} a month, for more AI help, resumes and job matches. Cancel anytime.`,
   },
   downloads: {
     answer: "Free PDFs, no cap",

@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  Ellipsis,
-  ExternalLink,
-  MessagesSquare,
-  PanelsTopLeft,
-  PenLine,
-  Trash2,
-} from "lucide-react";
+import { Ellipsis, ExternalLink, PanelsTopLeft, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId } from "react";
@@ -21,7 +14,7 @@ import { applicationHref } from "@/lib/applications/thread";
 import { FollowUpChip } from "./follow-up-chip";
 import { StatusMenu } from "./status-menu";
 import { formatDay } from "../i18n";
-import { applicationAnchor, prepHref } from "./view";
+import { applicationAnchor } from "./view";
 import { useStatusMenuCopy } from "./use-status-copy";
 
 export type ApplicationRowProps = {
@@ -114,14 +107,6 @@ export function ApplicationRow({
               : next.label}
           </Button>
         ) : null}
-        <Link
-          href={prepHref(application.id)}
-          aria-describedby={titleId}
-          className={buttonClasses({ variant: "ghost", size: "sm" })}
-        >
-          <MessagesSquare aria-hidden />
-          {t.row.prepare}
-        </Link>
         <Menu
           label={fmt(t.row.actionsFor, { name })}
           align="end"

@@ -289,7 +289,5 @@ export default {
     openIt: ": diese Bewerbung öffnen",
     everything: "Alles zu diesem Job ansehen",
     writeLetter: "Anschreiben schreiben",
-    openPrep: "Interviewvorbereitung öffnen",
-    prepare: "Aufs Interview vorbereiten",
   },
 } satisfies Translation<Messages["studioDownload"]>;

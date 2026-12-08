@@ -17,8 +17,7 @@ export default {
   features: {
     fix: "correcciones de línea",
     tailor: "versiones adaptadas",
-    letter:
-      "cartas de presentación, mensajes de contacto, respuestas y preparaciones para entrevistas",
+    letter: "cartas de presentación, mensajes de contacto y respuestas",
     import: "lecturas con IA de un currículum subido",
     draft: "borradores de Construir con Otto",
     github: "borradores de proyectos de GitHub",
@@ -48,7 +47,6 @@ export default {
     letter: "Otto está escribiendo tu carta de presentación.",
     answer: "Otto está redactando tu respuesta.",
     outreach: "Otto está escribiendo tu mensaje.",
-    interview: "Otto está armando tu preparación para la entrevista.",
     draft: "Otto está escribiendo tu primer borrador.",
     githubLookup: "Otto está buscando tu trabajo público en GitHub.",
     github: "Otto está convirtiendo tu trabajo de GitHub en líneas de proyecto.",

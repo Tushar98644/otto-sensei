@@ -7,9 +7,6 @@ import app from "./app";
 import applications from "./applications";
 import ats from "./ats";
 import bulletChecker from "./bullet-checker";
-import calendar from "./calendar";
-import careerLog from "./career-log";
-import careerLogLines from "./career-log-lines";
 import common from "./common";
 import compare from "./compare";
 import dashboard from "./dashboard";
@@ -19,13 +16,11 @@ import fileChecks from "./file-checks";
 import formats from "./formats";
 import freeTools from "./free-tools";
 import github from "./github";
-import githubPortfolio from "./github-portfolio";
 import hiringSignals from "./hiring-signals";
 import home from "./home";
 import homeHero from "./home-hero";
 import homeTour from "./home-tour";
 import homeClose from "./home-close";
-import interview from "./interview";
 import interviewEmail from "./interview-email";
 import jobForm from "./job-form";
 import jobMatch from "./job-match";
@@ -41,10 +36,6 @@ import matchReasons from "./match-reasons";
 import noticePeriod from "./notice-period";
 import onboarding from "./onboarding";
 import otto from "./otto";
-import portfolio from "./portfolio";
-import portfolioContent from "./portfolio-content";
-import portfolioDesigns from "./portfolio-designs";
-import prep from "./prep";
 import pricing from "./pricing";
 import product from "./product";
 import promo from "./promo";
@@ -78,9 +69,6 @@ const de: Translations = {
   applications,
   ats,
   bulletChecker,
-  calendar,
-  careerLog,
-  careerLogLines,
   common,
   compare,
   dashboard,
@@ -90,13 +78,11 @@ const de: Translations = {
   formats,
   freeTools,
   github,
-  githubPortfolio,
   hiringSignals,
   home,
   homeHero,
   homeTour,
   homeClose,
-  interview,
   interviewEmail,
   jobForm,
   jobMatch,
@@ -112,10 +98,6 @@ const de: Translations = {
   noticePeriod,
   onboarding,
   otto,
-  portfolio,
-  portfolioContent,
-  portfolioDesigns,
-  prep,
   pricing,
   product,
   promo,

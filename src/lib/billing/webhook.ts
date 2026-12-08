@@ -13,9 +13,6 @@ import { captureServerEvent } from "@/lib/analytics/server";
 import { isProduction } from "@/lib/env";
 import { log } from "@/lib/log";
 import { DAY_MS, HOUR_MS } from "@/lib/time";
-import { refreshPortfolioPages } from "@/lib/portfolio/cache";
-import { canPublishPortfolio } from "@/lib/portfolio/plan";
-import { portfolioSlugsOf } from "@/lib/portfolio/records";
 import { isUserId } from "@/lib/users";
 import {
   cartProducts,
@@ -728,7 +725,6 @@ async function report(
         otherSubscriptionId: result.otherLiveSubscriptionId,
       });
     }
-    await refreshPublishedPage(result);
     return;
   }
   if (result.outcome === "duplicate") {
@@ -750,14 +746,5 @@ async function report(
     log.warn("billing.webhook_ignored", fields);
   } else {
     log.info("billing.webhook_ignored", fields);
-  }
-}
-
-async function refreshPublishedPage(result: Extract<ApplyResult, { outcome: "applied" }>) {
-  if (canPublishPortfolio(result.before.plan) === canPublishPortfolio(result.plan)) return;
-  try {
-    refreshPortfolioPages(await portfolioSlugsOf(result.userId));
-  } catch (error) {
-    log.warn("billing.portfolio_refresh_failed", { userId: result.userId }, error);
   }
 }

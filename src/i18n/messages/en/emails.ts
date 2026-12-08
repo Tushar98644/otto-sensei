@@ -27,27 +27,6 @@ export default {
     footer:
       "You're getting this because your {plan} trial is about to end. It's a billing notice, so it comes even if reminder emails are off.",
   },
-  checkin: {
-    noticeTitle: "Your {month} check-in",
-    noticeBody: "One minute: what you shipped, any numbers, and anything you learned or led.",
-    subject: "Your one-minute {month} check-in",
-    lead: "One minute for {month}? Three quick questions, by voice or text. Skip any you like.",
-    prompts: {
-      shipped: {
-        label: "What did you ship or improve?",
-        hint: "A feature, a fix, a process, a deal.",
-      },
-      numbers: { label: "Any numbers?", hint: "Users, %, money, time saved. Rough is fine." },
-      learned: {
-        label: "Anything you learned or led?",
-        hint: "A skill, a tool, a person you helped.",
-      },
-    },
-    nothingNew: "Nothing new this month? That's one tap on the page.",
-    free: "Your notes stay free on every plan. When you look for your next job, Pro turns them into resume lines that quote your own facts.",
-    button: "Write my check-in",
-    reason: "You get this because you turned on the career log check-in. Once a month.",
-  },
   processorNotice: {
     subject: "Dodo Payments takes live payments for {brand} from {day}",
     intro:
@@ -91,15 +70,15 @@ export default {
       },
       views: {
         name: "Views emails",
-        ask: "Stop the emails about people opening your resume links and portfolio? The bell on your dashboard still shows them.",
+        ask: "Stop the emails about people opening your resume links? The bell on your dashboard still shows them.",
         press: "Stop views emails",
         done: "Done. You won't get views emails any more. The bell on your dashboard keeps them.",
       },
       career: {
-        name: "Career log check-in emails",
-        ask: "Stop the monthly career log email? Your log stays, free, and the bell on your dashboard still asks once a month.",
-        press: "Stop check-in emails",
-        done: "Done. You won't get career log emails any more. Your log stays, and you can turn the email back on in your account settings.",
+        name: "Career log emails",
+        ask: "Stop career log emails? Otto no longer sends them, and the notes you wrote stay in your account.",
+        press: "Stop career log emails",
+        done: "Done. You won't get career log emails. The notes you wrote stay in your account.",
       },
     },
   },
@@ -128,7 +107,7 @@ export default {
     tomorrow: "tomorrow",
     onDay: "on {weekday}",
     role: "For the {role} role.",
-    advice: "Go over the likely questions in your prep before you go.",
+    advice: "Read the job post once more before you go.",
   },
   views: {
     count: { one: "{count} view", other: "{count} views" },
@@ -136,10 +115,8 @@ export default {
     shareBody: "{link} has {views} so far.",
     namedLink: "Your link for “{name}”",
     resumeLink: "Your resume link",
-    portfolioTitle: "Your portfolio got {views} {period}",
     thisWeek: "this week",
     since: "since {day}",
-    portfolioBody: "Counted without you, link previews or search engines.",
   },
   jobs: {
     title: { one: "{count} new match this week", other: "{count} new matches this week" },

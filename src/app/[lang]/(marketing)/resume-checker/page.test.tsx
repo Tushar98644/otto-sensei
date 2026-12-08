@@ -85,7 +85,7 @@ describe("the resume checker page", () => {
     expect(body).toContain(`up to 4 MB and ${UPLOAD_LIMITS.maxPages} pages. A scanned PDF`);
     expect(html).toMatch(/<a[^>]*href="\/job-match"[^>]*>job match check<\/a>/);
     expect(html).toMatch(/<a[^>]*href="\/pricing"[^>]*>what Pro includes<\/a>/);
-    expect(html).toMatch(/<a[^>]*href="\/job-match"[^>]*>Match my resume to a job/);
+    expect(html).toMatch(/<a[^>]*href="\/dashboard\/jobs"[^>]*>See jobs that fit your resume/);
     expect(html).not.toMatch(/btnPri/);
   });
 

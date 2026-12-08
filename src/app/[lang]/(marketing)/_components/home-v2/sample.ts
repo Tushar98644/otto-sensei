@@ -16,18 +16,13 @@ export const SAMPLE = {
     woodgrove: "Woodgrove",
   },
   resumes: 3,
-  // The url bar per tab: Home, Resume check, Jobs, Otto for Chrome (the app's real paths).
-  urls: [
-    "ottosensei.com/dashboard",
-    "ottosensei.com/studio",
-    "ottosensei.com/dashboard/jobs",
-    "careers.northwind.example/apply",
-  ],
+  // The url bar per tab: Jobs, then Otto for Chrome on a job form (the app's real path).
+  urls: ["ottosensei.com/dashboard/jobs", "careers.northwind.example/apply"],
   fillStep: "7 / 12",
 } as const;
 
-// The hero's four tabs, in order: their words live under tabs.long and tabs.short.
-export const TAB_KEYS = ["home", "check", "jobs", "chrome"] as const;
+// The hero's two tabs, in order: their words live under tabs.long and tabs.short.
+export const TAB_KEYS = ["jobs", "chrome"] as const;
 
 export type TabKey = (typeof TAB_KEYS)[number];
 

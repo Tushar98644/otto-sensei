@@ -94,8 +94,8 @@ export default {
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Schreib den Rest deines Lebenslaufs mit Otto.",
-    cta: "Studio öffnen",
-    note: "Erstellen, Prüfen und PDF-Downloads sind kostenlos.",
+    title: "Zeilen im Lebenslauf fertig? Otto findet Jobs, die dazu passen.",
+    cta: "Jobs ansehen, die zu deinem Lebenslauf passen",
+    note: "Otto findet jeden Tag Jobs, die zu deinem Lebenslauf passen.",
   },
 } satisfies Translation<Messages["bulletChecker"]>;

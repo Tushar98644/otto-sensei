@@ -29,32 +29,6 @@ export default {
     footer:
       "Tu reçois cet e-mail parce que ton essai {plan} se termine bientôt. C'est un avis de facturation, il arrive donc même si les e-mails de rappel sont désactivés.",
   },
-  checkin: {
-    noticeTitle: "Ton bilan pour {month}",
-    noticeBody:
-      "Une minute : ce que tu as livré, quelques chiffres et ce que tu as appris ou mené.",
-    subject: "Ton bilan pour {month}, en une minute",
-    lead: "Une minute pour {month} ? Trois questions rapides, à l'oral ou à l'écrit. Passe celles que tu veux.",
-    prompts: {
-      shipped: {
-        label: "Qu'as-tu livré ou amélioré ?",
-        hint: "Une fonctionnalité, un correctif, un processus, une vente.",
-      },
-      numbers: {
-        label: "Des chiffres ?",
-        hint: "Utilisateurs, %, argent, temps gagné. Une estimation suffit.",
-      },
-      learned: {
-        label: "Quelque chose que tu as appris ou mené ?",
-        hint: "Une compétence, un outil, une personne que tu as aidée.",
-      },
-    },
-    nothingNew: "Rien de nouveau ce mois-ci ? Un seul clic sur la page.",
-    free: "Tes notes restent gratuites avec tous les plans. Quand tu chercheras ton prochain emploi, Pro les transforme en lignes de CV qui citent tes propres faits.",
-    button: "Écrire mon bilan",
-    reason:
-      "Tu reçois cet e-mail parce que tu as activé le bilan mensuel du journal de carrière. Une fois par mois.",
-  },
   processorNotice: {
     subject: "Dodo Payments encaisse les paiements de {brand} à partir du {day}",
     intro:
@@ -99,15 +73,15 @@ export default {
       },
       views: {
         name: "E-mails de vues",
-        ask: "Arrêter les e-mails quand quelqu'un ouvre les liens de ton CV ou ton portfolio ? La cloche de ton tableau de bord les affiche toujours.",
+        ask: "Arrêter les e-mails quand quelqu'un ouvre les liens de ton CV ? La cloche de ton tableau de bord les affiche toujours.",
         press: "Arrêter les e-mails de vues",
         done: "C'est fait. Tu ne recevras plus d'e-mails de vues. La cloche de ton tableau de bord les garde.",
       },
       career: {
-        name: "E-mails du bilan du journal de carrière",
-        ask: "Arrêter l'e-mail mensuel du journal de carrière ? Ton journal reste, gratuit, et la cloche de ton tableau de bord te le demande toujours une fois par mois.",
-        press: "Arrêter les e-mails de bilan",
-        done: "C'est fait. Tu ne recevras plus d'e-mails du journal de carrière. Ton journal reste, et tu peux réactiver l'e-mail dans les réglages de ton compte.",
+        name: "E-mails du journal de carrière",
+        ask: "Arrêter les e-mails du journal de carrière ? Otto ne les envoie plus, et les notes que tu as écrites restent dans ton compte.",
+        press: "Arrêter les e-mails du journal",
+        done: "C'est fait. Tu ne recevras pas d'e-mails du journal de carrière. Les notes que tu as écrites restent dans ton compte.",
       },
     },
   },
@@ -136,7 +110,7 @@ export default {
     tomorrow: "demain",
     onDay: "{weekday}",
     role: "Pour le poste de {role}.",
-    advice: "Revois les questions probables dans ta préparation avant d'y aller.",
+    advice: "Relis l'offre d'emploi avant d'y aller.",
   },
   views: {
     count: { one: "{count} vue", other: "{count} vues" },
@@ -144,11 +118,8 @@ export default {
     shareBody: "{link} compte {views} jusqu'ici.",
     namedLink: "Ton lien pour « {name} »",
     resumeLink: "Le lien de ton CV",
-    portfolioTitle: "Ton portfolio a eu {views} {period}",
     thisWeek: "cette semaine",
     since: "depuis le {day}",
-    portfolioBody:
-      "Sans compter tes propres visites, les aperçus de liens ni les moteurs de recherche.",
   },
   jobs: {
     title: {

@@ -13,7 +13,6 @@ export default {
     trial: "Connecte-toi pour démarrer ton essai",
     upgrade: "Connecte-toi pour changer de forfait",
     jobs: "Connecte-toi pour voir tes offres compatibles",
-    portfolio: "Connecte-toi pour créer ton portfolio",
   },
   otto: "Utilise Google, ou je t'envoie un code à 6 chiffres par e-mail. Aucun mot de passe à retenir.",
   studio: "Tu veux juste vérifier un CV ? <link>Ouvre le studio</link>. Pas besoin de compte.",

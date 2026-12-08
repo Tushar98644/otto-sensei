@@ -1,8 +1,7 @@
 "use client";
 
-import { CircleX, MailX, MessagesSquare } from "lucide-react";
+import { CircleX, MailX } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useMessages } from "@/i18n/client";
@@ -21,7 +20,6 @@ export type MoveAnswer = {
   interviewAt: number | null;
   // Minutes after midnight on this device's clock; null with no time typed.
   interviewTime: number | null;
-  prepare: boolean;
 };
 
 const WIDTH_PX = 320;
@@ -29,12 +27,10 @@ const GUTTER_PX = 12;
 
 export function MovePopover({
   ask,
-  pro,
   onAnswer,
   onCancel,
 }: {
   ask: MoveAsk;
-  pro: boolean | null;
   onAnswer: (answer: MoveAnswer) => void;
   onCancel: () => void;
 }) {
@@ -91,15 +87,15 @@ export function MovePopover({
     };
   }, []);
 
-  function interview(prepare: boolean) {
+  function interview() {
     const interviewAt = day ? fromDateInput(day) : null;
     const interviewTime = interviewAt === null ? null : fromTimeInput(time);
-    onAnswer({ status: "interview", interviewAt, interviewTime, prepare });
+    onAnswer({ status: "interview", interviewAt, interviewTime });
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    interview(false);
+    interview();
   }
 
   return (
@@ -127,7 +123,6 @@ export function MovePopover({
                   status: "rejected",
                   interviewAt: null,
                   interviewTime: null,
-                  prepare: false,
                 })
               }
             >
@@ -142,7 +137,6 @@ export function MovePopover({
                   status: "no_reply",
                   interviewAt: null,
                   interviewTime: null,
-                  prepare: false,
                 })
               }
             >
@@ -187,15 +181,6 @@ export function MovePopover({
           <div className="flex flex-wrap gap-2">
             <Button type="submit" size="sm">
               {t.move}
-            </Button>
-            <Button type="button" variant="secondary" size="sm" onClick={() => interview(true)}>
-              <MessagesSquare aria-hidden />
-              {t.movePrepare}
-              {pro === false ? (
-                <Badge variant="ink" className="h-5 px-1.5">
-                  Pro
-                </Badge>
-              ) : null}
             </Button>
           </div>
           <Button type="button" variant="ghost" size="sm" className="self-start" onClick={onCancel}>

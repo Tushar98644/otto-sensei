@@ -18,7 +18,7 @@ describe("the Otto for Chrome band", () => {
   it("is the page's #chrome section with its own title", async () => {
     const html = renderToStaticMarkup(await ChromeBand());
     expect(html).toMatch(/^<section id="chrome"/);
-    expect(text(html)).toContain("Otto fills the forms. You press Submit.");
+    expect(text(html)).toContain("See your match on the post. Let Otto fill the form.");
   });
 
   it("calls Fill with Otto a Pro and Max tool, as the extension's plan rules do", async () => {
@@ -36,7 +36,7 @@ describe("the Otto for Chrome band", () => {
   it("promises what the extension does: it never presses Submit", async () => {
     const page = text(renderToStaticMarkup(await ChromeBand()));
     expect(page).toContain("Greenhouse, Lever, Ashby and Workday");
-    expect(page).toContain("Never presses Submit");
+    expect(page).toContain("never presses Submit");
     expect(page).toContain("Leaves gender and consent questions to you");
   });
 

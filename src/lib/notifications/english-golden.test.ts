@@ -1,13 +1,12 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { LOCALES, type Locale } from "@/i18n/config";
-import { checkinEmail, checkinNotice } from "@/lib/career-log/checkin-email";
 import { followUpNotices, type DueApplication } from "./follow-up";
 import { interviewSoonNotice } from "./interview-soon";
 import { emailMessages } from "./locale";
 import { processorNoticeEmail, processorNoticeLinks } from "./processor-notice";
 import { trialEndingEmail, trialEndingNotice } from "./trial-ending";
 import { unsubscribeCopy, unsubscribePage } from "./unsubscribe-page";
-import { portfolioViewsNotice, shareViewNotice } from "./view-alerts";
+import { shareViewNotice } from "./view-alerts";
 import { matchesNotice } from "./weekly-jobs";
 
 // Every email and bell notice in English, saved before the builders took a locale: English must never change.
@@ -59,23 +58,6 @@ function render(locale: Locale) {
         locale,
       ),
     ],
-    checkinEmails: [
-      checkinEmail({
-        to: "maya@example.com",
-        month: "2026-11",
-        url: "https://otto.test/c?a=1&b=2",
-        links,
-        locale,
-      }),
-      checkinEmail({
-        to: "maya@example.com",
-        month: "2027-01",
-        url: "https://otto.test/c",
-        links: { ...links, unsubscribeUrl: null },
-        locale,
-      }),
-    ],
-    checkinNotices: [checkinNotice("2026-11", locale), checkinNotice("2027-05", locale)],
     processorNotice: processorNoticeEmail({
       to: "maya@example.com",
       startsOn: Date.UTC(2026, 11, 1),
@@ -164,8 +146,6 @@ function render(locale: Locale) {
       shareViewNotice("Maya Chen, Stripe", 3, locale),
       shareViewNotice("", 1, locale),
       shareViewNotice("  ", 1_204, locale),
-      portfolioViewsNotice(12, NOW - 7 * DAY, NOW, locale),
-      portfolioViewsNotice(1, Date.UTC(2026, 10, 2), NOW, locale),
     ],
     jobs: [
       matchesNotice({ fresh: 1, names: ["Designer at Figma"], free: false }, locale),
@@ -177,9 +157,9 @@ function render(locale: Locale) {
 }
 
 function renderAll(locale: Locale) {
-  const plain = render(locale).checkinEmails;
+  const plain = render(locale).trialEmails;
   process.env.EMAIL_POSTAL_ADDRESS = "1 Main St, Springfield";
-  return { ...render(locale), checkinWithoutAddress: plain };
+  return { ...render(locale), trialWithoutAddress: plain };
 }
 
 // The fixed words of every English message, two words or longer, as they would sit in the output.

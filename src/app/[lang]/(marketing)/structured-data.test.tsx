@@ -17,18 +17,9 @@ import AtsGuidePage, { generateMetadata as guideMetadata } from "./ats/[system]/
 import { generateMetadata as atsMetadata } from "./ats/page";
 import ComparePage, { generateMetadata as compareMetadata } from "./compare/[competitor]/page";
 import { generateMetadata as compareIndexMetadata } from "./compare/page";
-import CoverLetterPage, {
-  generateMetadata as coverLetterMetadata,
-} from "./cover-letter-generator/page";
-import InterviewPrepPage, {
-  generateMetadata as interviewPrepMetadata,
-} from "./interview-prep/page";
 import TrackerPage, { generateMetadata as trackerMetadata } from "./job-application-tracker/page";
 import FreeToolsPage, { generateMetadata as freeToolsMetadata } from "./free-tools/page";
 import JobMatchPage, { generateMetadata as jobMatchMetadata } from "./job-match/page";
-import PortfolioPage, {
-  generateMetadata as portfolioMetadata,
-} from "./portfolio-website-builder/page";
 import HomePage, { generateMetadata as homeMetadata } from "../(home)/page";
 import PricingPage, { generateMetadata as pricingMetadata } from "./pricing/page";
 import { generateMetadata as privacyMetadata } from "./privacy/page";
@@ -121,10 +112,7 @@ describe("FAQ markup", () => {
     ["free tools", async () => renderToStaticMarkup(await FreeToolsPage())],
     ["resume templates", async () => renderToStaticMarkup(await ResumeTemplatesPage())],
     ["resume builder", async () => renderToStaticMarkup(await ResumeBuilderPage())],
-    ["cover letter generator", async () => renderToStaticMarkup(await CoverLetterPage())],
     ["job application tracker", async () => renderToStaticMarkup(await TrackerPage())],
-    ["interview prep", async () => renderToStaticMarkup(await InterviewPrepPage())],
-    ["portfolio website builder", async () => renderToStaticMarkup(await PortfolioPage())],
     ...ROLE_EXAMPLES.map((example): [string, () => Promise<string>] => [
       `the ${example.slug} example`,
       () => exampleHtml(example.slug),
@@ -182,7 +170,9 @@ describe("page JSON-LD", () => {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0" },
     });
-    expect(String(extensions[0]?.description)).toMatch(/Fill with Otto come with Pro/);
+    expect(String(extensions[0]?.description)).toMatch(
+      /Fill with Otto and Draft with Otto come with Pro/,
+    );
     expect(html).toContain(`href="${CHROME_STORE_URL}"`);
     const [list] = ofType(html, "ItemList");
     const urls = (list?.itemListElement as { url: string }[]).map((item) => item.url);
@@ -269,10 +259,7 @@ async function publicMetadata(): Promise<[string, Metadata][]> {
     ["/job-match", await jobMatchMetadata()],
     ["/free-tools", await freeToolsMetadata()],
     ["/resume-builder", await builderMetadata()],
-    ["/cover-letter-generator", await coverLetterMetadata()],
     ["/job-application-tracker", await trackerMetadata()],
-    ["/interview-prep", await interviewPrepMetadata()],
-    ["/portfolio-website-builder", await portfolioMetadata()],
     ["/resume-examples", await examplesMetadata()],
     ...(await Promise.all(
       ROLE_EXAMPLES.map(async ({ slug }): Promise<[string, Metadata]> => [

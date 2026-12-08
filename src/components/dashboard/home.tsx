@@ -2,29 +2,28 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Suspense, useMemo, useState } from "react";
-import { HomeCheckin } from "@/components/career-log/home-checkin";
+import { Suspense, useMemo } from "react";
+import { useExtensionStatus } from "@/components/extension/use-extension-connection";
 import { RecapHome } from "@/components/recap/recap-home";
 import { OttoMark } from "@/components/site/otto-mark";
 import { ROUTES } from "@/components/site/routes";
-import { useNow } from "@/components/studio/use-now";
 import { preload, useLazy } from "@/components/ui/lazy";
 import { Skeleton } from "@/components/ui/skeleton";
 import { BRAND } from "@/config/brand";
 import { useFormat, useMessages } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
-import { createSampleResume } from "@/lib/resume/sample";
 import { ownResumes } from "@/lib/setup/checklist";
 import { useResumeList } from "@/lib/store/resume-store";
 import { useFirstLoadPending } from "@/lib/sync/use-cloud-sync";
 import { cn } from "@/lib/utils";
-import { useApplications } from "./applications/use-applications";
 import { groupResumes } from "./group-resumes";
-import { ActionCards } from "./home/action-cards";
+import { BoardSummary } from "./home/board-summary";
+import { ExtensionStatus } from "./home/extension-status";
 import { homeGreeting } from "./home/greeting";
-import { leadBrief, UpNext, UpNextSkeleton } from "./home/up-next";
-import { useUpNext } from "./home/use-up-next";
-import { useBriefSettled } from "./interview/today-brief";
+import { MatchesCard } from "./home/matches-card";
+import { UpNext, UpNextSkeleton } from "./home/up-next";
+import { useHomeMatches } from "./home/use-home-matches";
+import { useUpNext, type UpNext as UpNextState } from "./home/use-up-next";
 import { recentResumes } from "./library";
 import { NewResumeMenu } from "./new-resume-menu";
 import { PageHeader } from "./page-header";
@@ -35,14 +34,20 @@ preload(resumeSections);
 
 const RECENT = 3;
 
+// The cards at the top already carry these two steps, so Up next doesn't repeat them.
+function withoutCardSteps(state: UpNextState): UpNextState {
+  const steps = state.steps.filter(
+    (step) => step.kind !== "setup" || (step.id !== "extension" && step.id !== "matches"),
+  );
+  return { ...state, steps };
+}
+
 export function DashboardHome() {
   const t = useMessages("dashboard");
   const format = useFormat();
   const loading = useFirstLoadPending();
   const resumes = useResumeList();
-  const applications = useApplications();
   const actions = useStudioActions();
-  const [sample] = useState(() => createSampleResume(0));
   const own = useMemo(() => ownResumes(resumes), [resumes]);
   const ownGroups = useMemo(() => groupResumes(own).length, [own]);
   const recent = useMemo(() => recentResumes(resumes, RECENT), [resumes]);
@@ -53,15 +58,11 @@ export function DashboardHome() {
     format,
   );
   const parts = useLazy(resumeSections, true);
-  const steps = useUpNext();
-  const now = useNow();
-  // The lead's brief grows the card once it answers, so the steps show with it.
-  const briefSettled = useBriefSettled(steps ? leadBrief(steps, now) : null);
-  const upNext = briefSettled ? steps : null;
-
-  const latest = recent[0] ?? null;
-  const tailorBase = own.find((resume) => resume.tailor === null) ?? null;
-  const logged = applications.status === "ready" && applications.items.length > 0;
+  const upNext = useUpNext();
+  const matches = useHomeMatches(resumes, own);
+  const extension = useExtensionStatus();
+  // Matches need a resume: until there is one, the first-run steps lead the page.
+  const matching = !loading && own.length > 0;
 
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
@@ -93,33 +94,30 @@ export function DashboardHome() {
         {loading ? <Skeleton className="mt-2 h-11 w-[30rem] max-w-full rounded-xl" /> : null}
       </PageHeader>
 
+      {matching ? (
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <MatchesCard matches={matches} />
+          <ExtensionStatus status={extension} />
+        </div>
+      ) : null}
+
       {/* Until the steps are known nothing is drawn below them, so the page only grows downward. */}
-      {upNext ? (
-        <UpNext state={upNext} actions={actions} hasSample={samples > 0} />
-      ) : (
+      {upNext && !loading ? (
+        <UpNext
+          state={matching ? withoutCardSteps(upNext) : upNext}
+          actions={actions}
+          hasSample={samples > 0}
+        />
+      ) : matching ? null : (
         <UpNextSkeleton />
       )}
-      {upNext ? (
+      {upNext && !loading ? (
         <>
-          <HomeCheckin />
+          <BoardSummary resumes={resumes} />
+
           <Suspense fallback={null}>
             <RecapHome />
           </Suspense>
-
-          <ActionCards actions={actions} latest={latest} pageResume={latest ?? sample} />
-
-          {parts && !loading && own.length > 0 ? (
-            <parts.AtAGlance own={own} actions={actions} />
-          ) : null}
-          {parts && !loading && applications.status === "ready" && (own.length > 0 || logged) ? (
-            <parts.WhatsWorking
-              applications={applications.items}
-              resumes={resumes}
-              variant="home"
-              onTailor={tailorBase ? () => actions.open(tailorBase.id, "tailor") : null}
-            />
-          ) : null}
-          {parts ? <parts.SkillGapCard /> : null}
 
           {loading || resumes.length > 0 ? (
             <section aria-labelledby="recent-heading" className="flex flex-col gap-5">

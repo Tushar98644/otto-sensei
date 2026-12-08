@@ -4,16 +4,9 @@ import { getMessages } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 import { CheckResumeLink } from "./check-resume-link";
 import { HOME_ANCHORS, type HomeContext, loadHomeContext } from "./context";
+import { ExtensionLink } from "./extension-link";
 import s from "./hero.module.css";
-import { HeroCards } from "./hero-cards";
-import {
-  ChromePane,
-  CheckPane,
-  type HeroMessages,
-  HomePane,
-  JobsPane,
-  OttoMark,
-} from "./hero-panes";
+import { ChromePane, type HeroMessages, JobsPane, OttoMark } from "./hero-panes";
 import { HeroPhone } from "./hero-phone";
 import { HeroTabList, HeroTabPanel, HeroTabs } from "./hero-tabs";
 import { Icon, type IconName } from "./icons";
@@ -21,13 +14,11 @@ import { SAMPLE, TAB_KEYS, type TabKey } from "./sample";
 import ui from "./ui.module.css";
 
 const TAB_ICONS: Record<TabKey, IconName> = {
-  home: "house",
-  check: "scan",
   jobs: "search",
   chrome: "puzzle",
 };
 
-// The tilted window over 900px: a notch of tabs, a url bar that follows them, the panes and two floating cards.
+// The tilted window over 900px: a notch of tabs, a url bar that follows them and the panes.
 function HeroStage({ t, ctx }: { t: HeroMessages; ctx: HomeContext }) {
   const tabs = TAB_KEYS.map((key) => ({
     label: t.tabs.long[key],
@@ -65,22 +56,15 @@ function HeroStage({ t, ctx }: { t: HeroMessages; ctx: HomeContext }) {
               </div>
               <div className={s.panes}>
                 <HeroTabPanel index={0}>
-                  <HomePane t={t} />
-                </HeroTabPanel>
-                <HeroTabPanel index={1}>
-                  <CheckPane t={t} />
-                </HeroTabPanel>
-                <HeroTabPanel index={2}>
                   <JobsPane t={t} ctx={ctx} />
                 </HeroTabPanel>
-                <HeroTabPanel index={3}>
+                <HeroTabPanel index={1}>
                   <ChromePane t={t} />
                 </HeroTabPanel>
               </div>
             </div>
           </div>
         </div>
-        <HeroCards t={t} />
         <div className={s.fade} />
       </div>
     </HeroTabs>
@@ -89,12 +73,12 @@ function HeroStage({ t, ctx }: { t: HeroMessages; ctx: HomeContext }) {
 
 export async function HomeHero() {
   const [t, ctx] = await Promise.all([getMessages("homeHero"), loadHomeContext()]);
-  const sampleDay = `#${HOME_ANCHORS.today}`;
+  const chrome = `#${HOME_ANCHORS.chrome}`;
   return (
     <section aria-labelledby="hero-title" className={cn(ui.rail, s.hero)}>
       <div className={s.bg} aria-hidden="true" />
       <div className={cn(ui.wrap, s.copy)}>
-        <a className={s.announce} href={sampleDay}>
+        <a className={s.announce} href={chrome}>
           <span className={s.tag}>{t.announce.tag}</span>
           <span>{rich(t.announce.text)}</span>
           <Icon name="arrow" className={ui.iSm} />
@@ -107,13 +91,11 @@ export async function HomeHero() {
         <div className={cn(ui.ctas, s.ctas)}>
           <CheckResumeLink
             id={HERO_CTA_ID}
-            copy={{ check: t.cta.check, continueWith: t.cta.continueWith }}
+            copy={{ check: t.cta.add, continueWith: t.cta.continueWith }}
             className={cn(ui.btn, ui.btnLg, ui.btnPri)}
             trailing={<Icon name="arrow" />}
           />
-          <a className={cn(ui.btn, ui.btnLg, ui.btnGhost)} href={sampleDay}>
-            {t.cta.sample}
-          </a>
+          <ExtensionLink className={cn(ui.btn, ui.btnLg, ui.btnGhost)} label={t.cta.extension} />
         </div>
         <ul className={s.assure}>
           {Object.values(t.assure).map((line) => (

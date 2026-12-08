@@ -1,7 +1,7 @@
 import type { Messages } from "..";
 import type { Translation } from "../../types";
 
-// Product and tool pages (resume builder, cover letters, tracker, interview prep, portfolio), in French.
+// Product and tool pages (resume builder, tracker), in French.
 export default {
   common: {
     breadcrumb: "Fil d'Ariane",
@@ -34,21 +34,9 @@ export default {
       title: "Comparer Otto Sensei",
       text: "Ce qui distingue Otto de {names}, d'après les propres pages de chaque produit.",
     },
-    coverLetters: {
-      title: "Générateur de lettres de motivation par IA",
-      text: "Lettres de motivation, messages de prise de contact et réponses aux questions de candidature, à partir de ton CV et de l'offre d'emploi.",
-    },
     tracker: {
       title: "Suivi des candidatures",
       text: "Tes candidatures sur un seul tableau, avec le CV envoyé, des rappels de relance et les dates d'entretien.",
-    },
-    interviewPrep: {
-      title: "Préparation aux entretiens par IA",
-      text: "Les questions probables, des histoires tirées de tes propres lignes de CV et des questions à poser, pour chaque entretien.",
-    },
-    portfolio: {
-      title: "Créateur de site portfolio",
-      text: "Un site portfolio créé à partir de ton CV dans l'un des {count} modèles, hébergé avec ton propre lien.",
     },
   },
   builder: {
@@ -195,99 +183,6 @@ export default {
       note: "Gratuit, et sans compte.",
     },
   },
-  coverLetters: {
-    meta: {
-      title: "Générateur de lettre de motivation par IA, à partir de ton CV",
-      description:
-        "Otto rédige des lettres de motivation, des messages de prise de contact et des réponses de candidature à partir de ton CV et de l'offre, et signale toute ligne qu'il ne peut pas justifier. Inclus avec {pro}.",
-    },
-    crumb: "Générateur de lettres de motivation",
-    eyebrow: "Lettres de motivation · {pro}",
-    title: "Un générateur de lettres de motivation par IA",
-    titleEm: "qui s'en tient à tes faits.",
-    action: "Rédiger une lettre de motivation",
-    planNote:
-      "Inclus avec {pro}, {price} par mois pour {letters} lettres, messages, réponses et préparations d'entretien.",
-    check: {
-      title: "Vérifie la compatibilité avant d'écrire",
-      text: "Une lettre fait plus d'effet quand ton CV montre déjà ce que demande l'offre. Le test de compatibilité et la vue recruteur sont gratuits, sans carte bancaire.",
-    },
-    closing: {
-      title: "Une lettre pour chaque offre, à partir de ton propre CV.",
-      art: "Otto la loutre, qui montre une lettre",
-    },
-    intro:
-      "Colle une offre d'emploi ou son lien. Otto rédige la lettre de motivation à partir de cette offre et de ton CV, et signale tout ce que tu devrais vérifier avant de l'envoyer.",
-    featuresTitle: "Ce qu'Otto rédige pour toi",
-    features: {
-      letter: {
-        title: "Une lettre de motivation pour chaque offre",
-        text: "Trois paragraphes courts : le poste et ton meilleur atout pour lui, deux ou trois résultats qui répondent à ce que l'offre demande le plus, puis pourquoi ce poste. La formule d'appel et la formule de politesse sont ajoutées pour toi.",
-      },
-      answers: {
-        title: "Réponses aux questions de candidature",
-        text: "Colle une question comme « Pourquoi voulez-vous travailler chez nous ? » et Otto y répond à partir de ton CV. Tout ce que personne d'autre que toi ne sait, comme une date de début ou un salaire, devient un blanc entre crochets à compléter.",
-      },
-      outreach: {
-        title: "Prises de contact, relances et remerciements",
-        text: "Un court e-mail et un message LinkedIn pour quelqu'un dans l'entreprise, une relance quand une candidature reste sans réponse, et un message de remerciement après un entretien.",
-      },
-      facts: {
-        title: "Rien d'inventé",
-        text: "Otto écrit uniquement à partir de ton CV et de l'offre d'emploi. Si un brouillon contient un chiffre absent de ton CV, un verbe plus fort que celui de ta ligne ou une formule toute faite, il le signale pour que tu le vérifies.",
-      },
-      style: {
-        title: "Ton style, ton orthographe",
-        text: "Choisis un ton ({tones}), une longueur standard ou plus courte, et l'orthographe américaine ou britannique. Règle-le une fois et chaque lettre le suit.",
-      },
-      send: {
-        title: "Prête à envoyer",
-        text: "Copie-la, ouvre-la dans un e-mail, ou télécharge-la en PDF ou en Word. Chacune est conservée avec l'offre pour laquelle elle a été écrite.",
-      },
-    },
-    steps: {
-      job: {
-        title: "Choisis l'offre",
-        text: "Choisis une offre enregistrée, une candidature de ton tableau ou une copie adaptée de ton CV. Ou colle une offre d'emploi ou son lien.",
-      },
-      kind: {
-        title: "Choisis quoi écrire",
-        text: "Une lettre de motivation, une réponse à une question de candidature ou un message de prise de contact. Otto l'écrit à partir de ton CV et de l'offre.",
-      },
-      send: {
-        title: "Vérifie et envoie",
-        text: "Lis le brouillon, corrige ce qu'Otto a signalé, puis copie-le, envoie-le par e-mail ou télécharge-le.",
-      },
-    },
-    faq: {
-      free: {
-        question: "Le générateur de lettres de motivation par IA est-il gratuit ?",
-        answer:
-          "Il est inclus avec {pro} et {max}. {pro} coûte {price} par mois et inclut {letters} par mois, à partager entre lettres de motivation, messages de prise de contact, réponses et préparation aux entretiens. Avec {free}, la vérification de ton CV, sa modification et les téléchargements PDF restent gratuits. <link>Voir tous les forfaits</link>.",
-      },
-      madeUp: {
-        question: "Otto va-t-il inventer des choses ?",
-        answer:
-          "Non. Il écrit uniquement à partir de ton CV et de l'offre d'emploi, puis vérifie le brouillon par rapport aux deux. Un chiffre absent de ton CV, un verbe plus fort que celui de ta ligne ou une formule toute faite est signalé, pour que tu puisses le corriger, ou le garder si c'est vrai.",
-      },
-      link: {
-        question: "Peut-il écrire à partir du lien d'une offre ?",
-        answer:
-          "Oui. Colle le lien et Otto lit l'offre. Si un site refuse de la partager, colle plutôt le texte de l'offre.",
-      },
-      tone: {
-        question: "Puis-je changer le ton ou la longueur ?",
-        answer:
-          "Oui. Choisis un ton {tones}, une longueur standard ou plus courte, l'orthographe américaine ou britannique, et ta propre formule de politesse. Tu peux aussi laisser une note à Otto, comme « Mentionne que j'accepte de déménager. »",
-      },
-      why: {
-        question: "Comment répond-il à « Pourquoi voulez-vous travailler chez nous ? »",
-        answer:
-          "Colle la question et choisis l'offre. Otto répond à partir de ton CV et de l'offre en un ou deux courts paragraphes. Tout ce que personne d'autre que toi ne sait, comme ce qui t'attire dans l'entreprise, devient un blanc entre crochets à compléter.",
-      },
-    },
-    tones: { natural: "naturel", warm: "chaleureux", direct: "direct", formal: "formel" },
-  },
   tracker: {
     meta: {
       title: "Suivi des candidatures avec mises à jour par e-mail",
@@ -328,7 +223,7 @@ export default {
       },
       interviews: {
         title: "Les dates d'entretien",
-        text: "Ajoute le jour et l'heure de l'entretien, puis ajoute-le à ton agenda avec un rappel pour t'entraîner la veille au matin.",
+        text: "Ajoute le jour et l'heure de l'entretien, et Otto te le rappelle dans la cloche le matin même.",
       },
       emails: {
         title: "Mises à jour depuis tes e-mails de candidature ({pro})",
@@ -378,190 +273,6 @@ export default {
         question: "Puis-je voir quel CV décroche des entretiens ?",
         answer:
           "Oui. Chaque candidature garde le CV envoyé, donc le tableau compte les entretiens et les offres d'embauche obtenus par chaque version. Dès que deux versions ont chacune {minForRate} candidatures ou plus, Otto compare leurs taux d'entretien.",
-      },
-    },
-  },
-  interviewPrep: {
-    meta: {
-      title: "Préparation aux entretiens par IA, à partir de ton CV et de l'offre",
-      description:
-        "Prépare chaque entretien avec les questions probables, des histoires tirées de tes propres lignes de CV et des questions à poser. Les postes techniques ont aussi droit à un entretien technique.",
-    },
-    crumb: "Préparation aux entretiens",
-    eyebrow: "Préparation aux entretiens · {pro}",
-    title: "Une préparation aux entretiens par IA",
-    titleEm: "construite à partir de ton propre CV.",
-    action: "Préparer un entretien",
-    planNote:
-      "Inclus avec {pro}, {price} par mois pour {letters} préparations d'entretien, lettres, messages et réponses.",
-    check: {
-      title: "Vois ce que demande l'offre",
-      text: "Le test de compatibilité liste les compétences citées dans une offre et où ton CV montre chacune d'elles : un bon point de départ pour ta préparation. C'est gratuit, sans connexion.",
-    },
-    closing: {
-      title: "Arrive en sachant ce que tu vas dire.",
-      art: "Otto la loutre, qui réfléchit à une question d'entretien",
-    },
-    intro:
-      "Choisis l'offre et le CV que tu as envoyé. Otto construit ta préparation à partir des deux : les questions qu'on va probablement te poser, des histoires tirées de tes propres lignes de CV et des questions à leur poser.",
-    featuresTitle: "Ce que contient chaque dossier de préparation",
-    features: {
-      questions: {
-        title: "Les questions probables, étape par étape",
-        text: "De l'ouverture à la conclusion, chaque question indique ce que le recruteur cherche à évaluer, les points à aborder et la relance à prévoir.",
-      },
-      stories: {
-        title: "Des histoires tirées de tes propres lignes",
-        text: "Chaque histoire part d'une ligne de ton CV, racontée en situation, tâche, action et résultat. Ce que ton CV ne dit pas reste un blanc à compléter, jamais inventé.",
-      },
-      technical: {
-        title: "Un entretien technique pour les postes techniques",
-        text: "Pour {roles} types de postes, des ingénieurs et data scientists aux product managers et designers : des questions approfondies sur ton propre travail, les concepts clés du poste, et une question de conception, une étude de cas ou un exercice. Chacun indique ce que couvre une bonne réponse et les erreurs à éviter.",
-      },
-      ask: {
-        title: "Des questions à leur poser",
-        text: "Quatre ou cinq questions pour la fin de l'entretien, sur le produit, l'équipe ou les objectifs mentionnés dans l'offre. Aucune sur la rémunération ou les congés.",
-      },
-      practice: {
-        title: "Mode entraînement",
-        text: "Otto joue le recruteur, une question à la fois. Réponds à voix haute avec le micro ou par écrit, avec un minuteur de deux minutes et ton plan à portée de main. Puis reprends celles que tu as ratées.",
-      },
-      day: {
-        title: "Le jour J, tout est prêt",
-        text: "Ajoute l'entretien à ton agenda avec un rappel pour t'entraîner la veille au matin, ou imprime le dossier pour le relire en chemin.",
-      },
-    },
-    steps: {
-      job: {
-        title: "Choisis l'offre",
-        text: "Une candidature qui arrive dans Entretien t'attend avec un bouton Préparer. Ou pars du lien d'une offre, de son annonce, ou simplement de l'intitulé du poste.",
-      },
-      setup: {
-        title: "Vérifie les réglages",
-        text: "Utilise le CV que tu as envoyé. Otto choisit l'entretien technique selon l'offre ; change le type de poste, ou le niveau (de {firstLevel} à {lastLevel}), si tu veux.",
-      },
-      practice: {
-        title: "Lis, complète, entraîne-toi",
-        text: "Parcours les questions et les histoires, remplis chaque blanc avec tes propres faits, puis lance le mode entraînement.",
-      },
-    },
-    faq: {
-      free: {
-        question: "La préparation aux entretiens par IA est-elle gratuite ?",
-        answer:
-          "Elle est incluse avec {pro} et {max}. Chaque dossier de préparation compte dans le même quota mensuel que les lettres de motivation et les messages : {letters} par mois avec {pro} et {maxLetters} avec {max}. {pro} coûte {price} par mois.",
-      },
-      backUp: {
-        question: "Va-t-elle me donner des réponses que je ne peux pas justifier ?",
-        answer:
-          "Non. Les faits qui te concernent viennent uniquement de ton CV. Quand une réponse a besoin d'un élément que ton CV ne mentionne pas, Otto laisse une question entre crochets, comme « [Combien de personnes l'ont utilisé ?] », à laquelle tu réponds toi-même. Dans l'entretien technique, les connaissances générales sont présentées comme des conseils, jamais comme quelque chose que tu as fait.",
-      },
-      roles: {
-        question: "Quels postes ont droit à un entretien technique ?",
-        answer:
-          "{roles} types, des ingénieurs backend, frontend et IA/ML aux data analysts, product managers et designers. Otto en choisit un d'après l'intitulé du poste et l'offre, et tu peux le changer ou le désactiver.",
-      },
-      aloud: {
-        question: "Puis-je m'entraîner à voix haute ?",
-        answer:
-          "Oui. En mode entraînement, appuie sur le micro et réponds à voix haute : ta réponse s'affiche en texte. Marque chaque question comme faite ou à retravailler ; les notes que tu gardes restent dans ton navigateur.",
-      },
-      noPost: {
-        question: "Puis-je me préparer sans l'offre d'emploi ?",
-        answer:
-          "Oui. Colle l'offre en entier pour des questions plus précises, ou laisse-la de côté et Otto partira de l'intitulé du poste.",
-      },
-    },
-    levels: { junior: "junior", mid: "confirmé", senior: "senior", staff: "expert" },
-  },
-  portfolio: {
-    meta: {
-      title: "Du CV au site portfolio, en {designs} modèles",
-      description:
-        "Transforme ton CV en site portfolio. Choisis l'un des {designs} modèles, Otto le remplit à partir de ton CV, et on l'héberge avec ton propre lien. Inclus avec {pro}.",
-    },
-    crumb: "Créateur de site portfolio",
-    eyebrow: "Site portfolio · {pro}",
-    title: "Du CV au site portfolio,",
-    titleEm: "hébergé avec ton propre lien.",
-    action: "Créer mon portfolio",
-    planNote: "Inclus avec {pro}, {price} par mois, hébergement compris.",
-    check: {
-      title: "Pars d'un CV qui se lit bien",
-      text: "Ton portfolio est construit à partir de ton CV, alors vérifie-le d'abord : vois ce que le logiciel de recrutement lit dans ton fichier, ou compare-le à une offre. Les deux sont gratuits.",
-    },
-    closing: {
-      title: "Ton CV, devenu un site à part entière.",
-      art: "Otto la loutre, qui fait coucou",
-    },
-    intro:
-      "Choisis l'un des {designs} modèles et Otto le remplit à partir de ton CV : tes projets, ton expérience, tes compétences et tes liens. On l'héberge avec ton propre lien, donc tu n'as rien à configurer.",
-    featuresTitle: "Ce que tu obtiens",
-    features: {
-      designs: {
-        title: "{designs} modèles",
-        text: "D'une colonne sobre à une page sombre avec de grands projets mis en avant. Ouvre chacun en plein écran avec ton propre CV dedans avant de choisir.",
-      },
-      filled: {
-        title: "Rempli à partir de ton CV",
-        text: "Otto rédige la présentation, les projets, l'expérience, les compétences, la formation et les liens à partir de ton CV. Modifie n'importe quelle partie, ou masque une section dont tu n'as pas besoin.",
-      },
-      hosted: {
-        title: "Hébergé avec ton propre lien",
-        text: "La page a un lien qui contient ton nom, et on l'héberge. Si tu changes le nom plus tard, l'ancien lien continue de fonctionner pendant {redirectDays} jours.",
-      },
-      sync: {
-        title: "Synchronisé avec ton CV",
-        text: "Avec la synchronisation activée, les modifications de ton CV apparaissent toutes seules sur la page. Désactive-la pour ne mettre à jour la page que quand tu le décides.",
-      },
-      private: {
-        title: "Tes infos privées restent cachées",
-        text: "Ton e-mail et ton téléphone sont masqués au départ, et les moteurs de recherche sont priés d'ignorer la page jusqu'à ce que tu les laisses la trouver.",
-      },
-      views: {
-        title: "Vues et GitHub",
-        text: "Vois combien de fois ta page a été consultée. Connecte GitHub et la page peut aussi afficher tes chiffres GitHub.",
-      },
-    },
-    steps: {
-      pick: {
-        title: "Choisis un CV et un modèle",
-        text: "Vois chaque modèle avec ton propre CV dedans, puis choisis-en un. Otto le remplit.",
-      },
-      check: {
-        title: "Vérifie ce qu'Otto a écrit",
-        text: "Modifie le texte, masque des sections, et choisis d'afficher ou non ton e-mail et ton téléphone.",
-      },
-      publish: {
-        title: "Publie et partage",
-        text: "Rien n'est mis en ligne tant que tu ne publies pas. Ensuite, envoie le lien aux recruteurs, ou mets-le sur ton CV et sur LinkedIn.",
-      },
-    },
-    faq: {
-      free: {
-        question: "Le site portfolio est-il gratuit ?",
-        answer:
-          "Les portfolios sont inclus avec {pro} et {max}, hébergement compris. {pro} coûte {price} par mois. Si ton forfait prend fin, la page est mise hors ligne, mais elle et ses réglages sont conservés : elle revient telle quelle quand tu reviens.",
-      },
-      code: {
-        question: "Dois-je savoir coder ou acheter un hébergement ?",
-        answer:
-          "Non. Otto construit la page à partir de ton CV et on l'héberge. Il n'y a rien à installer ni de nom de domaine à acheter.",
-      },
-      google: {
-        question: "Google trouvera-t-il mon portfolio ?",
-        answer:
-          "Seulement si tu le veux. Tant que tu n'as pas activé « Laisser les moteurs de recherche la trouver », les moteurs de recherche sont priés de garder la page hors de leurs résultats.",
-      },
-      update: {
-        question: "Que se passe-t-il quand je mets à jour mon CV ?",
-        answer:
-          "Avec la synchronisation activée, la page reprend la modification toute seule. Sans synchronisation, Otto te prévient que le CV a changé, et tu mets à jour la page quand tu veux.",
-      },
-      design: {
-        question: "Puis-je changer de modèle plus tard ?",
-        answer:
-          "Oui. Passe à n'importe lequel des {designs} modèles quand tu veux. Ta page garde son lien et ses réglages.",
       },
     },
   },

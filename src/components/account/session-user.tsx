@@ -30,13 +30,6 @@ export function SessionUserProvider({
   );
 }
 
-// The store's plan once it has an account, until then the one the layout read (known from the first paint).
-export function useSessionPlan(): PlanId | null {
-  const serverPlan = use(ServerPlan);
-  const { me } = useMe();
-  return me ? (me.user?.plan ?? null) : serverPlan;
-}
-
 // The store's account once it has one (null after signing out), until then the server's.
 export function useSessionUserId(): string | null {
   const serverUserId = use(ServerUserId);

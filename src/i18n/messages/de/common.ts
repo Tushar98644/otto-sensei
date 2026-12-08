@@ -9,7 +9,7 @@ export default {
   brand: {
     tagline: "Deine ganze Jobsuche, an einem Ort.",
     description:
-      "Prüfe und verbessere deinen Lebenslauf mit Otto, finde offene Jobs, die zu ihm passen, verfolge jede Bewerbung aus deinem Postfach, bereite dich auf Interviews vor und teile eine Portfolio-Website. Downloads immer kostenlos.",
+      "Otto findet jeden Tag Jobs, die zu deinem Lebenslauf passen. Seine Chrome-Erweiterung zeigt deinen Abgleich auf jeder Stellenanzeige und füllt die Bewerbung aus, damit du sie prüfst und abschickst.",
   },
   referral: {
     rewardedTitle: "Ihr habt beide Extras bekommen",

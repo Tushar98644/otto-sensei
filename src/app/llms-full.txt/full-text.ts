@@ -38,13 +38,9 @@ import {
 import {
   ATS_INDEX_PAGE,
   COMPARE_INDEX_PAGE,
-  COVER_LETTER_PAGE,
   FREE_TOOLS_PAGE,
-  GITHUB_PORTFOLIO_PAGE,
   HOME_PAGE,
-  INTERVIEW_PREP_PAGE,
   JOB_MATCH_PAGE,
-  PORTFOLIO_PAGE,
   RELATED,
   RESUME_BUILDER_PAGE,
   RESUME_EXAMPLES_PAGE,
@@ -66,10 +62,7 @@ import { SEO_PAGES_UPDATED } from "@/lib/seo-pages/paths";
 import { homeFaq } from "../[lang]/(marketing)/_components/faq";
 import type { FaqItem } from "../[lang]/(marketing)/_components/faq-list";
 import type { FeatureContent } from "../[lang]/(marketing)/_components/feature-page";
-import { letterContent } from "../[lang]/(marketing)/cover-letter-generator/content";
-import { prepContent } from "../[lang]/(marketing)/interview-prep/content";
 import { trackerContent } from "../[lang]/(marketing)/job-application-tracker/content";
-import { portfolioContent } from "../[lang]/(marketing)/portfolio-website-builder/content";
 import type { Note } from "../[lang]/(marketing)/_components/note-rows";
 import { priceCopy } from "../[lang]/(marketing)/_components/price-copy";
 import { planCopy } from "../[lang]/(marketing)/_components/plan-features";
@@ -168,24 +161,9 @@ function tools(): { title: string; page: SeoPage; content: FeatureContent }[] {
   const { product, format, prices, href } = productCopy();
   return [
     {
-      title: RELATED.coverLetters.title,
-      page: COVER_LETTER_PAGE,
-      content: letterContent(product.coverLetters, format, href, prices),
-    },
-    {
       title: RELATED.tracker.title,
       page: TRACKER_PAGE,
       content: trackerContent(product.tracker, format, href, prices),
-    },
-    {
-      title: RELATED.interviewPrep.title,
-      page: INTERVIEW_PREP_PAGE,
-      content: prepContent(product.interviewPrep, format, prices),
-    },
-    {
-      title: RELATED.portfolio.title,
-      page: PORTFOLIO_PAGE,
-      content: portfolioContent(product.portfolio, format, prices),
     },
   ];
 }
@@ -213,7 +191,6 @@ function freeToolsLines(base: string): string[] {
   const tools = freeToolLinks()
     .slice(1)
     .filter((tool) => tool.path !== JOB_MATCH_PAGE.path);
-  const portfolio = [GITHUB_PORTFOLIO_PAGE].filter(isServed);
   return [
     ...pageHeader("Free tools (no account)", FREE_TOOLS_PAGE.path, base),
     freeToolsCopy(t).intro,
@@ -233,11 +210,6 @@ function freeToolsLines(base: string): string[] {
     ...pageHeader("Otto Jobs MCP", hubAnchor("mcp"), base),
     mcpNote(base),
     "",
-    ...portfolio.flatMap((page) => [
-      ...pageHeader(t.tools.githubPortfolio.name, page.path, base),
-      page.description,
-      "",
-    ]),
   ];
 }
 

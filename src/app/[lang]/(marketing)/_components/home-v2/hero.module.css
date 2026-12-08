@@ -1,4 +1,4 @@
-/* Hero (c4 mockup lines 132-167, 534-552, 646-679, 868-891): copy, tabbed product window, floating cards and the phone tabs. */
+/* Hero (c4 mockup lines 132-167, 534-552, 646-679, 868-891): copy, tabbed product window and the phone tabs. */
 
 .hero {
   position: relative;
@@ -135,7 +135,7 @@
   color: var(--accent);
 }
 
-/* Desktop stage: notch tabs, tilted window, floating cards */
+/* Desktop stage: notch tabs and tilted window */
 .stage {
   position: relative;
   z-index: 1;
@@ -335,9 +335,7 @@
   display: none;
 }
 .stage[data-tab="0"] .urlT:nth-of-type(1),
-.stage[data-tab="1"] .urlT:nth-of-type(2),
-.stage[data-tab="2"] .urlT:nth-of-type(3),
-.stage[data-tab="3"] .urlT:nth-of-type(4) {
+.stage[data-tab="1"] .urlT:nth-of-type(2) {
   display: inline;
 }
 .barEnd {
@@ -358,7 +356,7 @@
   width: 16px;
   height: 16px;
 }
-.stage[data-tab="3"] .ext {
+.stage[data-tab="1"] .ext {
   display: grid;
 }
 .panes {
@@ -396,27 +394,6 @@
     color-mix(in srgb, var(--bg) 70%, transparent) 38%,
     var(--bg) 66%
   );
-}
-.float {
-  position: absolute;
-  z-index: 6;
-  transition:
-    opacity 0.3s,
-    transform 0.3s,
-    visibility 0.3s;
-}
-.fLeft {
-  left: -24px;
-  bottom: -16px;
-}
-.fRight {
-  right: -24px;
-  top: 64px;
-}
-.stage:not([data-tab="0"]) .float {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
 }
 
 /* Phone tabs */
@@ -507,11 +484,6 @@
 @media (width <= 1180px) {
   .scale {
     zoom: 0.76;
-  }
-}
-@media (width <= 1099px) {
-  .float {
-    display: none;
   }
 }
 @media (width <= 900px) {

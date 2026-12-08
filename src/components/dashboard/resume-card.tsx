@@ -10,23 +10,19 @@ import {
   FileBraces,
   FileText,
   FolderGit,
-  Globe,
   Layers,
   Link2,
-  MessagesSquare,
   PenLine,
   Settings2,
   Target,
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
 import { useProTools } from "@/components/account/pro-tools";
-import { openFeaturePrompt, openUpgradePrompt } from "@/components/account/upgrade-prompt";
+import { openFeaturePrompt } from "@/components/account/upgrade-prompt";
 import { useGitHubReturn } from "@/components/github/connect-return";
 import { OttoCheer } from "@/components/mascot/otto-cheer";
-import { portfolioFrom } from "@/components/portfolio/route";
 import { useShareResume } from "@/components/share/use-share-resume";
 import { ROUTES } from "@/components/site/routes";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -44,7 +40,7 @@ import { copyLetter } from "@/lib/applications/thread";
 import type { Resume } from "@/lib/resume/schema";
 import { useStudioStore } from "@/lib/store/resume-store";
 import { cn } from "@/lib/utils";
-import { MarkApplied, useCopyApplication, useJustApplied } from "./applications/mark-applied";
+import { MarkApplied, useJustApplied } from "./applications/mark-applied";
 import { formatDay, relativeTime } from "./i18n";
 import { cardId, tailoredJob } from "./library";
 import { CardChips, type CardChip } from "./library/card-chips";
@@ -140,7 +136,6 @@ export function ResumeCard({
   const locked = useProTools() === false;
   const tailorLocked = useTailorLocked();
   const share = useShareResume(resume);
-  const router = useRouter();
   const report = useStudioStore((s) => s.reports[resume.id]);
   const lint = useMemo(() => lintResume(resume), [resume]);
   const title = resumeTitle(resume);
@@ -149,7 +144,6 @@ export function ResumeCard({
   const showJob = job !== null && resume.title.trim() !== defaultTailoredTitle(resume);
   const formatName = TEMPLATE_INFO[templateOf(resume)].name;
   const person = personLine(resume, title);
-  const sentWith = useCopyApplication(resume);
   const chips: CardChip[] = [
     ...[reportChip(report, t, format), linesChip(lint, t, format)]
       .filter((chip) => chip !== null)
@@ -165,9 +159,6 @@ export function ResumeCard({
       : []),
     ...(copyLetter(resume)
       ? [{ label: card.coverLetter, tone: "neutral" as const, icon: FileText }]
-      : []),
-    ...(sentWith?.hasPrep
-      ? [{ label: card.interviewPrep, tone: "neutral" as const, icon: MessagesSquare }]
       : []),
   ];
   const open = () => actions.open(resume.id, "fix");
@@ -266,13 +257,6 @@ export function ResumeCard({
                 },
                 { label: card.copyLink, icon: Link2, pro: locked, onSelect: share.share },
                 { label: card.linkSettings, icon: Settings2, onSelect: share.open },
-                {
-                  label: card.portfolio,
-                  icon: Globe,
-                  pro: locked,
-                  onSelect: () =>
-                    locked ? openUpgradePrompt("portfolio") : router.push(portfolioFrom(resume.id)),
-                },
                 {
                   label: card.exportJson,
                   icon: FileBraces,

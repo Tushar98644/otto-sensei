@@ -148,15 +148,9 @@ export default {
       other: "Ton CV cite {found} des {count} compétences citées dans cette offre. Voici où.",
     },
   },
-  studio: {
-    title: "Emporte les deux dans le studio",
-    opens: {
-      file: "Le studio gratuit lit ton fichier",
-      sample: "Le studio gratuit s'ouvre avec le CV d'exemple",
-      pasted: "Le studio gratuit s'ouvre avec le CV que tu as collé",
-    },
-    body: "{opens} et garde cette offre pour l'adaptation. Corrige les lignes à la main ou avec Otto ({fixes} corrections de ligne gratuites par mois) et télécharge un PDF propre. Avec Pro, Otto adapte ton CV à cette offre.",
-    cta: "Corriger ces lignes avec Otto",
-    failed: "Le studio ne s'est pas ouvert. Vérifie ta connexion, puis réessaie.",
+  extension: {
+    title: "Vérifie n'importe quelle offre pendant que tu la lis",
+    body: "L'extension Chrome montre ta compatibilité avec une offre pendant que tu navigues, et Fill with Otto remplit la candidature.",
+    cta: "Ajouter Otto à Chrome",
   },
 } satisfies Translation<Messages["matchCheck"]>;

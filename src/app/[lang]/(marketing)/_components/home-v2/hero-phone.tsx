@@ -5,18 +5,7 @@ import { cn } from "@/lib/utils";
 import type { HomeContext } from "./context";
 import s from "./hero.module.css";
 import p from "./hero-panes.module.css";
-import {
-  CheckCols,
-  CheckSays,
-  Fields,
-  FixFirst,
-  type HeroMessages,
-  HomeHead,
-  JobList,
-  jobsLine,
-  OttoMark,
-  UpNext,
-} from "./hero-panes";
+import { Fields, type HeroMessages, JobList, jobsLine, OttoMark } from "./hero-panes";
 import { HeroTabList, HeroTabPanel, HeroTabs } from "./hero-tabs";
 import { SAMPLE, TAB_KEYS } from "./sample";
 
@@ -64,7 +53,7 @@ function PhonePane({
   );
 }
 
-// Below 900px the window gives way to a phone card with its own four tabs: the same pages, as the app draws them on a phone.
+// Below 900px the window gives way to a phone card with its own two tabs: the same pages, as the app draws them on a phone.
 export function HeroPhone({
   t,
   ctx,
@@ -72,7 +61,7 @@ export function HeroPhone({
   t: HeroMessages;
   ctx: Pick<HomeContext, "openJobs" | "jobsUpdated">;
 }) {
-  const { phone, check, jobsView } = t;
+  const { phone, jobsView } = t;
   return (
     <HeroTabs className={s.phone}>
       <HeroTabList
@@ -82,26 +71,14 @@ export function HeroPhone({
       />
       <div className={s.ptBezel}>
         <div className={cn(s.ptCard, s.panes)}>
-          <PhonePane t={t} index={0} sr={phone.home.sr} on="home">
-            <HomeHead t={t} />
-            <UpNext t={t} />
-          </PhonePane>
-          <PhonePane t={t} index={1} sr={phone.check.sr}>
-            <div className={p.ptStep}>
-              {check.stepOf} · <b>{check.steps.review}</b>
-            </div>
-            <CheckSays t={t} />
-            <FixFirst t={t} />
-            <CheckCols t={t} />
-          </PhonePane>
-          <PhonePane t={t} index={2} sr={phone.jobs.sr} on="jobs">
+          <PhonePane t={t} index={0} sr={phone.jobs.sr} on="jobs">
             <div className={p.eyebrow}>
               {jobsView.eyebrow} · {jobsLine(t, ctx)}
             </div>
             <div className={p.h1}>{jobsView.title}</div>
             <JobList t={t} />
           </PhonePane>
-          <PhonePane t={t} index={3} sr={fmt(phone.chrome.sr, { site: SAMPLE.site })}>
+          <PhonePane t={t} index={1} sr={fmt(phone.chrome.sr, { site: SAMPLE.site })}>
             <div className={p.eyebrow}>{SAMPLE.site}</div>
             <div className={p.ptH}>{t.jobs.northwind.title}</div>
             <p className={p.ptSub}>{rich(phone.chrome.lede)}</p>

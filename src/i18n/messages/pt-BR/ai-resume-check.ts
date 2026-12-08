@@ -40,7 +40,7 @@ export default {
       },
       tails: {
         title: "Resultados colados depois de uma vírgula",
-        why: "Linhas que terminam em \", garantindo…\" ou \", impulsionando…\" acrescentam um resultado vago em vez de um real. Diga o que mudou e quanto, ou corte o final.",
+        why: 'Linhas que terminam em ", garantindo…" ou ", impulsionando…" acrescentam um resultado vago em vez de um real. Diga o que mudou e quanto, ou corte o final.',
       },
       dashes: {
         title: "Muitos travessões",
@@ -85,8 +85,8 @@ export default {
   },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
-    title: "Reescreva suas linhas com as suas palavras, com o Otto.",
-    cta: "Abrir o estúdio",
-    note: "Criar, revisar e baixar em PDF é grátis.",
+    title: "Pronto para se candidatar? O Otto encontra vagas que combinam com seu currículo.",
+    cta: "Ver vagas que combinam com seu currículo",
+    note: "O Otto encontra todo dia vagas que combinam com seu currículo.",
   },
 } satisfies Translation<Messages["aiResumeCheck"]>;

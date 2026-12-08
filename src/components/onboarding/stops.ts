@@ -6,16 +6,15 @@ import type { StudioStep } from "@/lib/store/resume-store";
 import { planStudioTour, type StudioStopId } from "./studio-plan";
 import {
   downloadControl,
+  extensionCard,
   fixStepShown,
   fixWithOttoButton,
-  libraryLink,
   lineRow,
-  quickActions,
+  matchesCard,
   readTextPanel,
   sectionLink,
   setupList,
   tailorControl,
-  winRatePanel,
 } from "./targets";
 import type { TourStop } from "./tours";
 
@@ -23,15 +22,7 @@ type Copy = Pick<TourStop, "title" | "body">;
 
 export type TourCopy = Messages["onboarding"];
 
-export type DashboardStopId =
-  | "setup"
-  | "actions"
-  | "library"
-  | "jobs"
-  | "applications"
-  | "interview"
-  | "portfolio"
-  | "win-rate";
+export type DashboardStopId = "setup" | "matches" | "extension" | "jobs" | "applications";
 
 // The count comes from the setup rows the Up next card really shows (3 on Free, more on Pro).
 export function setupStopCopy(copy: TourCopy, format: Format, steps: number | null): Copy {
@@ -113,13 +104,14 @@ export function dashboardStops({
   format: Format;
 }): TourStop[] {
   const DASHBOARD_COPY: Record<Exclude<DashboardStopId, "setup">, Copy> = copy.dashboard;
-  const section = (id: "jobs" | "applications" | "interview" | "portfolio"): TourStop => ({
+  const section = (id: "jobs" | "applications"): TourStop => ({
     id,
     ...DASHBOARD_COPY[id],
     target: () => sectionLink(id),
     shape: "control",
     screen: "home",
   });
+  // The first-run steps, then the two features, then where both lead.
   return [
     {
       id: "setup",
@@ -129,29 +121,20 @@ export function dashboardStops({
       screen: "home",
     },
     {
-      id: "actions",
-      ...DASHBOARD_COPY.actions,
-      target: quickActions,
+      id: "matches",
+      ...DASHBOARD_COPY.matches,
+      target: matchesCard,
       shape: "card",
       screen: "home",
     },
     {
-      id: "library",
-      ...DASHBOARD_COPY.library,
-      target: libraryLink,
-      shape: "control",
+      id: "extension",
+      ...DASHBOARD_COPY.extension,
+      target: extensionCard,
+      shape: "card",
       screen: "home",
     },
     section("jobs"),
     section("applications"),
-    section("interview"),
-    section("portfolio"),
-    {
-      id: "win-rate",
-      ...DASHBOARD_COPY["win-rate"],
-      target: winRatePanel,
-      shape: "card",
-      screen: "home",
-    },
   ];
 }

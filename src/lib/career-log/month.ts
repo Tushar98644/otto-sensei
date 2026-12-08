@@ -22,7 +22,7 @@ export function dateOf(year: number, month: number, day: number): LocalDate {
   return `${monthOf(year, month)}-${pad(day)}`;
 }
 
-export function splitMonth(month: Month): { year: number; month: number } {
+function splitMonth(month: Month): { year: number; month: number } {
   return { year: Number(month.slice(0, 4)), month: Number(month.slice(5, 7)) };
 }
 
@@ -46,21 +46,9 @@ export function daysInMonth(year: number, month: number): number {
   return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
 
-export function addDays(date: LocalDate, days: number): LocalDate {
-  const { year, month, day } = splitDate(date);
-  return new Date(Date.UTC(year, month - 1, day + days)).toISOString().slice(0, 10);
-}
-
 const LONG: Intl.DateTimeFormatOptions = { month: "long", year: "numeric", timeZone: "UTC" };
-const NAME: Intl.DateTimeFormatOptions = { month: "long", timeZone: "UTC" };
 const SHORT: Intl.DateTimeFormatOptions = { month: "short", year: "numeric", timeZone: "UTC" };
 const SHORT_NAME: Intl.DateTimeFormatOptions = { month: "short", timeZone: "UTC" };
-const DAY: Intl.DateTimeFormatOptions = {
-  weekday: "short",
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-};
 
 const ENGLISH = formatFor("en");
 
@@ -74,20 +62,9 @@ export function monthLabel(month: Month, format: Format = ENGLISH): string {
   return format.date(utc(month), LONG);
 }
 
-// "November".
-export function monthName(month: Month, format: Format = ENGLISH): string {
-  return format.date(utc(month), NAME);
-}
-
 // "Nov 2026".
-export function shortMonth(month: Month, format: Format = ENGLISH): string {
+function shortMonth(month: Month, format: Format = ENGLISH): string {
   return format.date(utc(month), SHORT);
-}
-
-// "Mon, Dec 7".
-export function dayLabel(date: LocalDate, format: Format = ENGLISH): string {
-  const { year, month, day } = splitDate(date);
-  return format.date(Date.UTC(year, month - 1, day), DAY);
 }
 
 // "Oct and Nov 2026", "Sep, Oct and Nov 2026", across years "Dec 2025 and Jan 2026".

@@ -80,13 +80,13 @@ export default {
     next: {
       question: "Was passiert nach dem Check?",
       answer:
-        "Nichts, außer du willst es. „Im Studio beheben“ öffnet das kostenlose Studio mit deiner Datei. Dort verbesserst du Zeilen selbst oder mit Otto und lädst ein sauberes PDF herunter. Anpassen an einen Job und Anschreiben gibt es mit Pro. Sieh dir an, <link>was Pro bietet</link>.",
+        "Nichts, außer du willst es. „Im Studio beheben“ öffnet das kostenlose Studio mit deiner Datei. Dort verbesserst du Zeilen selbst oder mit Otto und lädst ein sauberes PDF herunter. Otto findet außerdem jeden Tag Jobs, die zu deinem Lebenslauf passen. Sieh dir an, <link>was Pro bietet</link>.",
     },
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Hast du schon eine Stelle im Blick?",
-    cta: "Lebenslauf mit einer Stelle abgleichen",
-    note: "Der Job-Abgleich ist auch kostenlos, ohne Anmeldung.",
+    title: "Lebenslauf fertig? Finde Jobs, die dazu passen.",
+    cta: "Jobs ansehen, die zu deinem Lebenslauf passen",
+    note: "Otto findet jeden Tag Jobs, die zu deinem Lebenslauf passen.",
   },
 } satisfies Translation<Messages["resumeChecker"]>;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EXTENSION_SOURCE, PAGE_SOURCE, readExtensionMessage, readPageMessage } from "./bridge";
-import { letterPostPath, savedPostBoardPath, savedPostFromHash, tailorPostPath } from "./links";
+import { savedPostBoardPath, savedPostFromHash } from "./links";
 
 describe("the connect page's messages", () => {
   it("reads only well-formed messages from the right side", () => {
@@ -32,9 +32,7 @@ describe("the connect page's messages", () => {
 });
 
 describe("links from the extension", () => {
-  it("open Tailor and Letter on the saved post, starting only with start=1", () => {
-    expect(tailorPostPath("p1", "r1")).toBe("/studio?post=p1&resume=r1&start=1");
-    expect(letterPostPath("p1", null, false)).toBe("/dashboard/letters?post=p1");
+  it("open the saved post on the board", () => {
     expect(savedPostBoardPath("p1")).toBe("/dashboard/applications#saved-p1");
     expect(savedPostFromHash("#saved-p1")).toBe("p1");
     expect(savedPostFromHash("#application-p1")).toBeNull();

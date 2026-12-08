@@ -17,7 +17,8 @@ export default {
     unit: "In",
     units: { days: "Days", weeks: "Weeks", months: "Months" },
     countFirstDay: "Count the day I resign as day 1",
-    countFirstDayHint: "Many employers in India count it this way, so the period ends a day earlier. Check your contract or HR policy.",
+    countFirstDayHint:
+      "Many employers in India count it this way, so the period ends a day earlier. Check your contract or HR policy.",
     result: {
       title: "Your last working day",
       calendar: {
@@ -63,8 +64,8 @@ export default {
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "Leaving for something better? Get your resume ready.",
-    cta: "Open the studio",
-    note: "Building, checking and PDF downloads are free.",
+    title: "Leaving for something better? See jobs that fit your resume.",
+    cta: "See jobs that fit your resume",
+    note: "Otto finds jobs that fit your resume every day.",
   },
 } as const;

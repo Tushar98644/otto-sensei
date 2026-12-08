@@ -112,10 +112,10 @@ export function planViews(
       audience: t.audience.pro,
       ...paid("pro"),
       features: [
-        count(words.tailored, PLANS.pro.limits.tailor),
-        rich(words.letters, { b: bold }, { count: format.number(PLANS.pro.limits.letter) }),
-        count(words.fixes, PLANS.pro.limits.fix),
         rich(words.everyMatch, { b: bold }),
+        rich(words.fill, { b: bold }),
+        count(words.tailored, PLANS.pro.limits.tailor),
+        count(words.fixes, PLANS.pro.limits.fix),
         fmt(words.proFiles, { resumes: format.plural(words.resumes, RESUME_LIMITS.pro) }),
       ],
     }),
@@ -126,7 +126,6 @@ export function planViews(
       features: [
         fmt(words.everything, { plan: PLANS.pro.name }),
         count(words.tailored, PLANS.max.limits.tailor),
-        rich(words.letters, { b: bold }, { count: format.number(PLANS.max.limits.letter) }),
         count(words.fixes, PLANS.max.limits.fix),
         [
           format.plural(words.resumes, RESUME_LIMITS.max),

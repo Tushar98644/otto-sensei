@@ -118,7 +118,7 @@ function FitRing({ fill, strong }: { fill: number; strong: boolean }) {
   );
 }
 
-function MatchBadge({ match }: { match: JobMatch }) {
+export function MatchBadge({ match }: { match: JobMatch }) {
   const { card } = useMessages("jobs");
   const label = match.label;
   if (label === null) {

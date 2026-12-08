@@ -1,11 +1,9 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useCallback, useId, useMemo, useRef, useState } from "react";
 import { errorMessage } from "@/components/account/errors";
 import { roomForApplication } from "@/components/account/pro-tools";
-import { openFeaturePrompt } from "@/components/account/upgrade-prompt";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { undoToast } from "@/components/ui/undo-toast";
@@ -27,7 +25,6 @@ import {
   restoreApplication,
 } from "../use-applications";
 import { formatDay } from "../../i18n";
-import { prepHref } from "../view";
 import {
   BOARD_COLUMNS,
   boardColumns,
@@ -75,7 +72,6 @@ export type ApplicationsBoardProps = {
   writings: readonly Writing[];
   emailed?: ReadonlySet<string>;
   now: number;
-  pro: boolean | null;
   onNeedsDetails: (resumeId: string | null) => void;
 };
 
@@ -88,13 +84,11 @@ export function ApplicationsBoard({
   writings,
   emailed = NONE,
   now,
-  pro,
   onNeedsDetails,
 }: ApplicationsBoardProps) {
   const t = useMessages("applications");
   const { board } = t;
   const format = useFormat();
-  const router = useRouter();
   const actions = useStudioActions();
   const instructionsId = useId();
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -126,11 +120,6 @@ export function ApplicationsBoard({
     if (copyLetter(copy)) return true;
     if (card.kind !== "application") return false;
     return (letters.get(card.application.id) ?? []).some((writing) => writing.kind === "letter");
-  }
-
-  function prepare(application: Application) {
-    if (pro === false) openFeaturePrompt("letter");
-    else router.push(prepHref(application.id));
   }
 
   function anchorOf(card: BoardCard, point: DropPoint): { x: number; y: number } {
@@ -183,10 +172,6 @@ export function ApplicationsBoard({
         fmt(board.movedSr, { name: application.company, status: t.statuses[answer.status] }),
       );
       if (mode === "keyboard") setFocusKey(`application:${application.id}`);
-      if (answer.prepare) {
-        prepare(application);
-        return;
-      }
       undoToast({
         title:
           answer.status === "applied"
@@ -221,15 +206,10 @@ export function ApplicationsBoard({
       ...(answer.status === "interview"
         ? { interviewAt: answer.interviewAt, ...interviewClock(answer.interviewTime) }
         : {}),
-    }).then(
-      () => {
-        if (answer.prepare) prepare(application);
-      },
-      (error: unknown) => {
-        drag.announce(fmt(board.backIn, { name, status: t.statuses[application.status] }));
-        toast({ title: board.cantMove, description: errorMessage(error), variant: "error" });
-      },
-    );
+    }).catch((error: unknown) => {
+      drag.announce(fmt(board.backIn, { name, status: t.statuses[application.status] }));
+      toast({ title: board.cantMove, description: errorMessage(error), variant: "error" });
+    });
   }
 
   function run(move: Move, mode: MoveMode, point: DropPoint, answer?: MoveAnswer) {
@@ -247,7 +227,6 @@ export function ApplicationsBoard({
       status: move.status,
       interviewAt: null,
       interviewTime: null,
-      prepare: false,
     };
     if (move.kind === "status") changeStatus(move.application, reply, mode);
     else void create({ kind: "to_apply", key: move.item.key, item: move.item }, reply, mode);
@@ -263,9 +242,6 @@ export function ApplicationsBoard({
         return;
       case "close":
         setAsk({ card, column: "closed", anchor: anchorOf(card, null) });
-        return;
-      case "prepare":
-        if (card.kind === "application") prepare(card.application);
         return;
       case "delete":
         if (card.kind === "application") remove(card.application);
@@ -470,7 +446,7 @@ export function ApplicationsBoard({
         </div>
       ) : null}
 
-      {ask ? <MovePopover ask={ask} pro={pro} onAnswer={answerAsk} onCancel={cancelAsk} /> : null}
+      {ask ? <MovePopover ask={ask} onAnswer={answerAsk} onCancel={cancelAsk} /> : null}
     </div>
   );
 }

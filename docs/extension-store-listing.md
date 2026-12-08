@@ -22,11 +22,7 @@ Open a job post on a job site or a company's careers page. A small Otto badge ap
 - How many of the post's skills your resume shows, such as "7 of 9 skills found", and the ones it's missing.
 - Whether you can take the job, or a warning such as "Needs US work authorization".
 
-Then one click:
-
-- Save adds the job to your Otto board, with a copy of the post, because posts get taken down.
-- Tailor opens Otto with a copy of your resume tailored to that exact job.
-- Letter opens Otto writing a cover letter for it.
+Then one click: Save adds the job to your Otto board, with a copy of the post, because posts get taken down.
 
 On any other site, press Otto's button in the toolbar and select the job post's text.
 
@@ -34,7 +30,7 @@ The match runs on your computer. Checking a post sends nothing anywhere; only Sa
 
 On supported application forms, Fill with Otto fills in the form from your resume and the answers you saved, attaches your resume, and can draft answers to written questions. You check everything and press Submit yourself: Otto never sends an application and never answers self-identification or consent questions. When the company's page thanks you, Otto adds the application to your board.
 
-The badge, the match, the work-rights check and Save are free. Tailor, Letter and Fill with Otto come with Otto Pro and Max.
+The badge, the match, the work-rights check and Save are free. Fill with Otto comes with Otto Pro and Max.
 
 Needs a free Otto Sensei account: the extension opens the connect page when you add it.
 

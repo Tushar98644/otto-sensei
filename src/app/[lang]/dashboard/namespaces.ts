@@ -8,12 +8,10 @@ export const DASHBOARD_NAMESPACES = [
   "jobs",
   "jobsShared",
   "applications",
-  "interview",
   "letters",
   "share",
   "shareLinks",
   "onboarding",
-  "careerLog",
   "workProfile",
   // The phone bar's account menu.
   "accountMenu",
@@ -21,7 +19,5 @@ export const DASHBOARD_NAMESPACES = [
 
 // Read by one page's parts only, so the page sends them in its own MessagesFor and every other page stays lighter.
 export const PAGE_NAMESPACES = {
-  interview: ["prep", "calendar"],
   applications: ["email"],
-  formats: ["formats"],
 } as const satisfies Record<string, readonly Namespace[]>;

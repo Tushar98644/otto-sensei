@@ -38,7 +38,6 @@ import {
   SENIORITIES,
   type JobSnapshot,
 } from "@/lib/job-feed/types";
-import type { InterviewPrep } from "@/lib/insights/prep";
 import { NOTIFICATION_KINDS } from "@/lib/notifications/types";
 import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
 import type { Recap } from "@/lib/recap/types";
@@ -307,7 +306,8 @@ export const applications = pgTable(
     stageReached: text("stage_reached", { enum: APPLICATION_STAGES }).notNull().default("applied"),
     statusChangedAt: epochMs("status_changed_at").notNull(),
     notes: text("notes").notNull().default(""),
-    prep: jsonb("prep").$type<InterviewPrep>(),
+    // Old interview prep packs, kept for users' data export.
+    prep: jsonb("prep").$type<Record<string, unknown>>(),
     remindedAt: epochMs("reminded_at"),
     followUpAt: epochMs("follow_up_at"),
     jobId: uuid("job_id"),

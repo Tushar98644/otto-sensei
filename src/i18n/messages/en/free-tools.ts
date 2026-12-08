@@ -63,10 +63,6 @@ export default {
       name: "Is this job a scam?",
       text: "Paste a job post or recruiter message to see the red flags fake jobs share, and what to check before you reply.",
     },
-    githubPortfolio: {
-      name: "GitHub to portfolio",
-      text: "Otto drafts project lines from your public repos for a portfolio site at your own link. Needs an account.",
-    },
     jobPostChecker: {
       name: "Job post checker",
       text: "Paste a job post to see how the experience and skills it asks for compare with similar open jobs.",
@@ -80,14 +76,14 @@ export default {
     title: "Otto for Chrome",
     intro: "Otto checks job posts against your resume, right on the page where you read them.",
     free: "Free: the Otto badge on each job post, the skills match, the work-rights check and Save to your board.",
-    pro: "With {pro} and {max}: Tailor, Letter and Fill with Otto, which fills in application forms from your resume.",
+    pro: "With {pro} and {max}: Fill with Otto, which fills in application forms from your resume, and Draft with Otto, which writes answers to their questions.",
     submit: "Otto never presses Submit. You check every form and send it yourself.",
     account: "Needs a free {brand} account.",
     cta: "Add to Chrome",
     soon: "Coming soon to the Chrome Web Store.",
     newTab: "(opens in a new tab)",
     summary:
-      "A Chrome extension that checks job posts against your resume on the page. The badge, the match, the work-rights check and Save are free; Tailor, Letter and Fill with Otto come with {pro} and {max}.",
+      "A Chrome extension that checks job posts against your resume on the page. The badge, the match, the work-rights check and Save are free; Fill with Otto and Draft with Otto come with {pro} and {max}.",
   },
   mcp: {
     title: "Otto Jobs in Claude and ChatGPT",

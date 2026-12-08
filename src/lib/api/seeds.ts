@@ -11,13 +11,10 @@ export type SeedKey =
   | "reminderSettings"
   | "savedJobs"
   | "writings"
-  | "interviewPacks"
-  | "portfolio"
   | "shares"
   | "githubConnection"
   | "savedPosts"
   | "emailTracking"
-  | "careerLog"
   | "resumeVersions"
   | "letteredApplications"
   | "applicationsNext";

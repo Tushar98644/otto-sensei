@@ -1,12 +1,13 @@
 import { getImageProps } from "next/image";
 import { cn } from "@/lib/utils";
 
-// Files in public/home, <name>-<width>.avif and .webp, from real screens of example.com test accounts; width and height are the largest file's.
+// Files in public/home, <name>-<width>.avif and .webp, from real screens of example.com test accounts and the Chrome Web Store art; width and height are the largest file's.
 export type HomeStill = { name: string; width: number; height: number; widths: readonly number[] };
 
 export const HOME_STILLS = {
   hero: { name: "hero-studio", width: 2048, height: 1280, widths: [1024, 1536, 2048] },
   heroPhone: { name: "hero-studio-phone", width: 780, height: 1688, widths: [390, 780] },
+  chromePromo: { name: "otto-for-chrome", width: 1400, height: 560, widths: [700, 1400] },
 } as const satisfies Record<string, HomeStill>;
 
 function fileFor(still: HomeStill, ext: "avif" | "webp") {

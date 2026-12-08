@@ -1,11 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  MAX_APPLICATIONS_PER_USER,
-  PLANS,
-  planIncludes,
-  PRO_TRIAL,
-  type Feature,
-} from "@/config/plans";
+import { PLANS, planIncludes, PRO_TRIAL, type Feature } from "@/config/plans";
 import type { ApiErrorBody } from "@/lib/api/types";
 import {
   cookieJar,
@@ -21,11 +15,9 @@ import { installFakeGitHub, json, rawRepo, type FakeGitHub } from "@/lib/github/
 import { createSampleResume } from "@/lib/resume/sample";
 import { getUsage } from "@/lib/usage";
 import { POST as answer } from "./answer/route";
-import { createApplication } from "./applications/records";
 import { POST as draft } from "./draft/route";
 import { POST as fix } from "./fix/route";
 import { POST as githubDraft } from "./github/draft/route";
-import { POST as interview } from "./interview/route";
 import { POST as letter } from "./letter/route";
 import { POST as outreach } from "./outreach/route";
 import { POST as summary } from "./summary/route";
@@ -72,14 +64,12 @@ const CALLS: Call[] = [
   {
     feature: "letter",
     send: () => letter(jsonRequest("/api/letter", { resume: createSampleResume(NOW), job })),
-    message:
-      "Cover letters, outreach messages, answers and interview prep come with Pro. Try Pro for 7 days.",
+    message: "Cover letters, outreach messages and answers come with Pro. Try Pro for 7 days.",
   },
   {
     feature: "letter",
     send: () => outreach(jsonRequest("/api/outreach", { resume: createSampleResume(NOW), job })),
-    message:
-      "Cover letters, outreach messages, answers and interview prep come with Pro. Try Pro for 7 days.",
+    message: "Cover letters, outreach messages and answers come with Pro. Try Pro for 7 days.",
   },
   {
     feature: "letter",
@@ -91,37 +81,7 @@ const CALLS: Call[] = [
           question: "Why do you want this role?",
         }),
       ),
-    message:
-      "Cover letters, outreach messages, answers and interview prep come with Pro. Try Pro for 7 days.",
-  },
-  {
-    feature: "letter",
-    send: async (user) => {
-      const created = user
-        ? await createApplication(
-            user.id,
-            {
-              resumeId: null,
-              resumeTitle: "",
-              company: "Contoso",
-              role: job.title,
-              jobUrl: "https://example.com/jobs/1",
-              appliedAt: NOW - 1000,
-              status: "interview",
-              notes: "",
-            },
-            Date.now(),
-            MAX_APPLICATIONS_PER_USER,
-          )
-        : null;
-      const applicationId =
-        created?.status === "created" ? created.application.id : crypto.randomUUID();
-      return interview(
-        jsonRequest("/api/interview", { applicationId, resume: createSampleResume(NOW), job }),
-      );
-    },
-    message:
-      "Cover letters, outreach messages, answers and interview prep come with Pro. Try Pro for 7 days.",
+    message: "Cover letters, outreach messages and answers come with Pro. Try Pro for 7 days.",
   },
   {
     feature: "draft",

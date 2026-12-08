@@ -17,7 +17,7 @@ describe("the 404 page", () => {
       label,
     }));
     expect(keys).toEqual([
-      { href: ROUTES.studio, className: siteButton({ size: "lg" }), label: "Check my resume" },
+      { href: ROUTES.studio, className: siteButton({ size: "lg" }), label: "Add my resume" },
       {
         href: ROUTES.home,
         className: siteButton({ variant: "ghost", size: "lg" }),

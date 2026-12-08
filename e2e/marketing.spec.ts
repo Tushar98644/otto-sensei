@@ -57,11 +57,6 @@ const FREE_TOOLS: PublicPage = {
   path: "/free-tools",
   heading: "Free tools for your job hunt",
 };
-const INTERVIEW_PREP: PublicPage = {
-  name: "interview prep",
-  path: "/interview-prep",
-  heading: "AI interview prep built from your own resume.",
-};
 const RESUME_CHECKER: PublicPage = {
   name: "resume checker",
   path: "/resume-checker",
@@ -77,20 +72,10 @@ const RESUME_BUILDER: PublicPage = {
   path: "/resume-builder",
   heading: "A resume builder that shows what software reads.",
 };
-const COVER_LETTERS: PublicPage = {
-  name: "cover letter generator",
-  path: "/cover-letter-generator",
-  heading: "An AI cover letter generator that sticks to your facts.",
-};
 const APPLICATION_TRACKER: PublicPage = {
   name: "application tracker",
   path: "/job-application-tracker",
   heading: "A job application tracker that keeps up with your inbox.",
-};
-const PORTFOLIO_BUILDER: PublicPage = {
-  name: "portfolio website builder",
-  path: "/portfolio-website-builder",
-  heading: "From resume to portfolio website, hosted at your own link.",
 };
 
 // A part of a page that an in-page link scrolls to, found by its heading.
@@ -144,16 +129,13 @@ const FOOTER_LINKS: readonly FooterLink[] = [
   { label: "Resume check", to: HOW_IT_WORKS },
   { label: "Jobs and map", to: JOBS_SECTION },
   { label: "Otto for Chrome", to: CHROME_SECTION },
-  { label: "Interview prep", to: INTERVIEW_PREP },
   { label: "Pricing", to: PRICING },
   { label: "Resume checker", to: RESUME_CHECKER },
   { label: "Resume templates", to: TEMPLATES },
   { label: "Resume examples", to: RESUME_EXAMPLES },
   { label: "Job match check", to: JOB_MATCH },
   { label: "Resume builder", to: RESUME_BUILDER },
-  { label: "Cover letters", to: COVER_LETTERS },
   { label: "Application tracker", to: APPLICATION_TRACKER },
-  { label: "Portfolio website", to: PORTFOLIO_BUILDER },
   { label: "ATS guides", to: ATS_INDEX },
   { label: "Comparisons", to: COMPARE_INDEX },
   { label: "Otto Jobs connector", to: CONNECTOR_SECTION },

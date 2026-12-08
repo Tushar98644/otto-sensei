@@ -13,11 +13,8 @@ import { OTTO_JOBS_MCP_PATH, SEO_PATHS } from "@/lib/seo-pages/paths";
 import { homeFaq } from "../[lang]/(marketing)/_components/faq";
 import { freeToolsFaq } from "../[lang]/(marketing)/free-tools/faq";
 import { priceCopy } from "../[lang]/(marketing)/_components/price-copy";
-import { letterContent } from "../[lang]/(marketing)/cover-letter-generator/content";
-import { prepContent } from "../[lang]/(marketing)/interview-prep/content";
 import { trackerContent } from "../[lang]/(marketing)/job-application-tracker/content";
 import { jobMatchFaq } from "../[lang]/(marketing)/job-match/faq";
-import { portfolioContent } from "../[lang]/(marketing)/portfolio-website-builder/content";
 import { billingFaq } from "../[lang]/(marketing)/pricing/billing-faq";
 import { builderContent } from "../[lang]/(marketing)/resume-builder/content";
 import { COMMON, TEMPLATES_FAQ } from "../[lang]/(marketing)/resume-templates/content";
@@ -29,17 +26,14 @@ const EN = englishMessages();
 const FORMAT = formatFor("en");
 const PRICES = priceCopy(EN.pricing, FORMAT);
 const SAME = (path: string) => path;
-const LETTERS = letterContent(EN.product.coverLetters, FORMAT, SAME, PRICES);
 const TRACKER = trackerContent(EN.product.tracker, FORMAT, SAME, PRICES);
-const INTERVIEW_PREP = prepContent(EN.product.interviewPrep, FORMAT, PRICES);
-const PORTFOLIO = portfolioContent(EN.product.portfolio, FORMAT, PRICES);
 const { faq: BUILDER_FAQ, india: INDIA_NOTES } = builderContent(
   EN.product.builder,
   FORMAT,
   SAME,
   PRICES,
 );
-const TOOLS = [LETTERS, TRACKER, INTERVIEW_PREP, PORTFOLIO];
+const TOOLS = [TRACKER];
 const JOB_MATCH_FAQ = jobMatchFaq(englishMessages().jobMatch.faq, formatFor("en"), (path) => path);
 const BILLING_FAQ = billingFaq(EN.pricing, FORMAT, SAME);
 const HOME_FAQ = homeFaq(EN.home, FORMAT, SAME, PRICES);
@@ -67,18 +61,13 @@ describe("llms-full.txt", () => {
     for (const tool of noAccountTools()) expect(text).toContain(`${BASE}${tool.page.path}`);
     expect(text).toContain(`## Otto for Chrome\n\nPage: ${BASE}/free-tools#chrome\n`);
     expect(text).toContain("Otto never presses Submit.");
-    expect(text).toMatch(/Tailor, Letter and Fill with Otto come with Pro and Max/);
+    expect(text).toMatch(/Fill with Otto and Draft with Otto come with Pro and Max/);
     expect(text).toContain(`## Otto Jobs MCP\n\nPage: ${BASE}/free-tools#mcp\n`);
     expect(text).toContain(`Server URL: ${BASE}${OTTO_JOBS_MCP_PATH}`);
   });
 
   it("carries each tool page: its page link, intro, features and steps", () => {
-    for (const [path, tool] of [
-      [SEO_PATHS.coverLetterGenerator, LETTERS],
-      [SEO_PATHS.applicationTracker, TRACKER],
-      [SEO_PATHS.interviewPrep, INTERVIEW_PREP],
-      [SEO_PATHS.portfolioBuilder, PORTFOLIO],
-    ] as const) {
+    for (const [path, tool] of [[SEO_PATHS.applicationTracker, TRACKER]] as const) {
       expect(text).toContain(`Page: ${BASE}${path}\n`);
       expect(text).toContain(tool.intro);
       for (const note of [...tool.features, ...tool.steps]) {

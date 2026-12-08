@@ -126,7 +126,7 @@ export default {
     title: "Nutzung",
     meters: {
       tailor: "Angepasste Versionen",
-      letter: "Anschreiben, Antworten und Vorbereitung",
+      letter: "Anschreiben und Antworten",
       fix: "Zeilenkorrekturen",
       import: "KI-Lebenslaufanalysen",
       draft: "Entwürfe mit Otto",
@@ -141,7 +141,7 @@ export default {
     allUsedOn: "Alles aufgebraucht. Mehr gibt es am {day}.",
     used: "{used} von {limit} genutzt",
     of: "von {limit}",
-    proOnly: "Anpassen, Anschreiben, KI-Lebenslaufanalysen und Portfolios gibt es mit {pro}.",
+    proOnly: "Anpassen, Anschreiben und KI-Lebenslaufanalysen gibt es mit {pro}.",
     hideRest: "Andere Limits ausblenden",
     showRest: "Alle Limits zeigen",
     basicReader:
@@ -230,8 +230,7 @@ export default {
     jobSearchIntro:
       "Wo du arbeiten kannst und was du suchst, damit Jobs die passenden Stellenanzeigen zuerst zeigt.",
     reminders: "Erinnerungen",
-    remindersIntro:
-      "Erinnerungen zum Nachfassen bei deinen Bewerbungen in der Glocke, deine Interviews in deinem Kalender und dein monatliches Karrieretagebuch.",
+    remindersIntro: "Erinnerungen zum Nachfassen bei deinen Bewerbungen in der Glocke.",
   },
   style: {
     loadFailed: "Dein Schreibstil konnte nicht geladen werden",
@@ -291,7 +290,6 @@ export default {
     pick: "Tipp auf einen Teil, um Rolle und Level zu wählen. Wird automatisch gespeichert.",
   },
   reminders: {
-    calendar: "Kalender",
     saved: "Erinnerungen kommen jetzt {days} Tage nach deiner Bewerbung.",
     title: "Erinnerungen zum Nachfassen",
     intro:
@@ -300,49 +298,6 @@ export default {
     after: "Ans Nachfassen erinnern nach",
     counted: "Gezählt ab dem Tag deiner Bewerbung.",
     days: "{count} Tagen",
-  },
-  careerLog: {
-    title: "Karrieretagebuch",
-    intro:
-      "Jeden Monat eine einminütige Notiz zu dem, was du geschafft hast, damit sich dein nächster Lebenslauf fast von selbst schreibt. Kostenlos in jedem Tarif, auch wenn du nicht mehr zahlst.",
-    checkinsOn: "Monatliche Check-ins sind an.",
-    checkinsOff: "Monatliche Check-ins sind aus.",
-    emailsOn: "Check-in-E-Mails sind an.",
-    emailsOff: "Check-in-E-Mails sind aus.",
-    resumed: "Check-ins sind wieder an.",
-    paused: "Check-ins sind pausiert.",
-    daySaved: "Check-in-Tag gespeichert.",
-    monthly: "Monatlicher Check-in",
-    monthlyHint:
-      "Drei kurze Fragen einmal im Monat, in der Glocke und auf Start. Aus, bis du es einschaltest.",
-    askOn: "Frag mich am",
-    next: "Nächster: {day}.",
-    onceAMonth: "Einmal im Monat.",
-    week: "Woche im Monat",
-    weekday: "Wochentag",
-    weeks: {
-      first: "Ersten",
-      second: "Zweiten",
-      third: "Dritten",
-      fourth: "Vierten",
-      last: "Letzten",
-    },
-    pause: "Pause",
-    pausedUntil: "Pausiert bis {day}.",
-    busy: "Voller Monat? Lass einen Check-in aus, oder drei.",
-    pausedOption: "Pausiert bis {day}",
-    resumeNow: "Jetzt fortsetzen",
-    notPaused: "Nicht pausiert",
-    pauseMonth: "Einen Monat pausieren",
-    pauseThree: "3 Monate pausieren",
-    email: "Check-in-E-Mail",
-    emailHint:
-      "Eine kurze E-Mail am Tag selbst, nie mehr als eine im Monat. Die Glocke und Start fragen so oder so.",
-    keep: "Überlegst du zu kündigen? <link>Dein Karrieretagebuch bleibt kostenlos</link>: Es bleibt in jedem Tarif, monatliche Check-ins inklusive.",
-    open: "Dein Karrieretagebuch öffnen",
-    loadFailed: "Die Einstellungen deines Karrieretagebuchs konnten nicht geladen werden",
-    on: "An",
-    off: "Aus",
   },
   profile: {
     title: "E-Mail und Anmeldung",

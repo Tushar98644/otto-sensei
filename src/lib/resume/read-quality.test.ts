@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { extractDocument } from "@/lib/parse";
 import { cleanResumePdf, templateDocx, twoColumnPdf } from "@/lib/parse/test-fixtures";
-import { jordanV2Resume } from "@/lib/portfolio/fixtures/jordan";
 import { heuristicParse } from "./heuristic-parse";
+import { jordanV2Resume } from "./jordan-fixture";
 import { resumeToText } from "./ops";
 import { weakReadSigns, type ReadLayout } from "./read-quality";
 import { createSampleResume } from "./sample";

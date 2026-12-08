@@ -285,8 +285,8 @@ describe("runFollowUps", () => {
     expect(rows[0]).toMatchObject({
       kind: "interview_soon",
       title: "Your interview with Stripe is tomorrow",
-      body: "For the Backend Engineer role. Go over the likely questions in your prep before you go.",
-      link: `/dashboard/applications/${stripe}/prep?start=1`,
+      body: "For the Backend Engineer role. Read the job post once more before you go.",
+      link: `/dashboard/applications/${stripe}`,
       applicationId: stripe,
     });
 

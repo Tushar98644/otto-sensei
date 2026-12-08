@@ -39,7 +39,6 @@ export async function siteFooterColumns(locale: Locale): Promise<SiteFooterColum
         { href: ROUTES.howItWorks, label: own.links.resumeCheck },
         { href: ROUTES.jobsSection, label: own.links.jobs },
         { href: `${ROUTES.home}#chrome`, label: own.links.chrome },
-        { href: SEO_PATHS.interviewPrep, label: links.interviewPrep },
         { href: ROUTES.pricing, label: links.pricing },
       ],
     },
@@ -58,9 +57,7 @@ export async function siteFooterColumns(locale: Locale): Promise<SiteFooterColum
       title: own.groups.explore,
       links: [
         { href: SEO_PATHS.resumeBuilder, label: links.resumeBuilder },
-        { href: SEO_PATHS.coverLetterGenerator, label: links.coverLetters },
         { href: SEO_PATHS.applicationTracker, label: links.applicationTracker },
-        { href: SEO_PATHS.portfolioBuilder, label: links.portfolioWebsite },
         { href: SEO_PATHS.ats, label: links.atsGuides },
         { href: SEO_PATHS.compare, label: links.comparisons },
       ],

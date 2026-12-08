@@ -4,7 +4,8 @@ import type { Translation } from "../../types";
 // The upgrade and add-credit dialogs, in German.
 export default {
   otto: {
-    pitch: "Anpassungen, Anschreiben und Zeilenkorrekturen jeden Monat, für eine volle Jobsuche.",
+    pitch:
+      "Alle passenden Jobs, „Mit Otto ausfüllen“ für Formulare und jeden Monat mehr Hilfe von Otto.",
     billingOff:
       "Zahlungen sind noch nicht aktiv, aber du kannst uns trotzdem wegen eines Tarifs schreiben.",
     alreadyMax: "Du hast Max, den größten Tarif. Schreib uns, wenn du mehr brauchst.",
@@ -76,12 +77,13 @@ export default {
     labels: {
       fix: "Zeilenkorrekturen",
       tailor: "angepasste Versionen",
-      letter: "Anschreiben, Kontaktnachrichten, Antworten und Interviewvorbereitungen",
+      letter: "Anschreiben, Kontaktnachrichten und Antworten",
       import: "KI-Lesungen eines hochgeladenen Lebenslaufs",
       draft: "Entwürfe mit Otto",
       github: "GitHub-Projektentwürfe",
     },
-    proHighlight: "Alle {formats} Formate, Word-Downloads und alle Jobtreffer",
+    proHighlight:
+      "Alle passenden Jobs, „Mit Otto ausfüllen“, alle {formats} Formate und Word-Downloads",
     limitsHighlight: "Bis zu {resumes} Lebensläufe und {applications} verfolgte Bewerbungen",
     tryPlan: "Teste {plan} {days} Tage lang",
     upgradeTo: "Upgrade auf {plan}",

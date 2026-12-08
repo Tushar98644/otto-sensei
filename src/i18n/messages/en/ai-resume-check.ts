@@ -37,7 +37,7 @@ export default {
       },
       tails: {
         title: "Results tacked on after a comma",
-        why: "Lines that end in \", ensuring…\" or \", driving…\" add a vague result instead of a real one. Say what changed, and by how much, or cut the tail.",
+        why: 'Lines that end in ", ensuring…" or ", driving…" add a vague result instead of a real one. Say what changed, and by how much, or cut the tail.',
       },
       dashes: {
         title: "Lots of long dashes",
@@ -76,13 +76,14 @@ export default {
     },
     stored: {
       question: "Is my resume stored?",
-      answer: "No. The check runs in your browser, and your text never leaves it. You don't need an account.",
+      answer:
+        "No. The check runs in your browser, and your text never leaves it. You don't need an account.",
     },
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "Rewrite the lines in your own words, with Otto.",
-    cta: "Open the studio",
-    note: "Building, checking and PDF downloads are free.",
+    title: "Ready to apply? Otto finds jobs that fit your resume.",
+    cta: "See jobs that fit your resume",
+    note: "Otto finds jobs that fit your resume every day.",
   },
 } as const;

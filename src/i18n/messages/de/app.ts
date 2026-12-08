@@ -17,7 +17,7 @@ export default {
   features: {
     fix: "Zeilenkorrekturen",
     tailor: "angepasste Versionen",
-    letter: "Anschreiben, Kontaktnachrichten, Antworten und Interviewvorbereitungen",
+    letter: "Anschreiben, Kontaktnachrichten und Antworten",
     import: "KI-Lesungen eines hochgeladenen Lebenslaufs",
     draft: "Entwürfe mit Otto",
     github: "GitHub-Projektentwürfe",
@@ -47,7 +47,6 @@ export default {
     letter: "Otto schreibt dein Anschreiben.",
     answer: "Otto entwirft deine Antwort.",
     outreach: "Otto schreibt deine Nachricht.",
-    interview: "Otto baut deine Interviewvorbereitung.",
     draft: "Otto schreibt deinen ersten Entwurf.",
     githubLookup: "Otto sucht deine öffentliche Arbeit auf GitHub.",
     github: "Otto macht aus deiner GitHub-Arbeit Projektzeilen.",

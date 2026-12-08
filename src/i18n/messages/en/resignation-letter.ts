@@ -89,7 +89,7 @@ export default {
       immediate: {
         question: "Can I resign effective immediately?",
         answer:
-          "Often, in at-will US jobs, but it can cost you unused leave, a reference or a bonus, and some contracts require notice. Tick \"effective immediately\" above and the letter drops the last day.",
+          'Often, in at-will US jobs, but it can cost you unused leave, a reference or a bonus, and some contracts require notice. Tick "effective immediately" above and the letter drops the last day.',
       },
     },
   },
@@ -123,8 +123,8 @@ export default {
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "Next job lined up? Get your resume ready.",
-    cta: "Open the studio",
-    note: "Building, checking and PDF downloads are free.",
+    title: "Next job not lined up yet? See jobs that fit your resume.",
+    cta: "See jobs that fit your resume",
+    note: "Otto finds jobs that fit your resume every day.",
   },
 } as const;

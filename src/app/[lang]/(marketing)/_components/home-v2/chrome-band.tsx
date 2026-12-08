@@ -147,7 +147,7 @@ function OttoPane({ pane }: { pane: Band["pane"] }) {
   );
 }
 
-// The dark Otto for Chrome band: what Fill with Otto does, beside a sample application form.
+// The Otto for Chrome band: the match on a job post and Fill with Otto, beside a sample application form.
 export async function ChromeBand() {
   const { band } = await getMessages("homeTour");
   return (
@@ -169,7 +169,7 @@ export async function ChromeBand() {
           <h3 className={cn(ui.ct, s.ct)}>{band.cardTitle}</h3>
           <p className={ui.cbd}>{rich(band.body, BOLD)}</p>
           <ul className={s.ticks}>
-            {[band.ticks.details, band.ticks.left, band.ticks.submit].map((tick) => (
+            {[band.ticks.match, band.ticks.fill, band.ticks.submit].map((tick) => (
               <li key={tick}>
                 <Icon name="check" className={s.tick} />
                 {tick}

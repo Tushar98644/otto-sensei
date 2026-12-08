@@ -7,10 +7,7 @@ export const SEO_PATHS = {
   ats: "/ats",
   compare: "/compare",
   jobMatch: "/job-match",
-  coverLetterGenerator: "/cover-letter-generator",
   applicationTracker: "/job-application-tracker",
-  interviewPrep: "/interview-prep",
-  portfolioBuilder: "/portfolio-website-builder",
   freeTools: "/free-tools",
   resumeChecker: "/resume-checker",
   bulletChecker: "/resume-bullet-checker",
@@ -23,7 +20,6 @@ export const SEO_PATHS = {
   noticePeriod: "/notice-period-calculator",
   jobPostChecker: "/job-post-checker",
   hiringSignals: "/hiring-signals",
-  githubPortfolio: "/github-portfolio",
   llms: "/llms.txt",
   llmsFull: "/llms-full.txt",
 } as const;

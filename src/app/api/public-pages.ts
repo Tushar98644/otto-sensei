@@ -6,7 +6,3 @@ export const PAGE_BLOCKED =
 export function pageBlocked(): Response {
   return fail("content_blocked", PAGE_BLOCKED, 422);
 }
-
-export function pageChanged(): Response {
-  return fail("bad_request", "Your page changed while it was saving. Try again.", 409);
-}

@@ -1,26 +1,64 @@
+import type { ReactNode } from "react";
+import { IntentLink } from "@/components/site/intent-link";
+import { ROUTES } from "@/components/site/routes";
 import { PLANS } from "@/config/plans";
 import { fmt } from "@/i18n/format";
 import { rich } from "@/i18n/rich";
 import { getMessages } from "@/i18n/server";
-import { SEO_PATHS } from "@/lib/seo-pages/paths";
 import { cn } from "@/lib/utils";
 import { loadHomeContext } from "./context";
-import { BOLD, FollowUpSample, InboxSample, PortfolioSample, PrepSample } from "./feature-visuals";
-import { CardLink, TourCard } from "./features";
+import { BOLD, FollowUpSample, InboxSample } from "./feature-visuals";
+import { Icon } from "./icons";
+import s from "./tour.module.css";
 import ui from "./ui.module.css";
 
 const TITLE_ID = "home-more-tools-title";
 
-// The Pro tools after the Chrome band: inbox board, follow-ups, interview prep and portfolio site.
+// One card: a tinted panel with a sample screen, then the label, title and words.
+function TourCard(props: {
+  // Grid span and tint from the kit, as ui.s8 + ui.tMint.
+  className: string;
+  kicker: string;
+  title: ReactNode;
+  body: ReactNode;
+  visual: ReactNode;
+  sample: string;
+}) {
+  return (
+    <article className={cn(ui.card, s.card, props.className)}>
+      <div className={ui.pnl} aria-hidden="true">
+        {props.visual}
+        <span className={ui.smp}>{props.sample}</span>
+      </div>
+      <div className={ui.cb}>
+        <div className={ui.kh}>
+          <span className={ui.km}>{props.kicker}</span>
+        </div>
+        <h3 className={ui.ct}>{props.title}</h3>
+        <p className={ui.cbd}>{props.body}</p>
+      </div>
+    </article>
+  );
+}
+
+// After you apply: the inbox board and follow-ups, with one way back to Job Matches.
 export async function MoreTools() {
   const [t, { format, href }] = await Promise.all([getMessages("homeTour"), loadHomeContext()]);
-  const { inbox, followUps, prep, portfolio } = t;
+  const { more, inbox, followUps } = t;
   return (
     <section className={ui.row} aria-labelledby={TITLE_ID}>
-      <h2 id={TITLE_ID} className="sr-only">
-        {t.more.label}
-      </h2>
-      <div className={cn(ui.fr, ui.gap, ui.hatch, ui.xr)} aria-hidden="true" />
+      <div className={ui.fr}>
+        <div className={cn(ui.gc, ui.intro)}>
+          <span className={ui.eyebrow}>{more.eyebrow}</span>
+          <h2 id={TITLE_ID} className={ui.h2}>
+            {more.title} <span className={ui.dim}>{more.dim}</span>
+          </h2>
+          <IntentLink href={href(ROUTES.dashboardJobs)} className={s.sbtn}>
+            {more.link}
+            <Icon name="arrow" className={ui.iSm} />
+          </IntentLink>
+        </div>
+      </div>
       <div className={ui.fr}>
         <div className={ui.cards}>
           <TourCard
@@ -28,7 +66,6 @@ export async function MoreTools() {
             kicker={inbox.kicker}
             title={inbox.title}
             body={rich(inbox.body, BOLD)}
-            link={<CardLink href={href(SEO_PATHS.applicationTracker)}>{inbox.link}</CardLink>}
             visual={<InboxSample t={inbox} time={t.time} format={format} />}
             sample={t.sample}
           />
@@ -39,34 +76,13 @@ export async function MoreTools() {
               b: (chunk) => <span className={ui.nw}>{chunk}</span>,
             })}
             body={rich(followUps.body, BOLD)}
-            link={<CardLink href={href(SEO_PATHS.coverLetterGenerator)}>{followUps.link}</CardLink>}
             visual={<FollowUpSample t={followUps} />}
-            sample={t.sample}
-          />
-          <TourCard
-            className={cn(ui.s4, ui.tSky)}
-            kicker={prep.kicker}
-            title={prep.title}
-            body={rich(prep.body, BOLD)}
-            link={<CardLink href={href(SEO_PATHS.interviewPrep)}>{prep.link}</CardLink>}
-            visual={<PrepSample t={prep} time={t.time} />}
-            sample={t.sample}
-          />
-          <TourCard
-            className={cn(ui.s8, ui.tMint)}
-            kicker={portfolio.kicker}
-            title={portfolio.title}
-            body={rich(portfolio.body, BOLD)}
-            link={<CardLink href={href(SEO_PATHS.portfolioBuilder)}>{portfolio.link}</CardLink>}
-            visual={<PortfolioSample t={portfolio} />}
             sample={t.sample}
           />
         </div>
       </div>
       <div className={ui.fr}>
-        <p className={ui.capr}>
-          {fmt(t.more.caption, { pro: PLANS.pro.name, max: PLANS.max.name })}
-        </p>
+        <p className={ui.capr}>{fmt(more.caption, { pro: PLANS.pro.name, max: PLANS.max.name })}</p>
       </div>
       <div className={cn(ui.fr, ui.gap, ui.hatch, ui.xr)} aria-hidden="true" />
     </section>

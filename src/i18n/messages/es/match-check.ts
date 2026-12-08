@@ -144,15 +144,9 @@ export default {
         "Tu currículum incluye {found} de las {count} habilidades que menciona esta oferta. Aquí ves dónde.",
     },
   },
-  studio: {
-    title: "Lleva ambos al estudio",
-    opens: {
-      file: "El estudio gratuito lee tu archivo",
-      sample: "El estudio gratuito se abre con el currículum de ejemplo",
-      pasted: "El estudio gratuito se abre con el currículum que pegaste",
-    },
-    body: "{opens} y guarda esta oferta para Adaptar. Corrige líneas a mano o con Otto ({fixes} correcciones de línea al mes gratis) y descarga un PDF limpio. En Pro, Otto adapta tu currículum a este empleo.",
-    cta: "Corregir estas líneas con Otto",
-    failed: "El estudio no se abrió. Revisa tu conexión y vuelve a intentarlo.",
+  extension: {
+    title: "Revisa cualquier oferta mientras la lees",
+    body: "La extensión de Chrome muestra tu compatibilidad con una oferta mientras navegas, y Fill with Otto rellena la solicitud.",
+    cta: "Añadir Otto a Chrome",
   },
 } satisfies Translation<Messages["matchCheck"]>;

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { cleanField, entryParagraphs, hasWords, normalizeEntry, withWordsOnly } from "./entry";
-import { checkinPath, monthOfCheckinLink } from "./links";
 import { addMonths, isMonth, monthLabel, monthsBetween, monthsLabel } from "./month";
 import { CAREER_LOG_LIMITS } from "./types";
 
@@ -65,14 +64,5 @@ describe("months", () => {
     expect(monthsLabel(["2026-11"])).toBe("Nov 2026");
     expect(monthsLabel(["2026-11", "2026-10"])).toBe("Oct and Nov 2026");
     expect(monthsLabel(["2026-01", "2025-12"])).toBe("Dec 2025 and Jan 2026");
-  });
-});
-
-describe("the bell's check-in link", () => {
-  it("names the month the Home card asks about", () => {
-    expect(monthOfCheckinLink(checkinPath("2026-11"))).toBe("2026-11");
-    expect(monthOfCheckinLink("/dashboard/career-log/check-in?month=2026-13")).toBeNull();
-    expect(monthOfCheckinLink("/dashboard/applications")).toBeNull();
-    expect(monthOfCheckinLink(null)).toBeNull();
   });
 });

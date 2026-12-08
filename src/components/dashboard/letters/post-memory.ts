@@ -38,7 +38,7 @@ export function postKey(
 }
 
 // A post pasted once, so a message, an answer or another letter for the same job never asks for it again.
-export function rememberedPost(
+function rememberedPost(
   target: Pick<WriteTarget, "applicationId" | "jobId" | "url" | "value">,
 ): string {
   if (typeof window === "undefined") return "";

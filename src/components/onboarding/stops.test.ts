@@ -56,17 +56,14 @@ describe("studioStops", () => {
 });
 
 describe("dashboardStops", () => {
-  it("covers setup, Home, every main section and the win rate on one screen", () => {
+  it("covers the first-run steps, matches, the extension, Jobs and Applications on one screen", () => {
     const stops = dashboardStops({ copy, format: EN_FORMAT });
     expect(stops.map((stop) => stop.id)).toEqual([
       "setup",
-      "actions",
-      "library",
+      "matches",
+      "extension",
       "jobs",
       "applications",
-      "interview",
-      "portfolio",
-      "win-rate",
     ]);
     expect(new Set(stops.map((stop) => stop.screen)).size).toBe(1);
   });
@@ -75,9 +72,9 @@ describe("dashboardStops", () => {
     const body = (setupSteps: number | null) =>
       dashboardStops({ setupSteps, copy, format: EN_FORMAT }).find((stop) => stop.id === "setup")
         ?.body;
-    expect(body(3)).toContain("Your 3 setup steps tick themselves off.");
-    expect(body(4)).toContain("Your 4 setup steps");
-    expect(body(1)).toContain("Your 1 setup step ticks itself off.");
+    expect(body(3)).toContain("The 3 steps tick themselves off.");
+    expect(body(4)).toContain("The 4 steps");
+    expect(body(1)).toContain("The 1 step ticks itself off.");
     expect(body(null)).not.toMatch(/\d|five/i);
     expect(
       dashboardStops({ copy, format: EN_FORMAT }).find((stop) => stop.id === "setup")?.body,

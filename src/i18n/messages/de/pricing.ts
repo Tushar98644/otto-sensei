@@ -6,7 +6,7 @@ export default {
   meta: {
     title: "Preise und Tarife: {free}, {pro} und {max}",
     description:
-      "Ein Lebenslauf ist kostenlos: prüfen, verbessern und als PDF herunterladen. {pro} kostet {proPrice} pro Monat für Anpassen, Anschreiben und alle Formate; {max} kostet {maxPrice}. {close}",
+      "Free zeigt dir deine passendsten Jobs. {pro} kostet {proPrice} pro Monat für alle passenden Jobs und „Mit Otto ausfüllen“ in Bewerbungsformularen; {max} kostet {maxPrice}. {close}",
     trialClose: "Teste {pro} {days} Tage für {trialPrice}.",
   },
   prices: {
@@ -29,7 +29,7 @@ export default {
   features: {
     fix: "Zeilenkorrekturen",
     tailor: "angepasste Versionen",
-    letter: "Anschreiben, Kontaktnachrichten, Antworten und Interviewvorbereitungen",
+    letter: "Anschreiben, Kontaktnachrichten und Antworten",
     import: "KI-Auswertungen hochgeladener Lebensläufe",
     draft: "Entwürfe mit „Mit Otto erstellen“",
     github: "GitHub-Projektentwürfe",
@@ -60,7 +60,7 @@ export default {
     title: "Die Grundlagen sind kostenlos.",
     titleEm: "Mehr, wenn die Jobsuche Fahrt aufnimmt.",
     intro:
-      "Prüfen, Verbessern und Herunterladen sind kostenlos. Pro bringt Ottos KI-Hilfe, alle passenden Jobs und den Tracker dazu.",
+      "Deine passendsten Jobs und das Prüfen deines Lebenslaufs sind kostenlos. Pro bringt alle passenden Jobs, „Mit Otto ausfüllen“ für Bewerbungsformulare und Ottos KI-Hilfe dazu.",
     otto: "Die Tarife ändern, wie viel ich jeden Monat helfe, nie, was ich tue oder nicht tue.",
     footnote:
       "Preise in US-Dollar. Es können Steuern anfallen. Bezahlte Tarife verlängern sich nach jedem {periods}, bis du kündigst.",
@@ -99,30 +99,32 @@ export default {
   },
   copy: {
     free: {
-      summary: "Einen Lebenslauf prüfen, verbessern und herunterladen.",
+      summary: "Deine passendsten Jobs und ein Lebenslauf zum Prüfen und Verbessern.",
       note: "Keine Karte nötig",
       outcomes: {
         upload: "Lade einen Lebenslauf hoch und sieh, was Bewerbermanagementsysteme lesen",
         fix: "Verbessere jede Zeile selbst oder mit Otto",
         download: "Lade ein sauberes PDF im Format {formats} herunter",
-        matches: "Deine {count} passendsten Jobs",
+        matches: "Deine {count} passendsten Jobs, jeden Tag neu gesucht",
+        extension: "Dein Abgleich auf jeder Stellenanzeige, mit Otto für Chrome",
         track: "Verfolge {applications}, mit einer Erinnerung zum Nachfassen",
       },
     },
     pro: {
-      summary: "Ottos Hilfe für eine intensive Jobsuche.",
+      summary: "Alle passenden Jobs, und Bewerbungen, die Otto für dich ausfüllt.",
       lead: "Alles aus Free, plus:",
       note: "Jederzeit in deinem Konto kündbar",
       ai: {
-        tailor: "Otto passt deinen Lebenslauf an jeden Job an",
-        letters: "Anschreiben, Kontaktnachrichten und Interviewvorbereitung von Otto",
+        tailor: "Otto passt deinen Lebenslauf an jeden Job an und schreibt Anschreiben",
       },
       tools: {
+        apply:
+          "„Mit Otto ausfüllen“ füllt Bewerbungsformulare aus, und „Mit Otto entwerfen“ schreibt die Antworten",
         formats: "Alle {formats} Formate, bis zu {resumes} Lebensläufe und Word-Downloads",
         jobs: "Alle passenden Jobs aus {open} offenen Stellen, mit Filtern und gespeicherten Jobs",
         jobsNoCount: "Offene Jobs passend zu deinem Lebenslauf, mit Filtern und gespeicherten Jobs",
         track: "Verfolge bis zu {applications} Bewerbungen, mit Erinnerungen zum Nachfassen",
-        share: "Freigabelinks und eine Portfolio-Website in allen {designs} Designs",
+        share: "Freigabelinks für deinen Lebenslauf",
       },
     },
     max: {
@@ -131,7 +133,7 @@ export default {
       note: "Jederzeit in deinem Konto kündbar",
       more: {
         tailor: "angepasste Versionen",
-        letter: "Anschreiben, Kontaktnachrichten und Interviewvorbereitungen",
+        letter: "Anschreiben und Kontaktnachrichten",
         fix: "Zeilenkorrekturen",
         import: "von KI gelesene Uploads",
         drafts: "Entwürfe aus deinen Notizen und GitHub",
@@ -156,7 +158,7 @@ export default {
       free: "{resumes} · {fix} {fixLabel} {period} von Otto",
       paid: "{items} {period}",
       item: "{count} {label}",
-      letters: "Anschreiben und Vorbereitungen",
+      letters: "Anschreiben und Nachrichten",
     },
   },
   table: {
@@ -169,7 +171,7 @@ export default {
     groups: {
       ai: "Ottos KI-Hilfe, pro Monat",
       resumes: "Lebensläufe und Downloads",
-      jobs: "Jobs und Bewerbungen",
+      jobs: "Jobs, Bewerbungen und Otto für Chrome",
     },
     ai: {
       tailor: {
@@ -177,8 +179,8 @@ export default {
         detail: "Dein Lebenslauf, umgeschrieben für einen Job",
       },
       letter: {
-        label: "Anschreiben und Interviewvorbereitung",
-        detail: "Anschreiben, Kontaktnachrichten, Antworten und Vorbereitung, zusammen gezählt",
+        label: "Anschreiben und Nachrichten",
+        detail: "Anschreiben, Kontaktnachrichten und Antworten, zusammen gezählt",
       },
       fix: { label: "Zeilenkorrekturen mit Otto" },
       import: {
@@ -197,8 +199,6 @@ export default {
       pdf: "PDF-Downloads",
       word: "Word-Downloads (.docx)",
       share: "Freigabelinks",
-      portfolio: "Portfolio-Website",
-      portfolioDetail: "{count} Designs, aus deinem Lebenslauf erstellt",
       matches: "Passende Jobs",
       allMatches: "Alle",
       closestMatches: "Die {count} besten",
@@ -206,18 +206,21 @@ export default {
       tracked: "Verfolgte Bewerbungen",
       reminders: "Erinnerungen zum Nachfassen",
       hireFrom: "Woher jeder Job einstellen kann",
+      extension: "Dein Abgleich auf Stellenanzeigen, mit Otto für Chrome",
+      fill: "Mit Otto ausfüllen und Mit Otto entwerfen",
+      fillDetail: "Antworten von „Mit Otto entwerfen“ zählen zu Anschreiben und Nachrichten",
     },
   },
   faq: {
     trial: {
       question: "Wie funktioniert die Pro-Testphase?",
       answer:
-        "Neue Konten können Pro {days} Tage lang testen, einmal pro Person. Du hinterlegst beim Bezahlen eine Karte und zahlst {price} (zzgl. etwaiger Steuern), wenn die Testphase beginnt. Wenn sie endet, startet Pro für {priceLabel}. Kündige jederzeit vor dem Ende der Testphase, und du zahlst nichts mehr. Während der Testphase kannst du ein Portfolio erstellen und in der Vorschau ansehen; öffentlich wird es, sobald Pro startet.",
+        "Neue Konten können Pro {days} Tage lang testen, einmal pro Person. Du hinterlegst beim Bezahlen eine Karte und zahlst {price} (zzgl. etwaiger Steuern), wenn die Testphase beginnt. Wenn sie endet, startet Pro für {priceLabel}. Kündige jederzeit vor dem Ende der Testphase, und du zahlst nichts mehr.",
     },
     free: {
       question: "Was bleibt kostenlos?",
       answer:
-        "Hochladen mit dem einfachen Einlesen ohne KI, die Recruiter-Ansicht, Bearbeiten und Verbessern von Hand, {fix} Zeilenkorrekturen pro Monat mit Otto, {resumes}, die Formate Classic und Compact, PDF-Downloads, deine {matches} passendsten Jobs und {applications} mit Erinnerung. Keine Karte, kein Zeitlimit. Mehr Zeilenkorrekturen und der Rest von Ottos KI-Hilfe, die anderen Formate, bis zu {proResumes} Lebensläufe, Word-Downloads, die volle Liste passender Jobs mit Filtern, das Verfolgen von bis zu {proApplications} Bewerbungen, Freigabelinks und die Prüfung der Arbeitserlaubnis gibt es mit Pro. Wenn ein bezahlter Tarif endet, bleibt alles, was du erstellt hast: Du kannst es weiter öffnen, bearbeiten und herunterladen.",
+        "Deine {matches} passendsten Jobs, dein Abgleich auf Stellenanzeigen mit Otto für Chrome, Hochladen mit dem einfachen Einlesen ohne KI, die Recruiter-Ansicht, Bearbeiten und Verbessern von Hand, {fix} Zeilenkorrekturen pro Monat mit Otto, {resumes}, die Formate Classic und Compact, PDF-Downloads und {applications} mit Erinnerung. Keine Karte, kein Zeitlimit. Die volle Liste passender Jobs mit Filtern, „Mit Otto ausfüllen“ und „Mit Otto entwerfen“, mehr Zeilenkorrekturen und der Rest von Ottos KI-Hilfe, die anderen Formate, bis zu {proResumes} Lebensläufe, Word-Downloads, das Verfolgen von bis zu {proApplications} Bewerbungen, Freigabelinks und die Prüfung der Arbeitserlaubnis gibt es mit Pro. Wenn ein bezahlter Tarif endet, bleibt alles, was du erstellt hast: Du kannst es weiter öffnen, bearbeiten und herunterladen.",
     },
     payments: {
       question: "Wer wickelt die Zahlungen ab?",
@@ -260,7 +263,7 @@ export default {
     cancelled: {
       question: "Was passiert mit meinen Lebensläufen, wenn ich kündige?",
       answer:
-        "Nichts. Sie gehören weiter dir, und du kannst sie weiterhin kostenlos bearbeiten und herunterladen. Ein veröffentlichtes Portfolio geht offline, bis du wieder Pro oder Max hast; es wird nicht gelöscht.",
+        "Nichts. Sie gehören weiter dir, und du kannst sie weiterhin kostenlos bearbeiten und herunterladen.",
     },
     credit: {
       question: "Was, wenn mein Kontingent vor der Verlängerung aufgebraucht ist?",

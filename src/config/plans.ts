@@ -17,7 +17,7 @@ export const FEATURES: readonly Feature[] = [
 export const FEATURE_LABELS: Record<Feature, string> = {
   fix: "line fixes",
   tailor: "tailored versions",
-  letter: "cover letters, outreach messages, answers and interview prep",
+  letter: "cover letters, outreach messages and answers",
   import: "AI reads of an uploaded resume",
   draft: "Build with Otto drafts",
   github: "GitHub project drafts",
@@ -122,8 +122,7 @@ export function planIncludes(plan: PlanId, feature: Feature): boolean {
   return PLANS[plan].limits[feature] > 0;
 }
 
-export type ProTool =
-  "resumes" | "formats" | "word" | "tracker" | "jobs" | "share" | "eligibility" | "portfolio";
+export type ProTool = "resumes" | "formats" | "word" | "tracker" | "jobs" | "share" | "eligibility";
 
 // Tailored copies count as resumes; the trial is a Pro plan, so it has Pro's numbers.
 export const RESUME_LIMITS: Record<PlanId, number> = { free: 1, pro: 25, max: 50 };

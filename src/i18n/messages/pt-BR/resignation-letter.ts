@@ -92,7 +92,7 @@ export default {
       immediate: {
         question: "Posso sair sem cumprir o aviso?",
         answer:
-          "Você pode pedir a dispensa, mas a empresa pode descontar os dias não cumpridos. Marque \"dispensa do aviso prévio\" e a carta faz o pedido no lugar da data.",
+          'Você pode pedir a dispensa, mas a empresa pode descontar os dias não cumpridos. Marque "dispensa do aviso prévio" e a carta faz o pedido no lugar da data.',
       },
     },
   },
@@ -126,8 +126,8 @@ export default {
   },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
-    title: "Novo emprego à vista? Deixe seu currículo pronto.",
-    cta: "Abrir o estúdio",
-    note: "Criar, revisar e baixar em PDF é grátis.",
+    title: "Ainda sem outro emprego? Veja vagas que combinam com seu currículo.",
+    cta: "Ver vagas que combinam com seu currículo",
+    note: "O Otto encontra todo dia vagas que combinam com seu currículo.",
   },
 } satisfies Translation<Messages["resignationLetter"]>;

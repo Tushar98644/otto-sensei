@@ -190,14 +190,6 @@ export async function buildLetterDocx(
   return pack({ body, look, links, meta: { ...model.meta, title }, now, lang });
 }
 
-export async function buildLetterDocxBlob(
-  resume: Resume,
-  letter: string,
-  options: DocxOptions = {},
-): Promise<Blob> {
-  return toBlob(await buildLetterDocx(resume, letter, options));
-}
-
 export async function buildResumeDocxBlob(
   resume: Resume,
   options: DocxOptions = {},

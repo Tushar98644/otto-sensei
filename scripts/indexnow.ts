@@ -15,7 +15,7 @@ import {
   parseSitemap,
 } from "../src/lib/seo/indexnow";
 
-const SITEMAPS = ["/sitemap.xml", "/p/sitemap.xml"];
+const SITEMAPS = ["/sitemap.xml"];
 const TIMEOUT_MS = 20_000;
 
 function flag(name: string): string | null {

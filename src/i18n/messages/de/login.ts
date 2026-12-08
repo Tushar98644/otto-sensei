@@ -13,7 +13,6 @@ export default {
     trial: "Melde dich an, um deine Testphase zu starten",
     upgrade: "Melde dich für dein Upgrade an",
     jobs: "Melde dich an, um deine passenden Jobs zu sehen",
-    portfolio: "Melde dich an, um dein Portfolio zu erstellen",
   },
   otto: "Nutze Google, oder ich schicke dir einen 6-stelligen Code per E-Mail. Kein Passwort zum Merken.",
   studio: "Willst du nur einen Lebenslauf prüfen? <link>Öffne das Studio</link>. Kein Konto nötig.",

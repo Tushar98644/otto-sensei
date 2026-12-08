@@ -9,7 +9,6 @@ import { getLocale } from "@/i18n/server";
 import type { MessageValue } from "@/i18n/types";
 import { trialOffered } from "@/lib/billing/intervals";
 import { TEMPLATE_INFO } from "@/lib/pdf/templates";
-import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
 import { TEMPLATE_IDS } from "@/lib/resume/schema";
 import { ATS_GUIDES } from "@/lib/seo-pages/ats";
 import { COMPETITORS } from "@/lib/seo-pages/compare";
@@ -20,7 +19,7 @@ import type { Note } from "./note-rows";
 import { joinList, type PriceCopy } from "./price-copy";
 
 export type ProductMessages = Messages["product"];
-export type ProductPage = "builder" | "coverLetters" | "tracker" | "interviewPrep" | "portfolio";
+export type ProductPage = "builder" | "tracker";
 export type RelatedKey = keyof ProductMessages["related"];
 
 type Values = Record<string, MessageValue>;
@@ -83,7 +82,7 @@ export function productMeta(
   format: Format,
   page: ProductPage,
 ): Pick<SeoPage, "title" | "absoluteTitle" | "description"> {
-  const values = { pro: PLAN_NAMES.pro, designs: format.number(PORTFOLIO_TEMPLATE_IDS.length) };
+  const values = { pro: PLAN_NAMES.pro };
   const { title, description }: { title: string; description: string } = t[page].meta;
   return { ...fitTitle(fill(title, values)), description: fill(description, values) };
 }
@@ -105,7 +104,6 @@ export function relatedLinks(
         "and",
       ),
     },
-    portfolio: { count: format.number(PORTFOLIO_TEMPLATE_IDS.length) },
   };
   return keys.map((key) => ({
     href: href(RELATED[key].href),

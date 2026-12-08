@@ -1,6 +1,5 @@
 "use client";
 
-import { CareerLogSettingsCard } from "@/components/career-log/career-log-settings-card";
 import { WorkProfileCard } from "@/components/eligibility/work-profile-card";
 import { ReminderSettingsCard } from "@/components/notifications/reminder-settings-card";
 import { SettingsGroup } from "@/components/settings/settings-group";
@@ -26,7 +25,6 @@ export function PreferencesTab() {
       </SettingsGroup>
       <SettingsGroup id="notifications" title={words.reminders} description={words.remindersIntro}>
         <ReminderSettingsCard />
-        <CareerLogSettingsCard />
       </SettingsGroup>
     </div>
   );

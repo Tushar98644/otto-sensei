@@ -113,7 +113,8 @@ export default {
       partTime: {
         questionHour: "¿Cuánto son {amount} la hora a tiempo parcial?",
         questionYear: "¿Cuánto por hora son {amount} al año a tiempo parcial?",
-        answer: "Con {hours} horas por semana durante 52 semanas, son {answer}. La tabla de arriba muestra otras horas.",
+        answer:
+          "Con {hours} horas por semana durante 52 semanas, son {answer}. La tabla de arriba muestra otras horas.",
       },
       month: {
         question: "¿Cuánto es al mes?",
@@ -124,8 +125,8 @@ export default {
   },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
-    title: "¿Buscas cobrar más? Empieza por tu currículum.",
-    cta: "Abrir el estudio",
-    note: "Crear, revisar y descargar en PDF es gratis.",
+    title: "¿Buscas cobrar más? Encuentra empleos que encajan con tu currículum.",
+    cta: "Ver empleos que encajan con tu currículum",
+    note: "Otto encuentra cada día empleos que encajan con tu currículum.",
   },
 } satisfies Translation<Messages["salaryCalculator"]>;

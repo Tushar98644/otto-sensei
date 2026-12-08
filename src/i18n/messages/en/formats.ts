@@ -1,19 +1,8 @@
 // The resume formats: the dashboard's gallery and the studio's notes about them. Format names stay as they are.
 export default {
-  lead: {
-    looks: "One resume, {count} looks.",
-    free: "{looks} {names} are free. The other {proCount} come with {pro}, and you can try them on your resume first.",
-    paid: "{looks} Switch whenever you like: your words stay the same.",
-    and: "{first} and {last}",
-  },
   gallery: {
-    appliesTo: "Picking a format applies it to <b>{name}</b> and opens the download step.",
-    noResume: "No resume yet. Pick a format, then add your resume or try it with a sample.",
-    applyTo: "Apply to",
-    appliesHint: "Picking a format applies it to this resume and opens the download step.",
     download: "Download",
     use: "Use this format",
-    inUse: "In use",
     preview: "Preview",
     close: "Close",
     alt: "Page 1 of a sample resume in the {name} format",

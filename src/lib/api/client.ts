@@ -1,16 +1,5 @@
 import type { BillingHistoryResponse } from "@/lib/billing/history-types";
 import type { JobAlertsResponse, NewJobAlert } from "@/lib/job-feed/alert-types";
-import type {
-  CareerEntryResponse,
-  CareerLogResponse,
-  CareerSettingsResponse,
-  LogLinesResponse,
-} from "@/lib/career-log/types";
-import type {
-  EntryChangeBody,
-  LogLinesBody,
-  SettingsChangeBody,
-} from "@/lib/career-log/validation";
 import { accountApi, postJson, request } from "@/lib/api/account";
 import { REQUEST_ID_HEADER, RESUME_HEADER, type MeteredRun } from "@/lib/api/request-id";
 import {
@@ -26,7 +15,6 @@ import type {
   SavedPostResponse,
   SavedPostsResponse,
 } from "@/lib/extension/types";
-import type { CalendarFeedBody, CalendarFeedResponse } from "@/lib/calendar/types";
 import type { GitHubConnectionResponse } from "@/lib/github/connect";
 import type {
   EmailTrackingAction,
@@ -75,18 +63,6 @@ import type {
   UpdateShareBody,
 } from "@/lib/share/types";
 import type {
-  CreatePortfolioBody,
-  PortfolioResponse,
-  PortfolioSaveResponse,
-  PortfolioSlugResponse,
-  UpdatePortfolioBody,
-} from "@/lib/portfolio/types";
-import type {
-  ContentResponse,
-  GitHubRefreshResponse,
-  SaveContentBody,
-} from "@/lib/portfolio/content";
-import type {
   CreateWritingBody,
   OutreachLookup,
   OutreachWritingResponse,
@@ -115,10 +91,6 @@ import type {
   FixResponse,
   GoogleSignInResponse,
   ImportResponse,
-  InterviewPacksResponse,
-  InterviewPrepResponse,
-  InterviewRequestBody,
-  InterviewResponse,
   JobMatchesRequestBody,
   LookingForChoice,
   LookingForResponse,
@@ -207,16 +179,6 @@ export const api = {
   answer: (body: AnswerRequestBody) => request<AnswerResponse>("/api/answer", postJson(body)),
   outreach: (body: OutreachRequestBody) =>
     request<OutreachResponse>("/api/outreach", postJson(body)),
-  interview: (body: InterviewRequestBody) =>
-    request<InterviewResponse>("/api/interview", postJson(body)),
-  interviewPrep: (applicationId: string) =>
-    request<InterviewPrepResponse>(`/api/interview/${encodeURIComponent(applicationId)}`, {
-      cache: "no-store",
-    }),
-  interviewPacks: () =>
-    seeded("interviewPacks", () =>
-      request<InterviewPacksResponse>("/api/interview", { cache: "no-store" }),
-    ),
   writings: () =>
     seeded("writings", () => request<WritingsResponse>("/api/writings", { cache: "no-store" })),
   saveWriting: (body: CreateWritingBody) =>
@@ -434,8 +396,6 @@ export const api = {
     ),
   saveReminderSettings: (body: ReminderSettingsBody) =>
     request<ReminderSettingsResponse>("/api/notifications/settings", postJson(body, "PUT")),
-  calendarFeed: (body: CalendarFeedBody = {}) =>
-    request<CalendarFeedResponse>("/api/calendar", postJson(body)),
   interviewOutcome: (id: string, body: InterviewOutcomeBody) =>
     request<InterviewOutcomeResponse>(
       `/api/applications/${encodeURIComponent(id)}/outcome`,
@@ -448,39 +408,4 @@ export const api = {
     request<ShareResponse>(`/api/share/${encodeURIComponent(id)}`, postJson(body, "PATCH")),
   revokeShare: (id: string, { keepalive = false }: { keepalive?: boolean } = {}) =>
     request<EmptyOk>(`/api/share/${encodeURIComponent(id)}`, { method: "DELETE", keepalive }),
-  portfolio: () =>
-    seeded("portfolio", () => request<PortfolioResponse>("/api/portfolio", { cache: "no-store" })),
-  createPortfolio: (body: CreatePortfolioBody) =>
-    request<PortfolioSaveResponse>("/api/portfolio", postJson(body)),
-  updatePortfolio: (body: UpdatePortfolioBody) =>
-    request<PortfolioSaveResponse>("/api/portfolio", postJson(body, "PATCH")),
-  checkPortfolioSlug: (value: string) =>
-    request<PortfolioSlugResponse>(`/api/portfolio/slug?value=${encodeURIComponent(value)}`, {
-      cache: "no-store",
-    }),
-  deletePortfolio: () => request<EmptyOk>("/api/portfolio", { method: "DELETE" }),
-  portfolioContent: () => request<ContentResponse>("/api/portfolio/content", { cache: "no-store" }),
-  savePortfolioContent: (
-    body: SaveContentBody,
-    { keepalive = false }: { keepalive?: boolean } = {},
-  ) => request<ContentResponse>("/api/portfolio/content", { ...postJson(body, "PUT"), keepalive }),
-  refreshPortfolioGitHub: () =>
-    request<GitHubRefreshResponse>("/api/portfolio/github", { method: "POST" }),
-  careerLog: () =>
-    seeded("careerLog", () => request<CareerLogResponse>("/api/career-log", { cache: "no-store" })),
-  saveCareerEntry: (
-    month: string,
-    body: EntryChangeBody,
-    { keepalive = false }: { keepalive?: boolean } = {},
-  ) =>
-    request<CareerEntryResponse>(`/api/career-log/entries/${encodeURIComponent(month)}`, {
-      ...postJson(body, "PUT"),
-      keepalive,
-    }),
-  deleteCareerEntry: (month: string) =>
-    request<EmptyOk>(`/api/career-log/entries/${encodeURIComponent(month)}`, { method: "DELETE" }),
-  saveCareerSettings: (body: SettingsChangeBody) =>
-    request<CareerSettingsResponse>("/api/career-log/settings", postJson(body, "PUT")),
-  careerLogLines: (body: LogLinesBody, run: MeteredRun) =>
-    request<LogLinesResponse>("/api/career-log/lines", withRun(postJson(body), run)),
 };

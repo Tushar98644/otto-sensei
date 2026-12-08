@@ -12,9 +12,6 @@ export const ROUTES = {
   dashboardJobs: "/dashboard/jobs",
   dashboardResumes: "/dashboard/resumes",
   dashboardApplications: "/dashboard/applications",
-  dashboardLetters: "/dashboard/letters",
-  dashboardInterview: "/dashboard/interview",
-  dashboardFormats: "/dashboard/formats",
   dashboardAccount: "/dashboard/account",
   account: "/account",
   upgrade: "/account?upgrade=1",
@@ -59,10 +56,7 @@ export const FOOTER_GROUPS: readonly FooterGroup[] = [
       { href: SEO_PATHS.resumeBuilder, key: "resumeBuilder" },
       { href: SEO_PATHS.jobMatch, key: "jobMatch" },
       { href: SEO_PATHS.freeTools, key: "freeTools" },
-      { href: SEO_PATHS.coverLetterGenerator, key: "coverLetters" },
       { href: SEO_PATHS.applicationTracker, key: "applicationTracker" },
-      { href: SEO_PATHS.interviewPrep, key: "interviewPrep" },
-      { href: SEO_PATHS.portfolioBuilder, key: "portfolioWebsite" },
       { href: ROUTES.pricing, key: "pricing" },
     ],
   },
@@ -90,5 +84,5 @@ export const FOOTER_HREFS: readonly string[] = FOOTER_GROUPS.flatMap((group) =>
   group.links.map((link) => link.href),
 );
 
-export const LEGAL_LAST_UPDATED = "2026-11-23";
-export const PRIVACY_LAST_UPDATED = "2026-11-28";
+export const LEGAL_LAST_UPDATED = "2026-12-09";
+export const PRIVACY_LAST_UPDATED = "2026-12-09";

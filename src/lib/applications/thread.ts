@@ -9,7 +9,6 @@ export type ApplicationThread = {
   history: StatusEvent[];
   job: ThreadJob | null;
   writings: Writing[];
-  prep: { createdAt: number; questions: number; stories: number; demo: boolean } | null;
 };
 
 export type ThreadJob = {

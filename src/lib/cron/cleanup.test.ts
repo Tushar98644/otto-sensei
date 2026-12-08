@@ -10,13 +10,11 @@ import {
   matchEvents,
   meteredCalls,
   notifications,
-  portfolios,
   rateLimits,
   usage,
   userSettings,
 } from "@/db/schema";
 import type { Recap } from "@/lib/recap/types";
-import type { Resume } from "@/lib/resume/schema";
 import { createUser, resetDb } from "@/lib/auth/test-helpers";
 import { HANDLE_HOLD_MS } from "@/lib/inbound/handle";
 import { CLEANUP_BATCH, RETENTION, runCleanup } from "./cleanup";
@@ -180,7 +178,6 @@ describe("runCleanup", () => {
         inboundEmails: 1,
         matchActions: 0,
         usagePeriods: 0,
-        portfolioRedirects: 0,
         recaps: 0,
       },
       complete: true,
@@ -230,7 +227,6 @@ describe("runCleanup", () => {
       inboundEmails: 0,
       matchActions: 0,
       usagePeriods: 0,
-      portfolioRedirects: 0,
       recaps: 0,
     });
   });
@@ -261,24 +257,11 @@ describe("runCleanup", () => {
     const oldAction = action(NOW - RETENTION.matchActionsMs - 1);
     const recentAction = action(NOW - RETENTION.matchActionsMs + DAY);
     await db.insert(matchEvents).values([oldAction, recentAction]);
-    const portfolioId = crypto.randomUUID();
-    const kept = (until: number) => ({ at: NOW - 90 * DAY, until });
-    await db.insert(portfolios).values({
-      id: portfolioId,
-      userId: maya.id,
-      resumeId: "r1",
-      slug: "maya-lin",
-      snapshot: {} as unknown as Resume,
-      oldSlugs: { "maya-old": kept(NOW - 1), "maya-recent": kept(NOW + DAY) },
-      createdAt: NOW,
-      updatedAt: NOW,
-    });
 
     const outcome = await runCleanup(context());
     expect(outcome.stats).toMatchObject({
       matchActions: 1,
       usagePeriods: 3,
-      portfolioRedirects: 1,
     });
 
     expect((await db.select().from(usage)).map((row) => row.period).sort()).toEqual([
@@ -288,8 +271,6 @@ describe("runCleanup", () => {
       "trial",
     ]);
     expect((await db.select().from(matchEvents)).map((row) => row.id)).toEqual([recentAction.id]);
-    const [page] = await db.select().from(portfolios).where(eq(portfolios.id, portfolioId));
-    expect(Object.keys(page?.oldSlugs ?? {})).toEqual(["maya-recent"]);
   });
 
   it("trims days active and recap weeks past the recap's reach from accounts that stopped coming back", async () => {

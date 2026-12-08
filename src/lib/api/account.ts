@@ -40,7 +40,6 @@ export function isBudgetReached(error: unknown): boolean {
 const READ_ONLY_POSTS: ReadonlySet<string> = new Set([
   "/api/resumes",
   "/api/jobs/matches",
-  "/api/calendar",
   "/api/recap",
 ]);
 

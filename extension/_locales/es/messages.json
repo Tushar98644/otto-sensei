@@ -29,12 +29,6 @@
   "save": {
     "message": "Guardar"
   },
-  "tailor": {
-    "message": "Adaptar"
-  },
-  "letter": {
-    "message": "Carta"
-  },
   "missing": {
     "message": "Falta: $TERMS$",
     "placeholders": {

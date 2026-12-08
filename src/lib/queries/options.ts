@@ -87,24 +87,10 @@ export const letteredApplicationsQuery = (userId: string) =>
     staleTime: 5 * MINUTE,
   });
 
-export const prepPacksQuery = (userId: string) =>
-  queryOptions({
-    queryKey: queryKeys.prepPacks(userId),
-    queryFn: async () => (await api.interviewPacks()).packs,
-    staleTime: 5 * MINUTE,
-  });
-
 export const sharesQuery = (userId: string) =>
   queryOptions({
     queryKey: queryKeys.shares(userId),
     queryFn: async () => (await api.shares()).links,
-    staleTime: 5 * MINUTE,
-  });
-
-export const portfolioQuery = (userId: string) =>
-  queryOptions({
-    queryKey: queryKeys.portfolio(userId),
-    queryFn: async () => (await api.portfolio()).portfolio,
     staleTime: 5 * MINUTE,
   });
 

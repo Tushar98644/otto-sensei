@@ -90,10 +90,10 @@ describe("the resume bullet checker page", () => {
     expect(words).not.toMatch(/ats score|beat the ats|get (more )?interviews|guarantee|\d+\s*%/i);
   });
 
-  it("keeps the check the only primary action and sends the studio link through the page", async () => {
+  it("keeps the check the only primary action and sends the jobs link through the page", async () => {
     const html = renderToStaticMarkup(await BulletCheckerPage());
     expect(html.match(/btnPri/g)).toHaveLength(1);
-    expect(html).toMatch(/<a[^>]*href="\/studio"[^>]*>Open the studio/);
+    expect(html).toMatch(/<a[^>]*href="\/dashboard\/jobs"[^>]*>See jobs that fit your resume/);
   });
 
   it("serves Spanish with Spanish links, examples and words", async () => {

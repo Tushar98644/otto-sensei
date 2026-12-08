@@ -29,12 +29,7 @@ export default async function JobApplicationTrackerPage() {
   const href = await getLocalize();
   const prices = priceCopy(await getMessages("pricing"), format);
   const page = t.tracker;
-  const related = await publishedRelated([
-    "coverLetters",
-    "interviewPrep",
-    "portfolio",
-    "examples",
-  ]);
+  const related = await publishedRelated(["examples", "templates", "jobMatch"]);
   return (
     <FeaturePage
       language={await getLocale()}

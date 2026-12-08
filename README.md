@@ -1,6 +1,6 @@
 # Otto Sensei
 
-Resume checker and editor with an otter guide. Upload a resume, see what a recruiter's software reads, fix weak lines, tailor to a job, download a PDF for free.
+Job matches and application help with an otter guide. Otto finds jobs that fit your resume every day. The Chrome extension shows your match on any job post, then Fill with Otto fills in the application form and Draft with Otto writes answers; you always press Submit. Checking, fixing and downloading a resume stay free.
 
 All docs: [docs/](docs/README.md). Design and contracts: [docs/architecture.md](docs/architecture.md). Going live: [docs/setup.md](docs/setup.md). New laptop, deploys and house rules: [docs/handoff.md](docs/handoff.md). Every env var: [.env.example](.env.example).
 
@@ -13,10 +13,10 @@ bun dev            # http://localhost:3000
 
 No keys and no database server needed. Sign in with any email: the code shows on screen ("Dev mode: your code is 123456"). Data lives in `.pglite/` (a local Postgres in a folder; delete it to start over).
 
-| Missing | What happens instead |
-|---|---|
-| Supabase keys | Development: on-screen sign-in codes and the local `.pglite/` database. Production: "Sign-in isn't set up yet" |
-| `OPENROUTER_API_KEY` | Rule-based import; fixes and tailoring return demo output |
+| Missing                            | What happens instead                                                                                                                                                              |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supabase keys                      | Development: on-screen sign-in codes and the local `.pglite/` database. Production: "Sign-in isn't set up yet"                                                                    |
+| `OPENROUTER_API_KEY`               | Rule-based import; fixes and tailoring return demo output                                                                                                                         |
 | `DODO_*`, `BILLING_SIGNING_SECRET` | "Upgrade" switches the account to the plan instantly, and a new account to the 3-day Pro trial (mock billing, development only). Production: "Payments aren't live yet, email us" |
 
 To test real email codes and Google sign-in on your laptop, put the Supabase values in `.env.local` (docs/setup.md, steps 2 to 8) and run `DEV_AUTH=supabase bun dev`. Production never uses dev codes or `.pglite/`.

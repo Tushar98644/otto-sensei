@@ -8,8 +8,6 @@ import type { GitHubConnectionResponse } from "@/lib/github/connect";
 import { GitHubConnectRequestSchema } from "@/lib/github/types";
 import { readJson } from "@/lib/http";
 import { log } from "@/lib/log";
-import { refreshPortfolioPages } from "@/lib/portfolio/cache";
-import { refreshGitHub } from "@/lib/portfolio/content-records";
 import { withApiLocale } from "@/lib/api/localize";
 
 export const runtime = "nodejs";
@@ -69,7 +67,6 @@ export const DELETE = withApiLocale(async function DELETE(req: Request): Promise
     if (account.github && (await unlinkGitHub()) === "only_identity") {
       return fail("bad_request", SIGN_IN_ONLY_WITH_GITHUB, 409);
     }
-    await dropPortfolioGitHub(account.user.id);
     const body: Omit<GitHubConnectionResponse, "ok"> = { connection: null };
     return ok(body, { headers: NO_STORE });
   } catch (error) {
@@ -78,12 +75,3 @@ export const DELETE = withApiLocale(async function DELETE(req: Request): Promise
     return fail("server_error", "Couldn't disconnect GitHub. Please try again.", 500);
   }
 });
-
-async function dropPortfolioGitHub(userId: string): Promise<void> {
-  try {
-    const result = await refreshGitHub(userId, null);
-    if (result?.changed) refreshPortfolioPages([result.slug]);
-  } catch (error) {
-    log.warn("github.portfolio_clear_failed", {}, error);
-  }
-}

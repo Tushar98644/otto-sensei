@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { HomeUpload } from "@/app/[lang]/(marketing)/_components/home-upload";
 import { ChromeBand } from "@/app/[lang]/(marketing)/_components/home-v2/chrome-band";
 import { Closing } from "@/app/[lang]/(marketing)/_components/home-v2/closing";
-import { DaySection } from "@/app/[lang]/(marketing)/_components/home-v2/day";
-import { Features } from "@/app/[lang]/(marketing)/_components/home-v2/features";
+import { JobMatches, Setup } from "@/app/[lang]/(marketing)/_components/home-v2/focus";
 import { HomeHero } from "@/app/[lang]/(marketing)/_components/home-v2/hero";
+import { McpBand } from "@/app/[lang]/(marketing)/_components/home-v2/mcp-band";
 import { MoreTools } from "@/app/[lang]/(marketing)/_components/home-v2/more-tools";
 import { HomePricing } from "@/app/[lang]/(marketing)/_components/home-v2/pricing";
 import { ProofStrip } from "@/app/[lang]/(marketing)/_components/home-v2/proof-strip";
-import { WhyOtto } from "@/app/[lang]/(marketing)/_components/home-v2/why-otto";
 import { homeJsonLdLocale } from "@/app/[lang]/(marketing)/_components/website-json-ld";
 import { JsonLd } from "@/components/site/json-ld";
 import { TITLE_SUFFIX } from "@/components/site/page-metadata";
@@ -54,11 +53,11 @@ export default async function HomePage() {
       />
       <HomeHero />
       <ProofStrip />
-      <WhyOtto />
-      <Features />
+      <JobMatches />
       <ChromeBand />
+      <McpBand />
+      <Setup />
       <MoreTools />
-      <DaySection />
       <HomePricing />
       <Closing />
     </>

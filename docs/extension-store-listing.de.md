@@ -18,11 +18,7 @@ Otto prüft jede Stellenanzeige gegen deinen Lebenslauf, direkt auf der Seite, a
 - Wie viele Fähigkeiten aus der Stellenanzeige dein Lebenslauf zeigt, etwa „7 von 9 Fähigkeiten gefunden“, und welche fehlen.
 - Ob du die Stelle annehmen kannst, oder ein Hinweis wie „Erfordert eine Arbeitserlaubnis für die USA“.
 
-Dann ein Klick:
-
-- Speichern legt die Stelle mit einer Kopie der Anzeige auf dein Otto-Board, denn Anzeigen verschwinden.
-- Anpassen öffnet Otto mit einer Kopie deines Lebenslaufs, angepasst an genau diese Stelle.
-- Anschreiben öffnet Otto und schreibt ein Anschreiben dafür.
+Dann ein Klick: Speichern legt die Stelle mit einer Kopie der Anzeige auf dein Otto-Board, denn Anzeigen verschwinden.
 
 Auf jeder anderen Website drückst du Ottos Button in der Symbolleiste und markierst den Text der Stellenanzeige.
 
@@ -30,6 +26,6 @@ Der Abgleich läuft auf deinem Computer. Das Prüfen einer Anzeige sendet nichts
 
 Auf unterstützten Bewerbungsformularen füllt Mit Otto ausfüllen das Formular mit deinem Lebenslauf und deinen gespeicherten Antworten aus, hängt deinen Lebenslauf an und kann Antworten auf offene Fragen entwerfen. Du prüfst alles und drückst selbst auf Absenden: Otto schickt nie eine Bewerbung ab und beantwortet nie Fragen zur Selbstauskunft oder Einwilligung. Sobald sich die Seite des Unternehmens bedankt, fügt Otto die Bewerbung deinem Board hinzu.
 
-Das Abzeichen, der Abgleich, die Prüfung der Arbeitserlaubnis und Speichern sind kostenlos. Anpassen, Anschreiben und Mit Otto ausfüllen gibt es mit Otto Pro und Max.
+Das Abzeichen, der Abgleich, die Prüfung der Arbeitserlaubnis und Speichern sind kostenlos. Mit Otto ausfüllen gibt es mit Otto Pro und Max.
 
 Du brauchst ein kostenloses Konto bei Otto Sensei: Die Erweiterung öffnet die Verbindungsseite, wenn du sie hinzufügst.

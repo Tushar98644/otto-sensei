@@ -18,7 +18,7 @@ export default {
     },
     title: "Privacy policy",
     intro:
-      "{brand} helps you check and improve your resume. This page explains what we collect, why, and who else sees it.",
+      "{brand} finds jobs that fit your resume, helps you fill in applications and helps you check and improve your resume. This page explains what we collect, why, and who else sees it.",
     summary: {
       noSelling:
         "We don't sell your data or share it for advertising, and we don't use ads or tracking cookies.",
@@ -39,17 +39,19 @@ export default {
         shareLinks:
           "<b>Share links.</b> If you share a resume, we keep a copy of that version (without hidden lines or tailoring notes) so anyone with the link can read it and download it as a PDF. Your email and phone show only if you turn that on, and search engines are asked to skip the page unless you allow them. We count views: to count each reader once, we keep a scrambled code made from their network address and browser (not the address itself) for about two days. Turning the link off deletes the copy.",
         applications:
-          "<b>Applications you log.</b> If you track job applications, we store what you enter (company, job title, job link, date, status and notes) and which resume you sent, so you can see your own interview rate. If you make an interview prep pack for one, we save it with that application. Nobody else sees it.",
+          "<b>Applications you log.</b> If you track job applications, we store what you enter (company, job title, job link, date, status and notes) and which resume you sent, so you can see your own interview rate. Interview prep packs you made before we removed interview prep stay saved with their application. Nobody else sees it.",
         jobEmails:
           "<b>Job emails you forward to Otto.</b> If you turn on tracking from email, you pick a handle for a private address, and the emails your Gmail filter forwards to it pass through Cloudflare, which hands each one to us as text with the result of its signature checks. We read it with fixed rules, not AI, and keep only the sender's domain, the subject, what kind of update it was, the company, job title, job link and interview date we read in it, and what we changed on your board or ask you to check. We also keep your handles and the Gmail address you confirm forwards to it. The rest of the email, its attachments and its headers are dropped as soon as it's read; neither Cloudflare nor we keep a copy. These records are deleted after six months, when you delete your account, and are in your data download. A handle you change or turn off is kept from anyone else for 90 days.",
         letters:
-          "<b>Letters and messages you keep.</b> When you write a cover letter, an application answer or an outreach message while signed in, we store it with the company, job title and job link it was for and the title of the resume it came from, so you can find it again under Letters and messages. Edits you make to an outreach message are saved as you type. Otto doesn't look anyone up, but what you type into a message, such as the name of the person you're writing to, is saved with it. Deleting one deletes it. Nobody else sees them.",
+          "<b>Letters and messages you keep.</b> When you write a cover letter, an application answer or an outreach message while signed in, we store it with the company, job title and job link it was for and the title of the resume it came from, so you can find it again. Edits you make to an outreach message are saved as you type. Otto doesn't look anyone up, but what you type into a message, such as the name of the person you're writing to, is saved with it. Deleting one deletes it. Nobody else sees them.",
         reminders:
           "<b>Reminders.</b> When you mark a job applied, we store a follow-up date (7 days later unless you pick another number). When it comes, we add a note to the bell on your dashboard; Otto doesn't email reminders. We store the note, whether you've read it, the date, and your reminder settings. Read notes are deleted after 90 days, unread ones after a year.",
         matches:
           "<b>New matches.</b> Once a week Otto looks for new jobs that match your resume and adds a note to the bell saying how many there are. We store when the last note went out and when we last looked; it uses your resume and work profile the way the Jobs tab does, and leaves out jobs you saved or applied to. Otto no longer sends the weekly jobs email, tips or views emails. We keep the email choices you made before and the record of which tips we sent you and when (never the email's text), but they no longer do anything. Emails sent before still have a working one-click unsubscribe link.",
         careerLog:
-          "<b>Your career log.</b> If you keep one, we store the text you write for each month (what you shipped, any numbers, what you learned or led, or that nothing was new) and your check-in settings: the day, your time zone, and whether it's on or paused. If you use the mic, the recording is turned into text and thrown away; only the text is kept. With the check-in on, Otto adds a note to the bell and Home on your day and sends one email a month, which you can turn off in one click. It's free on every plan. You can edit or delete any month, it's in your data download, and it's deleted with your account.",
+          "<b>Your career log.</b> If you kept one before we removed it, we still store the text you wrote for each month (what you shipped, any numbers, what you learned or led, or that nothing was new) and your old check-in settings: the day, your time zone, and whether it was on or paused. Otto no longer adds check-in notes or sends check-in emails. It's in your data download, and it's deleted with your account.",
+        portfolio:
+          "<b>Your portfolio.</b> If you made one before we removed portfolios, we still store its settings and content (its address, design, which resume it used and what it showed). It's no longer online. It's in your data download, and it's deleted with your account.",
         week: "<b>Your week with Otto.</b> To show your weekly recap, we keep the days your account opened the app (the date only, never the time or the page) and a copy of each week's recap, which includes the names of companies and jobs from your own applications and saved jobs. We keep both for about 10 weeks. Days are recorded only where usage events are allowed: if your browser sends Do Not Track or Global Privacy Control, we don't record them, and the recap counts only what you saved in Otto. Both are in your data download and are deleted with your account.",
         workProfile:
           "<b>Your work profile.</b> If you fill it in, we store the country you live in, your time zone, where you can work without a sponsored visa, whether you want full-time or contract work, and whether you only want remote jobs. Otto checks job posts against it in your browser, and on our server when ranking the Jobs tab. Nobody else sees it.",
@@ -74,7 +76,7 @@ export default {
           "<b>Abuse-prevention counters.</b> To stop abuse, we count requests per IP address, device and email address in short time windows. These counters are deleted after about two days.",
         logs: "<b>Technical logs.</b> Our servers log events such as errors. Logs never include your resume text, and email addresses in them are masked.",
         events:
-          "<b>Usage events.</b> Which pages people open and which steps they take, such as uploading a resume, downloading a PDF or upgrading, with simple counts like how many checks failed. For a page, that's the kind of page (never the address of a share link or portfolio), the name of the site that sent you, any campaign tags in the link, whether you're on a phone, tablet or computer, how long you stayed on it and, for some visits, how fast the page loaded. They never include your resume text, job posts, name or email address. If you're signed in, they're linked to your account's random id. If your browser sends Do Not Track or Global Privacy Control, we send none at all.",
+          "<b>Usage events.</b> Which pages people open and which steps they take, such as uploading a resume, downloading a PDF or upgrading, with simple counts like how many checks failed. For a page, that's the kind of page (never the address of a share link), the name of the site that sent you, any campaign tags in the link, whether you're on a phone, tablet or computer, how long you stayed on it and, for some visits, how fast the page loaded. They never include your resume text, job posts, name or email address. If you're signed in, they're linked to your account's random id. If your browser sends Do Not Track or Global Privacy Control, we send none at all.",
       },
     },
     ai: {
@@ -89,7 +91,6 @@ export default {
           "<b>Writing your summary:</b> your resume without its contact details, or only the summary you asked Otto to tighten.",
         tailoring:
           "<b>Tailoring, cover letters, outreach messages and application answers:</b> your resume, the job post, for an answer the question, and your writing style if you set one (with any contact details in your notes replaced by placeholders).",
-        prep: "<b>Interview prep:</b> your resume and the job post.",
         build:
           '<b>"Build with Otto":</b> the job you want and what you wrote about each job, never your name.',
         github:
@@ -99,7 +100,7 @@ export default {
         placeholders:
           "Before any of this goes to the AI, Otto replaces your name, email, phone number and links with placeholders, and puts them back afterwards. It spots them by their usual patterns, so an unusual format can slip through. OpenRouter passes the text to the model's provider and sends back the result. We tell OpenRouter to use only providers that don't train on this data. Providers may keep it for a limited time under their own policies, for example to detect abuse.",
         safety:
-          "<b>Safety checks:</b> text Otto writes, and the text of pages you publish (your portfolio and shared resume links), is checked by a safety model through OpenRouter, with data collection turned off, to block sexual or explicit content.",
+          "<b>Safety checks:</b> text Otto writes, and the text of shared resume links, is checked by a safety model through OpenRouter, with data collection turned off, to block sexual or explicit content.",
         noAi: "The recruiter checks, the editor and PDF downloads don't use AI. Line checks and PDFs are made right in your browser.",
         inBrowser:
           "A LinkedIn data export or a JSON Resume file you import is read in your browser and never uploaded. The job post eligibility check also runs in your browser, with no AI.",
@@ -120,8 +121,6 @@ export default {
         device:
           "<b>The match runs on your device.</b> The extension keeps a copy of what the match needs in the browser's storage for extensions: the text of your resumes without your name, email, phone and links, your work profile, where you're looking for work, and which jobs you saved. It refreshes that copy every few hours. Checking a post sends nothing to us.",
         save: "<b>Save:</b> when you press Save, the extension sends us that job's link, title, company, location and post text. We keep them with your account, so the job waits on your board and Otto can still read the post if it's taken down.",
-        tailor:
-          "<b>Tailor and Letter</b> open {brand} in a new tab with that saved post, and work like the AI features above.",
         connecting:
           "<b>Connecting:</b> the extension holds a random key for your account. We keep only a one-way fingerprint of it, with when it was made and last used. It stops working after 90 days unused, when you press Disconnect on your account page or in the extension, or when you delete your account.",
       },
@@ -192,7 +191,7 @@ export default {
       title: "How long we keep data",
       items: {
         account:
-          "Account data, resume backups, logged applications, interview prep, your work profile and your writing style: until you delete them or your account.",
+          "Account data, resume backups, logged applications, interview prep, your work profile, your writing style, and a career log or portfolio from before we removed them: until you delete them or your account.",
         shareLinks: "Share links: until you turn the link off or delete your account.",
         savedJobs: "Saved jobs: until you remove them, or 30 days after the job closes.",
         chromeJobs:
@@ -221,7 +220,7 @@ export default {
         resumes:
           "Delete any resume in the studio whenever you like. Its backup goes right away; the copy in this browser waits in Recently deleted for 30 days, or until you sign out or empty it.",
         account:
-          "Delete your account from your <link>account page</link>. This removes your email, sign-in record, resume backups, logged applications and their prep, work profile, writing style, letters and messages, saved jobs, the Otto extension's connection, share links, reminders and email choices, invite records, feedback and usage records right away, and signs you out on every device. Deleting your account cancels your paid plan or trial right away, and you won't be charged again. Only the trial fingerprint above stays.",
+          "Delete your account from your <link>account page</link>. This removes your email, sign-in record, resume backups, logged applications and their prep, work profile, writing style, letters and messages, career log, portfolio, saved jobs, the Otto extension's connection, share links, reminders and email choices, invite records, feedback and usage records right away, and signs you out on every device. Deleting your account cancels your paid plan or trial right away, and you won't be charged again. Only the trial fingerprint above stays.",
         data: "Ask us for a copy of your data, or to correct or delete it, by emailing <link>{email}</link>. You can also complain to your local data protection authority.",
       },
     },
@@ -263,7 +262,7 @@ export default {
     },
     service: {
       title: "The service",
-      asIs: "{brand} lets you check, edit and tailor your resume and download it as a PDF. We provide it as is. We work hard to keep it accurate and online, but we can't promise it will always be error-free or available.",
+      asIs: "{brand} finds jobs that fit your resume, fills in application forms for you to check and send, and lets you check, edit and tailor your resume and download it as a PDF. We provide it as is. We work hard to keep it accurate and online, but we can't promise it will always be error-free or available.",
       guidance:
         "Otto's checks and suggestions are guidance, not a guarantee. Hiring software differs between employers, and no tool can promise you an interview or a job. You decide what goes on your resume, so read every suggestion before you keep it.",
     },
@@ -291,7 +290,7 @@ export default {
     ai: {
       title: "The AI writing tools",
       intro:
-        "The AI tools (line fixes, tailoring, summaries, cover letters, outreach messages, answers to application questions, interview prep and Build with Otto) are for job-search writing only.",
+        "The AI tools (line fixes, tailoring, summaries, cover letters, outreach messages, answers to application questions and Build with Otto) are for job-search writing only.",
       items: {
         explicit:
           "Don't use them to create sexual, sexually explicit or other NSFW (not safe for work) content of any kind.",
@@ -305,8 +304,8 @@ export default {
       title: "Plans and their limits",
       includes: {
         title: "What each plan includes",
-        free: "<b>Free:</b> the basic reader for uploads, the recruiter view, editing by hand, {fixes} line fixes a month with Otto (summary help counts as one), {resumes}, the Classic and Compact formats, PDF downloads, the {matches} closest job matches and {applications} with its reminder.",
-        paid: "<b>Pro and Max</b> add more line fixes and the rest of Otto's AI help (tailoring, letters, answers, interview prep, Build with Otto, GitHub drafts and AI reading of uploads), the other formats, Word downloads, every job match with filters and saved jobs, share links, the work-rights check and portfolios. {pro} and the trial keep up to {proResumes} resumes and track up to {proApplications} applications; {max} keeps up to {maxResumes} and tracks up to {maxApplications}. Tailored versions count as resumes.",
+        free: "<b>Free:</b> the basic reader for uploads, the recruiter view, editing by hand, {fixes} line fixes a month with Otto (summary help counts as one), {resumes}, the Classic and Compact formats, PDF downloads, the {matches} closest job matches, your match on job posts with Otto for Chrome, and {applications} with its reminder.",
+        paid: "<b>Pro and Max</b> add every job match with filters and saved jobs, Fill with Otto and Draft with Otto on application forms, more line fixes and the rest of Otto's AI help (tailoring, letters, answers, Build with Otto, GitHub drafts and AI reading of uploads), the other formats, Word downloads, share links and the work-rights check. {pro} and the trial keep up to {proResumes} resumes and track up to {proApplications} applications; {max} keeps up to {maxResumes} and tracks up to {maxApplications}. Tailored versions count as resumes.",
         ends: "<b>If a paid plan ends,</b> nothing you made is deleted. You can still open, edit and download it, and links you shared stay up, but you can't add more until you upgrade again. Moving to a smaller plan works the same way: resumes and applications past its limits stay, and you can add more once you're under them.",
       },
       resumes: { one: "{count} resume", other: "{count} resumes" },
@@ -338,7 +337,7 @@ export default {
         // FEATURE_LABELS in src/config/plans.ts, as row headings.
         features: {
           tailor: "Tailored versions",
-          letter: "Cover letters, outreach messages, answers and interview prep",
+          letter: "Cover letters, outreach messages and answers",
           fix: "Line fixes",
           import: "AI reads of an uploaded resume",
           draft: "Build with Otto drafts",
@@ -363,10 +362,10 @@ export default {
       prices:
         "Pro costs {proMonth} a month or {proYear} a year. Max costs {maxMonth} a month or {maxYear} a year. Prices are in US dollars, plus any taxes where you live.",
       trial:
-        "New accounts can have a {days}-day Pro trial for {price}, once per person. You add a card at checkout, and the {price} (plus any taxes) is charged when the trial starts. When the trial ends, Pro starts at {proMonth} a month unless you cancel before then. During the trial a portfolio can be built and previewed, but it goes public only on a paid plan.",
+        "New accounts can have a {days}-day Pro trial for {price}, once per person. You add a card at checkout, and the {price} (plus any taxes) is charged when the trial starts. When the trial ends, Pro starts at {proMonth} a month unless you cancel before then.",
       merchant: "{disclosure} Its <link>buyer terms</link> also apply to the purchase.",
       renewal:
-        "A paid plan renews every period you picked until you cancel. Cancel anytime from your <link>account page</link>, and you keep it until the end of the period you paid for. You can move up from Pro to Max on the billing period you already have: your subscription changes in place, so you're never billed twice, and the difference for the rest of the period is charged right away. During the Pro trial you can start Max instead: the trial ends at once, the full Max price for the period you pick (plus any taxes) is charged right away to your card on file, and the {price} trial charge isn't taken off. To move to Pro, or between monthly and yearly, cancel and pick the new plan once your current period ends. If you drop to Free, your published portfolio goes offline, and its data is kept in case you come back.",
+        "A paid plan renews every period you picked until you cancel. Cancel anytime from your <link>account page</link>, and you keep it until the end of the period you paid for. You can move up from Pro to Max on the billing period you already have: your subscription changes in place, so you're never billed twice, and the difference for the rest of the period is charged right away. During the Pro trial you can start Max instead: the trial ends at once, the full Max price for the period you pick (plus any taxes) is charged right away to your card on file, and the {price} trial charge isn't taken off. To move to Pro, or between monthly and yearly, cancel and pick the new plan once your current period ends.",
       // Only while credit is on sale, like the pricing page's line about it.
       credit:
         "A paid {pro} or {max} plan past any trial can add prepaid credit, from {min} to {maxUsd} at a time in whole dollars, plus any taxes. It pays for AI help only once a month's allowance for that help, or the AI budget, runs out, at the prices shown at the time it's used. Credit is prepaid and isn't refundable once used. It doesn't expire while your account exists, can be used only while you're on a paid plan, and is removed when your account is deleted.",
@@ -446,7 +445,7 @@ export default {
     },
     title: "Acceptable use policy",
     intro:
-      "{brand} helps people with their job search: checking and improving resumes, tailoring them to a job, writing cover letters and answers to application questions, preparing for interviews, finding jobs and building a portfolio page. This policy says what it may and may not be used for. It is part of our <link>terms of service</link>.",
+      "{brand} helps people with their job search: finding jobs that fit their resume, filling in application forms, writing answers to application questions and cover letters, and checking, improving and tailoring resumes. This policy says what it may and may not be used for. It is part of our <link>terms of service</link>.",
     purpose: {
       title: "What the AI tools are for",
       body: "The AI writing tools write and improve job-search text from your own resume and the job posts you give them. Use them only for that.",
@@ -467,7 +466,7 @@ export default {
     },
     enforcement: {
       title: "How we enforce it",
-      body: "The AI is instructed to write only professional job-search text and to refuse or leave out anything this policy forbids. Automated safety checks also block sexual or explicit content in what Otto writes and on public pages (portfolios and shared resume links). We may remove content that breaks this policy, and suspend or close the account that created it.",
+      body: "The AI is instructed to write only professional job-search text and to refuse or leave out anything this policy forbids. Automated safety checks also block sexual or explicit content in what Otto writes and on shared resume links. We may remove content that breaks this policy, and suspend or close the account that created it.",
     },
     models: {
       title: "The AI behind it",

@@ -12,8 +12,6 @@ import { englishMessages } from "@/i18n/messages";
 import { trialOffered } from "@/lib/billing/intervals";
 import { extensionAccess } from "@/lib/extension/plan";
 import { JOB_COUNTS_FALLBACK } from "@/lib/job-feed/counts";
-import { PORTFOLIO_PICKS, PORTFOLIO_TEMPLATE_INFO } from "@/lib/portfolio/templates";
-import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
 import { suggestedFileName } from "@/lib/resume/ops";
 import { createSampleResume } from "@/lib/resume/sample";
 import { ENGLISH_JSON_LD } from "@/lib/seo/json-ld";
@@ -26,9 +24,7 @@ import { FinalCta } from "./final-cta";
 import { Hero, heroCtaCopy } from "./hero";
 import { HeroCta } from "./hero-cta";
 import { HowItWorks } from "./how-it-works";
-import { InterviewPrepShowcase } from "./interview-prep-showcase";
 import { JobsShowcase } from "./jobs-showcase";
-import { PortfolioShowcase } from "./portfolio-showcase";
 import { priceCopy } from "./price-copy";
 import { PricingTeaser } from "./pricing-teaser";
 import { PrimaryCta } from "./primary-cta";
@@ -91,13 +87,6 @@ describe("the home page's words", () => {
     expect(homeJsonLdLocale("en", EN.common.brand.description, SAME)).toEqual(ENGLISH_JSON_LD);
   });
 
-  it("describe the designs shown as the portfolio templates do", () => {
-    expect(Object.keys(HOME.t.portfolio.templates).sort()).toEqual([...PORTFOLIO_PICKS].sort());
-    for (const id of PORTFOLIO_PICKS) {
-      expect(HOME.t.portfolio.templates[id]).toBe(PORTFOLIO_TEMPLATE_INFO[id].description);
-    }
-  });
-
   it("ask every question in the messages, in order", () => {
     expect(FAQ.map((item) => item.question)).toEqual(
       Object.values(HOME.t.faq.items).map((item) => item.question),
@@ -137,7 +126,7 @@ describe("the hero's call to action", () => {
     const html = renderToStaticMarkup(<HeroCta copy={heroCtaCopy(HOME.t, SAME)} />);
     expect(html).toContain(`id="${HERO_CTA_ID}"`);
     expect(html).toContain('href="/studio"');
-    expect(text(html)).toContain("Check my resume");
+    expect(text(html)).toContain(HOME.t.cta.check);
     expect(text(html)).toContain("Free, no signup. Your file is read, then deleted.");
     expect(html).toContain('href="/job-match"');
     expect(text(html)).toContain("Have a job post? Check your match");
@@ -160,14 +149,14 @@ describe("the hero's call to action", () => {
 describe("the header's button", () => {
   it("waits on the home page until the hero's own button scrolls away", () => {
     const html = renderToStaticMarkup(<HeaderActions copy={HEADER} />);
-    expect(html).toMatch(/class="[^"]*\binvisible\b[^"]*"[^>]*>Check my resume/);
+    expect(html).toMatch(/class="[^"]*\binvisible\b[^"]*"[^>]*>Add my resume/);
     expect(html).toContain("max-md:h-10");
   });
 
   it("shows straight away on every other page", () => {
     vi.mocked(usePathname).mockReturnValue("/pricing");
     const html = renderToStaticMarkup(<HeaderActions copy={HEADER} />);
-    expect(html).toContain("Check my resume");
+    expect(html).toContain("Add my resume");
     expect(html).not.toMatch(/\binvisible\b/);
   });
 });
@@ -207,17 +196,6 @@ describe("the home page's sections", () => {
     );
   });
 
-  it("give Interview prep its own section", () => {
-    const html = renderToStaticMarkup(<InterviewPrepShowcase {...HOME} />);
-    expect(html).toContain('id="interview-prep"');
-    expect(html).toMatch(
-      /<h2 id="interview-prep-title"[^>]*>Know what they&#x27;ll ask,.*and what you&#x27;ll say\.<\/em><\/h2>/,
-    );
-    expect(text(html)).toContain("Interview prep · Pro");
-    expect(html).toContain('poster="/guides/interview-prep.jpg"');
-    expect(html).toContain('width="3840" height="2880"');
-  });
-
   it("leave What's inside off the page", () => {
     expect(HOME_PAGE_SOURCE).not.toMatch(/FeaturesOverview|features-overview/);
   });
@@ -233,41 +211,6 @@ describe("the home page's copy", () => {
       `up to ${count.format(resumeLimit("pro"))} resumes and ${count.format(applicationLimit("pro"))} tracked applications`,
     );
     expect(teaser).not.toMatch(/full tracker|unlimited/i);
-  });
-
-  it("shows Our picks in the portfolio showcase, in order, and counts every design", () => {
-    const html = renderToStaticMarkup(<PortfolioShowcase {...HOME} />);
-    const shown = [...html.matchAll(/alt="A portfolio page in the ([^"]+) design"/g)].map(
-      (match) => match[1],
-    );
-    expect(shown).toEqual(PORTFOLIO_PICKS.map((id) => PORTFOLIO_TEMPLATE_INFO[id].name));
-    for (const id of PORTFOLIO_PICKS) expect(html).toContain(`/portfolio-shots/${id}-`);
-    expect(text(html)).toContain(`Pick one of ${PORTFOLIO_TEMPLATE_IDS.length} designs`);
-  });
-
-  it("says what interview prep makes: questions, stories from the resume, a craft round and practice", () => {
-    const html = renderToStaticMarkup(<InterviewPrepShowcase {...HOME} />);
-    const prep = text(html);
-    expect(html.match(/<h3 /g)).toHaveLength(3);
-    expect(prep).toContain("Then come questions for you to ask them.");
-    expect(prep).toContain("Each story starts from a line on your resume");
-    expect(prep).toContain(
-      "Technical roles get a technical round on your projects, core concepts and system design.",
-    );
-    expect(prep).toContain("Then Otto plays the interviewer, one question at a time.");
-    expect(prep).not.toMatch(/microphone|every application|every job you apply/i);
-  });
-
-  it("keeps Letters and the career log on the page, beside interview prep", () => {
-    const html = renderToStaticMarkup(<InterviewPrepShowcase {...HOME} />);
-    const also = text(html.slice(html.indexOf('id="also-in-otto"')));
-    expect(also).toContain("Also in Otto");
-    expect(also).toContain(
-      "Letters Pro Cover letters, outreach messages and answers to application questions, written only from your resume and the job post.",
-    );
-    expect(also).toContain(
-      "Career log A one-minute note on your work each month, free on every plan. On Pro, Otto turns the notes into resume lines with your own numbers.",
-    );
   });
 
   it("says jobs are of the person's own kind of work, read for meaning, from boards worldwide", () => {
@@ -301,8 +244,6 @@ describe("the home page's copy", () => {
       <HowItWorks key="how" {...HOME} />,
       <JobsShowcase key="jobs" {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />,
       <EmailTrackingShowcase key="email" {...HOME} />,
-      <InterviewPrepShowcase key="interview" {...HOME} />,
-      <PortfolioShowcase key="portfolio" {...HOME} />,
       <WontDo key="wont" {...HOME} />,
       <PricingTeaser key="pricing" {...HOME} prices={PRICES} />,
       <Faq key="faq" t={HOME.t} items={FAQ} />,
@@ -328,9 +269,9 @@ const plansWith = (tool: "tailor" | "fill") =>
   );
 
 describe("Otto for Chrome on the home page", () => {
-  it("sits after the feature cards, in c4's section order", () => {
+  it("sits after Job Matches, in the focused section order", () => {
     expect(HOME_PAGE_SOURCE).toMatch(
-      /<HomeHero \/>\s*<ProofStrip \/>\s*<WhyOtto \/>\s*<Features \/>\s*<ChromeBand \/>\s*<MoreTools \/>\s*<DaySection \/>\s*<HomePricing \/>\s*<Closing \/>/,
+      /<HomeHero \/>\s*<ProofStrip \/>\s*<JobMatches \/>\s*<ChromeBand \/>\s*<McpBand \/>\s*<Setup \/>\s*<MoreTools \/>\s*<HomePricing \/>\s*<Closing \/>/,
     );
   });
 

@@ -2,7 +2,6 @@ import type { Messages } from "@/i18n/messages";
 import {
   AI_RESUME_CHECK_PAGE,
   BULLET_CHECKER_PAGE,
-  GITHUB_PORTFOLIO_PAGE,
   HIRING_SIGNALS_PAGE,
   INTERVIEW_EMAIL_PAGE,
   JOB_MATCH_PAGE,
@@ -42,7 +41,6 @@ export const HUB_TOOLS: readonly HubTool[] = [
   { id: "noticePeriod", page: NOTICE_PERIOD_PAGE, audience: "seekers", pro: false },
   { id: "interviewEmail", page: INTERVIEW_EMAIL_PAGE, audience: "seekers", pro: false },
   { id: "scamCheck", page: SCAM_CHECK_PAGE, audience: "seekers", pro: false },
-  { id: "githubPortfolio", page: GITHUB_PORTFOLIO_PAGE, audience: "seekers", pro: true },
   { id: "jobPostChecker", page: JOB_POST_CHECKER_PAGE, audience: "hiring", pro: false },
   { id: "hiringSignals", page: HIRING_SIGNALS_PAGE, audience: "hiring", pro: false },
 ];

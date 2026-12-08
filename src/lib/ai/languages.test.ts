@@ -5,8 +5,6 @@ import { emptyResume, newBullet, newExperience, type Resume } from "@/lib/resume
 import type { RunOptions, StructuredRequest } from "./client";
 import { fixBullet } from "./fix";
 import { canonicalNumber, hasInventedNumbers, maskInventedNumbers } from "./guards";
-import { prepareInterview } from "./interview";
-import { claimsAboutPerson, namesIn } from "./interview-guards";
 import { languagesTag } from "./languages";
 import { FIX_SYSTEM_PROMPT, LETTER_SYSTEM_PROMPT, STRUCTURE_SYSTEM_PROMPT } from "./prompts";
 import { writeSummary } from "./summary";
@@ -199,30 +197,6 @@ describe("the languages tag in requests", () => {
     expect(message.note.startsWith("Hallo [Vorname], ")).toBe(true);
   });
 
-  it("opens the interview prep with the languages, and keeps stories in the resume's language", async () => {
-    runStructured.mockResolvedValue({
-      questions: [
-        {
-          round: "opening",
-          question: "Cuéntame sobre tu experiencia con Go.",
-          checking: "Si sabes contar tu historia.",
-          followUp: "¿Qué harías distinto?",
-          points: ["Menciona la facturación en Go"],
-          storyLineId: "",
-        },
-      ],
-      stories: [],
-      asks: ["¿Cómo mide el equipo la fiabilidad?"],
-    });
-    const prep = await prepareInterview(SPANISH, {
-      jobText: POSTS.es,
-      jobTitle: "Gerente de ventas",
-      company: "Kestrel Labs",
-    });
-    expect(sentUser().startsWith('<languages resume="es" ui="en" post="es"/>')).toBe(true);
-    expect(prep.questions[0]?.points).toEqual(["Menciona la facturación en Go"]);
-  });
-
   it("opens a tailor request for a Spanish resume", async () => {
     runStructured.mockResolvedValue({
       jobTitle: "",
@@ -294,23 +268,6 @@ describe("writing guards in other languages", () => {
     expect(unwrapKnown("Lo que me atrae es [tu motivo].", ["tu motivo"], ["es"])).toBe(
       "Lo que me atrae es [tu motivo].",
     );
-  });
-});
-
-describe("interview guards in other languages", () => {
-  it("knows a sentence about the person", () => {
-    expect(claimsAboutPerson("Menciona tu proyecto de pagos", true, ["es"])).toBe(true);
-    expect(claimsAboutPerson("Menciona tu proyecto de pagos", true)).toBe(false);
-    expect(claimsAboutPerson("J'ai réduit les coûts", false, ["fr"])).toBe(true);
-    expect(claimsAboutPerson("Hast du das gemessen?", false, ["de"])).toBe(true);
-  });
-
-  it("doesn't take every German noun for a name", () => {
-    expect(namesIn("Die Ladezeit wurde mit PostgreSQL verkürzt", ["de"])).toEqual(["PostgreSQL"]);
-    expect(namesIn("Die Ladezeit wurde mit PostgreSQL verkürzt")).toEqual([
-      "Ladezeit",
-      "PostgreSQL",
-    ]);
   });
 });
 

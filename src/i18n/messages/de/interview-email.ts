@@ -27,7 +27,8 @@ export default {
     role: "Stelle",
     day: "Datum des Gesprächs oder der Bewerbung (optional)",
     detail: "Ein Thema aus dem Gespräch (optional)",
-    detailHint: "Ein Thema aus dem Gespräch macht das Dankeschön persönlich, z. B. das neue Reporting-Tool.",
+    detailHint:
+      "Ein Thema aus dem Gespräch macht das Dankeschön persönlich, z. B. das neue Reporting-Tool.",
     result: {
       title: "Deine E-Mail",
       subject: "Betreff",
@@ -37,9 +38,12 @@ export default {
     },
     empty: "Gib deinen Namen, die Firma und die Stelle ein, um deine E-Mail zu sehen.",
     timing: {
-      thankYou: "Schick sie innerhalb eines Tages nach dem Gespräch, eine E-Mail an jede Person, die du getroffen hast.",
-      followUp: "Warte bis zum genannten Termin oder etwa eine Woche, bevor du nachfragst. Eine Nachfrage reicht.",
-      checkIn: "Warte ein bis zwei Wochen nach der Bewerbung und schreib, wenn möglich, einer namentlich bekannten Person.",
+      thankYou:
+        "Schick sie innerhalb eines Tages nach dem Gespräch, eine E-Mail an jede Person, die du getroffen hast.",
+      followUp:
+        "Warte bis zum genannten Termin oder etwa eine Woche, bevor du nachfragst. Eine Nachfrage reicht.",
+      checkIn:
+        "Warte ein bis zwei Wochen nach der Bewerbung und schreib, wenn möglich, einer namentlich bekannten Person.",
     },
   },
   email: {
@@ -57,16 +61,20 @@ export default {
     },
     followUp: {
       subject: "Nachfrage: Gespräch zur Stelle {role}",
-      withDay: "ich melde mich zu meinem Gespräch am {day} über die Stelle als {role} bei {company}.",
+      withDay:
+        "ich melde mich zu meinem Gespräch am {day} über die Stelle als {role} bei {company}.",
       noDay: "ich melde mich zu meinem Gespräch über die Stelle als {role} bei {company}.",
       middle:
         "Ich bin weiterhin sehr interessiert und wollte fragen, ob es schon Neuigkeiten zu den nächsten Schritten oder zum Zeitplan gibt.",
     },
     checkIn: {
       subject: "Stand meiner Bewerbung: {role}",
-      withDay: "ich habe mich am {day} auf die Stelle als {role} bei {company} beworben und wollte nach dem aktuellen Stand fragen.",
-      noDay: "ich habe mich auf die Stelle als {role} bei {company} beworben und wollte nach dem aktuellen Stand fragen.",
-      middle: "Ich bin sehr an der Stelle interessiert und schicke gern weitere Unterlagen, wenn das hilft.",
+      withDay:
+        "ich habe mich am {day} auf die Stelle als {role} bei {company} beworben und wollte nach dem aktuellen Stand fragen.",
+      noDay:
+        "ich habe mich auf die Stelle als {role} bei {company} beworben und wollte nach dem aktuellen Stand fragen.",
+      middle:
+        "Ich bin sehr an der Stelle interessiert und schicke gern weitere Unterlagen, wenn das hilft.",
     },
   },
   faqTitle: "E-Mails nach dem Gespräch",
@@ -78,7 +86,8 @@ export default {
     },
     long: {
       question: "Wie lang sollte sie sein?",
-      answer: "Höchstens drei kurze Absätze. Bedanke dich, schreib einen konkreten Satz und sag, dass du interessiert bist. Mehr nicht.",
+      answer:
+        "Höchstens drei kurze Absätze. Bedanke dich, schreib einen konkreten Satz und sag, dass du interessiert bist. Mehr nicht.",
     },
     followUp: {
       question: "Wie lange warte ich, bevor ich nachfrage?",
@@ -88,17 +97,19 @@ export default {
     subject: {
       question: "Welchen Betreff nehme ich?",
       answer:
-        "Etwas Schlichtes, das die Stelle nennt, z. B. \"Vielen Dank: Gespräch zur Stelle Datenanalyst\". Der Generator schreibt für jede E-Mail einen Betreff.",
+        'Etwas Schlichtes, das die Stelle nennt, z. B. "Vielen Dank: Gespräch zur Stelle Datenanalyst". Der Generator schreibt für jede E-Mail einen Betreff.',
     },
     stored: {
       question: "Wird gespeichert, was ich eingebe?",
-      answer: "Nein. Die E-Mail entsteht in deinem Browser, und nichts, was du eingibst, verlässt ihn. Du brauchst kein Konto.",
+      answer:
+        "Nein. Die E-Mail entsteht in deinem Browser, und nichts, was du eingibst, verlässt ihn. Du brauchst kein Konto.",
     },
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Behalte jede Bewerbung mit Otto im Blick.",
-    cta: "Studio öffnen",
-    note: "Erstellen, Prüfen und PDF-Downloads sind kostenlos.",
+    title:
+      "Auf der Suche nach dem nächsten Gespräch? Otto findet Jobs, die zu deinem Lebenslauf passen.",
+    cta: "Jobs ansehen, die zu deinem Lebenslauf passen",
+    note: "Otto findet jeden Tag Jobs, die zu deinem Lebenslauf passen.",
   },
 } satisfies Translation<Messages["interviewEmail"]>;

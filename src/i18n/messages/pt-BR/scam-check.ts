@@ -44,7 +44,7 @@ export default {
       },
       chat: {
         title: "Leva você para um app de mensagens",
-        why: "Golpistas fazem \"entrevistas\" pelo Telegram, WhatsApp ou SMS para fugir dos sistemas da empresa. Uma entrevista real é uma ligação com uma pessoa identificada.",
+        why: 'Golpistas fazem "entrevistas" pelo Telegram, WhatsApp ou SMS para fugir dos sistemas da empresa. Uma entrevista real é uma ligação com uma pessoa identificada.',
       },
       freeEmail: {
         title: "Usa um e-mail gratuito",
@@ -52,7 +52,7 @@ export default {
       },
       pay: {
         title: "Promete dinheiro fácil ou garantido",
-        why: "\"Sem experiência\" é normal em vagas de entrada. Junto com salário alto ou garantido, é uma isca comum.",
+        why: '"Sem experiência" é normal em vagas de entrada. Junto com salário alto ou garantido, é uma isca comum.',
       },
       urgency: {
         title: "Apressa você",
@@ -64,7 +64,7 @@ export default {
       },
       riskyRole: {
         title: "Uma vaga que golpistas usam muito",
-        why: "Reenvio de pacotes, cliente oculto e vagas de \"agente de pagamentos\" costumam servir para movimentar mercadoria ou dinheiro roubado, e você pode acabar responsabilizado.",
+        why: 'Reenvio de pacotes, cliente oculto e vagas de "agente de pagamentos" costumam servir para movimentar mercadoria ou dinheiro roubado, e você pode acabar responsabilizado.',
       },
     },
     next: {
@@ -72,9 +72,11 @@ export default {
       steps: {
         site: "Procure a vaga na página de carreiras da empresa, digitando o endereço você mesmo, não por um link da vaga.",
         call: "Ligue ou escreva para a empresa usando os contatos do próprio site dela e pergunte se a vaga e o recrutador existem.",
-        search: "Pesquise o nome da empresa com \"golpe\" ou \"Reclame Aqui\".",
-        never: "Nunca pague, compre equipamento, deposite cheque para eles ou passe documentos e dados bancários antes de uma contratação assinada.",
-        report: "Se for golpe, denuncie no site de vagas e registre um boletim de ocorrência online na polícia do seu estado.",
+        search: 'Pesquise o nome da empresa com "golpe" ou "Reclame Aqui".',
+        never:
+          "Nunca pague, compre equipamento, deposite cheque para eles ou passe documentos e dados bancários antes de uma contratação assinada.",
+        report:
+          "Se for golpe, denuncie no site de vagas e registre um boletim de ocorrência online na polícia do seu estado.",
       },
     },
     sampleText:
@@ -95,7 +97,7 @@ export default {
     common: {
       question: "Qual é o golpe de vaga mais comum?",
       answer:
-        "Uma proposta falsa de home office depois de uma \"entrevista\" por chat, seguida de um pedido de taxa ou de compra de kit. O dinheiro some depois que você paga.",
+        'Uma proposta falsa de home office depois de uma "entrevista" por chat, seguida de um pedido de taxa ou de compra de kit. O dinheiro some depois que você paga.',
     },
     paid: {
       question: "Já paguei ou passei meus dados. E agora?",
@@ -104,13 +106,14 @@ export default {
     },
     stored: {
       question: "O texto que eu colo fica salvo?",
-      answer: "Não. A verificação roda no seu navegador, e o texto nunca sai dele. Você não precisa de conta.",
+      answer:
+        "Não. A verificação roda no seu navegador, e o texto nunca sai dele. Você não precisa de conta.",
     },
   },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
-    title: "Procurando vagas reais? O Otto ordena as vagas pelo seu currículo.",
-    cta: "Abrir o estúdio",
-    note: "Criar, revisar e baixar em PDF é grátis.",
+    title: "Em dúvida sobre uma vaga? Veja sua compatibilidade enquanto lê.",
+    cta: "Adicionar o Otto ao Chrome",
+    note: "A extensão mostra sua compatibilidade em qualquer vaga e preenche a candidatura.",
   },
 } satisfies Translation<Messages["scamCheck"]>;

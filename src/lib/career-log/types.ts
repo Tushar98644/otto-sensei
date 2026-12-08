@@ -1,5 +1,3 @@
-import type { UsageSnapshot } from "@/config/plans";
-
 // A month as YYYY-MM and a calendar day as YYYY-MM-DD, both in the person's own time zone.
 export type Month = string;
 export type LocalDate = string;
@@ -44,33 +42,4 @@ export type CareerLogSettings = {
   job: { role: string; company: string };
   promptClosed: boolean;
   promptSnoozed: boolean;
-};
-
-export type CareerLogResponse = {
-  ok: true;
-  entries: CareerLogEntry[];
-  settings: CareerLogSettings;
-  emailAvailable: boolean;
-};
-export type CareerEntryResponse = { ok: true; entry: CareerLogEntry | null };
-export type CareerSettingsResponse = {
-  ok: true;
-  settings: CareerLogSettings;
-  emailAvailable: boolean;
-};
-
-export type LogLine = {
-  id: string;
-  text: string;
-  // The months it came from, and the person's own words it rests on most.
-  months: Month[];
-  quote: string;
-};
-
-export type LogLinesResult = { lines: LogLine[]; months: number };
-export type LogLinesResponse = {
-  ok: true;
-  result: LogLinesResult;
-  usage: UsageSnapshot;
-  demo: boolean;
 };

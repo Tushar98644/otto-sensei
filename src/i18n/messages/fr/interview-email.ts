@@ -27,7 +27,8 @@ export default {
     role: "Poste",
     day: "Date de l'entretien ou de la candidature (facultatif)",
     detail: "Un sujet abordé (facultatif)",
-    detailHint: "Un sujet de l'entretien rend le remerciement personnel, par ex. le nouvel outil de reporting.",
+    detailHint:
+      "Un sujet de l'entretien rend le remerciement personnel, par ex. le nouvel outil de reporting.",
     result: {
       title: "Ton e-mail",
       subject: "Objet",
@@ -37,9 +38,12 @@ export default {
     },
     empty: "Indique ton nom, l'entreprise et le poste pour voir ton e-mail.",
     timing: {
-      thankYou: "Envoie-le dans la journée qui suit l'entretien, un e-mail par personne rencontrée.",
-      followUp: "Attends la date annoncée, ou environ une semaine, avant de relancer. Une seule relance suffit.",
-      checkIn: "Laisse passer une à deux semaines après ta candidature, et écris à un recruteur nommé si possible.",
+      thankYou:
+        "Envoie-le dans la journée qui suit l'entretien, un e-mail par personne rencontrée.",
+      followUp:
+        "Attends la date annoncée, ou environ une semaine, avant de relancer. Une seule relance suffit.",
+      checkIn:
+        "Laisse passer une à deux semaines après ta candidature, et écris à un recruteur nommé si possible.",
     },
   },
   email: {
@@ -57,15 +61,19 @@ export default {
     },
     followUp: {
       subject: "Relance : entretien pour le poste de {role}",
-      withDay: "Je me permets de revenir vers vous après notre entretien du {day} pour le poste de {role} chez {company}.",
-      noDay: "Je me permets de revenir vers vous après notre entretien pour le poste de {role} chez {company}.",
+      withDay:
+        "Je me permets de revenir vers vous après notre entretien du {day} pour le poste de {role} chez {company}.",
+      noDay:
+        "Je me permets de revenir vers vous après notre entretien pour le poste de {role} chez {company}.",
       middle:
         "Le poste m'intéresse toujours beaucoup, et je souhaitais savoir s'il y a du nouveau sur les prochaines étapes ou le calendrier.",
     },
     checkIn: {
       subject: "Point sur ma candidature : {role}",
-      withDay: "J'ai postulé le {day} au poste de {role} chez {company}, et je souhaitais faire le point sur ma candidature.",
-      noDay: "J'ai postulé au poste de {role} chez {company}, et je souhaitais faire le point sur ma candidature.",
+      withDay:
+        "J'ai postulé le {day} au poste de {role} chez {company}, et je souhaitais faire le point sur ma candidature.",
+      noDay:
+        "J'ai postulé au poste de {role} chez {company}, et je souhaitais faire le point sur ma candidature.",
       middle: "Le poste m'intéresse beaucoup, et je peux vous transmettre tout élément utile.",
     },
   },
@@ -78,7 +86,8 @@ export default {
     },
     long: {
       question: "Quelle longueur ?",
-      answer: "Trois petits paragraphes au plus. Remercie, ajoute une phrase précise et dis que tu es intéressé. C'est tout.",
+      answer:
+        "Trois petits paragraphes au plus. Remercie, ajoute une phrase précise et dis que tu es intéressé. C'est tout.",
     },
     followUp: {
       question: "Combien de temps attendre avant de relancer ?",
@@ -92,13 +101,15 @@ export default {
     },
     stored: {
       question: "Ce que je saisis est-il enregistré ?",
-      answer: "Non. L'e-mail est créé dans ton navigateur, et rien de ce que tu saisis n'en sort. Tu n'as pas besoin de compte.",
+      answer:
+        "Non. L'e-mail est créé dans ton navigateur, et rien de ce que tu saisis n'en sort. Tu n'as pas besoin de compte.",
     },
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Suis toutes tes candidatures avec Otto.",
-    cta: "Ouvrir le studio",
-    note: "Créer, vérifier et télécharger en PDF est gratuit.",
+    title:
+      "Tu cherches ton prochain entretien ? Otto trouve des offres qui correspondent à ton CV.",
+    cta: "Voir les offres qui correspondent à ton CV",
+    note: "Otto trouve chaque jour des offres qui correspondent à ton CV.",
   },
 } satisfies Translation<Messages["interviewEmail"]>;

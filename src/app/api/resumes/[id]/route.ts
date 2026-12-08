@@ -7,7 +7,6 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { readJson } from "@/lib/http";
 import { log } from "@/lib/log";
 import { planFullText } from "@/lib/plan-limits-text";
-import { syncPortfolioWith } from "@/lib/portfolio/sync";
 import { ResumeSchema } from "@/lib/resume/validation";
 import type { PutResumeResult } from "@/lib/sync/api-types";
 import { proToolRequired } from "../../pro-tools";
@@ -89,7 +88,6 @@ export const PUT = withApiLocale(async function PUT(
     }
     if (created && body.data.tailor) trackTailoredCopy(user.id);
     if (status === "stale") log.info("resumes.stale_write");
-    else await syncPortfolioWith(user.id, body.data);
     return ok(status === "stale" ? STALE : SAVED);
   } catch (error) {
     log.error("resumes.save_failed", error);

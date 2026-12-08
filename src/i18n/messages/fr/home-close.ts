@@ -3,33 +3,14 @@ import type { Translation } from "../../types";
 
 export default {
   cta: {
-    check: "Vérifier mon CV",
+    check: "Ajouter mon CV",
     continueWith: "Continuer avec {title}",
-  },
-  day: {
-    eyebrow: "Une journée avec Otto",
-    title: "Commence ta journée avec des offres qui te vont.",
-    dim: "Chaque étape suivante, rédigée pour que tu la vérifies.",
-    lead: "<b>Une courte liste chaque jour.</b> Otto trouve les offres qui te correspondent et rédige les prochaines étapes. Tu relis chaque brouillon, tu modifies ce que tu veux, puis tu envoies.",
-    sample: "Journée d'exemple",
-    steps: {
-      checked: { title: "CV vérifié", text: "Deux lignes corrigées" },
-      jobs: { title: "6 nouvelles offres qui te vont", text: "Les 3 meilleures adaptées" },
-      filled: { title: "Formulaire {company} rempli", text: "Tu as cliqué sur Envoyer" },
-      interview: { title: "Entretien chez {company}", text: "Dossier de préparation prêt" },
-    },
-    done: "Fait",
-    next: "Ensuite",
-    now: "Maintenant",
-    progress: "Fait aujourd'hui <b>{done} sur {total}</b>",
-    caption:
-      "Données d'exemple. L'adaptation, le remplissage des formulaires et les dossiers de préparation font partie de {plans}.",
   },
   pricing: {
     eyebrow: "Tarifs",
     title: "Commence gratuitement.",
     dim: "Paie quand la recherche s'intensifie.",
-    lead: "<b>{free} couvre la vérification du CV et tes {matches} offres les plus proches.</b> {pro} ajoute l'adaptation, les lettres et les relances.",
+    lead: "<b>{free} couvre la vérification du CV et tes {matches} offres les plus proches.</b> {pro} ajoute toutes les offres compatibles, Remplir avec Otto et Rédiger avec Otto dans Chrome, et l'adaptation.",
     trialLead: "Essaie {pro} {days} jours pour {price}.",
     compare: "Comparer tous les forfaits",
     audience: {
@@ -56,9 +37,9 @@ export default {
       matches: "Tes <b>{count} offres</b> les plus proches",
       freeFiles: "{resumes}, {templates}, en PDF",
       tailored: { one: "<b>{count}</b> CV adapté", other: "<b>{count}</b> CV adaptés" },
-      letters: "<b>{count}</b> lettres, relances et dossiers de préparation",
+      fill: "<b>Remplir avec Otto</b> et <b>Rédiger avec Otto</b> sur les formulaires de candidature",
       everyMatch: "<b>Toutes</b> les offres compatibles, avec filtres",
-      proFiles: "{resumes}, fichiers Word, site portfolio",
+      proFiles: "{resumes} et fichiers Word",
       everything: "Tout {plan}, et plus encore :",
       resumes: { one: "{count} CV", other: "{count} CV" },
       templates: { one: "{count} modèle", other: "{count} modèles" },
@@ -75,9 +56,10 @@ export default {
   },
   closing: {
     otterAlt: "Otto la loutre",
-    title: "Savoir quoi faire aujourd'hui.",
-    lead: "Commence par une vérification gratuite de ton CV. <b>Sans carte bancaire.</b>",
-    sample: "Voir une journée d'exemple",
+    title: "Laisse Otto trouver ton prochain emploi.",
+    lead: "Ajoute ton CV une seule fois, puis installe l'extension. <b>Sans carte bancaire.</b>",
+    add: "Ajouter mon CV",
+    extension: "Installer l'extension Chrome",
   },
   footer: {
     tagline: "Toute ta recherche d'emploi, au même endroit. Otto rédige. Tu décides.",

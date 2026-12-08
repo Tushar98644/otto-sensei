@@ -5,8 +5,6 @@ import { listingIdOf } from "@/lib/job-feed/codes";
 import { listingRows, snapshotRow } from "@/lib/job-feed/records";
 import { readHistory } from "@/lib/applications/status";
 import type { ApplicationThread, ThreadJob } from "@/lib/applications/thread";
-import { readPrep } from "@/lib/insights/prep";
-import { questionCount } from "@/lib/insights/prep-view";
 import { toWriting } from "@/lib/writings/records";
 import { APPLICATION_COLUMNS, toApplication } from "./records";
 
@@ -21,14 +19,13 @@ export async function getApplicationThread(
     .select({
       ...APPLICATION_COLUMNS,
       statusHistory: applications.statusHistory,
-      prep: applications.prep,
       storedJob: applications.job,
     })
     .from(applications)
     .where(and(eq(applications.userId, userId), eq(applications.id, id)))
     .limit(1);
   if (!row) return null;
-  const { statusHistory, prep: storedPrep, storedJob, ...columns } = row;
+  const { statusHistory, storedJob, ...columns } = row;
   const application = toApplication(columns);
 
   const listing = application.jobId ? listingIdOf(application.jobId) : null;
@@ -69,20 +66,11 @@ export async function getApplicationThread(
         source: jobRow.source,
       }
     : null;
-  const prep = readPrep(storedPrep);
 
   return {
     application,
     history: readHistory(statusHistory),
     job,
     writings: writingRows.map(toWriting),
-    prep: prep
-      ? {
-          createdAt: prep.createdAt,
-          questions: questionCount(prep),
-          stories: prep.stories.length,
-          demo: prep.demo,
-        }
-      : null,
   };
 }

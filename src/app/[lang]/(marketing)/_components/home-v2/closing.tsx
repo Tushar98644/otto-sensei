@@ -3,12 +3,12 @@ import { getMessages } from "@/i18n/server";
 import { cn } from "@/lib/utils";
 import { CheckResumeLink } from "./check-resume-link";
 import s from "./close.module.css";
-import { HOME_ANCHORS } from "./context";
+import { ExtensionLink } from "./extension-link";
 import { OttoIcon } from "./home-nav";
 import { Icon } from "./icons";
 import ui from "./ui.module.css";
 
-// The closing call to action: the free resume check, or a look at the sample day.
+// The closing call to action: the two set-up steps, add a resume and get the extension.
 export async function Closing() {
   const { closing: t, cta } = await getMessages("homeClose");
   return (
@@ -24,13 +24,11 @@ export async function Closing() {
           <p className={cn(ui.lead, s.ctaLead)}>{rich(t.lead, { b: (chunk) => <b>{chunk}</b> })}</p>
           <div className={cn(ui.ctas, s.ctaRow)}>
             <CheckResumeLink
-              copy={cta}
+              copy={{ check: t.add, continueWith: cta.continueWith }}
               className={cn(ui.btn, ui.btnLg, ui.btnPri)}
               trailing={<Icon name="arrow" />}
             />
-            <a href={`#${HOME_ANCHORS.today}`} className={cn(ui.btn, ui.btnLg, ui.btnGhost)}>
-              {t.sample}
-            </a>
+            <ExtensionLink className={cn(ui.btn, ui.btnLg, ui.btnGhost)} label={t.extension} />
           </div>
         </div>
       </div>

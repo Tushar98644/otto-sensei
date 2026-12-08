@@ -9,7 +9,7 @@ export default {
   brand: {
     tagline: "Toute ta recherche d'emploi, au même endroit.",
     description:
-      "Vérifie et corrige ton CV avec Otto, trouve des offres classées selon ton profil, suis chaque candidature depuis ta boîte mail, prépare tes entretiens et partage un site portfolio. Téléchargements gratuits, toujours.",
+      "Otto trouve chaque jour des offres qui correspondent à ton CV. Son extension Chrome montre ta compatibilité sur chaque offre et remplit la candidature pour que tu la vérifies et l'envoies.",
   },
   referral: {
     rewardedTitle: "Ton ami et toi avez reçu des extras",

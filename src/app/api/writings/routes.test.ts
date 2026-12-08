@@ -187,8 +187,7 @@ describe("/api/writings", () => {
     expect(res.status).toBe(402);
     expect(await errorOf(res)).toEqual({
       code: "upgrade_required",
-      message:
-        "Cover letters, outreach messages, answers and interview prep come with Pro. Try Pro for 7 days.",
+      message: "Cover letters, outreach messages and answers come with Pro. Try Pro for 7 days.",
     });
     expect(await list()).toEqual({ ok: true, writings: [], total: 0 });
   });

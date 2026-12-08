@@ -1,4 +1,3 @@
-import { prepHref } from "@/components/dashboard/applications/view";
 import { ROUTES } from "@/components/site/routes";
 import type { ApplicationStatus, StatusEvent } from "@/lib/applications/status";
 import { applicationHref } from "@/lib/applications/thread";
@@ -247,8 +246,7 @@ function nextSteps(facts: RecapFacts, ranked: RankedWeek | null): RecapStep[] {
       kind: "prep",
       company: interview.company,
       at: interview.interviewAt ?? 0,
-      href:
-        interview.prepAt === null ? `${prepHref(interview.id)}?start=1` : prepHref(interview.id),
+      href: applicationHref(interview.id),
     });
   }
   const followUp = facts.applications

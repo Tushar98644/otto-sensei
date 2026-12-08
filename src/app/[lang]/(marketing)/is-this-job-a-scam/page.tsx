@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { ScamCheckTool } from "@/components/scam-check/scam-check-tool";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
@@ -58,7 +59,7 @@ export default async function ScamCheckPage() {
         title={t.closing.title}
         pose="read"
         art={t.closing.otto}
-        href={ROUTES.studio}
+        href={CHROME_STORE_URL ?? ROUTES.dashboardJobs}
         action={t.closing.cta}
         note={t.closing.note}
         variant="ghost"

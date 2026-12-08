@@ -23,8 +23,6 @@ const api = vi.hoisted(() => ({
     followUpDays: 7,
   })),
   shares: vi.fn(async () => ({ ok: true, links: [] })),
-  interviewPacks: vi.fn(async () => ({ ok: true, packs: [] })),
-  portfolio: vi.fn(async () => ({ ok: true, portfolio: null })),
   workProfile: vi.fn(async () => ({
     ok: true,
     profile: emptyWorkProfile(),
@@ -71,7 +69,6 @@ describe("prefetchPageData", () => {
     }
 
     prefetchPageData("/dashboard/applications", user("pro"));
-    prefetchPageData("/dashboard/letters", user("pro"));
     await settle();
     expect(api.listApplications).toHaveBeenCalledTimes(1);
     expect(api.writings).toHaveBeenCalledTimes(1);
@@ -79,7 +76,6 @@ describe("prefetchPageData", () => {
 
   it("leaves out what the plan doesn't show, and pages with nothing to load", async () => {
     prefetchPageData("/dashboard/applications", user("free"));
-    prefetchPageData("/dashboard/formats", user("free"));
     prefetchPageData("/dashboard/trash", user("free"));
     await settle();
     expect(api.reminderSettings).not.toHaveBeenCalled();
@@ -91,12 +87,8 @@ describe("prefetchPageData", () => {
     await settle();
     expect(api.shares).not.toHaveBeenCalled();
     prefetchPageData("/dashboard/resumes", user("pro"));
-    prefetchPageData("/dashboard/interview", user("pro"));
-    prefetchPageData("/dashboard/portfolio", user("pro"));
     await settle();
     expect(api.shares).toHaveBeenCalledTimes(1);
-    expect(api.interviewPacks).toHaveBeenCalledTimes(1);
-    expect(api.portfolio).toHaveBeenCalledTimes(1);
   });
 
   it("warms the other pages' small reads at once, and the Pro pages' only where the plan has them", async () => {
@@ -106,7 +98,7 @@ describe("prefetchPageData", () => {
       cancelIdleCallback: () => {},
     });
     try {
-      const proReads = [api.reminderSettings, api.savedJobs, api.interviewPacks];
+      const proReads = [api.reminderSettings, api.savedJobs];
       warmSharedReads(user("free"));
       await settle();
       expect(api.shares).toHaveBeenCalledTimes(1);

@@ -4,7 +4,6 @@ import { getDb } from "@/db/client";
 import { applications, notifications, userSettings } from "@/db/schema";
 import { createUser, resetDb, setPlan } from "@/lib/auth/test-helpers";
 import { resetEnvForTests } from "@/lib/env";
-import type { InterviewPrep } from "@/lib/insights/prep";
 import { listNotifications } from "@/lib/notifications/records";
 import {
   askDue,
@@ -84,29 +83,6 @@ describe("when the brief and the question are due", () => {
   });
 });
 
-const PREP: InterviewPrep = {
-  version: 3,
-  technical: null,
-  job: { title: "Product Designer", company: "Stripe" },
-  questions: [
-    { round: "fit", question: "Why Stripe?", checking: "", followUp: "", points: [], story: null },
-  ],
-  stories: [
-    {
-      title: "Checkout redesign",
-      line: "Cut checkout from 5 steps to 2",
-      place: "",
-      situation: "",
-      task: "",
-      action: "",
-      result: "",
-    },
-  ],
-  asks: ["What does success look like in 90 days?"],
-  createdAt: 1,
-  demo: false,
-};
-
 async function profile(userId: string, timeZone: string) {
   await (
     await getDb()
@@ -150,23 +126,15 @@ async function bellOf(userId: string, now: number) {
 }
 
 describe("the morning's bell row", () => {
-  it("says the company and time and points at the prep page", () => {
-    const item = { id: "a1", company: "Stripe", hasPrep: true, canPrep: true };
+  it("says the company and time and points at the application", () => {
+    const item = { id: "a1", company: "Stripe" };
     expect(todayNotice(item, "2:30 PM")).toEqual({
       title: "Today: your interview with Stripe at 2:30 PM",
-      body: "Your strongest stories, likely questions and questions to ask are on your prep page.",
-      link: "/dashboard/interview/a1",
+      body: "Read the job post once more and pick two stories from your resume to tell.",
+      link: "/dashboard/applications/a1",
       applicationId: "a1",
     });
     expect(todayNotice({ ...item, company: "" }, null).title).toBe("Today: your interview");
-  });
-
-  it("offers a one-click pack when there is none, and sells nothing on Free", () => {
-    const item = { id: "a1", company: "Stripe", hasPrep: false, canPrep: true };
-    expect(todayNotice(item, null).body).toContain("One click makes one");
-    expect(todayNotice({ ...item, canPrep: false }, null).body).toBe(
-      "Read the job post once more and pick two stories from your resume to tell.",
-    );
   });
 });
 
@@ -184,7 +152,6 @@ describe("runInterviewAutopilot", () => {
     const maya = await setPlan(await createUser("maya@example.com"), "pro");
     await profile(maya.id, "Asia/Kolkata");
     const stripe = await interview(maya.id, "Stripe", noonIst(24), {
-      prep: PREP,
       interviewTime: 14 * 60 + 30,
       interviewZone: "Asia/Kolkata",
     });
@@ -204,7 +171,7 @@ describe("runInterviewAutopilot", () => {
       kind: "interview_today",
       title: "Today: your interview with Stripe at 2:30 PM",
       applicationId: stripe,
-      link: `/dashboard/interview/${stripe}`,
+      link: `/dashboard/applications/${stripe}`,
     });
     expect(bell[1]).toMatchObject({
       kind: "interview_after",
@@ -257,6 +224,6 @@ describe("runInterviewAutopilot", () => {
 
     expect(outcome.stats).toMatchObject({ briefs: 1 });
     expect((await row(stripe)).interviewBriefedFor).toBe(noonIst(24));
-    expect((await bellOf(maya.id, MORNING))[0]!.body).toContain("One click makes one");
+    expect((await bellOf(maya.id, MORNING))[0]!.body).toContain("pick two stories");
   });
 });

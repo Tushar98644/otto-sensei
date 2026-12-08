@@ -113,7 +113,7 @@ describe("Otto's lines in Spanish", () => {
       "Inicia sesión para corregir líneas conmigo. En Free tienes 3 al mes.",
     );
     expect(otto.writing("free", { used: 0, limit: 0 }, null)).toBe(
-      "Las cartas, los mensajes de contacto, las respuestas y la preparación para entrevistas vienen con Pro. Prueba Pro por 7 días.",
+      "Las cartas, los mensajes de contacto y las respuestas vienen con Pro. Prueba Pro por 7 días.",
     );
   });
 });

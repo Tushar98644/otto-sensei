@@ -26,6 +26,7 @@ import {
   type PageMessage,
 } from "@/lib/extension/bridge";
 import { CONNECT_PATH } from "@/lib/extension/links";
+import { forgetExtensionStatus } from "./use-extension-connection";
 
 type Step =
   | { kind: "looking" }
@@ -71,8 +72,10 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
 
   const answer = useEffectEvent((message: ExtensionMessage) => {
     if (message.type === "ready") void connect(message);
-    else if (message.type === "connected") setStep({ kind: "connected", email: message.email });
-    else setStep({ kind: "failed", message: message.message });
+    else if (message.type === "connected") {
+      forgetExtensionStatus();
+      setStep({ kind: "connected", email: message.email });
+    } else setStep({ kind: "failed", message: message.message });
   });
 
   useEffect(() => {

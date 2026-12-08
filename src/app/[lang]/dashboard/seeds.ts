@@ -1,24 +1,18 @@
 import "server-only";
 import { GET as readApplications } from "@/app/api/applications/route";
-import { GET as readCareerLog } from "@/app/api/career-log/route";
 import { GET as readEmailTracking } from "@/app/api/email-tracking/route";
 import { GET as readGitHubConnection } from "@/app/api/github/connection/route";
-import { GET as readInterviewPacks } from "@/app/api/interview/route";
 import { GET as readSavedJobs } from "@/app/api/jobs/saved/route";
 import { GET as readNotifications } from "@/app/api/notifications/route";
 import { GET as readReminderSettings } from "@/app/api/notifications/settings/route";
 import { GET as readSavedPosts } from "@/app/api/saved-posts/route";
-import { GET as readPortfolio } from "@/app/api/portfolio/route";
 import { GET as readWorkProfile } from "@/app/api/profile/route";
 import { listBackupVersions } from "@/app/api/resumes/backups";
 import { GET as readAccountSetup } from "@/app/api/setup/route";
 import { GET as readShares } from "@/app/api/share/route";
 import { GET as readWritings } from "@/app/api/writings/route";
-import { PORTFOLIO_ROUTE } from "@/components/portfolio/route";
 import { ROUTES } from "@/components/site/routes";
 import { hasProTools } from "@/config/plans";
-import { CAREER_LOG_ROUTE, CHECKIN_ROUTE, homeCheckinMonth } from "@/lib/career-log/links";
-import type { NotificationsResponse } from "@/lib/notifications/types";
 import type { ApiSeeds, LetteredApplications, NextApplications, SeedKey } from "@/lib/api/seeds";
 import type { ApplicationsResponse } from "@/lib/api/types";
 import type { SessionUser } from "@/lib/auth/types";
@@ -37,19 +31,16 @@ const ROUTE_READS: Record<RouteKey, () => Promise<Response>> = {
   reminderSettings: () => readReminderSettings(),
   savedJobs: () => readSavedJobs(),
   writings: () => readWritings(),
-  interviewPacks: () => readInterviewPacks(),
-  portfolio: () => readPortfolio(),
   shares: () => readShares(),
   githubConnection: () => readGitHubConnection(),
   savedPosts: () => readSavedPosts(),
   emailTracking: () => readEmailTracking(),
-  careerLog: () => readCareerLog(),
 };
 
 // The shell's reads (bell, setup defaults, resume list) and the other pages' small ones (see warmSharedReads).
 function everyPage(user: SessionUser): ReadKey[] {
   const shell: ReadKey[] = ["notifications", "workProfile", "accountSetup", "resumeVersions"];
-  const pro: ReadKey[] = ["reminderSettings", "savedJobs", "interviewPacks"];
+  const pro: ReadKey[] = ["reminderSettings", "savedJobs"];
   return [...shell, "shares", ...(hasProTools(user.plan) ? pro : [])];
 }
 
@@ -58,18 +49,14 @@ const APPLICATION_PAGES: readonly string[] = [
   ROUTES.dashboard,
   ROUTES.dashboardResumes,
   ROUTES.dashboardJobs,
-  ROUTES.dashboardLetters,
-];
-const APPLICATION_SECTIONS: readonly string[] = [
-  ROUTES.dashboardApplications,
-  ROUTES.dashboardInterview,
 ];
 
 function largeReads(pathname: string, user: SessionUser): ReadKey[] {
   const keys: ReadKey[] = [];
   if (
     APPLICATION_PAGES.includes(pathname) ||
-    APPLICATION_SECTIONS.some((route) => pathname === route || pathname.startsWith(`${route}/`))
+    pathname === ROUTES.dashboardApplications ||
+    pathname.startsWith(`${ROUTES.dashboardApplications}/`)
   ) {
     keys.push("applications");
   }
@@ -79,22 +66,10 @@ function largeReads(pathname: string, user: SessionUser): ReadKey[] {
 }
 
 // What each page asks for as it opens on any plan (see the requests in components/dashboard/prefetch.ts).
-function pageReads(pathname: string, user: SessionUser): ReadKey[] {
-  switch (pathname) {
-    case ROUTES.dashboardApplications:
-      return ["savedJobs", "writings", "savedPosts", "emailTracking", "careerLog"];
-    case CAREER_LOG_ROUTE:
-    case CHECKIN_ROUTE:
-      return ["careerLog"];
-    case ROUTES.dashboardLetters:
-      return ["writings"];
-    case ROUTES.dashboardInterview:
-      return ["interviewPacks"];
-    case PORTFOLIO_ROUTE:
-      return user.plan === "free" ? [] : ["portfolio", "githubConnection"];
-    default:
-      return [];
-  }
+function pageReads(pathname: string): ReadKey[] {
+  return pathname === ROUTES.dashboardApplications
+    ? ["savedJobs", "writings", "savedPosts", "emailTracking"]
+    : [];
 }
 
 async function routeAnswer(key: RouteKey): Promise<unknown> {
@@ -117,13 +92,6 @@ function seedFor(key: ReadKey, user: SessionUser): Promise<unknown> {
   return routeAnswer(key);
 }
 
-// Home's check-in card reads the career log, so Home brings it only when the bell has the card's note.
-async function homeCareerLog(notifications: Promise<unknown> | undefined): Promise<unknown> {
-  const bell = (await notifications) as NotificationsResponse | null;
-  if (!bell || homeCheckinMonth(bell.notifications, Date.now()) === null) return null;
-  return routeAnswer("careerLog");
-}
-
 // Past one page of applications, the next one too, so the list is whole when the page hydrates.
 async function nextApplications(first: Promise<unknown>): Promise<NextApplications | null> {
   const page = (await first) as ApplicationsResponse | null;
@@ -143,11 +111,10 @@ async function nextApplications(first: Promise<unknown>): Promise<NextApplicatio
 export function dashboardSeeds(user: SessionUser, path: string | null): ApiSeeds {
   const pathname = (path ?? "").split(/[?#]/, 1)[0] ?? "";
   const seeds: ApiSeeds = {};
-  const keys = [...everyPage(user), ...largeReads(pathname, user), ...pageReads(pathname, user)];
+  const keys = [...everyPage(user), ...largeReads(pathname, user), ...pageReads(pathname)];
   for (const key of new Set(keys)) {
     seeds[key] = seedFor(key, user);
   }
-  if (pathname === ROUTES.dashboard) seeds.careerLog = homeCareerLog(seeds.notifications);
   if (seeds.applications) seeds.applicationsNext = nextApplications(seeds.applications);
   return seeds;
 }

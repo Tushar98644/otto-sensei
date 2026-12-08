@@ -6,7 +6,7 @@ export default {
   meta: {
     title: "Precios y planes: {free}, {pro} y {max}",
     description:
-      "Revisa, corrige y descarga un currículum en PDF gratis. {pro}: {proPrice} al mes con adaptación, cartas de presentación y todos los formatos; {max}: {maxPrice}. {close}",
+      "Free muestra tus empleos más compatibles. {pro}: {proPrice} al mes con todos los empleos compatibles y Rellenar con Otto en los formularios; {max}: {maxPrice}. {close}",
     trialClose: "Prueba {pro} {days} días por {trialPrice}.",
   },
   prices: {
@@ -28,8 +28,7 @@ export default {
   features: {
     fix: "correcciones de línea",
     tailor: "versiones adaptadas",
-    letter:
-      "cartas de presentación, mensajes de contacto, respuestas y preparación para entrevistas",
+    letter: "cartas de presentación, mensajes de contacto y respuestas",
     import: "lecturas con IA de un currículum subido",
     draft: "borradores de Crear con Otto",
     github: "borradores de proyectos de GitHub",
@@ -60,7 +59,7 @@ export default {
     title: "Gratis para lo básico.",
     titleEm: "Más cuando la búsqueda se intensifica.",
     intro:
-      "Revisar, corregir y descargar es gratis. Pro suma la ayuda con IA de Otto, todos los empleos compatibles y el seguimiento de postulaciones.",
+      "Tus empleos más compatibles y la revisión de tu currículum son gratis. Pro suma todos los empleos compatibles, Rellenar con Otto en los formularios de postulación y la ayuda con IA de Otto.",
     otto: "Los planes cambian cuánto te ayudo cada mes, nunca lo que hago o no hago.",
     footnote:
       "Precios en dólares estadounidenses. Pueden aplicar impuestos. Los planes de pago se renuevan cada {periods} hasta que canceles.",
@@ -99,31 +98,32 @@ export default {
   },
   copy: {
     free: {
-      summary: "Revisa, corrige y descarga un currículum.",
+      summary: "Tus empleos más compatibles, y un currículum para revisar y corregir.",
       note: "Sin tarjeta",
       outcomes: {
         upload: "Sube un currículum y mira lo que lee el software de selección",
         fix: "Corrige cada línea a mano o con Otto",
         download: "Descarga un PDF limpio en {formats}",
-        matches: "Tus {count} empleos más compatibles",
+        matches: "Tus {count} empleos más compatibles, buscados cada día",
+        extension: "Tu compatibilidad en cualquier oferta de empleo, con Otto para Chrome",
         track: "Sigue {applications}, con un recordatorio de seguimiento",
       },
     },
     pro: {
-      summary: "La ayuda de Otto para una búsqueda intensa.",
+      summary: "Todos los empleos compatibles, y formularios rellenados para ti.",
       lead: "Todo lo de Free, y además:",
       note: "Cancela cuando quieras desde tu cuenta",
       ai: {
-        tailor: "Otto adapta tu currículum a cada empleo",
-        letters:
-          "Cartas de presentación, mensajes de contacto y preparación para entrevistas de Otto",
+        tailor: "Otto adapta tu currículum a cada empleo y escribe cartas de presentación",
       },
       tools: {
+        apply:
+          "Rellenar con Otto completa los formularios de postulación, y Redactar con Otto escribe las respuestas",
         formats: "Los {formats} formatos, hasta {resumes} currículums y descargas en Word",
         jobs: "Todos los empleos compatibles entre {open} vacantes, con filtros y empleos guardados",
         jobsNoCount: "Vacantes que encajan con tu currículum, con filtros y empleos guardados",
         track: "Sigue hasta {applications} postulaciones, con recordatorios de seguimiento",
-        share: "Enlaces para compartir y un sitio de portafolio en los {designs} diseños",
+        share: "Enlaces para compartir tu currículum",
       },
     },
     max: {
@@ -132,7 +132,7 @@ export default {
       note: "Cancela cuando quieras desde tu cuenta",
       more: {
         tailor: "versiones adaptadas",
-        letter: "cartas de presentación, mensajes de contacto y preparación para entrevistas",
+        letter: "cartas de presentación y mensajes de contacto",
         fix: "correcciones de línea",
         import: "archivos subidos leídos por IA",
         drafts: "borradores a partir de tus notas y de GitHub",
@@ -157,7 +157,7 @@ export default {
       free: "{resumes} · {fix} {fixLabel} {period} con Otto",
       paid: "{items} {period}",
       item: "{count} {label}",
-      letters: "cartas y preparación",
+      letters: "cartas y mensajes",
     },
   },
   table: {
@@ -170,14 +170,13 @@ export default {
     groups: {
       ai: "Ayuda con IA de Otto, cada mes",
       resumes: "Currículums y descargas",
-      jobs: "Empleos y postulaciones",
+      jobs: "Empleos, postulaciones y Otto para Chrome",
     },
     ai: {
       tailor: { label: "Versiones adaptadas", detail: "Tu currículum reescrito para un empleo" },
       letter: {
-        label: "Cartas y preparación para entrevistas",
-        detail:
-          "Cartas de presentación, mensajes de contacto, respuestas y preparación, contados juntos",
+        label: "Cartas y mensajes",
+        detail: "Cartas de presentación, mensajes de contacto y respuestas, contados juntos",
       },
       fix: { label: "Correcciones de línea con Otto" },
       import: {
@@ -196,8 +195,6 @@ export default {
       pdf: "Descargas en PDF",
       word: "Descargas en Word (.docx)",
       share: "Enlaces para compartir",
-      portfolio: "Sitio de portafolio",
-      portfolioDetail: "{count} diseños, creados a partir de tu currículum",
       matches: "Empleos compatibles",
       allMatches: "Todos",
       closestMatches: "Los {count} más cercanos",
@@ -205,18 +202,21 @@ export default {
       tracked: "Postulaciones en seguimiento",
       reminders: "Recordatorios de seguimiento",
       hireFrom: "Desde dónde puede contratar cada empleo",
+      extension: "Tu compatibilidad en ofertas de empleo, con Otto para Chrome",
+      fill: "Rellenar con Otto y Redactar con Otto",
+      fillDetail: "Las respuestas de Redactar con Otto cuentan como cartas y mensajes",
     },
   },
   faq: {
     trial: {
       question: "¿Cómo funciona la prueba de Pro?",
       answer:
-        "Las cuentas nuevas pueden probar Pro durante {days} días, una vez por persona. Agregas una tarjeta al pagar y pagas {price} (más los impuestos que apliquen) cuando empieza la prueba. Cuando termina, Pro empieza a {priceLabel}. Cancela cuando quieras antes de que termine la prueba y no pagas nada más. Durante la prueba puedes crear y previsualizar un portafolio; se publica cuando empieza Pro.",
+        "Las cuentas nuevas pueden probar Pro durante {days} días, una vez por persona. Agregas una tarjeta al pagar y pagas {price} (más los impuestos que apliquen) cuando empieza la prueba. Cuando termina, Pro empieza a {priceLabel}. Cancela cuando quieras antes de que termine la prueba y no pagas nada más.",
     },
     free: {
       question: "¿Qué sigue siendo gratis?",
       answer:
-        "Subir archivos con el lector básico, la vista del reclutador, editar y corregir a mano, {fix} correcciones de línea al mes con Otto, {resumes}, los formatos Classic y Compact, las descargas en PDF, tus {matches} empleos más compatibles y {applications} con su recordatorio. Sin tarjeta y sin límite de tiempo. Más correcciones de línea y el resto de la ayuda con IA de Otto, los demás formatos, hasta {proResumes} currículums, las descargas en Word, la lista completa de empleos compatibles con filtros, el seguimiento de hasta {proApplications} postulaciones, los enlaces para compartir y la verificación del permiso de trabajo vienen con Pro. Si termina un plan de pago, todo lo que creaste se queda: puedes seguir abriéndolo, editándolo y descargándolo.",
+        "Tus {matches} empleos más compatibles, tu compatibilidad en ofertas de empleo con Otto para Chrome, subir archivos con el lector básico, la vista del reclutador, editar y corregir a mano, {fix} correcciones de línea al mes con Otto, {resumes}, los formatos Classic y Compact, las descargas en PDF y {applications} con su recordatorio. Sin tarjeta y sin límite de tiempo. La lista completa de empleos compatibles con filtros, Rellenar con Otto y Redactar con Otto, más correcciones de línea y el resto de la ayuda con IA de Otto, los demás formatos, hasta {proResumes} currículums, las descargas en Word, el seguimiento de hasta {proApplications} postulaciones, los enlaces para compartir y la verificación del permiso de trabajo vienen con Pro. Si termina un plan de pago, todo lo que creaste se queda: puedes seguir abriéndolo, editándolo y descargándolo.",
     },
     payments: {
       question: "¿Quién gestiona los pagos?",
@@ -258,8 +258,7 @@ export default {
     },
     cancelled: {
       question: "¿Qué pasa con mis currículums si cancelo?",
-      answer:
-        "Nada. Siguen siendo tuyos, y puedes seguir editándolos y descargándolos gratis. Un portafolio publicado queda fuera de línea hasta que vuelvas a Pro o Max; no se borra.",
+      answer: "Nada. Siguen siendo tuyos, y puedes seguir editándolos y descargándolos gratis.",
     },
     credit: {
       question: "¿Y si se me acaba antes de que se renueve mi plan?",

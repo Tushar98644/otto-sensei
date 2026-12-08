@@ -12,7 +12,7 @@ import { useGitHubWords } from "./use-github-words";
 
 // Only a connected account can be imported from, so nobody can add someone else's public work.
 
-export function ConnectedAs({
+function ConnectedAs({
   connection,
   busy,
   onDisconnect,

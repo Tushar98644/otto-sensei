@@ -6,7 +6,7 @@ export default {
   comesWithPro: {
     fix: "Mehr Zeilenkorrekturen gibt es mit Pro.",
     tailor: "Anpassen gibt es mit Pro.",
-    letter: "Anschreiben, Kontaktnachrichten, Antworten und Interviewvorbereitung gibt es mit Pro.",
+    letter: "Anschreiben, Kontaktnachrichten und Antworten gibt es mit Pro.",
     import: "Das Lesen von Uploads mit KI gibt es mit Pro.",
     draft: "Entwürfe mit mir erstellen gibt es mit Pro.",
     github: "Entwürfe aus GitHub gibt es mit Pro.",
@@ -19,7 +19,6 @@ export default {
     jobs: "Filter, gespeicherte Jobs und alle Treffer gibt es mit Pro.",
     share: "Teilen-Links gibt es mit Pro.",
     eligibility: "Prüfen, von wo ein Job einstellen kann, gibt es mit Pro.",
-    portfolio: "Eine Portfolio-Website unter deinem eigenen Link gibt es mit Pro.",
   },
   resumes: { one: "{count} Lebenslauf", other: "{count} Lebensläufe" },
   applications: { one: "{count} Bewerbung", other: "{count} Bewerbungen" },

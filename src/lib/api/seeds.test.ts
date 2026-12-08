@@ -61,15 +61,15 @@ describe("seeds", () => {
     plantSeeds({ shares: Promise.resolve(body), writings: Promise.resolve(body) });
     await api.listResumes({});
     await api.jobMatches({} as never);
-    await api.calendarFeed();
+    await api.ensureRecap({} as never);
     expect(takeSeed("shares")).not.toBeNull();
     await api.markNotificationsRead({ all: true });
     expect(takeSeed("writings")).toBeNull();
   });
 
   it("expires answers nobody asked for in time", () => {
-    plantSeeds({ portfolio: Promise.resolve(body), shares: Promise.resolve(body) }, 1_000);
-    expect(takeSeed("portfolio", 1_000 + SEED_TTL_MS)).not.toBeNull();
+    plantSeeds({ writings: Promise.resolve(body), shares: Promise.resolve(body) }, 1_000);
+    expect(takeSeed("writings", 1_000 + SEED_TTL_MS)).not.toBeNull();
     expect(takeSeed("shares", 1_001 + SEED_TTL_MS)).toBeNull();
   });
 

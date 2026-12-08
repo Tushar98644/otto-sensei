@@ -72,7 +72,8 @@ export default {
     },
     stored: {
       question: "Is my pay stored?",
-      answer: "No. The sums run in your browser, and nothing you type leaves it. You don't need an account.",
+      answer:
+        "No. The sums run in your browser, and nothing you type leaves it. You don't need an account.",
     },
   },
   common: {
@@ -109,7 +110,8 @@ export default {
       partTime: {
         questionHour: "How much is {amount} an hour part time?",
         questionYear: "How much an hour is {amount} a year part time?",
-        answer: "At {hours} hours a week for 52 weeks, it's {answer}. The table above shows other hours.",
+        answer:
+          "At {hours} hours a week for 52 weeks, it's {answer}. The table above shows other hours.",
       },
       month: {
         question: "How much is that a month?",
@@ -120,8 +122,8 @@ export default {
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "Aiming for a better rate? Start with your resume.",
-    cta: "Open the studio",
-    note: "Building, checking and PDF downloads are free.",
+    title: "Aiming for a better rate? Find jobs that fit your resume.",
+    cta: "See jobs that fit your resume",
+    note: "Otto finds jobs that fit your resume every day.",
   },
 } as const;

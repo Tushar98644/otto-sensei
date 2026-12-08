@@ -1,4 +1,4 @@
-// Adding projects from GitHub, in the studio and on the portfolio page. GitHub's own words (repo names, descriptions) stay as written.
+// Adding projects from GitHub, in the studio. GitHub's own words (repo names, descriptions) stay as written.
 export default {
   offer: {
     links: "Your resume links to github.com/{username}",

@@ -40,7 +40,7 @@ export default {
       },
       tails: {
         title: "Resultados añadidos tras una coma",
-        why: "Las líneas que terminan en \", garantizando…\" o \", impulsando…\" añaden un resultado vago en lugar de uno real. Di qué cambió y cuánto, o quita el final.",
+        why: 'Las líneas que terminan en ", garantizando…" o ", impulsando…" añaden un resultado vago en lugar de uno real. Di qué cambió y cuánto, o quita el final.',
       },
       dashes: {
         title: "Muchas rayas largas",
@@ -85,8 +85,8 @@ export default {
   },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
-    title: "Reescribe tus líneas con tus propias palabras, con Otto.",
-    cta: "Abrir el estudio",
-    note: "Crear, revisar y descargar en PDF es gratis.",
+    title: "¿Listo para postular? Otto encuentra empleos que encajan con tu currículum.",
+    cta: "Ver empleos que encajan con tu currículum",
+    note: "Otto encuentra cada día empleos que encajan con tu currículum.",
   },
 } satisfies Translation<Messages["aiResumeCheck"]>;

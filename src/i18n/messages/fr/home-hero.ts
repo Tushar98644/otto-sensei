@@ -1,38 +1,32 @@
 import type { Messages } from "..";
 import type { Translation } from "../../types";
 
-// The home page's hero, product window, floating cards, open-jobs strip and Works-with marquee, in French.
+// The home page's hero, product window, open-jobs strip and Works-with marquee, in French.
 export default {
   announce: {
-    tag: "Nouveau",
-    text: "<b>Aujourd'hui</b> · tes prochaines étapes sur un seul écran",
+    tag: "Chrome",
+    text: "<b>Remplir avec Otto</b> sur le formulaire de candidature",
   },
-  title: { line1: "Toute ta recherche d'emploi,", line2: "au même endroit." },
-  sub: "Otto vérifie ton CV, classe les offres pour toi et prépare chaque étape suivante. <b>Tu relis, puis tu envoies.</b>",
+  title: {
+    line1: "Otto trouve les offres faites pour toi,",
+    line2: "et remplit les candidatures à ta place.",
+  },
+  sub: "Ajoute ton CV une seule fois. Otto cherche les offres et remplit les formulaires. <b>Tu n'as plus qu'à cliquer sur Envoyer.</b>",
   cta: {
-    check: "Vérifier mon CV",
+    add: "Ajouter mon CV",
     continueWith: "Continuer avec {title}",
-    sample: "Voir une journée type",
+    extension: "Installer l'extension Chrome",
   },
   assure: {
     card: "Sans carte bancaire",
+    direct: "Des offres venues des sites carrières des entreprises",
     submit: "C'est toujours toi qui cliques sur Envoyer",
-    deleted: "Ton fichier est lu, puis supprimé",
+    mcp: "Fonctionne dans Claude et ChatGPT (MCP)",
   },
   tabs: {
     label: "Voir Otto au travail",
-    long: {
-      home: "Accueil",
-      check: "Vérification du CV",
-      jobs: "Emplois",
-      chrome: "Otto pour Chrome",
-    },
-    short: {
-      home: "Accueil",
-      check: "CV",
-      jobs: "Emplois",
-      chrome: "Chrome",
-    },
+    long: { jobs: "Offres pour toi", chrome: "Otto pour Chrome" },
+    short: { jobs: "Emplois", chrome: "Chrome" },
   },
   sample: {
     data: "Données d'exemple",
@@ -48,10 +42,6 @@ export default {
       resumes: "CV",
       jobs: "Emplois",
       applications: "Candidatures",
-      letters: "Lettres",
-      interview: "Entretiens",
-      portfolio: "Portfolio",
-      careerLog: "Journal de carrière",
     },
   },
   jobs: {
@@ -74,92 +64,6 @@ export default {
   match: {
     strong: "Très bonne correspondance",
     good: "Bonne correspondance",
-  },
-  home: {
-    sr: "Exemple de la page d'accueil d'Otto : un mot de bienvenue, la prochaine étape (préparer l'entretien d'aujourd'hui chez Woodgrove) et trois outils : vérifier un CV, l'adapter à une offre et choisir un modèle.",
-    meta: "3 CV",
-    title: "Bon retour",
-    phrase: "Reprends là où tu en étais, ou adapte un CV à une nouvelle offre.",
-    upNext: "Prochaines étapes",
-    when: "Aujourd'hui · 14 h 30",
-    step: "Prépare ton entretien chez {company}",
-    role: "Designer produit",
-    start: "Commencer la préparation",
-    month: "Déc",
-    weekday: "Mardi",
-    tools: {
-      check: {
-        tab: "Vue recruteur",
-        title: "Vérifier un CV",
-      },
-      tailor: {
-        tab: "Adapter",
-        title: "Adapter à une offre",
-      },
-      formats: {
-        tab: "Modèles",
-        title: "Choisir un modèle",
-      },
-    },
-  },
-  check: {
-    sr: "Exemple de vérification du CV dans Otto : le logiciel de recrutement lit le nom, l'expérience et les intitulés de poste, mais pas les compétences dans un tableau, et les dates mélangent deux formats. Deux points à corriger d'abord.",
-    title: "Vérification du CV",
-    fix: "Les corriger",
-    steps: {
-      upload: "Importer",
-      review: "Vue recruteur",
-      fix: "Corriger les lignes",
-      tailor: "Adapter",
-      download: "Télécharger",
-    },
-    stepOf: "Étape 2 sur 5",
-    read: "lu 1 page, 212 mots",
-    says: "Le logiciel de recrutement lit presque tout. Un recruteur remarquerait d'abord 2 points.",
-    toFix: "2 points à corriger",
-    passed: "11 vérifications du fichier réussies",
-    first: {
-      title: "À corriger en premier",
-      note: "Les quelques points à changer avant tout.",
-      skills: {
-        title: "Tes compétences sont dans un tableau",
-        detail:
-          "Les logiciels de recrutement sautent les tableaux. Mets tes compétences dans une simple liste.",
-      },
-      dates: {
-        title: "Tes dates mélangent deux formats",
-        detail: "Choisis un format, comme mars 2023, et garde-le partout.",
-      },
-      show: "Voir la ligne",
-    },
-    notices: {
-      title: "Ce que remarque un recruteur",
-      line: "1 ligne ne dit pas ce qui a changé",
-    },
-    reads: {
-      title: "Ce que lit le logiciel de recrutement",
-      meta: "PDF · 1 page · 212 mots",
-      contact: "{email} · Londres",
-      work: "Expérience",
-      role: "Designer produit, Tailspin · 2021 – aujourd'hui",
-      line: "Refonte de la page de paiement avec l'équipe paiements.",
-    },
-    fields: {
-      work: {
-        label: "Expérience",
-        value: "4 postes",
-      },
-      dates: {
-        label: "Dates",
-        value: "2 formats mélangés",
-        short: "2 formats",
-      },
-      skills: {
-        label: "Compétences",
-        value: "Dans un tableau, non lues",
-        short: "Non lues",
-      },
-    },
   },
   jobsView: {
     sr: "Exemple de la page Emplois d'Otto : des offres classées selon le CV, chacune avec la raison pour laquelle elle correspond, dans une liste à côté d'une carte.",
@@ -212,12 +116,6 @@ export default {
     never: "<b>Otto ne clique jamais sur Envoyer.</b> Il s'arrête ici et t'attend.",
   },
   phone: {
-    home: {
-      sr: "Exemple de la page d'accueil d'Otto : un mot de bienvenue et la prochaine étape, préparer l'entretien d'aujourd'hui chez Woodgrove.",
-    },
-    check: {
-      sr: "Exemple de vérification du CV dans Otto : les compétences dans un tableau ne sont pas lues et les dates mélangent deux formats, ce sont donc les deux points à corriger d'abord.",
-    },
     jobs: {
       sr: "Exemple de la page Emplois d'Otto : des offres classées selon le CV, chacune avec la raison pour laquelle elle correspond.",
     },
@@ -227,11 +125,6 @@ export default {
       why: "Pourquoi {company}",
       saved: "Réponse enregistrée",
     },
-  },
-  cards: {
-    toFix: "<b>2 choses</b> à corriger",
-    moved: "{company} est passé à Entretien",
-    fromEmail: "Exemple · depuis tes e-mails",
   },
   proof: {
     region: "Offres ouvertes et où Otto fonctionne",

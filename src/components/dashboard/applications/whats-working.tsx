@@ -218,12 +218,7 @@ function NextAction({
       </Button>
     );
   }
-  const href =
-    kind === "letter"
-      ? ROUTES.dashboardLetters
-      : kind === "log"
-        ? ROUTES.dashboardApplications
-        : ROUTES.dashboardJobs;
+  const href = kind === "tailor" ? ROUTES.dashboardJobs : ROUTES.dashboardApplications;
   return (
     <Link
       href={href}

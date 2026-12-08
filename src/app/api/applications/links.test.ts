@@ -329,33 +329,16 @@ describe("GET /api/applications/:id", () => {
     }
   });
 
-  it("hands over the opening, the letters, the prep and the timeline together", async () => {
+  it("hands over the opening, the letters and the timeline together", async () => {
     await signIn();
     const ids = await seedJobs();
     const application = await create({ jobId: ids["1"] });
     const db = await getDb();
     const old = await letter({ company: "Old Co", role: "" });
     await db.update(writings).set({ applicationId: null }).where(eq(writings.id, old.id));
-    await db
-      .update(applications)
-      .set({
-        prep: {
-          version: 3,
-          technical: null,
-          job: { title: "Backend Engineer", company: "Acme" },
-          questions: [],
-          stories: [],
-          asks: [],
-          createdAt: APPLIED_AT + DAY,
-          demo: true,
-        },
-      })
-      .where(eq(applications.id, application.id));
-
     const result = await threadOf(application.id);
     expect(result.application).toMatchObject({
       id: application.id,
-      hasPrep: true,
       jobId: ids["1"],
     });
     expect(result.job).toMatchObject({
@@ -366,12 +349,6 @@ describe("GET /api/applications/:id", () => {
       closed: false,
     });
     expect(result.writings.map((writing) => writing.id)).toEqual([old.id]);
-    expect(result.prep).toEqual({
-      createdAt: APPLIED_AT + DAY,
-      questions: 0,
-      stories: 0,
-      demo: true,
-    });
   });
 });
 

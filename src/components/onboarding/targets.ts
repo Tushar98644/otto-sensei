@@ -1,4 +1,3 @@
-import { ROUTES } from "@/components/site/routes";
 import { bulletInputId } from "@/components/studio/editor/focus";
 import type { StudioStep } from "@/lib/store/resume-store";
 
@@ -22,14 +21,6 @@ function byText(selector: string, matches: (text: string) => boolean): Element |
 
 function tagged(id: string): Element | null {
   return firstVisible(document.querySelectorAll(`[data-tour="${id}"]`));
-}
-
-function pageBlock(element: Element): Element {
-  const page = document.querySelector("main")?.firstElementChild;
-  if (!page?.contains(element) || page === element) return element;
-  let node = element;
-  while (node.parentElement && node.parentElement !== page) node = node.parentElement;
-  return node;
 }
 
 export function readTextPanel(): Element | null {
@@ -76,23 +67,12 @@ export function downloadControl(): Element | null {
   return tagged("studio-download") ?? stepperButton("download");
 }
 
-export function quickActions(): Element | null {
-  const section = document.getElementById("actions-heading")?.closest("section") ?? null;
-  return tagged("dashboard-actions") ?? (section && isVisible(section) ? section : null);
+export function matchesCard(): Element | null {
+  return tagged("dashboard-matches");
 }
 
-export function libraryLink(): Element | null {
-  return (
-    tagged("dashboard-library") ??
-    firstVisible(
-      document.querySelectorAll(`nav[aria-label="Dashboard"] a[href="${ROUTES.dashboardResumes}"]`),
-    )
-  );
-}
-
-export function winRatePanel(): Element | null {
-  const tab = byText("main span", (text) => text === "What's working");
-  return tagged("dashboard-win-rate") ?? (tab ? pageBlock(tab) : null);
+export function extensionCard(): Element | null {
+  return tagged("dashboard-extension");
 }
 
 export function setupList(): Element | null {
@@ -104,8 +84,6 @@ export function setupStepCount(): number | null {
   return Number.isInteger(steps) && steps > 0 ? steps : null;
 }
 
-export function sectionLink(
-  id: "jobs" | "applications" | "interview" | "portfolio",
-): Element | null {
+export function sectionLink(id: "jobs" | "applications"): Element | null {
   return tagged(`dashboard-${id}`);
 }

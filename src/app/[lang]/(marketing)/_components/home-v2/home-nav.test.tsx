@@ -22,12 +22,12 @@ describe("the home page's nav", () => {
   it("links the page's own sections and the free tools, with Sign in and the resume check", async () => {
     const html = await nav();
     const main = html.slice(html.indexOf('<nav aria-label="Main"'), html.indexOf("</nav>"));
-    expect(main).toContain(`href="#${HOME_ANCHORS.features}">Product<`);
+    expect(main).toContain(`href="#${HOME_ANCHORS.setup}">Product<`);
     expect(main).toContain(`href="#${HOME_ANCHORS.jobs}">Jobs<`);
     expect(main).toContain(`href="${SEO_PATHS.freeTools}">Free tools<`);
     expect(main).toContain(`href="#${HOME_ANCHORS.pricing}">Pricing<`);
     expect(html).toMatch(/href="\/login"[^>]*>Sign in</);
-    expect(html).toMatch(/href="\/studio"[^>]*>Check my resume</);
+    expect(html).toMatch(/href="\/studio"[^>]*>Add my resume</);
     expect(html).toMatch(/<a [^>]*href="\/"[^>]*><img [^>]*alt=""[^>]*\/?>Otto Sensei<\/a>/);
   });
 
@@ -55,6 +55,6 @@ describe("the home page's nav", () => {
     expect(html).toContain(">Produkt<");
     expect(html).toContain(`href="${href(SEO_PATHS.freeTools)}"`);
     expect(html).toContain(`href="${href("/")}"`);
-    expect(html).toContain(">Lebenslauf prüfen<");
+    expect(html).toContain(">Lebenslauf hinzufügen<");
   });
 });

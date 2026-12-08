@@ -13,7 +13,6 @@ export default {
     trial: "Inicia sesión para empezar tu prueba",
     upgrade: "Inicia sesión para mejorar tu plan",
     jobs: "Inicia sesión para ver tus empleos compatibles",
-    portfolio: "Inicia sesión para crear tu portafolio",
   },
   otto: "Usa Google, o te envío por correo un código de 6 dígitos. Sin contraseñas que recordar.",
   studio: "¿Solo quieres revisar un currículum? <link>Abre el estudio</link>. No necesitas cuenta.",

@@ -38,10 +38,9 @@ export async function footerColumns(locale: Locale): Promise<FooterColumn[]> {
       id: "product",
       title: groups.product,
       links: [
-        { href: `#${HOME_ANCHORS.features}`, label: own.links.resumeCheck },
+        { href: `#${HOME_ANCHORS.setup}`, label: own.links.resumeCheck },
         { href: `#${HOME_ANCHORS.jobs}`, label: own.links.jobs },
         { href: `#${HOME_ANCHORS.chrome}`, label: own.links.chrome },
-        { href: SEO_PATHS.interviewPrep, label: links.interviewPrep },
         { href: ROUTES.pricing, label: links.pricing },
       ],
     },
@@ -60,9 +59,7 @@ export async function footerColumns(locale: Locale): Promise<FooterColumn[]> {
       title: own.groups.explore,
       links: [
         { href: SEO_PATHS.resumeBuilder, label: links.resumeBuilder },
-        { href: SEO_PATHS.coverLetterGenerator, label: links.coverLetters },
         { href: SEO_PATHS.applicationTracker, label: links.applicationTracker },
-        { href: SEO_PATHS.portfolioBuilder, label: links.portfolioWebsite },
         { href: SEO_PATHS.ats, label: links.atsGuides },
         { href: SEO_PATHS.compare, label: links.comparisons },
       ],

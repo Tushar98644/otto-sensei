@@ -54,8 +54,8 @@ export default {
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Sieh, was die Software sieht.",
-    cta: "Lebenslauf prüfen",
-    note: "Prüfen und PDFs sind kostenlos. Pro und Max bringen mehr Hilfe von Otto.",
+    title: "Sieh dein Match bei jeder Stellenanzeige.",
+    cta: "Otto zu Chrome hinzufügen",
+    note: "Die Erweiterung zeigt dein Match bei jeder Stellenanzeige und füllt die Bewerbung aus.",
   },
 } satisfies Translation<Messages["jobMatch"]>;

@@ -1,9 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { useMemo } from "react";
-import { ROUTES } from "@/components/site/routes";
 import { Button } from "@/components/ui/button";
 import { FolderCard } from "@/components/ui/folder-card";
 import { useFormat, useMessages } from "@/i18n/client";
@@ -106,39 +103,5 @@ export function SkillGapsPanel() {
         )}
       </FolderCard>
     </section>
-  );
-}
-
-export function SkillGapCard() {
-  const t = useMessages("applications");
-  const { gaps } = t;
-  const format = useFormat();
-  const report = useSkillGaps(3);
-  const top = report?.gaps[0];
-  if (!report || !top) return null;
-  const more = report.gaps.length - 1;
-
-  return (
-    <FolderCard
-      tab={gaps.tab}
-      tabEnd={
-        <Link
-          href={ROUTES.dashboardApplications}
-          className="group inline-flex items-center gap-1 text-sm font-medium text-ink"
-        >
-          {more > 0 ? fmt(gaps.more, { count: format.number(more) }) : gaps.applications}
-          <ArrowRight
-            aria-hidden
-            className="size-4 text-muted transition-transform group-hover:translate-x-0.5"
-          />
-        </Link>
-      }
-      bodyClassName="p-5 sm:p-6"
-    >
-      <p className="text-base/6 font-medium text-ink">{gapLineText(top, report.jobs, t, format)}</p>
-      <p className="mt-1 max-w-prose text-sm/6 text-pretty text-muted">
-        {gapNudgeText(top, t, format)}
-      </p>
-    </FolderCard>
   );
 }

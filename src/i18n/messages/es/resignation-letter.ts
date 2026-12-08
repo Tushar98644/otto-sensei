@@ -92,7 +92,7 @@ export default {
       immediate: {
         question: "¿Puedo renunciar con efecto inmediato?",
         answer:
-          "Sí, pero sin preaviso la empresa puede descontarte los días que faltan del finiquito. Marca \"con efecto inmediato\" y la carta quita el último día.",
+          'Sí, pero sin preaviso la empresa puede descontarte los días que faltan del finiquito. Marca "con efecto inmediato" y la carta quita el último día.',
       },
     },
   },
@@ -126,8 +126,8 @@ export default {
   },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
-    title: "¿Ya tienes otro trabajo a la vista? Prepara tu currículum.",
-    cta: "Abrir el estudio",
-    note: "Crear, revisar y descargar en PDF es gratis.",
+    title: "¿Aún no tienes otro trabajo? Mira empleos que encajan con tu currículum.",
+    cta: "Ver empleos que encajan con tu currículum",
+    note: "Otto encuentra cada día empleos que encajan con tu currículum.",
   },
 } satisfies Translation<Messages["resignationLetter"]>;

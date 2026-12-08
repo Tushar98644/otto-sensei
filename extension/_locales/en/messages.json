@@ -34,14 +34,6 @@
   "save": {
     "message": "Save"
   },
-  "tailor": {
-    "message": "Tailor",
-    "description": "Button: tailor the resume to this job."
-  },
-  "letter": {
-    "message": "Letter",
-    "description": "Button: write a cover letter for this job."
-  },
   "missing": {
     "message": "Missing: $TERMS$",
     "description": "terms is a list of skill names.",

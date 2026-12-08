@@ -2,7 +2,7 @@
 
 What it would take to write interviews straight into a person's Google Calendar, so a change shows there within seconds instead of on Google's next read of the subscribed feed. Nothing in the app uses it yet: Google has to verify the app first, and the owner has to start that.
 
-Today, without it: every account has a private feed link (`/api/calendar/<token>.ics`, made on the Interview prep page or under Account → Emails and reminders) and the per-interview "Add to calendar" file. Google reads a subscribed feed only every several hours, which is the gap this would close.
+Shelved: the private calendar feed (`/api/calendar/<token>.ics`), the per-interview "Add to calendar" file and the Interview prep page were removed in December 2026, so there is nothing in the app for this to speed up. The rest of this page is the old plan, kept for reference.
 
 ## What Otto would do with it
 

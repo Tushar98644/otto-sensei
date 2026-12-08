@@ -1,20 +1,15 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { eq } from "drizzle-orm";
-import { beforeEach, describe, expect, it } from "vitest";
+import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
+import { describe, expect, it } from "vitest";
 import { LEGAL_LAST_UPDATED, PRIVACY_LAST_UPDATED, ROUTES } from "@/components/site/routes";
-import { getDb } from "@/db/client";
-import { users } from "@/db/schema";
 import { DEFAULT_LOCALE, ENABLED_LOCALES, localeSegment } from "@/i18n/config";
-import { createUser, resetDb, setPlan } from "@/lib/auth/test-helpers";
-import { createPortfolio, updatePortfolio } from "@/lib/portfolio/records";
-import { sampleResume } from "@/lib/portfolio/testing";
 import { PAY_AMOUNTS, payAmountPath } from "@/lib/pay/amounts";
 import { ATS_GUIDES, INDEXED_ATS_GUIDES, isIndexed } from "@/lib/seo-pages/ats";
 import { COMPETITORS } from "@/lib/seo-pages/compare";
 import { ROLE_EXAMPLES } from "@/lib/seo-pages/examples";
-import { FREE_TOOL_PAGES, GITHUB_PORTFOLIO_PAGE, isServed } from "@/lib/seo-pages/pages";
+import { FREE_TOOL_PAGES, isServed } from "@/lib/seo-pages/pages";
 import {
   FREE_TOOLS_UPDATED,
   PRODUCT_PAGES_UPDATED,
@@ -25,11 +20,9 @@ import { absoluteUrl } from "@/lib/seo/urls";
 import nextConfig from "../../next.config";
 import { GET as getFullText } from "./llms-full.txt/route";
 import { GET } from "./llms.txt/route";
-import portfolioSitemap from "./p/sitemap";
 import robots from "./robots";
 import sitemap from "./sitemap";
 
-const PRO = { plan: "pro" } as const;
 const pathOf = (url: string) => new URL(url).pathname;
 
 const ATS_SYSTEMS = [
@@ -88,15 +81,9 @@ const EXAMPLES = [
   "operations-manager",
   "administrative-assistant",
 ];
-const TOOLS = [
-  "/cover-letter-generator",
-  "/job-application-tracker",
-  "/interview-prep",
-  "/portfolio-website-builder",
-];
+const TOOLS = ["/job-application-tracker"];
 // The hub, and each tool page another branch builds once src/i18n/pages.ts serves it.
 const FREE_TOOLS = [
-  ...[GITHUB_PORTFOLIO_PAGE].filter(isServed).map((page) => page.path),
   "/free-tools",
   ...FREE_TOOL_PAGES.filter(isServed).map((page) => page.path),
   ...PAY_AMOUNTS.map((item) => payAmountPath(item.slug)),
@@ -295,14 +282,13 @@ describe("robots", () => {
   });
 
   it("points crawlers at every sitemap", () => {
-    expect(result.sitemap).toEqual([absoluteUrl("/sitemap.xml"), absoluteUrl("/p/sitemap.xml")]);
+    expect(result.sitemap).toEqual([absoluteUrl("/sitemap.xml")]);
   });
 
   it("blocks nothing a sitemap lists", async () => {
     const blocked = rules.flatMap((rule) => rule.disallow);
     const listed = [
       ...(await sitemap()).map((entry) => pathOf(entry.url)),
-      "/p/maya-chen",
       "/llms.txt",
       "/llms-full.txt",
       ...(result.sitemap as string[]).map(pathOf),
@@ -310,36 +296,6 @@ describe("robots", () => {
     for (const path of listed) {
       for (const prefix of blocked) expect(path.startsWith(prefix)).toBe(false);
     }
-  });
-});
-
-describe("portfolio sitemap", () => {
-  beforeEach(async () => {
-    await resetDb();
-  });
-
-  async function publish(email: string, name: string, allowIndexing: boolean) {
-    const user = await setPlan(await createUser(email), "pro");
-    const resume = sampleResume({ basics: { ...sampleResume().basics, name } });
-    await createPortfolio(user.id, { resume }, 1_000);
-    await updatePortfolio(user.id, { published: true, allowIndexing }, PRO, 5_000);
-    return user;
-  }
-
-  it("lists published pages that allow indexing, with when each last changed", async () => {
-    await publish("maya@example.com", "Maya Chen", true);
-    await publish("tom@example.com", "Tom Hale", false);
-    const draft = await setPlan(await createUser("ida@example.com"), "pro");
-    await createPortfolio(draft.id, { resume: sampleResume() }, 1_000);
-
-    const entries = await portfolioSitemap();
-    expect(entries).toEqual([{ url: absoluteUrl("/p/maya-chen"), lastModified: new Date(5_000) }]);
-  });
-
-  it("drops a page that went offline when its owner's plan ended", async () => {
-    const owner = await publish("maya@example.com", "Maya Chen", true);
-    await (await getDb()).update(users).set({ plan: "free" }).where(eq(users.id, owner.id));
-    expect(await portfolioSitemap()).toEqual([]);
   });
 });
 
@@ -373,5 +329,41 @@ describe("redirects", () => {
     const slugs = ROLE_EXAMPLES.map((example) => example.slug);
     expect(slugs).toContain("new-grad");
     expect(slugs).not.toContain("fresher");
+  });
+  it("sends removed features' old links to the dashboard or home page, 307, in every language", async () => {
+    const rules = (await nextConfig.redirects?.()) ?? [];
+    const follow = (path: string) => {
+      for (const rule of rules) {
+        const params = getPathMatch(rule.source, { strict: true })(path);
+        if (!params) continue;
+        const to = rule.destination.replace(/:(\w+)/g, (_, key: string) => String(params[key]));
+        return { to, permanent: rule.permanent };
+      }
+    };
+    const app = [
+      "/dashboard/career-log",
+      "/dashboard/career-log/check-in",
+      "/dashboard/interview",
+      "/dashboard/interview/abc",
+      "/dashboard/letters",
+      "/dashboard/portfolio",
+      "/dashboard/formats",
+      "/dashboard/applications/abc/prep",
+    ];
+    for (const path of app) {
+      expect(follow(path), path).toEqual({ to: "/dashboard", permanent: false });
+      expect(follow(`/es${path}`), path).toEqual({ to: "/dashboard", permanent: false });
+    }
+    expect(follow("/dashboard/applications/abc")).toBeUndefined();
+    for (const path of ["/interview-prep", "/github-portfolio", "/portfolio-website-builder"]) {
+      for (const locale of ENABLED_LOCALES) {
+        const prefix = locale === DEFAULT_LOCALE ? "" : `/${localeSegment(locale)}`;
+        expect(follow(`${prefix}${path}`), `${locale} ${path}`).toEqual({
+          to: prefix || "/",
+          permanent: false,
+        });
+      }
+    }
+    expect(follow("/p/maya")).toEqual({ to: "/", permanent: false });
   });
 });

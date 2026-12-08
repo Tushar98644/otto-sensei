@@ -29,31 +29,6 @@ export default {
     footer:
       "Você está recebendo este e-mail porque seu teste do {plan} está acabando. É um aviso de cobrança, então ele chega mesmo com os e-mails de lembrete desativados.",
   },
-  checkin: {
-    noticeTitle: "Sua revisão de {month}",
-    noticeBody: "Um minuto: o que você entregou, algum número e algo que aprendeu ou liderou.",
-    subject: "Sua revisão de {month} em um minuto",
-    lead: "Um minuto para {month}? Três perguntas rápidas, por voz ou texto. Pule as que quiser.",
-    prompts: {
-      shipped: {
-        label: "O que você entregou ou melhorou?",
-        hint: "Uma funcionalidade, uma correção, um processo, uma venda.",
-      },
-      numbers: {
-        label: "Algum número?",
-        hint: "Usuários, %, dinheiro, tempo economizado. Uma estimativa já serve.",
-      },
-      learned: {
-        label: "Algo que você aprendeu ou liderou?",
-        hint: "Uma habilidade, uma ferramenta, uma pessoa que você ajudou.",
-      },
-    },
-    nothingNew: "Nada de novo este mês? É só um toque na página.",
-    free: "Suas notas são grátis em todos os planos. Quando você procurar seu próximo emprego, o Pro as transforma em linhas de currículo que citam seus próprios fatos.",
-    button: "Escrever minha revisão",
-    reason:
-      "Você recebe isto porque ativou a revisão mensal do diário de carreira. Uma vez por mês.",
-  },
   processorNotice: {
     subject: "A Dodo Payments recebe os pagamentos do {brand} a partir de {day}",
     intro:
@@ -98,15 +73,15 @@ export default {
       },
       views: {
         name: "E-mails de visualizações",
-        ask: "Parar os e-mails sobre pessoas abrindo os links do seu currículo e o seu portfólio? O sino do seu painel continua mostrando tudo.",
+        ask: "Parar os e-mails sobre pessoas abrindo os links do seu currículo? O sino do seu painel continua mostrando tudo.",
         press: "Parar e-mails de visualizações",
         done: "Pronto. Você não vai mais receber e-mails de visualizações. O sino do seu painel guarda tudo.",
       },
       career: {
-        name: "E-mails da revisão do diário de carreira",
-        ask: "Parar o e-mail mensal do diário de carreira? Seu diário continua, grátis, e o sino do seu painel ainda pergunta uma vez por mês.",
-        press: "Parar e-mails de revisão",
-        done: "Pronto. Você não vai mais receber e-mails do diário de carreira. Seu diário continua, e você pode reativar o e-mail nas configurações da sua conta.",
+        name: "E-mails do diário de carreira",
+        ask: "Parar os e-mails do diário de carreira? O Otto não envia mais esses e-mails, e as anotações que você escreveu continuam na sua conta.",
+        press: "Parar e-mails do diário",
+        done: "Pronto. Você não vai receber e-mails do diário de carreira. As anotações que você escreveu continuam na sua conta.",
       },
     },
   },
@@ -137,7 +112,7 @@ export default {
     tomorrow: "amanhã",
     onDay: "{weekday}",
     role: "Para a vaga de {role}.",
-    advice: "Revise as perguntas prováveis na sua preparação antes de ir.",
+    advice: "Releia a vaga antes de ir.",
   },
   views: {
     count: { one: "{count} visualização", other: "{count} visualizações" },
@@ -145,10 +120,8 @@ export default {
     shareBody: "{link} tem {views} até agora.",
     namedLink: "Seu link de “{name}”",
     resumeLink: "O link do seu currículo",
-    portfolioTitle: "Seu portfólio teve {views} {period}",
     thisWeek: "esta semana",
     since: "desde {day}",
-    portfolioBody: "Sem contar você, prévias de links nem mecanismos de busca.",
   },
   jobs: {
     title: {

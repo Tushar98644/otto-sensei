@@ -52,7 +52,7 @@ export default {
       },
       pay: {
         title: "Promete dinero fácil o garantizado",
-        why: "\"Sin experiencia\" es normal en empleos de entrada. Junto a un sueldo alto o garantizado, es un cebo habitual.",
+        why: '"Sin experiencia" es normal en empleos de entrada. Junto a un sueldo alto o garantizado, es un cebo habitual.',
       },
       urgency: {
         title: "Te mete prisa",
@@ -64,7 +64,7 @@ export default {
       },
       riskyRole: {
         title: "Un puesto que usan mucho los estafadores",
-        why: "El reenvío de paquetes, el cliente misterioso y los puestos de \"agente de pagos\" suelen servir para mover mercancía o dinero robados, y puedes acabar siendo responsable.",
+        why: 'El reenvío de paquetes, el cliente misterioso y los puestos de "agente de pagos" suelen servir para mover mercancía o dinero robados, y puedes acabar siendo responsable.',
       },
     },
     next: {
@@ -72,9 +72,11 @@ export default {
       steps: {
         site: "Busca el puesto en la página de empleo de la empresa, escribiendo tú la dirección, no desde un enlace de la oferta.",
         call: "Llama o escribe a la empresa con los datos de contacto de su propia web y pregunta si el puesto y el reclutador son reales.",
-        search: "Busca el nombre de la empresa junto a \"estafa\" u \"opiniones\".",
-        never: "Nunca pagues, compres equipo, cobres un cheque por ellos ni compartas tu documento o datos bancarios antes de un contrato firmado.",
-        report: "Si es falso, denúncialo en el portal de empleo y ante la policía o el servicio contra el fraude de tu país (en España, el 017 de INCIBE).",
+        search: 'Busca el nombre de la empresa junto a "estafa" u "opiniones".',
+        never:
+          "Nunca pagues, compres equipo, cobres un cheque por ellos ni compartas tu documento o datos bancarios antes de un contrato firmado.",
+        report:
+          "Si es falso, denúncialo en el portal de empleo y ante la policía o el servicio contra el fraude de tu país (en España, el 017 de INCIBE).",
       },
     },
     sampleText:
@@ -95,7 +97,7 @@ export default {
     common: {
       question: "¿Cuál es la estafa de empleo más común?",
       answer:
-        "Una oferta falsa de teletrabajo tras una \"entrevista\" por chat, seguida de un cheque para comprar equipo. El cheque rebota cuando ya has enviado dinero al \"proveedor\".",
+        'Una oferta falsa de teletrabajo tras una "entrevista" por chat, seguida de un cheque para comprar equipo. El cheque rebota cuando ya has enviado dinero al "proveedor".',
     },
     paid: {
       question: "Ya pagué o compartí mis datos. ¿Qué hago?",
@@ -104,13 +106,14 @@ export default {
     },
     stored: {
       question: "¿Se guarda el texto que pego?",
-      answer: "No. La prueba se hace en tu navegador y el texto nunca sale de él. No necesitas una cuenta.",
+      answer:
+        "No. La prueba se hace en tu navegador y el texto nunca sale de él. No necesitas una cuenta.",
     },
   },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
-    title: "¿Buscas empleos reales? Otto los ordena según tu currículum.",
-    cta: "Abrir el estudio",
-    note: "Crear, revisar y descargar en PDF es gratis.",
+    title: "¿Dudas de una oferta? Mira tu compatibilidad mientras la lees.",
+    cta: "Añadir Otto a Chrome",
+    note: "La extensión muestra tu compatibilidad en cualquier oferta y rellena la solicitud.",
   },
 } satisfies Translation<Messages["scamCheck"]>;

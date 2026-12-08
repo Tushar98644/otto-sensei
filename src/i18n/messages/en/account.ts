@@ -115,7 +115,7 @@ export default {
     title: "Usage",
     meters: {
       tailor: "Tailored versions",
-      letter: "Letters, answers and prep",
+      letter: "Letters and answers",
       fix: "Line fixes",
       import: "AI resume reads",
       draft: "Build with Otto drafts",
@@ -130,7 +130,7 @@ export default {
     allUsedOn: "All used. More on {day}.",
     used: "{used} of {limit} used",
     of: "of {limit}",
-    proOnly: "Tailoring, letters, AI resume reads and portfolios come with {pro}.",
+    proOnly: "Tailoring, letters and AI resume reads come with {pro}.",
     hideRest: "Hide other limits",
     showRest: "Show all limits",
     basicReader: "Uploads past the AI reads still work, read by the basic reader.",
@@ -216,8 +216,7 @@ export default {
     jobSearchIntro:
       "Where you can work and what you're looking for, so Jobs shows the right posts first.",
     reminders: "Reminders",
-    remindersIntro:
-      "Reminders to follow up on the jobs you apply to, in the bell, your interviews in your calendar, and your monthly career log.",
+    remindersIntro: "Reminders to follow up on the jobs you apply to, in the bell.",
   },
   style: {
     loadFailed: "Couldn't load your writing style",
@@ -267,7 +266,6 @@ export default {
     pick: "Tap a part to pick a role and level. Saves as you go.",
   },
   reminders: {
-    calendar: "Calendar",
     saved: "Reminders now come {days} days after you apply.",
     title: "Follow-up reminders",
     intro:
@@ -276,49 +274,6 @@ export default {
     after: "Remind me to follow up after",
     counted: "Counted from the day you applied.",
     days: "{count} days",
-  },
-  careerLog: {
-    title: "Career log",
-    intro:
-      "A one-minute note each month on what you shipped, so your next resume writes itself. Free on every plan, even if you stop paying.",
-    checkinsOn: "Monthly check-ins are on.",
-    checkinsOff: "Monthly check-ins are off.",
-    emailsOn: "Check-in emails are on.",
-    emailsOff: "Check-in emails are off.",
-    resumed: "Check-ins are back on.",
-    paused: "Check-ins are paused.",
-    daySaved: "Check-in day saved.",
-    monthly: "Monthly check-in",
-    monthlyHint:
-      "Three quick questions once a month, in the bell and on Home. Off until you turn it on.",
-    askOn: "Ask me on",
-    next: "Next: {day}.",
-    onceAMonth: "Once a month.",
-    week: "Week of the month",
-    weekday: "Day of the week",
-    weeks: {
-      first: "The first",
-      second: "The second",
-      third: "The third",
-      fourth: "The fourth",
-      last: "The last",
-    },
-    pause: "Pause",
-    pausedUntil: "Paused until {day}.",
-    busy: "Busy month? Skip a check-in or three.",
-    pausedOption: "Paused until {day}",
-    resumeNow: "Resume now",
-    notPaused: "Not paused",
-    pauseMonth: "Pause for a month",
-    pauseThree: "Pause for 3 months",
-    email: "Check-in email",
-    emailHint:
-      "One short email on the day, never more than one a month. The bell and Home ask either way.",
-    keep: "Thinking of cancelling? <link>Keep your career log free</link>: it stays on every plan, monthly check-ins included.",
-    open: "Open your career log",
-    loadFailed: "Couldn't load your career log settings",
-    on: "On",
-    off: "Off",
   },
   profile: {
     title: "Email and sign-in",

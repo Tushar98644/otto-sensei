@@ -38,9 +38,9 @@ const state = { steps: [], setup: null, remember: vi.fn() } as UpNext;
 const actions = { open: vi.fn(), upload: vi.fn() } as unknown as StudioActions;
 
 describe("Up next step views", () => {
-  it("lead an unprepared interview to prep that starts by itself, dated tomorrow", () => {
+  it("lead an interview to its application, dated tomorrow", () => {
     const view = stepView(
-      { kind: "interview", application: app(), prepped: false },
+      { kind: "interview", application: app() },
       state,
       actions,
       NOW,
@@ -48,42 +48,39 @@ describe("Up next step views", () => {
       FORMAT_EN,
     );
     expect(view).toMatchObject({
-      title: "Prepare for your Stripe interview",
+      title: "Your Stripe interview",
       detail: "Senior Product Designer",
       badge: "Tomorrow",
-      cta: "Start prep",
+      cta: "Open the application",
       at: noon(23),
-      href: "/dashboard/applications/a1/prep?start=1",
+      href: "/dashboard/applications/a1",
     });
   });
 
-  it("open existing prep as it is, to practise", () => {
+  it("send the matches step to Jobs", () => {
     const view = stepView(
-      { kind: "interview", application: app({ hasPrep: true }), prepped: true },
+      { kind: "setup", id: "matches" },
       state,
       actions,
       NOW,
       EN.dashboard,
       FORMAT_EN,
     );
-    expect(view).toMatchObject({ title: "Practice for your Stripe interview", cta: "Practice" });
-    expect(view.href).toBe("/dashboard/applications/a1/prep");
+    expect(view).toMatchObject({ title: "See your matches", href: "/dashboard/jobs" });
   });
 
-  it("show new matches as a badge, with thousands grouped", () => {
+  it("send the extension step to the Chrome Web Store, in a new tab", () => {
     const view = stepView(
-      { kind: "matches", strong: 4, newToday: 1140 },
+      { kind: "setup", id: "extension" },
       state,
       actions,
       NOW,
       EN.dashboard,
       FORMAT_EN,
     );
-    expect(view).toMatchObject({
-      title: "See 4 strong matches in Jobs",
-      badge: "1,140 new today",
-      href: "/dashboard/jobs",
-    });
+    expect(view).toMatchObject({ title: "Install the Chrome extension", cta: "Add to Chrome" });
+    expect(view.href).toMatch(/^https:\/\/chromewebstore\.google\.com\//);
+    expect(view.external).toBe(true);
   });
 
   it("open the editor on the first weak line", () => {
@@ -100,16 +97,16 @@ describe("Up next step views", () => {
     expect(actions.open).toHaveBeenCalledWith("r1", "fix");
   });
 
-  it("send setup steps to their account section", () => {
+  it("send Looking for to its account section", () => {
     const view = stepView(
-      { kind: "setup", id: "work" },
+      { kind: "setup", id: "looking_for" },
       state,
       actions,
       NOW,
       EN.dashboard,
       FORMAT_EN,
     );
-    expect(view).toMatchObject({ title: "Where you can work" });
+    expect(view).toMatchObject({ title: "Pick the role and place you want" });
     expect(view.href).toMatch(/^\/dashboard\/account#/);
   });
 });

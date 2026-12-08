@@ -66,10 +66,6 @@ export default {
       name: "¿Esta oferta es una estafa?",
       text: "Pega una oferta o un mensaje de un reclutador para ver las señales de alerta de los empleos falsos y qué comprobar antes de responder.",
     },
-    githubPortfolio: {
-      name: "De GitHub a portafolio",
-      text: "Otto redacta líneas de proyecto a partir de tus repos públicos para un sitio de portafolio en tu propio enlace. Necesita una cuenta.",
-    },
     jobPostChecker: {
       name: "Revisor de ofertas de empleo",
       text: "Pega una oferta para ver cómo la experiencia y las habilidades que pide se comparan con ofertas abiertas parecidas.",
@@ -84,14 +80,14 @@ export default {
     intro:
       "Otto compara las ofertas de empleo con tu currículum, en la misma página donde las lees.",
     free: "Gratis: la insignia de Otto en cada oferta, la compatibilidad de habilidades, la revisión del permiso de trabajo y Guardar en tu tablero.",
-    pro: "Con {pro} y {max}: Adaptar, Carta y Rellenar con Otto, que completa formularios de postulación con tu currículum.",
+    pro: "Con {pro} y {max}: Rellenar con Otto, que completa formularios de postulación con tu currículum, y Redactar con Otto, que escribe respuestas a sus preguntas.",
     submit: "Otto nunca pulsa Enviar. Tú revisas cada formulario y lo envías.",
     account: "Necesita una cuenta gratis de {brand}.",
     cta: "Añadir a Chrome",
     soon: "Pronto en Chrome Web Store.",
     newTab: "(se abre en una pestaña nueva)",
     summary:
-      "Una extensión de Chrome que compara las ofertas de empleo con tu currículum en la misma página. La insignia, la compatibilidad, la revisión del permiso de trabajo y Guardar son gratis; Adaptar, Carta y Rellenar con Otto vienen con {pro} y {max}.",
+      "Una extensión de Chrome que compara las ofertas de empleo con tu currículum en la misma página. La insignia, la compatibilidad, la revisión del permiso de trabajo y Guardar son gratis; Rellenar con Otto y Redactar con Otto vienen con {pro} y {max}.",
   },
   mcp: {
     title: "Otto Jobs en Claude y ChatGPT",

@@ -18,11 +18,7 @@ Abra uma vaga em um site de empregos ou na página de carreiras de uma empresa. 
 - Quantas das habilidades da vaga seu currículo mostra, como "7 de 9 habilidades encontradas", e quais estão faltando.
 - Se você pode aceitar o emprego, ou um aviso como "Exige autorização de trabalho nos EUA".
 
-Depois, um clique:
-
-- Salvar adiciona a vaga ao seu quadro no Otto, com uma cópia do anúncio, porque vagas saem do ar.
-- Personalizar abre o Otto com uma cópia do seu currículo personalizada para essa vaga.
-- Carta abre o Otto escrevendo uma carta de apresentação para ela.
+Depois, um clique: Salvar adiciona a vaga ao seu quadro no Otto, com uma cópia do anúncio, porque vagas saem do ar.
 
 Em qualquer outro site, toque no botão do Otto na barra de ferramentas e selecione o texto da vaga.
 
@@ -30,6 +26,6 @@ A comparação roda no seu computador. Analisar uma vaga não envia nada para lu
 
 Nos formulários de candidatura compatíveis, Preencher com o Otto preenche o formulário com seu currículo e as respostas que você salvou, anexa seu currículo e pode escrever respostas para perguntas abertas. Você confere tudo e toca em Enviar: o Otto nunca envia uma candidatura e nunca responde perguntas de autoidentificação ou de consentimento. Quando a página da empresa agradece, o Otto adiciona a candidatura ao seu quadro.
 
-O selo, a comparação, a análise de autorização de trabalho e o Salvar são grátis. Personalizar, Carta e Preencher com o Otto vêm com o Otto Pro e o Max.
+O selo, a comparação, a análise de autorização de trabalho e o Salvar são grátis. Preencher com o Otto vem com o Otto Pro e o Max.
 
 Você precisa de uma conta grátis do Otto Sensei: a extensão abre a página de conexão quando você a adiciona.

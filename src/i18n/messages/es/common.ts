@@ -9,7 +9,7 @@ export default {
   brand: {
     tagline: "Toda tu búsqueda de empleo, en un solo lugar.",
     description:
-      "Revisa y corrige tu currículum con Otto, encuentra vacantes ordenadas según tu perfil, sigue cada postulación desde tu correo, prepárate para entrevistas y comparte un sitio de portafolio. Descargas gratis, siempre.",
+      "Otto encuentra cada día empleos que encajan con tu currículum. Su extensión para Chrome muestra tu compatibilidad en cualquier oferta y rellena la postulación para que la revises y la envíes.",
   },
   referral: {
     rewardedTitle: "Tú y tu amigo recibieron extras",

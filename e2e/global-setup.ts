@@ -18,12 +18,9 @@ const WARM_CALLS: ReadonlyArray<readonly ["get" | "post" | "put" | "patch", stri
     "/dashboard/resumes",
     "/dashboard/jobs",
     "/dashboard/applications",
-    "/dashboard/letters",
-    "/dashboard/portfolio",
     "/dashboard/account",
     "/api/me",
     "/api/resumes",
-    "/api/portfolio",
   ].map((url) => ["get", url] as const),
   ...[
     "/api/fix",

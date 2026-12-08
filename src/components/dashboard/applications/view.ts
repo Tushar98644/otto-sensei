@@ -102,7 +102,3 @@ export function sentLabel(
 export function applicationAnchor(id: string): string {
   return `application-${id}`;
 }
-
-export function prepHref(id: string): string {
-  return `/dashboard/applications/${encodeURIComponent(id)}/prep`;
-}

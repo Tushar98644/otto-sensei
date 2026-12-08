@@ -102,13 +102,13 @@ export default async function BulletCheckerPage() {
         <FaqSection id="bullet-checker-faq-title" title={t.faqTitle} items={faq} />
         <FrameGap />
       </Frames>
-      {/* The check above is this page's main action, so the studio link here is a second one. */}
+      {/* The check above is this page's main action, so the jobs link here is a second one. */}
       <ClosingCta
         titleId="bullet-checker-end-title"
         title={t.closing.title}
         pose="read"
         art={t.closing.otto}
-        href={ROUTES.studio}
+        href={ROUTES.dashboardJobs}
         action={t.closing.cta}
         note={t.closing.note}
         variant="ghost"

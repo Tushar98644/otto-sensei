@@ -6,7 +6,6 @@ import type { Format } from "@/i18n/intl";
 import { emptyResume, type Resume } from "@/lib/resume/schema";
 import type { OutreachParts, UpdateWritingBody, Writing, WritingKind } from "@/lib/writings/schema";
 import type { LettersMessages } from "../i18n";
-import type { OutreachFields } from "../jobs/outreach-saved";
 
 export type LetterEntry = {
   key: string;
@@ -29,14 +28,6 @@ export type LetterEntry = {
 };
 
 export type LetterFilter = "all" | WritingKind;
-
-export function fieldsOfEntry(entry: Pick<LetterEntry, "text" | "outreach">): OutreachFields {
-  return {
-    subject: entry.outreach?.subject ?? "",
-    email: entry.text,
-    note: entry.outreach?.note ?? "",
-  };
-}
 
 export const KIND_NAMES: Record<WritingKind, { one: string; label: string; copy: string }> = {
   letter: { one: "letter", label: "Letter", copy: "letter" },

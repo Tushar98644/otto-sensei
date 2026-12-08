@@ -86,55 +86,33 @@ describe("Otto's next step", () => {
     expect(
       nextStepLine(
         { status: "applied", followUpAt: SENT + 7 * DAY },
-        false,
         now,
         EN.applications,
         FORMAT_EN,
       ),
     ).toMatch(/follow up on Oct 19/);
     expect(
-      nextStepLine(
-        { status: "applied", followUpAt: SENT + DAY },
-        false,
-        now,
-        EN.applications,
-        FORMAT_EN,
-      ),
+      nextStepLine({ status: "applied", followUpAt: SENT + DAY }, now, EN.applications, FORMAT_EN),
     ).toMatch(/time to follow up/);
     expect(
-      nextStepLine({ status: "applied", followUpAt: null }, false, now, EN.applications, FORMAT_EN),
+      nextStepLine({ status: "applied", followUpAt: null }, now, EN.applications, FORMAT_EN),
     ).toMatch(/Waiting/);
   });
 
-  it("offers prep at the interview until it's made, in 18 words or fewer", () => {
+  it("says what comes next at each stage, in 18 words or fewer", () => {
     const lines = [
-      nextStepLine(
-        { status: "interview", followUpAt: null },
-        false,
-        SENT,
-        EN.applications,
-        FORMAT_EN,
-      ),
-      nextStepLine(
-        { status: "interview", followUpAt: null },
-        true,
-        SENT,
-        EN.applications,
-        FORMAT_EN,
-      ),
+      nextStepLine({ status: "interview", followUpAt: null }, SENT, EN.applications, FORMAT_EN),
       ...(["offer", "rejected", "no_reply"] as const).map((status) =>
-        nextStepLine({ status, followUpAt: null }, false, SENT, EN.applications, FORMAT_EN),
+        nextStepLine({ status, followUpAt: null }, SENT, EN.applications, FORMAT_EN),
       ),
       nextStepLine(
         { status: "applied", followUpAt: SENT + DAY },
-        false,
         SENT + 2 * DAY,
         EN.applications,
         FORMAT_EN,
       ),
     ];
-    expect(lines[0]).toMatch(/make prep/);
-    expect(lines[1]).toMatch(/prep is ready/);
+    expect(lines[0]).not.toMatch(/prep/i);
     for (const line of lines) expect(line.split(/\s+/).length).toBeLessThanOrEqual(18);
   });
 });

@@ -3,7 +3,6 @@
 import { useId } from "react";
 import { errorMessage } from "@/components/account/errors";
 import { useMe } from "@/components/account/use-me";
-import { CalendarFeed } from "@/components/calendar/calendar-feed";
 import { SECTION_SCROLL } from "@/components/settings/sections";
 import { ACCOUNT_SECTIONS } from "@/components/setup/links";
 import { Alert } from "@/components/ui/alert";
@@ -18,32 +17,8 @@ import { FOLLOW_UP_DAY_CHOICES, SNOOZE_DAYS } from "@/lib/applications/follow-up
 import type { ReminderSettings } from "@/lib/notifications/types";
 import { saveReminderSettings, useReminderSettings } from "./use-reminder-settings";
 
-// Account's "Reminders" group: these settings, then the calendar link.
+// Account's "Reminders" group.
 export function ReminderSettingsCard() {
-  return (
-    <>
-      <RemindersCard />
-      <CalendarCard />
-    </>
-  );
-}
-
-function CalendarCard() {
-  const words = useMessages("account").reminders;
-  const titleId = useId();
-  return (
-    <Card id="calendar" aria-labelledby={titleId} role="region" className={SECTION_SCROLL}>
-      <CardHeader className="sr-only">
-        <CardTitle as="h3" id={titleId}>
-          {words.calendar}
-        </CardTitle>
-      </CardHeader>
-      <CalendarFeed renewable />
-    </Card>
-  );
-}
-
-function RemindersCard() {
   const account = useMessages("account");
   const words = account.reminders;
   const { user } = useMe();

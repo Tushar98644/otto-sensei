@@ -20,7 +20,7 @@ export default {
     },
     title: "Datenschutzerklärung",
     intro:
-      "{brand} hilft dir, deinen Lebenslauf zu prüfen und zu verbessern. Diese Seite erklärt, was wir erheben, warum und wer es sonst sieht.",
+      "{brand} findet Jobs, die zu deinem Lebenslauf passen, hilft dir beim Ausfüllen von Bewerbungen und beim Prüfen und Verbessern deines Lebenslaufs. Diese Seite erklärt, was wir erheben, warum und wer es sonst sieht.",
     summary: {
       noSelling:
         "Wir verkaufen deine Daten nicht und geben sie nicht für Werbung weiter, und wir nutzen weder Werbung noch Tracking-Cookies.",
@@ -41,17 +41,19 @@ export default {
         shareLinks:
           "<b>Freigabelinks.</b> Wenn du einen Lebenslauf teilst, speichern wir eine Kopie dieser Version (ohne ausgeblendete Zeilen oder Anpassungsnotizen), damit alle mit dem Link sie lesen und als PDF herunterladen können. Deine E-Mail und Telefonnummer erscheinen nur, wenn du das einschaltest, und Suchmaschinen werden gebeten, die Seite zu überspringen, außer du erlaubst es ihnen. Wir zählen Aufrufe: Um jede lesende Person nur einmal zu zählen, speichern wir etwa zwei Tage lang einen verschleierten Code, der aus ihrer Netzwerkadresse und ihrem Browser gebildet wird (nicht die Adresse selbst). Wenn du den Link abschaltest, wird die Kopie gelöscht.",
         applications:
-          "<b>Bewerbungen, die du einträgst.</b> Wenn du Bewerbungen verfolgst, speichern wir, was du eingibst (Unternehmen, Jobtitel, Job-Link, Datum, Status und Notizen) und welchen Lebenslauf du geschickt hast, damit du deine eigene Interviewquote sehen kannst. Wenn du für eine davon ein Vorbereitungspaket für ein Interview erstellst, speichern wir es mit dieser Bewerbung. Niemand sonst sieht das.",
+          "<b>Bewerbungen, die du einträgst.</b> Wenn du Bewerbungen verfolgst, speichern wir, was du eingibst (Unternehmen, Jobtitel, Job-Link, Datum, Status und Notizen) und welchen Lebenslauf du geschickt hast, damit du deine eigene Interviewquote sehen kannst. Vorbereitungspakete für Interviews, die du erstellt hast, bevor wir diese Funktion entfernt haben, bleiben mit ihrer Bewerbung gespeichert. Niemand sonst sieht das.",
         jobEmails:
           "<b>Jobmails, die du an Otto weiterleitest.</b> Wenn du das Tracking per E-Mail einschaltest, wählst du einen Adressnamen für eine private Adresse, und die E-Mails, die dein Gmail-Filter dorthin weiterleitet, laufen über Cloudflare, das jede davon als Text zusammen mit dem Ergebnis seiner Signaturprüfungen an uns übergibt. Wir lesen sie mit festen Regeln, nicht mit KI, und behalten nur die Domain des Absenders, den Betreff, welche Art von Update es war, das Unternehmen, den Jobtitel, den Job-Link und den Interviewtermin, die wir darin gelesen haben, und was wir auf deinem Board geändert haben oder dich prüfen lassen. Wir speichern außerdem deine Adressnamen und die Gmail-Adresse, von der du bestätigst, dass sie dorthin weiterleitet. Der Rest der E-Mail, ihre Anhänge und ihre Header werden verworfen, sobald sie gelesen ist; weder Cloudflare noch wir behalten eine Kopie. Diese Einträge werden nach sechs Monaten oder beim Löschen deines Kontos gelöscht und sind in deinem Datendownload enthalten. Ein Adressname, den du änderst oder abschaltest, bleibt 90 Tage lang für alle anderen gesperrt.",
         letters:
-          "<b>Anschreiben und Nachrichten, die du behältst.</b> Wenn du angemeldet ein Anschreiben, eine Antwort auf eine Bewerbungsfrage oder eine Kontaktnachricht schreibst, speichern wir sie zusammen mit dem Unternehmen, dem Jobtitel und dem Job-Link, für die sie gedacht war, und dem Titel des Lebenslaufs, aus dem sie entstand, damit du sie unter „Anschreiben und Nachrichten“ wiederfindest. Änderungen an einer Kontaktnachricht werden beim Tippen gespeichert. Otto recherchiert keine Personen, aber was du in eine Nachricht tippst, etwa den Namen der Person, an die du schreibst, wird mit ihr gespeichert. Löschst du eine, wird sie gelöscht. Niemand sonst sieht sie.",
+          "<b>Anschreiben und Nachrichten, die du behältst.</b> Wenn du angemeldet ein Anschreiben, eine Antwort auf eine Bewerbungsfrage oder eine Kontaktnachricht schreibst, speichern wir sie zusammen mit dem Unternehmen, dem Jobtitel und dem Job-Link, für die sie gedacht war, und dem Titel des Lebenslaufs, aus dem sie entstand, damit du sie wiederfindest. Änderungen an einer Kontaktnachricht werden beim Tippen gespeichert. Otto recherchiert keine Personen, aber was du in eine Nachricht tippst, etwa den Namen der Person, an die du schreibst, wird mit ihr gespeichert. Löschst du eine, wird sie gelöscht. Niemand sonst sieht sie.",
         reminders:
           "<b>Erinnerungen.</b> Wenn du einen Job als beworben markierst, speichern wir ein Datum zum Nachfassen (7 Tage später, außer du wählst eine andere Zahl). Wenn es so weit ist, fügen wir der Glocke auf deinem Dashboard eine Benachrichtigung hinzu; Otto verschickt keine Erinnerungen per E-Mail. Wir speichern die Benachrichtigung, ob du sie gelesen hast, das Datum und deine Erinnerungseinstellungen. Gelesene Benachrichtigungen werden nach 90 Tagen gelöscht, ungelesene nach einem Jahr.",
         matches:
           "<b>Neue passende Jobs.</b> Einmal pro Woche sucht Otto nach neuen Jobs, die zu deinem Lebenslauf passen, und fügt der Glocke eine Benachrichtigung hinzu, wie viele es sind. Wir speichern, wann die letzte Benachrichtigung rausging und wann wir zuletzt gesucht haben; dabei werden dein Lebenslauf und dein Arbeitsprofil so genutzt wie im Tab „Jobs“, und Jobs, die du gespeichert hast oder auf die du dich beworben hast, werden ausgelassen. Otto verschickt die wöchentliche Job-E-Mail, Tipp-E-Mails und E-Mails zu Aufrufen nicht mehr. Wir behalten die E-Mail-Einstellungen, die du früher getroffen hast, und den Eintrag, welche Tipps wir dir wann geschickt haben (nie den Text der E-Mail), aber sie bewirken nichts mehr. Früher verschickte E-Mails haben weiterhin einen funktionierenden Abmeldelink mit einem Klick.",
         careerLog:
-          "<b>Dein Karrieretagebuch.</b> Wenn du eines führst, speichern wir den Text, den du für jeden Monat schreibst (was du abgeschlossen hast, Zahlen, was du gelernt oder geleitet hast oder dass nichts neu war), und deine Check-in-Einstellungen: den Tag, deine Zeitzone und ob es aktiv oder pausiert ist. Wenn du das Mikrofon nutzt, wird die Aufnahme in Text umgewandelt und verworfen; nur der Text bleibt. Mit aktiviertem Check-in fügt Otto an deinem Tag der Glocke und deiner Startseite eine Benachrichtigung hinzu und schickt eine E-Mail pro Monat, die du mit einem Klick abbestellen kannst. Es ist in jedem Tarif kostenlos. Du kannst jeden Monat bearbeiten oder löschen, es ist in deinem Datendownload enthalten, und es wird mit deinem Konto gelöscht.",
+          "<b>Dein Karrieretagebuch.</b> Wenn du eines geführt hast, bevor wir es entfernt haben, speichern wir weiter den Text, den du für jeden Monat geschrieben hast (was du abgeschlossen hast, Zahlen, was du gelernt oder geleitet hast oder dass nichts neu war), und deine alten Check-in-Einstellungen: den Tag, deine Zeitzone und ob es aktiv oder pausiert war. Otto fügt keine Check-in-Benachrichtigungen mehr hinzu und schickt keine Check-in-E-Mails mehr. Es ist in deinem Datendownload enthalten und wird mit deinem Konto gelöscht.",
+        portfolio:
+          "<b>Dein Portfolio.</b> Wenn du eines erstellt hast, bevor wir Portfolios entfernt haben, speichern wir weiter seine Einstellungen und Inhalte (seine Adresse, sein Design, welchen Lebenslauf es nutzte und was es zeigte). Es ist nicht mehr online. Es ist in deinem Datendownload enthalten und wird mit deinem Konto gelöscht.",
         week: "<b>Deine Woche mit Otto.</b> Für deinen Wochenrückblick speichern wir die Tage, an denen dein Konto die App geöffnet hat (nur das Datum, nie die Uhrzeit oder die Seite), und eine Kopie jedes Wochenrückblicks, die die Namen von Unternehmen und Jobs aus deinen eigenen Bewerbungen und gespeicherten Jobs enthält. Beides behalten wir etwa 10 Wochen. Tage werden nur erfasst, wo Nutzungsereignisse erlaubt sind: Wenn dein Browser Do Not Track oder Global Privacy Control sendet, erfassen wir sie nicht, und der Rückblick zählt nur, was du in Otto gespeichert hast. Beides ist in deinem Datendownload enthalten und wird mit deinem Konto gelöscht.",
         workProfile:
           "<b>Dein Arbeitsprofil.</b> Wenn du es ausfüllst, speichern wir das Land, in dem du lebst, deine Zeitzone, wo du ohne gesponsertes Visum arbeiten darfst, ob du eine Vollzeitstelle oder Arbeit auf Vertragsbasis suchst und ob du nur Remote-Jobs willst. Otto prüft Stellenanzeigen dagegen in deinem Browser und auf unserem Server, wenn er den Tab „Jobs“ sortiert. Niemand sonst sieht es.",
@@ -76,7 +78,7 @@ export default {
           "<b>Zähler gegen Missbrauch.</b> Um Missbrauch zu verhindern, zählen wir Anfragen pro IP-Adresse, Gerät und E-Mail-Adresse in kurzen Zeitfenstern. Diese Zähler werden nach etwa zwei Tagen gelöscht.",
         logs: "<b>Technische Logs.</b> Unsere Server protokollieren Ereignisse wie Fehler. Logs enthalten nie den Text deines Lebenslaufs, und E-Mail-Adressen darin sind maskiert.",
         events:
-          "<b>Nutzungsereignisse.</b> Welche Seiten Leute öffnen und welche Schritte sie gehen, etwa einen Lebenslauf hochladen, ein PDF herunterladen oder upgraden, mit einfachen Zahlen wie der Anzahl fehlgeschlagener Prüfungen. Bei einer Seite sind das die Art der Seite (nie die Adresse eines Freigabelinks oder Portfolios), der Name der Website, die dich geschickt hat, Kampagnen-Tags im Link, ob du ein Smartphone, Tablet oder einen Computer nutzt, wie lange du auf der Seite warst und, bei manchen Besuchen, wie schnell die Seite geladen hat. Sie enthalten nie den Text deines Lebenslaufs, Stellenanzeigen, deinen Namen oder deine E-Mail-Adresse. Wenn du angemeldet bist, sind sie mit der zufälligen ID deines Kontos verknüpft. Wenn dein Browser Do Not Track oder Global Privacy Control sendet, senden wir überhaupt keine.",
+          "<b>Nutzungsereignisse.</b> Welche Seiten Leute öffnen und welche Schritte sie gehen, etwa einen Lebenslauf hochladen, ein PDF herunterladen oder upgraden, mit einfachen Zahlen wie der Anzahl fehlgeschlagener Prüfungen. Bei einer Seite sind das die Art der Seite (nie die Adresse eines Freigabelinks), der Name der Website, die dich geschickt hat, Kampagnen-Tags im Link, ob du ein Smartphone, Tablet oder einen Computer nutzt, wie lange du auf der Seite warst und, bei manchen Besuchen, wie schnell die Seite geladen hat. Sie enthalten nie den Text deines Lebenslaufs, Stellenanzeigen, deinen Namen oder deine E-Mail-Adresse. Wenn du angemeldet bist, sind sie mit der zufälligen ID deines Kontos verknüpft. Wenn dein Browser Do Not Track oder Global Privacy Control sendet, senden wir überhaupt keine.",
       },
     },
     ai: {
@@ -92,7 +94,6 @@ export default {
           "<b>Schreiben deiner Zusammenfassung:</b> dein Lebenslauf ohne Kontaktdaten oder nur die Zusammenfassung, die Otto straffen soll.",
         tailoring:
           "<b>Anpassen, Anschreiben, Kontaktnachrichten und Antworten auf Bewerbungsfragen:</b> dein Lebenslauf, die Stellenanzeige, bei einer Antwort die Frage, und dein Schreibstil, falls du einen festgelegt hast (wobei Kontaktdaten in deinen Notizen durch Platzhalter ersetzt werden).",
-        prep: "<b>Interviewvorbereitung:</b> dein Lebenslauf und die Stellenanzeige.",
         build:
           "<b>„Mit Otto erstellen“:</b> der Job, den du willst, und was du über jeden Job geschrieben hast, nie dein Name.",
         github:
@@ -102,7 +103,7 @@ export default {
         placeholders:
           "Bevor etwas davon an die KI geht, ersetzt Otto deinen Namen, deine E-Mail, Telefonnummer und Links durch Platzhalter und setzt sie danach wieder ein. Er erkennt sie an ihren üblichen Mustern, sodass ein ungewöhnliches Format durchrutschen kann. OpenRouter gibt den Text an den Anbieter des Modells weiter und schickt das Ergebnis zurück. Wir weisen OpenRouter an, nur Anbieter zu nutzen, die mit diesen Daten nicht trainieren. Anbieter können sie nach ihren eigenen Richtlinien für begrenzte Zeit speichern, zum Beispiel, um Missbrauch zu erkennen.",
         safety:
-          "<b>Sicherheitsprüfungen:</b> Text, den Otto schreibt, und der Text von Seiten, die du veröffentlichst (dein Portfolio und geteilte Lebenslauf-Links), wird von einem Sicherheitsmodell über OpenRouter geprüft, mit deaktivierter Datenerfassung, um sexuelle oder explizite Inhalte zu blockieren.",
+          "<b>Sicherheitsprüfungen:</b> Text, den Otto schreibt, und der Text geteilter Lebenslauf-Links, wird von einem Sicherheitsmodell über OpenRouter geprüft, mit deaktivierter Datenerfassung, um sexuelle oder explizite Inhalte zu blockieren.",
         noAi: "Die Recruiter-Prüfungen, der Editor und PDF-Downloads nutzen keine KI. Zeilenprüfungen und PDFs entstehen direkt in deinem Browser.",
         inBrowser:
           "Ein LinkedIn-Datenexport oder eine JSON-Resume-Datei, die du importierst, wird in deinem Browser gelesen und nie hochgeladen. Die Prüfung, ob du laut einer Stellenanzeige infrage kommst, läuft ebenfalls in deinem Browser, ohne KI.",
@@ -123,8 +124,6 @@ export default {
         device:
           "<b>Der Abgleich läuft auf deinem Gerät.</b> Die Erweiterung speichert eine Kopie dessen, was der Abgleich braucht, im Erweiterungsspeicher des Browsers: den Text deiner Lebensläufe ohne deinen Namen, deine E-Mail, Telefonnummer und Links, dein Arbeitsprofil, wo du Arbeit suchst und welche Jobs du gespeichert hast. Sie aktualisiert diese Kopie alle paar Stunden. Das Prüfen einer Anzeige sendet nichts an uns.",
         save: "<b>Speichern:</b> Wenn du auf „Speichern“ drückst, sendet die Erweiterung uns Link, Titel, Unternehmen, Ort und Anzeigentext dieses Jobs. Wir speichern sie mit deinem Konto, damit der Job auf deinem Board wartet und Otto die Anzeige noch lesen kann, falls sie entfernt wird.",
-        tailor:
-          "<b>„Anpassen“ und „Anschreiben“</b> öffnen {brand} in einem neuen Tab mit dieser gespeicherten Anzeige und funktionieren wie die oben genannten KI-Funktionen.",
         connecting:
           "<b>Verbinden:</b> Die Erweiterung hält einen zufälligen Schlüssel für dein Konto. Wir speichern davon nur einen Einweg-Fingerabdruck, zusammen mit dem Zeitpunkt seiner Erstellung und letzten Nutzung. Er funktioniert nicht mehr nach 90 Tagen ohne Nutzung, wenn du auf deiner Kontoseite oder in der Erweiterung auf „Trennen“ drückst oder wenn du dein Konto löschst.",
       },
@@ -195,7 +194,7 @@ export default {
       title: "Wie lange wir Daten aufbewahren",
       items: {
         account:
-          "Kontodaten, Lebenslauf-Backups, eingetragene Bewerbungen, Interviewvorbereitung, dein Arbeitsprofil und dein Schreibstil: bis du sie oder dein Konto löschst.",
+          "Kontodaten, Lebenslauf-Backups, eingetragene Bewerbungen, Interviewvorbereitung, dein Arbeitsprofil, dein Schreibstil sowie ein Karrieretagebuch oder Portfolio aus der Zeit, bevor wir sie entfernt haben: bis du sie oder dein Konto löschst.",
         shareLinks: "Freigabelinks: bis du den Link abschaltest oder dein Konto löschst.",
         savedJobs:
           "Gespeicherte Jobs: bis du sie entfernst oder 30 Tage, nachdem der Job geschlossen wurde.",
@@ -226,7 +225,7 @@ export default {
         resumes:
           "Lösche jeden Lebenslauf im Studio, wann immer du willst. Sein Backup wird sofort entfernt; die Kopie in diesem Browser wartet 30 Tage unter „Zuletzt gelöscht“, oder bis du dich abmeldest oder den Ordner leerst.",
         account:
-          "Lösche dein Konto auf deiner <link>Kontoseite</link>. Dadurch werden deine E-Mail, dein Anmeldeeintrag, deine Lebenslauf-Backups, eingetragene Bewerbungen und ihre Vorbereitung, dein Arbeitsprofil, dein Schreibstil, Anschreiben und Nachrichten, gespeicherte Jobs, die Verbindung der Otto-Erweiterung, Freigabelinks, Erinnerungen und E-Mail-Einstellungen, Einladungseinträge, Feedback und Nutzungseinträge sofort entfernt, und du wirst auf allen Geräten abgemeldet. Das Löschen deines Kontos kündigt deinen bezahlten Tarif oder deine Testphase sofort, und dir wird nichts mehr berechnet. Nur der oben genannte Testphasen-Fingerabdruck bleibt.",
+          "Lösche dein Konto auf deiner <link>Kontoseite</link>. Dadurch werden deine E-Mail, dein Anmeldeeintrag, deine Lebenslauf-Backups, eingetragene Bewerbungen und ihre Vorbereitung, dein Arbeitsprofil, dein Schreibstil, Anschreiben und Nachrichten, Karrieretagebuch, Portfolio, gespeicherte Jobs, die Verbindung der Otto-Erweiterung, Freigabelinks, Erinnerungen und E-Mail-Einstellungen, Einladungseinträge, Feedback und Nutzungseinträge sofort entfernt, und du wirst auf allen Geräten abgemeldet. Das Löschen deines Kontos kündigt deinen bezahlten Tarif oder deine Testphase sofort, und dir wird nichts mehr berechnet. Nur der oben genannte Testphasen-Fingerabdruck bleibt.",
         data: "Bitte uns per E-Mail an <link>{email}</link> um eine Kopie deiner Daten oder darum, sie zu berichtigen oder zu löschen. Du kannst dich auch bei deiner örtlichen Datenschutzbehörde beschweren.",
       },
     },
@@ -268,7 +267,7 @@ export default {
     },
     service: {
       title: "Der Dienst",
-      asIs: "Mit {brand} kannst du deinen Lebenslauf prüfen, bearbeiten und anpassen und als PDF herunterladen. Wir stellen den Dienst so bereit, wie er ist. Wir arbeiten hart daran, ihn korrekt und online zu halten, können aber nicht versprechen, dass er immer fehlerfrei oder verfügbar ist.",
+      asIs: "{brand} findet Jobs, die zu deinem Lebenslauf passen, füllt Bewerbungsformulare aus, die du prüfst und abschickst, und lässt dich deinen Lebenslauf prüfen, bearbeiten und anpassen und als PDF herunterladen. Wir stellen den Dienst so bereit, wie er ist. Wir arbeiten hart daran, ihn korrekt und online zu halten, können aber nicht versprechen, dass er immer fehlerfrei oder verfügbar ist.",
       guidance:
         "Ottos Prüfungen und Vorschläge sind eine Orientierungshilfe, keine Garantie. Bewerbermanagementsysteme unterscheiden sich von Arbeitgeber zu Arbeitgeber, und kein Tool kann dir ein Interview oder einen Job versprechen. Du entscheidest, was in deinem Lebenslauf steht, also lies jeden Vorschlag, bevor du ihn übernimmst.",
     },
@@ -296,7 +295,7 @@ export default {
     ai: {
       title: "Die KI-Schreibwerkzeuge",
       intro:
-        "Die KI-Werkzeuge (Zeilenkorrekturen, Anpassen, Zusammenfassungen, Anschreiben, Kontaktnachrichten, Antworten auf Bewerbungsfragen, Interviewvorbereitung und „Mit Otto erstellen“) sind nur für Texte rund um die Jobsuche gedacht.",
+        "Die KI-Werkzeuge (Zeilenkorrekturen, Anpassen, Zusammenfassungen, Anschreiben, Kontaktnachrichten, Antworten auf Bewerbungsfragen und „Mit Otto erstellen“) sind nur für Texte rund um die Jobsuche gedacht.",
       items: {
         explicit:
           "Nutze sie nicht, um sexuelle, sexuell explizite oder andere NSFW-Inhalte (nicht für die Arbeit geeignet) jeglicher Art zu erstellen.",
@@ -310,8 +309,8 @@ export default {
       title: "Tarife und ihre Limits",
       includes: {
         title: "Was jeder Tarif enthält",
-        free: "<b>Free:</b> das einfache Einlesen von Uploads ohne KI, die Recruiter-Ansicht, Bearbeiten von Hand, {fixes} Zeilenkorrekturen pro Monat mit Otto (Hilfe bei der Zusammenfassung zählt als eine), {resumes}, die Formate Classic und Compact, PDF-Downloads, die {matches} passendsten Jobs und {applications} mit Erinnerung.",
-        paid: "<b>Pro und Max</b> bringen mehr Zeilenkorrekturen und den Rest von Ottos KI-Hilfe (Anpassen, Anschreiben, Antworten, Interviewvorbereitung, „Mit Otto erstellen“, GitHub-Entwürfe und KI-Auswertung von Uploads), die anderen Formate, Word-Downloads, alle passenden Jobs mit Filtern und gespeicherten Jobs, Freigabelinks, die Prüfung der Arbeitserlaubnis und Portfolios. {pro} und die Testphase speichern bis zu {proResumes} Lebensläufe und verfolgen bis zu {proApplications} Bewerbungen; {max} speichert bis zu {maxResumes} und verfolgt bis zu {maxApplications}. Angepasste Versionen zählen als Lebensläufe.",
+        free: "<b>Free:</b> das einfache Einlesen von Uploads ohne KI, die Recruiter-Ansicht, Bearbeiten von Hand, {fixes} Zeilenkorrekturen pro Monat mit Otto (Hilfe bei der Zusammenfassung zählt als eine), {resumes}, die Formate Classic und Compact, PDF-Downloads, die {matches} passendsten Jobs, dein Abgleich auf Stellenanzeigen mit Otto für Chrome und {applications} mit Erinnerung.",
+        paid: "<b>Pro und Max</b> bringen alle passenden Jobs mit Filtern und gespeicherten Jobs, „Mit Otto ausfüllen“ und „Mit Otto entwerfen“ in Bewerbungsformularen, mehr Zeilenkorrekturen und den Rest von Ottos KI-Hilfe (Anpassen, Anschreiben, Antworten, „Mit Otto erstellen“, GitHub-Entwürfe und KI-Auswertung von Uploads), die anderen Formate, Word-Downloads, Freigabelinks und die Prüfung der Arbeitserlaubnis. {pro} und die Testphase speichern bis zu {proResumes} Lebensläufe und verfolgen bis zu {proApplications} Bewerbungen; {max} speichert bis zu {maxResumes} und verfolgt bis zu {maxApplications}. Angepasste Versionen zählen als Lebensläufe.",
         ends: "<b>Wenn ein bezahlter Tarif endet,</b> wird nichts gelöscht, was du erstellt hast. Du kannst es weiter öffnen, bearbeiten und herunterladen, und geteilte Links bleiben online, aber du kannst nichts mehr hinzufügen, bis du wieder upgradest. Ein Wechsel zu einem kleineren Tarif funktioniert genauso: Lebensläufe und Bewerbungen über seinen Limits bleiben, und du kannst mehr hinzufügen, sobald du darunter bist.",
       },
       resumes: { one: "{count} Lebenslauf", other: "{count} Lebensläufe" },
@@ -342,7 +341,7 @@ export default {
         none: "Keine",
         features: {
           tailor: "Angepasste Versionen",
-          letter: "Anschreiben, Kontaktnachrichten, Antworten und Interviewvorbereitung",
+          letter: "Anschreiben, Kontaktnachrichten und Antworten",
           fix: "Zeilenkorrekturen",
           import: "KI-Auswertungen hochgeladener Lebensläufe",
           draft: "Entwürfe mit „Mit Otto erstellen“",
@@ -367,11 +366,11 @@ export default {
       prices:
         "Pro kostet {proMonth} pro Monat oder {proYear} pro Jahr. Max kostet {maxMonth} pro Monat oder {maxYear} pro Jahr. Die Preise sind in US-Dollar, zuzüglich etwaiger Steuern an deinem Wohnort.",
       trial:
-        "Neue Konten können eine {days}-tägige Pro-Testphase für {price} bekommen, einmal pro Person. Du hinterlegst beim Bezahlen eine Karte, und die {price} (zuzüglich etwaiger Steuern) werden belastet, wenn die Testphase beginnt. Wenn die Testphase endet, startet Pro für {proMonth} pro Monat, außer du kündigst vorher. Während der Testphase kann ein Portfolio erstellt und in der Vorschau angesehen werden, öffentlich wird es aber nur mit einem bezahlten Tarif.",
+        "Neue Konten können eine {days}-tägige Pro-Testphase für {price} bekommen, einmal pro Person. Du hinterlegst beim Bezahlen eine Karte, und die {price} (zuzüglich etwaiger Steuern) werden belastet, wenn die Testphase beginnt. Wenn die Testphase endet, startet Pro für {proMonth} pro Monat, außer du kündigst vorher.",
       merchant:
         "{disclosure} Für den Kauf gelten außerdem die <link>Käuferbedingungen</link> des Anbieters.",
       renewal:
-        "Ein bezahlter Tarif verlängert sich nach jedem gewählten Zeitraum, bis du kündigst. Kündige jederzeit auf deiner <link>Kontoseite</link>, und du behältst ihn bis zum Ende des bezahlten Zeitraums. Du kannst von Pro auf Max wechseln, im Abrechnungszeitraum, den du schon hast: Dein Abo wird direkt umgestellt, du zahlst also nie doppelt, und die Differenz für den Rest des Zeitraums wird sofort belastet. Während der Pro-Testphase kannst du stattdessen Max starten: Die Testphase endet sofort, der volle Max-Preis für den gewählten Zeitraum (zuzüglich etwaiger Steuern) wird sofort deiner hinterlegten Karte belastet, und die Testgebühr von {price} wird nicht abgezogen. Um zu Pro oder zwischen monatlich und jährlich zu wechseln, kündige und wähle den neuen Tarif, sobald dein aktueller Zeitraum endet. Wenn du zu Free wechselst, geht dein veröffentlichtes Portfolio offline, und seine Daten werden aufbewahrt, falls du zurückkommst.",
+        "Ein bezahlter Tarif verlängert sich nach jedem gewählten Zeitraum, bis du kündigst. Kündige jederzeit auf deiner <link>Kontoseite</link>, und du behältst ihn bis zum Ende des bezahlten Zeitraums. Du kannst von Pro auf Max wechseln, im Abrechnungszeitraum, den du schon hast: Dein Abo wird direkt umgestellt, du zahlst also nie doppelt, und die Differenz für den Rest des Zeitraums wird sofort belastet. Während der Pro-Testphase kannst du stattdessen Max starten: Die Testphase endet sofort, der volle Max-Preis für den gewählten Zeitraum (zuzüglich etwaiger Steuern) wird sofort deiner hinterlegten Karte belastet, und die Testgebühr von {price} wird nicht abgezogen. Um zu Pro oder zwischen monatlich und jährlich zu wechseln, kündige und wähle den neuen Tarif, sobald dein aktueller Zeitraum endet.",
       credit:
         "Ein bezahlter {pro}- oder {max}-Tarif nach einer etwaigen Testphase kann vorausbezahltes Guthaben aufladen, von {min} bis {maxUsd} auf einmal in ganzen Dollar, zuzüglich etwaiger Steuern. Es bezahlt KI-Hilfe erst, wenn das Monatskontingent für diese Hilfe oder das KI-Budget aufgebraucht ist, zu den Preisen, die zum Zeitpunkt der Nutzung angezeigt werden. Guthaben ist vorausbezahlt und nach der Nutzung nicht erstattungsfähig. Es verfällt nicht, solange dein Konto besteht, kann nur mit einem bezahlten Tarif genutzt werden und wird entfernt, wenn dein Konto gelöscht wird.",
       failed:
@@ -451,7 +450,7 @@ export default {
     },
     title: "Richtlinie zur zulässigen Nutzung",
     intro:
-      "{brand} hilft Menschen bei ihrer Jobsuche: Lebensläufe prüfen und verbessern, sie an einen Job anpassen, Anschreiben und Antworten auf Bewerbungsfragen schreiben, sich auf Interviews vorbereiten, Jobs finden und eine Portfolio-Seite erstellen. Diese Richtlinie sagt, wofür es genutzt werden darf und wofür nicht. Sie ist Teil unserer <link>Nutzungsbedingungen</link>.",
+      "{brand} hilft Menschen bei ihrer Jobsuche: Jobs finden, die zum Lebenslauf passen, Bewerbungsformulare ausfüllen, Antworten auf Bewerbungsfragen und Anschreiben schreiben sowie Lebensläufe prüfen, verbessern und anpassen. Diese Richtlinie sagt, wofür es genutzt werden darf und wofür nicht. Sie ist Teil unserer <link>Nutzungsbedingungen</link>.",
     purpose: {
       title: "Wofür die KI-Werkzeuge da sind",
       body: "Die KI-Schreibwerkzeuge schreiben und verbessern Texte zur Jobsuche aus deinem eigenen Lebenslauf und den Stellenanzeigen, die du ihnen gibst. Nutze sie nur dafür.",
@@ -472,7 +471,7 @@ export default {
     },
     enforcement: {
       title: "Wie wir sie durchsetzen",
-      body: "Die KI ist angewiesen, nur berufliche Texte zur Jobsuche zu schreiben und alles abzulehnen oder wegzulassen, was diese Richtlinie verbietet. Automatische Sicherheitsprüfungen blockieren außerdem sexuelle oder explizite Inhalte in dem, was Otto schreibt, und auf öffentlichen Seiten (Portfolios und geteilten Lebenslauf-Links). Wir können Inhalte entfernen, die gegen diese Richtlinie verstoßen, und das Konto sperren oder schließen, das sie erstellt hat.",
+      body: "Die KI ist angewiesen, nur berufliche Texte zur Jobsuche zu schreiben und alles abzulehnen oder wegzulassen, was diese Richtlinie verbietet. Automatische Sicherheitsprüfungen blockieren außerdem sexuelle oder explizite Inhalte in dem, was Otto schreibt, und auf geteilten Lebenslauf-Links. Wir können Inhalte entfernen, die gegen diese Richtlinie verstoßen, und das Konto sperren oder schließen, das sie erstellt hat.",
     },
     models: {
       title: "Die KI dahinter",

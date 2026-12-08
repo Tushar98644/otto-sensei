@@ -3,11 +3,11 @@ import type { LookingForChoice } from "@/lib/job-feed/types";
 import type { Resume } from "@/lib/resume/schema";
 import { onlyGuessedRights } from "./hints";
 import type { SetupGuess } from "./types";
-import type { WeakLineState } from "./weak-line";
 
-export type { WeakLineState, WeakLineTarget } from "./weak-line";
+export type { WeakLineTarget } from "./weak-line";
 
-export type SetupItemId = "resume" | "work" | "looking_for" | "weak_line";
+// The first-run steps, in order: a resume, what you want, the extension, then your matches.
+export type SetupItemId = "resume" | "looking_for" | "extension" | "matches";
 
 // The home region Otto set to Yes on its own doesn't count until the person confirms it.
 export function workRightsSet(profile: WorkProfile, guess: SetupGuess | null = null): boolean {
@@ -43,22 +43,20 @@ export function defaultsDue(due: DefaultsDue, own: readonly Resume[]): boolean {
 }
 
 export type SetupFacts = {
-  pro: boolean;
   ownResumes: number;
-  work: { profile: WorkProfile; lookingFor: LookingForChoice } | null;
-  guess?: SetupGuess | null;
-  weakLine: WeakLineState;
+  work: { lookingFor: LookingForChoice } | null;
+  // Null when the connection couldn't be read: the step is left out instead of guessed.
+  extension: boolean | null;
+  matchesSeen: boolean;
 };
 
 export type SetupItem = { id: SetupItemId; done: boolean };
 
 export function setupItems(facts: SetupFacts): SetupItem[] {
   const items: SetupItem[] = [{ id: "resume", done: facts.ownResumes > 0 }];
-  if (facts.work && facts.pro) {
-    items.push({ id: "work", done: workRightsSet(facts.work.profile, facts.guess) });
-  }
   if (facts.work) items.push({ id: "looking_for", done: lookingForSet(facts.work.lookingFor) });
-  items.push({ id: "weak_line", done: facts.weakLine.status === "done" });
+  if (facts.extension !== null) items.push({ id: "extension", done: facts.extension });
+  items.push({ id: "matches", done: facts.matchesSeen });
   return items;
 }
 

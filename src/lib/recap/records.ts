@@ -4,7 +4,6 @@ import { getDb, type Db, type Tx } from "@/db/client";
 import { lockUser } from "@/db/locks";
 import {
   applications,
-  portfolios,
   resumes,
   savedPosts,
   shares,
@@ -59,7 +58,7 @@ async function loadFacts(
   const prepAt = sql<
     number | null
   >`case when jsonb_typeof(${applications.prep} -> 'createdAt') = 'number' then (${applications.prep} ->> 'createdAt')::bigint end`;
-  const [apps, written, kept, saved, posts, days, shared, portfolio] = await Promise.all([
+  const [apps, written, kept, saved, posts, days, shared] = await Promise.all([
     db
       .select({
         id: applications.id,
@@ -121,11 +120,6 @@ async function loadFacts(
       .select({ views: sum(shares.views).mapWith(Number), lastViewedAt: max(shares.lastViewedAt) })
       .from(shares)
       .where(eq(shares.userId, user.id)),
-    db
-      .select({ views: portfolios.views, published: portfolios.published })
-      .from(portfolios)
-      .where(eq(portfolios.userId, user.id))
-      .limit(1),
   ]);
   const sharedRow = shared[0];
   return {
@@ -161,13 +155,14 @@ async function loadFacts(
     activeDays: (days[0]?.days ?? []).filter((day) => day >= fromDay),
     totals: {
       shareViews: sharedRow?.views ?? 0,
-      portfolioViews: portfolio[0]?.views ?? 0,
+      // Portfolio pages are gone, so they get no new views.
+      portfolioViews: 0,
     },
     shareOpened:
       sharedRow?.lastViewedAt !== null &&
       sharedRow?.lastViewedAt !== undefined &&
       Number(sharedRow.lastViewedAt) >= latest.start,
-    portfolioLive: portfolio[0]?.published ?? false,
+    portfolioLive: false,
   };
 }
 

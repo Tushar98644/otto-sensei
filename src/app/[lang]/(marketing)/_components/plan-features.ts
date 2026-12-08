@@ -16,7 +16,6 @@ import {
 import { fmt } from "@/i18n/format";
 import type { Format } from "@/i18n/intl";
 import { countClaimWith, JOB_COUNTS_FALLBACK, type JobCounts } from "@/lib/job-feed/counts";
-import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
 import { TEMPLATE_INFO } from "@/lib/pdf/templates";
 import { TEMPLATE_IDS } from "@/lib/resume/schema";
 import { joinList, type PricingMessages } from "./price-copy";
@@ -84,10 +83,11 @@ function freeOutcomes(t: PlanCopyMessages, format: Format): string[] {
   const outcomes = t.copy.free.outcomes;
   const formats = FREE_TEMPLATES.map((id) => TEMPLATE_INFO[id].name);
   return [
+    fmt(outcomes.matches, { count: format.number(FREE_JOB_MATCHES) }),
+    outcomes.extension,
     outcomes.upload,
     outcomes.fix,
     fmt(outcomes.download, { formats: joinList(format, formats, "or") }),
-    fmt(outcomes.matches, { count: format.number(FREE_JOB_MATCHES) }),
     fmt(outcomes.track, {
       applications: format.plural(t.copy.applications, applicationLimit("free")),
     }),
@@ -102,13 +102,14 @@ export function proTools(
   const tools = t.copy.pro.tools;
   const open = countClaimWith(format.number, jobs.open);
   return [
+    open ? fmt(tools.jobs, { open }) : tools.jobsNoCount,
+    tools.apply,
     fmt(tools.formats, {
       formats: format.number(TEMPLATE_IDS.length),
       resumes: format.number(resumeLimit("pro")),
     }),
-    open ? fmt(tools.jobs, { open }) : tools.jobsNoCount,
     fmt(tools.track, { applications: format.number(applicationLimit("pro")) }),
-    fmt(tools.share, { designs: format.number(PORTFOLIO_TEMPLATE_IDS.length) }),
+    tools.share,
   ];
 }
 
@@ -159,7 +160,7 @@ export function planCopy(
       return {
         summary: copy.pro.summary,
         lead: copy.pro.lead,
-        features: [copy.pro.ai.tailor, copy.pro.ai.letters, ...proTools(t, format, jobs)],
+        features: [...proTools(t, format, jobs), copy.pro.ai.tailor],
         quota: quotaLine(t, format, "pro", period),
         note: copy.pro.note,
       };

@@ -3,13 +3,7 @@ import {
   type ApplyAnswers,
   type ApplyAnswersPatch,
 } from "@/lib/extension/answers";
-import {
-  CONNECT_PATH,
-  FILL_UPGRADE_PATH,
-  letterPostPath,
-  savedPostBoardPath,
-  tailorPostPath,
-} from "@/lib/extension/links";
+import { CONNECT_PATH, FILL_UPGRADE_PATH, savedPostBoardPath } from "@/lib/extension/links";
 import type { ExtensionProfile, ExtensionResume } from "@/lib/extension/types";
 import { canonicalJobUrl, jobSiteOf, SITE_NAMES } from "@/lib/extension/urls";
 import { chrome } from "./chrome";
@@ -303,21 +297,17 @@ function start() {
     return reply.post.id;
   }
 
-  async function run(kind: Exclude<Busy, null>, then?: (postId: string) => void) {
+  async function run(kind: Exclude<Busy, null>) {
     if (busy) return;
     busy = kind;
     error = null;
     draw();
-    const id = await save();
+    await save();
     busy = null;
     draw();
-    if (id && then) then(id);
   }
 
   function act({ action, value, fields }: UiAction) {
-    const resumeId = state?.profile
-      ? (chosenResume(state.profile, state.resumeId)?.id ?? null)
-      : null;
     switch (action) {
       case "connect":
         return open(CONNECT_PATH);
@@ -373,10 +363,6 @@ function start() {
         return session?.closeToast();
       case "save":
         return void run("save");
-      case "tailor":
-        return void run("tailor", (id) => open(tailorPostPath(id, resumeId)));
-      case "letter":
-        return void run("letter", (id) => open(letterPostPath(id, resumeId)));
       case "board": {
         const ref = savedRef();
         return ref ? open(savedPostBoardPath(ref.id)) : undefined;

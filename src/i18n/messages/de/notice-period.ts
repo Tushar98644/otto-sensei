@@ -20,7 +20,8 @@ export default {
     unit: "Einheit",
     units: { days: "Tagen", weeks: "Wochen", months: "Monaten" },
     countFirstDay: "Den Kündigungstag als Tag 1 zählen",
-    countFirstDayHint: "In Deutschland zählt der Tag des Zugangs meist nicht mit. Manche Arbeitgeber im Ausland zählen ihn, dann endet die Frist einen Tag früher.",
+    countFirstDayHint:
+      "In Deutschland zählt der Tag des Zugangs meist nicht mit. Manche Arbeitgeber im Ausland zählen ihn, dann endet die Frist einen Tag früher.",
     result: {
       title: "Dein letzter Arbeitstag",
       calendar: {
@@ -31,7 +32,8 @@ export default {
         one: "{count} Arbeitstag, Montag bis Freitag",
         other: "{count} Arbeitstage, Montag bis Freitag",
       },
-      weekend: "Er fällt auf ein Wochenende, dein letzter Tag im Büro ist dann vielleicht der Freitag davor. Frag die Personalabteilung.",
+      weekend:
+        "Er fällt auf ein Wochenende, dein letzter Tag im Büro ist dann vielleicht der Freitag davor. Frag die Personalabteilung.",
       note: "Feiertage sind nicht abgezogen. Wie die Frist gezählt wird, regelt dein Vertrag.",
     },
     empty: "Wähle den Tag der Kündigung und eine Frist.",
@@ -52,7 +54,7 @@ export default {
     common: {
       question: "Wie lang ist die gesetzliche Kündigungsfrist?",
       answer:
-        "Für Arbeitnehmer vier Wochen zum 15. oder zum Monatsende, in der Probezeit zwei Wochen, wenn der Vertrag nichts anderes sagt. \"Zum Monatsende\" heißt: Rechne die Frist aus und geh dann zum nächsten 15. oder Monatsletzten.",
+        'Für Arbeitnehmer vier Wochen zum 15. oder zum Monatsende, in der Probezeit zwei Wochen, wenn der Vertrag nichts anderes sagt. "Zum Monatsende" heißt: Rechne die Frist aus und geh dann zum nächsten 15. oder Monatsletzten.',
     },
     holidays: {
       question: "Zählen Wochenenden und Feiertage mit?",
@@ -66,8 +68,8 @@ export default {
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Du gehst für etwas Besseres? Mach deinen Lebenslauf bereit.",
-    cta: "Studio öffnen",
-    note: "Erstellen, Prüfen und PDF-Downloads sind kostenlos.",
+    title: "Du gehst für etwas Besseres? Sieh Jobs, die zu deinem Lebenslauf passen.",
+    cta: "Jobs ansehen, die zu deinem Lebenslauf passen",
+    note: "Otto findet jeden Tag Jobs, die zu deinem Lebenslauf passen.",
   },
 } satisfies Translation<Messages["noticePeriod"]>;

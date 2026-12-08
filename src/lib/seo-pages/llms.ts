@@ -15,11 +15,7 @@ import { claudeCodeCommand, hubAnchor, noAccountTools } from "./free-tools";
 import {
   ATS_INDEX_PAGE,
   COMPARE_INDEX_PAGE,
-  COVER_LETTER_PAGE,
   FREE_TOOLS_PAGE,
-  GITHUB_PORTFOLIO_PAGE,
-  INTERVIEW_PREP_PAGE,
-  PORTFOLIO_PAGE,
   RELATED,
   RESUME_BUILDER_PAGE,
   RESUME_EXAMPLES_PAGE,
@@ -64,14 +60,11 @@ export const LEGAL_LINKS: readonly Link[] = [
   },
 ];
 
-// The cover letter, tracker, interview prep and portfolio pages, named as their related links name them.
+// The tracker page, named as its related link names it.
 export function toolLinks(): Link[] {
   return [
-    { page: COVER_LETTER_PAGE, title: RELATED.coverLetters.title },
-    { page: TRACKER_PAGE, title: RELATED.tracker.title },
-    { page: INTERVIEW_PREP_PAGE, title: RELATED.interviewPrep.title },
-    { page: PORTFOLIO_PAGE, title: RELATED.portfolio.title },
-  ].map(({ page, title }) => ({ title, path: page.path, note: page.description }));
+    { title: RELATED.tracker.title, path: TRACKER_PAGE.path, note: TRACKER_PAGE.description },
+  ];
 }
 
 // The hub, then each tool it lists that needs no account; templates and examples have their own lines.
@@ -136,11 +129,6 @@ export function llmsTxt(base: string): string {
       note: RESUME_BUILDER_PAGE.description,
     },
     ...toolLinks(),
-    ...[GITHUB_PORTFOLIO_PAGE].filter(isServed).map((page) => ({
-      title: englishMessages().freeTools.tools.githubPortfolio.name,
-      path: page.path,
-      note: page.description,
-    })),
     {
       title: "Resume templates",
       path: RESUME_TEMPLATES_PAGE.path,
@@ -157,7 +145,11 @@ export function llmsTxt(base: string): string {
     ? PAY_AMOUNTS.map((item) => {
         const page = payAmountPage(item);
         const { answer } = amountMeta(englishMessages().salaryCalculator.amount, item, "en");
-        return { title: page.title, path: page.path, note: `${answer} Before tax, at 40 hours a week.` };
+        return {
+          title: page.title,
+          path: page.path,
+          note: `${answer} Before tax, at 40 hours a week.`,
+        };
       })
     : [];
   const examples: Link[] = [
@@ -221,19 +213,19 @@ export function llmsTxt(base: string): string {
 
 export function productOverview(): string[] {
   return [
-    `> ${BRAND.name} is a web app for job seekers. Upload a resume, see the text hiring software (an applicant tracking system, or ATS) reads from it, fix weak lines with Otto, tailor it to a job, and download a clean PDF. Checking, editing and PDF downloads are free.`,
+    `> ${BRAND.name} is a web app for job seekers. Every day Otto finds open jobs that fit the user's resume. On a job post, Otto for Chrome shows the match; on the application form, Fill with Otto fills it in from the resume and Draft with Otto writes answers to its questions. The user always presses Submit. Checking a resume, editing it and PDF downloads are free.`,
     "",
     `Otto is the app's otter mascot and AI helper. ${BRAND.name} is made for job seekers anywhere, works in the browser, and reads resumes written in English best.`,
     "",
     "What it does:",
     "",
+    `- Jobs: open jobs from companies' careers pages and public job feeds, read every day and matched to the user's resume. Free shows the ${FREE_JOB_MATCHES} closest matches.`,
+    `- Otto for Chrome: a browser extension that shows the match on the job post itself. The badge, the match, the work-rights check and Save are free; Fill with Otto and Draft with Otto come with ${PLANS.pro.name} and ${PLANS.max.name}. Otto never presses Submit.`,
     "- Recruiter view (free): the text hiring software pulls from a resume file, with a plain check and a reason for each problem.",
     `- Line fixes: Otto asks for real numbers and results, then rewrites a weak line, and the user approves every change. Free includes ${PLANS.free.limits.fix} a month.`,
     `- ${TEMPLATE_IDS.length} resume formats, each one column of real text. ${freeFormats} are free, and PDF downloads are free with no cap.`,
-    `- Jobs: open jobs from companies' careers pages and public job feeds, read every day and matched to the user's resume. Free shows the ${FREE_JOB_MATCHES} closest matches.`,
-    `- Otto for Chrome: a browser extension that shows the match on the job post itself. The badge, the match, the work-rights check and Save are free; Tailor, Letter and Fill with Otto come with ${PLANS.pro.name} and ${PLANS.max.name}. Otto never presses Submit.`,
     "- Otto Jobs: a free, read-only MCP connector, so Claude, ChatGPT and other assistants can search Otto's open jobs and link to the original posts.",
-    "- Pro and Max: tailoring to a job, cover letters, outreach messages, answers to application questions, interview prep, every format, Word downloads, an application tracker with reminders, share links and a hosted portfolio site.",
+    "- Pro and Max: every job match with filters, Fill with Otto and Draft with Otto, tailoring to a job, cover letters, outreach messages, every format, Word downloads, an application tracker with reminders and share links.",
     `- Sourced notes on ${ATS_GUIDES.length} hiring systems, such as Greenhouse, Workday and Taleo: how they read files, screen applicants and rank them with AI.`,
     "",
     "What it doesn't do:",
@@ -242,6 +234,6 @@ export function productOverview(): string[] {
     "- It doesn't invent numbers or experience: Otto uses only facts the user gives him.",
     "- It doesn't charge to download a PDF.",
     "- It doesn't keep uploaded files: it reads the text, then lets the file go. Resumes stay in the browser unless the user signs in to back them up.",
-    "- It doesn't apply to jobs for anyone, and it doesn't promise interviews or that any hiring system will pass a resume.",
+    "- It never sends an application for anyone: the user checks the form and presses Submit. It doesn't promise interviews or that any hiring system will pass a resume.",
   ];
 }

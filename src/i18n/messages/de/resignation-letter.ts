@@ -20,7 +20,8 @@ export default {
     company: "Firma",
     role: "Deine Stelle",
     lastDay: "Dein letzter Arbeitstag",
-    lastDayHint: "Prüf deine Kündigungsfrist im Vertrag. Gesetzlich sind es meist vier Wochen zum 15. oder Monatsende.",
+    lastDayHint:
+      "Prüf deine Kündigungsfrist im Vertrag. Gesetzlich sind es meist vier Wochen zum 15. oder Monatsende.",
     reason: "Grund",
     reasons: {
       none: "Keinen nennen",
@@ -50,8 +51,10 @@ export default {
     noticeNow:
       "hiermit kündige ich mein Arbeitsverhältnis als {role} bei {company} zum nächstmöglichen Zeitpunkt.",
     reasons: {
-      newJob: "Ich habe eine neue Stelle angenommen, die für mich der richtige nächste Schritt ist.",
-      growth: "Ich habe mich entschieden, den nächsten Schritt in meiner beruflichen Entwicklung zu gehen.",
+      newJob:
+        "Ich habe eine neue Stelle angenommen, die für mich der richtige nächste Schritt ist.",
+      growth:
+        "Ich habe mich entschieden, den nächsten Schritt in meiner beruflichen Entwicklung zu gehen.",
       relocation: "Ich ziehe um und kann die Stelle deshalb nicht weiterführen.",
       personal: "Ich gehe aus persönlichen Gründen.",
       study: "Ich beginne ein Studium.",
@@ -92,7 +95,7 @@ export default {
       immediate: {
         question: "Kann ich sofort gehen?",
         answer:
-          "Eine fristlose Kündigung braucht einen wichtigen Grund. Sonst kannst du \"so bald wie möglich\" ankreuzen: Das Schreiben kündigt dann zum nächstmöglichen Zeitpunkt, oder ihr vereinbart einen Aufhebungsvertrag.",
+          'Eine fristlose Kündigung braucht einen wichtigen Grund. Sonst kannst du "so bald wie möglich" ankreuzen: Das Schreiben kündigt dann zum nächstmöglichen Zeitpunkt, oder ihr vereinbart einen Aufhebungsvertrag.',
       },
     },
   },
@@ -126,8 +129,8 @@ export default {
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Neue Stelle in Sicht? Mach deinen Lebenslauf bereit.",
-    cta: "Studio öffnen",
-    note: "Erstellen, Prüfen und PDF-Downloads sind kostenlos.",
+    title: "Noch keinen neuen Job? Sieh Jobs, die zu deinem Lebenslauf passen.",
+    cta: "Jobs ansehen, die zu deinem Lebenslauf passen",
+    note: "Otto findet jeden Tag Jobs, die zu deinem Lebenslauf passen.",
   },
 } satisfies Translation<Messages["resignationLetter"]>;

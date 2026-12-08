@@ -113,7 +113,8 @@ export default {
       partTime: {
         questionHour: "Quanto dão {amount} por hora em meio período?",
         questionYear: "Quanto por hora dão {amount} por ano em meio período?",
-        answer: "Com {hours} horas por semana durante 52 semanas, dá {answer}. A tabela acima mostra outras horas.",
+        answer:
+          "Com {hours} horas por semana durante 52 semanas, dá {answer}. A tabela acima mostra outras horas.",
       },
       month: {
         question: "Quanto dá por mês?",
@@ -124,8 +125,8 @@ export default {
   },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
-    title: "Quer ganhar mais? Comece pelo seu currículo.",
-    cta: "Abrir o estúdio",
-    note: "Criar, revisar e baixar em PDF é grátis.",
+    title: "Quer ganhar mais por hora? Encontre vagas que combinam com seu currículo.",
+    cta: "Ver vagas que combinam com seu currículo",
+    note: "O Otto encontra todo dia vagas que combinam com seu currículo.",
   },
 } satisfies Translation<Messages["salaryCalculator"]>;

@@ -9,7 +9,7 @@ export default {
   brand: {
     tagline: "Toda a sua busca de emprego, em um só lugar.",
     description:
-      "Revise e corrija seu currículo com o Otto, encontre vagas abertas ranqueadas para ele, acompanhe cada candidatura pelo seu e-mail, prepare-se para entrevistas e compartilhe um site de portfólio. Downloads grátis, sempre.",
+      "O Otto encontra todo dia vagas que combinam com seu currículo. A extensão dele para Chrome mostra sua compatibilidade em qualquer vaga e preenche a candidatura para você revisar e enviar.",
   },
   referral: {
     rewardedTitle: "Você e seu amigo ganharam extras",

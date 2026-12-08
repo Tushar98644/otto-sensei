@@ -263,16 +263,12 @@ describe("POST /api/answer", () => {
 
   it("stops at the AI budget before counting a letter or calling the writer", async () => {
     const user = await signInOnTrial("ada@example.com", TRIAL_END);
-    await (
-      await getDb()
-    )
-      .insert(usage)
-      .values({
-        subject: user.id,
-        feature: AI_TOKENS,
-        period: TRIAL_PERIOD_KEY,
-        count: AI_TOKEN_BUDGETS.trial,
-      });
+    await (await getDb()).insert(usage).values({
+      subject: user.id,
+      feature: AI_TOKENS,
+      period: TRIAL_PERIOD_KEY,
+      count: AI_TOKEN_BUDGETS.trial,
+    });
     const calls = vi.mocked(answerQuestion).mock.calls.length;
 
     const res = await answer();
@@ -306,22 +302,18 @@ describe("POST /api/answer", () => {
 
   it("tells Pro at its monthly limit what Max gives", async () => {
     const user = await setPlan(await signInAs("pro@example.com"), "pro");
-    await (
-      await getDb()
-    )
-      .insert(usage)
-      .values({
-        subject: user.id,
-        feature: "letter",
-        period: monthKey(NOW),
-        count: PLANS.pro.limits.letter,
-      });
+    await (await getDb()).insert(usage).values({
+      subject: user.id,
+      feature: "letter",
+      period: monthKey(NOW),
+      count: PLANS.pro.limits.letter,
+    });
 
     const res = await answer();
     expect(res.status).toBe(429);
     expect(await errorOf(res)).toEqual({
       code: "limit_reached",
-      message: `You've used this month's ${PLANS.pro.limits.letter} cover letters, outreach messages, answers and interview prep. Max has ${PLANS.max.limits.letter} a month.`,
+      message: `You've used this month's ${PLANS.pro.limits.letter} cover letters, outreach messages and answers. Max has ${PLANS.max.limits.letter} a month.`,
     });
   });
 

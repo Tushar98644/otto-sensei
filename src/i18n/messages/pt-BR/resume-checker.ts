@@ -78,13 +78,13 @@ export default {
     next: {
       question: "O que acontece depois da verificação?",
       answer:
-        "Nada, a menos que você queira. “Corrigir no estúdio” abre o estúdio grátis com seu arquivo, onde você ajusta linhas à mão ou com o Otto e baixa um PDF limpo. Personalizar para uma vaga e cartas de apresentação vêm com o Pro. Veja <link>o que o Pro inclui</link>.",
+        "Nada, a menos que você queira. “Corrigir no estúdio” abre o estúdio grátis com seu arquivo, onde você ajusta linhas à mão ou com o Otto e baixa um PDF limpo. O Otto também encontra todo dia vagas que combinam com seu currículo. Veja <link>o que o Pro inclui</link>.",
     },
   },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
-    title: "Tem uma vaga em mente?",
-    cta: "Comparar meu currículo com uma vaga",
-    note: "A verificação de compatibilidade também é grátis, sem login.",
+    title: "Currículo pronto? Encontre vagas que combinem.",
+    cta: "Ver vagas que combinam com seu currículo",
+    note: "O Otto encontra todo dia vagas que combinam com seu currículo.",
   },
 } satisfies Translation<Messages["resumeChecker"]>;

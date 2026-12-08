@@ -85,8 +85,8 @@ export default {
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Réécris tes lignes avec tes propres mots, avec Otto.",
-    cta: "Ouvrir le studio",
-    note: "Créer, vérifier et télécharger en PDF est gratuit.",
+    title: "Prêt à postuler ? Otto trouve des offres qui correspondent à ton CV.",
+    cta: "Voir les offres qui correspondent à ton CV",
+    note: "Otto trouve chaque jour des offres qui correspondent à ton CV.",
   },
 } satisfies Translation<Messages["aiResumeCheck"]>;

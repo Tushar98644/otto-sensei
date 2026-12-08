@@ -20,7 +20,7 @@ export default {
     },
     title: "Política de privacidade",
     intro:
-      "O {brand} ajuda você a revisar e melhorar seu currículo. Esta página explica o que coletamos, por quê e quem mais vê esses dados.",
+      "O {brand} encontra vagas que combinam com seu currículo, ajuda você a preencher candidaturas e a revisar e melhorar seu currículo. Esta página explica o que coletamos, por quê e quem mais vê esses dados.",
     summary: {
       noSelling:
         "Não vendemos seus dados nem os compartilhamos para publicidade, e não usamos anúncios nem cookies de rastreamento.",
@@ -42,17 +42,19 @@ export default {
         shareLinks:
           "<b>Links de compartilhamento.</b> Se você compartilha um currículo, guardamos uma cópia dessa versão (sem linhas ocultas nem notas de personalização) para que qualquer pessoa com o link possa lê-la e baixá-la em PDF. Seu e-mail e seu telefone só aparecem se você ativar essa opção, e os mecanismos de busca são instruídos a ignorar a página, a menos que você permita. Contamos visualizações: para contar cada leitor uma única vez, guardamos por cerca de dois dias um código embaralhado gerado a partir do endereço de rede e do navegador dele (não o endereço em si). Desativar o link exclui a cópia.",
         applications:
-          "<b>Candidaturas que você registra.</b> Se você acompanha candidaturas, armazenamos o que você informa (empresa, cargo, link da vaga, data, status e anotações) e qual currículo você enviou, para que você veja sua própria taxa de entrevistas. Se você criar um kit de preparação para entrevista para uma delas, nós o salvamos com essa candidatura. Ninguém mais vê isso.",
+          "<b>Candidaturas que você registra.</b> Se você acompanha candidaturas, armazenamos o que você informa (empresa, cargo, link da vaga, data, status e anotações) e qual currículo você enviou, para que você veja sua própria taxa de entrevistas. Os kits de preparação para entrevista que você criou antes de removermos esse recurso continuam salvos com a candidatura. Ninguém mais vê isso.",
         jobEmails:
           "<b>E-mails de vagas que você encaminha para o Otto.</b> Se você ativa o acompanhamento por e-mail, escolhe um nome para um endereço privado, e os e-mails que o seu filtro do Gmail encaminha para ele passam pela Cloudflare, que entrega cada um para nós como texto, com o resultado das verificações de assinatura. Nós o lemos com regras fixas, não com IA, e guardamos só o domínio do remetente, o assunto, o tipo de atualização, a empresa, o cargo, o link da vaga e a data da entrevista que lemos nele, e o que mudamos no seu quadro ou pedimos para você conferir. Também guardamos seus nomes de endereço e o endereço do Gmail que você confirma que encaminha para ele. O resto do e-mail, os anexos e os cabeçalhos são descartados assim que ele é lido; nem a Cloudflare nem nós guardamos uma cópia. Esses registros são excluídos depois de seis meses ou quando você exclui sua conta, e aparecem no download dos seus dados. Um nome de endereço que você troca ou desativa fica bloqueado para outras pessoas por 90 dias.",
         letters:
-          "<b>Cartas e mensagens que você guarda.</b> Quando você escreve uma carta de apresentação, uma resposta de candidatura ou uma mensagem de contato estando logado, nós a armazenamos com a empresa, o cargo e o link da vaga a que ela se refere e o título do currículo de onde ela veio, para você encontrá-la de novo em Cartas e mensagens. As edições que você faz numa mensagem de contato são salvas enquanto você digita. O Otto não pesquisa ninguém, mas o que você digita numa mensagem, como o nome da pessoa para quem está escrevendo, é salvo com ela. Excluir uma delas a exclui. Ninguém mais as vê.",
+          "<b>Cartas e mensagens que você guarda.</b> Quando você escreve uma carta de apresentação, uma resposta de candidatura ou uma mensagem de contato estando logado, nós a armazenamos com a empresa, o cargo e o link da vaga a que ela se refere e o título do currículo de onde ela veio, para você encontrá-la de novo. As edições que você faz numa mensagem de contato são salvas enquanto você digita. O Otto não pesquisa ninguém, mas o que você digita numa mensagem, como o nome da pessoa para quem está escrevendo, é salvo com ela. Excluir uma delas a exclui. Ninguém mais as vê.",
         reminders:
           "<b>Lembretes.</b> Quando você marca uma vaga como candidatura enviada, armazenamos uma data de retorno (7 dias depois, a menos que você escolha outro número). Quando ela chega, adicionamos um aviso ao sino do seu painel; o Otto não envia lembretes por e-mail. Armazenamos o aviso, se você o leu, a data e suas configurações de lembrete. Avisos lidos são excluídos depois de 90 dias, e os não lidos depois de um ano.",
         matches:
           "<b>Novas vagas compatíveis.</b> Uma vez por semana, o Otto procura novas vagas compatíveis com o seu currículo e adiciona um aviso ao sino dizendo quantas são. Armazenamos quando o último aviso foi enviado e quando procuramos pela última vez; isso usa seu currículo e seu perfil profissional da mesma forma que a aba Vagas, e deixa de fora vagas que você salvou ou às quais se candidatou. O Otto não envia mais o e-mail semanal de vagas nem os e-mails de dicas ou de visualizações. Guardamos as escolhas de e-mail que você fez antes e o registro de quais dicas enviamos a você e quando (nunca o texto do e-mail), mas elas não têm mais efeito. E-mails enviados antes ainda têm um link funcional para cancelar a inscrição com um clique.",
         careerLog:
-          "<b>Seu diário de carreira.</b> Se você mantém um, armazenamos o texto que você escreve para cada mês (o que você entregou, números, o que aprendeu ou liderou, ou que nada mudou) e suas configurações de check-in: o dia, seu fuso horário e se ele está ativo ou pausado. Se você usar o microfone, a gravação é transformada em texto e descartada; só o texto é guardado. Com o check-in ativo, o Otto adiciona um aviso ao sino e ao Início no seu dia e envia um e-mail por mês, que você pode desativar com um clique. É grátis em todos os planos. Você pode editar ou excluir qualquer mês, ele aparece no download dos seus dados e é excluído com a sua conta.",
+          "<b>Seu diário de carreira.</b> Se você manteve um antes de o removermos, ainda armazenamos o texto que você escreveu para cada mês (o que você entregou, números, o que aprendeu ou liderou, ou que nada mudou) e suas antigas configurações de check-in: o dia, seu fuso horário e se ele estava ativo ou pausado. O Otto não adiciona mais avisos de check-in nem envia e-mails de check-in. Ele aparece no download dos seus dados e é excluído com a sua conta.",
+        portfolio:
+          "<b>Seu portfólio.</b> Se você criou um antes de removermos os portfólios, ainda armazenamos as configurações e o conteúdo dele (o endereço, o design, qual currículo ele usava e o que mostrava). Ele não está mais no ar. Ele aparece no download dos seus dados e é excluído com a sua conta.",
         week: "<b>Sua semana com o Otto.</b> Para mostrar seu resumo semanal, guardamos os dias em que sua conta abriu o app (só a data, nunca o horário nem a página) e uma cópia do resumo de cada semana, que inclui nomes de empresas e de vagas das suas próprias candidaturas e vagas salvas. Guardamos os dois por cerca de 10 semanas. Os dias só são registrados onde eventos de uso são permitidos: se o seu navegador envia Do Not Track ou Global Privacy Control, não os registramos, e o resumo conta só o que você salvou no Otto. Os dois aparecem no download dos seus dados e são excluídos com a sua conta.",
         workProfile:
           "<b>Seu perfil profissional.</b> Se você o preenche, armazenamos o país onde você mora, seu fuso horário, onde você pode trabalhar sem visto patrocinado, se você quer trabalho em tempo integral ou por contrato, e se só quer vagas remotas. O Otto compara as vagas com ele no seu navegador, e no nosso servidor ao ranquear a aba Vagas. Ninguém mais o vê.",
@@ -77,7 +79,7 @@ export default {
           "<b>Contadores contra abuso.</b> Para impedir abusos, contamos solicitações por endereço IP, dispositivo e endereço de e-mail em janelas curtas de tempo. Esses contadores são excluídos depois de cerca de dois dias.",
         logs: "<b>Logs técnicos.</b> Nossos servidores registram eventos como erros. Os logs nunca incluem o texto do seu currículo, e os endereços de e-mail neles são mascarados.",
         events:
-          "<b>Eventos de uso.</b> Quais páginas as pessoas abrem e quais passos elas dão, como enviar um currículo, baixar um PDF ou fazer upgrade, com contagens simples, como quantas verificações falharam. Para uma página, isso é o tipo de página (nunca o endereço de um link de compartilhamento ou de um portfólio), o nome do site que trouxe você, as tags de campanha do link, se você está num celular, tablet ou computador, quanto tempo ficou nela e, em algumas visitas, a velocidade com que a página carregou. Eles nunca incluem o texto do seu currículo, vagas, seu nome ou endereço de e-mail. Se você estiver logado, eles ficam vinculados ao id aleatório da sua conta. Se o seu navegador envia Do Not Track ou Global Privacy Control, não enviamos nenhum.",
+          "<b>Eventos de uso.</b> Quais páginas as pessoas abrem e quais passos elas dão, como enviar um currículo, baixar um PDF ou fazer upgrade, com contagens simples, como quantas verificações falharam. Para uma página, isso é o tipo de página (nunca o endereço de um link de compartilhamento), o nome do site que trouxe você, as tags de campanha do link, se você está num celular, tablet ou computador, quanto tempo ficou nela e, em algumas visitas, a velocidade com que a página carregou. Eles nunca incluem o texto do seu currículo, vagas, seu nome ou endereço de e-mail. Se você estiver logado, eles ficam vinculados ao id aleatório da sua conta. Se o seu navegador envia Do Not Track ou Global Privacy Control, não enviamos nenhum.",
       },
     },
     ai: {
@@ -92,7 +94,6 @@ export default {
           "<b>Escrever seu resumo profissional:</b> seu currículo sem os dados de contato, ou só o resumo que você pediu para o Otto enxugar.",
         tailoring:
           "<b>Personalização, cartas de apresentação, mensagens de contato e respostas de candidatura:</b> seu currículo, a vaga, no caso de uma resposta, a pergunta, e seu estilo de escrita, se você definiu um (com quaisquer dados de contato nas suas anotações substituídos por marcadores).",
-        prep: "<b>Preparação para entrevistas:</b> seu currículo e a vaga.",
         build:
           "<b>“Criar com o Otto”:</b> a vaga que você quer e o que você escreveu sobre cada emprego, nunca o seu nome.",
         github:
@@ -102,7 +103,7 @@ export default {
         placeholders:
           "Antes que qualquer coisa disso vá para a IA, o Otto substitui seu nome, e-mail, telefone e links por marcadores e depois os coloca de volta. Ele os identifica pelos padrões habituais, então um formato incomum pode escapar. O OpenRouter repassa o texto ao provedor do modelo e devolve o resultado. Instruímos o OpenRouter a usar apenas provedores que não treinam com esses dados. Os provedores podem guardá-los por tempo limitado, de acordo com as próprias políticas, por exemplo para detectar abusos.",
         safety:
-          "<b>Verificações de segurança:</b> o texto que o Otto escreve, e o texto das páginas que você publica (seu portfólio e links de currículo compartilhados), é verificado por um modelo de segurança via OpenRouter, com a coleta de dados desativada, para bloquear conteúdo sexual ou explícito.",
+          "<b>Verificações de segurança:</b> o texto que o Otto escreve, e o texto dos links de currículo compartilhados, é verificado por um modelo de segurança via OpenRouter, com a coleta de dados desativada, para bloquear conteúdo sexual ou explícito.",
         noAi: "As verificações do recrutador, o editor e os downloads em PDF não usam IA. As verificações de linhas e os PDFs são feitos direto no seu navegador.",
         inBrowser:
           "Uma exportação de dados do LinkedIn ou um arquivo JSON Resume que você importa é lido no seu navegador e nunca enviado. A verificação de elegibilidade das vagas também roda no seu navegador, sem IA.",
@@ -123,8 +124,6 @@ export default {
         device:
           "<b>A compatibilidade é calculada no seu dispositivo.</b> A extensão guarda uma cópia do que a verificação precisa no armazenamento do navegador para extensões: o texto dos seus currículos sem nome, e-mail, telefone e links, seu perfil profissional, onde você está procurando trabalho e quais vagas você salvou. Ela atualiza essa cópia a cada poucas horas. Verificar uma vaga não envia nada para nós.",
         save: "<b>Salvar:</b> quando você aperta Salvar, a extensão nos envia o link, o cargo, a empresa, o local e o texto dessa vaga. Guardamos esses dados com a sua conta, para que a vaga espere no seu quadro e o Otto ainda consiga ler o anúncio se ele sair do ar.",
-        tailor:
-          "<b>Personalizar e Carta</b> abrem o {brand} numa nova aba com essa vaga salva e funcionam como os recursos de IA acima.",
         connecting:
           "<b>Conexão:</b> a extensão guarda uma chave aleatória da sua conta. Nós guardamos só uma impressão digital irreversível dela, com a data em que ela foi criada e a do último uso. Ela para de funcionar depois de 90 dias sem uso, quando você aperta Desconectar na página da sua conta ou na extensão, ou quando você exclui sua conta.",
       },
@@ -195,7 +194,7 @@ export default {
       title: "Por quanto tempo guardamos os dados",
       items: {
         account:
-          "Dados da conta, backups de currículos, candidaturas registradas, preparação para entrevistas, seu perfil profissional e seu estilo de escrita: até você excluí-los ou excluir sua conta.",
+          "Dados da conta, backups de currículos, candidaturas registradas, preparação para entrevistas, seu perfil profissional, seu estilo de escrita, e um diário de carreira ou portfólio de antes de os removermos: até você excluí-los ou excluir sua conta.",
         shareLinks: "Links de compartilhamento: até você desativar o link ou excluir sua conta.",
         savedJobs: "Vagas salvas: até você removê-las, ou 30 dias depois que a vaga for encerrada.",
         chromeJobs: "Vagas salvas pela extensão do Otto: até você removê-las ou excluir sua conta.",
@@ -223,7 +222,7 @@ export default {
         resumes:
           "Exclua qualquer currículo no estúdio quando quiser. O backup dele é apagado na hora; a cópia neste navegador fica em Excluídos recentemente por 30 dias, ou até você sair da conta ou esvaziar essa lista.",
         account:
-          "Exclua sua conta na <link>página da sua conta</link>. Isso remove na hora seu e-mail, registro de login, backups de currículos, candidaturas registradas e as preparações delas, perfil profissional, estilo de escrita, cartas e mensagens, vagas salvas, a conexão da extensão do Otto, links de compartilhamento, lembretes e escolhas de e-mail, registros de convite, feedback e registros de uso, e desconecta você em todos os dispositivos. Excluir sua conta cancela na hora seu plano pago ou seu teste, e você não será cobrado de novo. Só a impressão digital do teste mencionada acima permanece.",
+          "Exclua sua conta na <link>página da sua conta</link>. Isso remove na hora seu e-mail, registro de login, backups de currículos, candidaturas registradas e as preparações delas, perfil profissional, estilo de escrita, cartas e mensagens, diário de carreira, portfólio, vagas salvas, a conexão da extensão do Otto, links de compartilhamento, lembretes e escolhas de e-mail, registros de convite, feedback e registros de uso, e desconecta você em todos os dispositivos. Excluir sua conta cancela na hora seu plano pago ou seu teste, e você não será cobrado de novo. Só a impressão digital do teste mencionada acima permanece.",
         data: "Peça uma cópia dos seus dados, ou que eles sejam corrigidos ou excluídos, enviando um e-mail para <link>{email}</link>. Você também pode fazer uma reclamação à autoridade local de proteção de dados.",
       },
     },
@@ -265,7 +264,7 @@ export default {
     },
     service: {
       title: "O serviço",
-      asIs: "O {brand} permite que você revise, edite e personalize seu currículo e o baixe em PDF. Nós o oferecemos no estado em que se encontra. Trabalhamos muito para mantê-lo preciso e no ar, mas não podemos prometer que ele estará sempre livre de erros ou disponível.",
+      asIs: "O {brand} encontra vagas que combinam com seu currículo, preenche formulários de candidatura para você revisar e enviar, e permite que você revise, edite e personalize seu currículo e o baixe em PDF. Nós o oferecemos no estado em que se encontra. Trabalhamos muito para mantê-lo preciso e no ar, mas não podemos prometer que ele estará sempre livre de erros ou disponível.",
       guidance:
         "As verificações e sugestões do Otto são orientações, não uma garantia. O software de recrutamento varia de um empregador para outro, e nenhuma ferramenta pode prometer uma entrevista ou um emprego. Você decide o que vai no seu currículo, então leia cada sugestão antes de mantê-la.",
     },
@@ -293,7 +292,7 @@ export default {
     ai: {
       title: "As ferramentas de escrita com IA",
       intro:
-        "As ferramentas de IA (ajustes de linha, personalização, resumos, cartas de apresentação, mensagens de contato, respostas a perguntas de candidatura, preparação para entrevistas e Criar com o Otto) servem apenas para textos de busca de emprego.",
+        "As ferramentas de IA (ajustes de linha, personalização, resumos, cartas de apresentação, mensagens de contato, respostas a perguntas de candidatura e Criar com o Otto) servem apenas para textos de busca de emprego.",
       items: {
         explicit:
           "Não as use para criar conteúdo sexual, sexualmente explícito ou qualquer outro conteúdo NSFW (impróprio para o trabalho), de nenhum tipo.",
@@ -307,8 +306,8 @@ export default {
       title: "Planos e limites",
       includes: {
         title: "O que cada plano inclui",
-        free: "<b>Free:</b> o leitor básico para arquivos enviados, a visão do recrutador, edição à mão, {fixes} ajustes de linha por mês com o Otto (a ajuda com o resumo profissional conta como um), {resumes}, os formatos Classic e Compact, downloads em PDF, as {matches} vagas mais compatíveis e {applications} com o respectivo lembrete.",
-        paid: "<b>Pro e Max</b> adicionam mais ajustes de linha e o resto da ajuda de IA do Otto (personalização, cartas, respostas, preparação para entrevistas, Criar com o Otto, rascunhos do GitHub e leitura de arquivos enviados por IA), os outros formatos, downloads em Word, todas as vagas compatíveis com filtros e vagas salvas, links de compartilhamento, a verificação de direito de trabalho e portfólios. O {pro} e o teste guardam até {proResumes} currículos e acompanham até {proApplications} candidaturas; o {max} guarda até {maxResumes} e acompanha até {maxApplications}. Versões personalizadas contam como currículos.",
+        free: "<b>Free:</b> o leitor básico para arquivos enviados, a visão do recrutador, edição à mão, {fixes} ajustes de linha por mês com o Otto (a ajuda com o resumo profissional conta como um), {resumes}, os formatos Classic e Compact, downloads em PDF, as {matches} vagas mais compatíveis, sua compatibilidade nas vagas com o Otto para Chrome e {applications} com o respectivo lembrete.",
+        paid: "<b>Pro e Max</b> adicionam todas as vagas compatíveis com filtros e vagas salvas, o Preencher com o Otto e o Escrever com o Otto nos formulários de candidatura, mais ajustes de linha e o resto da ajuda de IA do Otto (personalização, cartas, respostas, Criar com o Otto, rascunhos do GitHub e leitura de arquivos enviados por IA), os outros formatos, downloads em Word, links de compartilhamento e a verificação de direito de trabalho. O {pro} e o teste guardam até {proResumes} currículos e acompanham até {proApplications} candidaturas; o {max} guarda até {maxResumes} e acompanha até {maxApplications}. Versões personalizadas contam como currículos.",
         ends: "<b>Se um plano pago terminar,</b> nada do que você criou é excluído. Você ainda pode abrir, editar e baixar tudo, e os links que você compartilhou continuam no ar, mas não pode adicionar mais até fazer upgrade de novo. Mudar para um plano menor funciona do mesmo jeito: currículos e candidaturas acima dos limites dele continuam lá, e você pode adicionar mais quando estiver abaixo deles.",
       },
       resumes: { one: "{count} currículo", other: "{count} currículos" },
@@ -339,8 +338,7 @@ export default {
         none: "Nenhum",
         features: {
           tailor: "Versões personalizadas",
-          letter:
-            "Cartas de apresentação, mensagens de contato, respostas e preparação para entrevistas",
+          letter: "Cartas de apresentação, mensagens de contato e respostas",
           fix: "Ajustes de linha",
           import: "Leituras por IA de um currículo enviado",
           draft: "Rascunhos do Criar com o Otto",
@@ -365,11 +363,11 @@ export default {
       prices:
         "O Pro custa {proMonth} por mês ou {proYear} por ano. O Max custa {maxMonth} por mês ou {maxYear} por ano. Os preços são em dólares americanos, mais os impostos aplicáveis onde você mora.",
       trial:
-        "Contas novas podem ter um teste de {days} dias do Pro por {price}, uma vez por pessoa. Você adiciona um cartão no checkout, e o valor de {price} (mais impostos aplicáveis) é cobrado quando o teste começa. Quando o teste termina, o Pro começa a {proMonth} por mês, a menos que você cancele antes. Durante o teste, um portfólio pode ser criado e pré-visualizado, mas ele só fica público num plano pago.",
+        "Contas novas podem ter um teste de {days} dias do Pro por {price}, uma vez por pessoa. Você adiciona um cartão no checkout, e o valor de {price} (mais impostos aplicáveis) é cobrado quando o teste começa. Quando o teste termina, o Pro começa a {proMonth} por mês, a menos que você cancele antes.",
       merchant:
         "{disclosure} Os <link>termos para compradores</link> dela também se aplicam à compra.",
       renewal:
-        "Um plano pago se renova a cada período escolhido até você cancelar. Cancele quando quiser na <link>página da sua conta</link>, e você continua com ele até o fim do período que pagou. Você pode subir do Pro para o Max no período de cobrança que já tem: sua assinatura muda na hora, então você nunca é cobrado duas vezes, e a diferença pelo resto do período é cobrada na hora. Durante o teste do Pro, você pode começar o Max em vez disso: o teste termina imediatamente, o preço cheio do Max para o período que você escolher (mais impostos aplicáveis) é cobrado na hora no cartão cadastrado, e a cobrança de {price} do teste não é descontada. Para mudar para o Pro, ou entre mensal e anual, cancele e escolha o novo plano quando o período atual terminar. Se você voltar para o Free, seu portfólio publicado sai do ar, e os dados dele ficam guardados caso você volte.",
+        "Um plano pago se renova a cada período escolhido até você cancelar. Cancele quando quiser na <link>página da sua conta</link>, e você continua com ele até o fim do período que pagou. Você pode subir do Pro para o Max no período de cobrança que já tem: sua assinatura muda na hora, então você nunca é cobrado duas vezes, e a diferença pelo resto do período é cobrada na hora. Durante o teste do Pro, você pode começar o Max em vez disso: o teste termina imediatamente, o preço cheio do Max para o período que você escolher (mais impostos aplicáveis) é cobrado na hora no cartão cadastrado, e a cobrança de {price} do teste não é descontada. Para mudar para o Pro, ou entre mensal e anual, cancele e escolha o novo plano quando o período atual terminar.",
       credit:
         "Um plano pago {pro} ou {max}, fora do período de teste, pode adicionar crédito pré-pago, de {min} a {maxUsd} por vez, em dólares inteiros, mais impostos aplicáveis. Ele paga a ajuda de IA só quando a cota mensal dessa ajuda, ou o orçamento de IA, acaba, pelos preços mostrados no momento do uso. O crédito é pré-pago e não é reembolsável depois de usado. Ele não expira enquanto sua conta existir, só pode ser usado enquanto você estiver num plano pago e é removido quando sua conta é excluída.",
       failed:
@@ -449,7 +447,7 @@ export default {
     },
     title: "Política de uso aceitável",
     intro:
-      "O {brand} ajuda as pessoas na busca de emprego: revisar e melhorar currículos, personalizá-los para uma vaga, escrever cartas de apresentação e respostas a perguntas de candidatura, se preparar para entrevistas, encontrar vagas e criar uma página de portfólio. Esta política diz para que ele pode e não pode ser usado. Ela faz parte dos nossos <link>termos de serviço</link>.",
+      "O {brand} ajuda as pessoas na busca de emprego: encontrar vagas que combinam com o currículo, preencher formulários de candidatura, escrever respostas a perguntas de candidatura e cartas de apresentação, e revisar, melhorar e personalizar currículos. Esta política diz para que ele pode e não pode ser usado. Ela faz parte dos nossos <link>termos de serviço</link>.",
     purpose: {
       title: "Para que servem as ferramentas de IA",
       body: "As ferramentas de escrita com IA escrevem e melhoram textos de busca de emprego a partir do seu próprio currículo e das vagas que você fornece. Use-as apenas para isso.",
@@ -470,7 +468,7 @@ export default {
     },
     enforcement: {
       title: "Como aplicamos esta política",
-      body: "A IA é instruída a escrever apenas textos profissionais de busca de emprego e a recusar ou deixar de fora qualquer coisa que esta política proíba. Verificações automáticas de segurança também bloqueiam conteúdo sexual ou explícito no que o Otto escreve e em páginas públicas (portfólios e links de currículo compartilhados). Podemos remover conteúdo que viole esta política e suspender ou encerrar a conta que o criou.",
+      body: "A IA é instruída a escrever apenas textos profissionais de busca de emprego e a recusar ou deixar de fora qualquer coisa que esta política proíba. Verificações automáticas de segurança também bloqueiam conteúdo sexual ou explícito no que o Otto escreve e em links de currículo compartilhados. Podemos remover conteúdo que viole esta política e suspender ou encerrar a conta que o criou.",
     },
     models: {
       title: "A IA por trás",

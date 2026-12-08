@@ -49,7 +49,7 @@ export default {
       },
       pay: {
         title: "Promises easy or guaranteed money",
-        why: "\"No experience needed\" is normal for entry-level work. Paired with high or guaranteed pay, it's a common lure.",
+        why: '"No experience needed" is normal for entry-level work. Paired with high or guaranteed pay, it\'s a common lure.',
       },
       urgency: {
         title: "Rushes you",
@@ -61,7 +61,7 @@ export default {
       },
       riskyRole: {
         title: "A role scammers often use",
-        why: "Reshipping packages, mystery shopping and \"payment agent\" jobs are often used to move stolen goods or money, and you can end up liable.",
+        why: 'Reshipping packages, mystery shopping and "payment agent" jobs are often used to move stolen goods or money, and you can end up liable.',
       },
     },
     next: {
@@ -69,9 +69,11 @@ export default {
       steps: {
         site: "Find the job on the company's own careers page, by typing the address yourself, not from a link in the post.",
         call: "Call or email the company using contact details from its own website, and ask if the role and recruiter are real.",
-        search: "Search the company name with \"scam\" or \"reviews\".",
-        never: "Never pay, buy equipment, deposit a check for them, or share ID or bank details before a signed offer.",
-        report: "If it's fake, report it to the job site and to your country's fraud service (in the US, ReportFraud.ftc.gov).",
+        search: 'Search the company name with "scam" or "reviews".',
+        never:
+          "Never pay, buy equipment, deposit a check for them, or share ID or bank details before a signed offer.",
+        report:
+          "If it's fake, report it to the job site and to your country's fraud service (in the US, ReportFraud.ftc.gov).",
       },
     },
     sampleText:
@@ -92,7 +94,7 @@ export default {
     common: {
       question: "What's the most common job scam?",
       answer:
-        "A fake offer for remote work after a chat-app \"interview\", followed by a check to buy equipment. The check bounces after you've sent money to the \"vendor\".",
+        'A fake offer for remote work after a chat-app "interview", followed by a check to buy equipment. The check bounces after you\'ve sent money to the "vendor".',
     },
     paid: {
       question: "I already paid or shared details. What now?",
@@ -101,13 +103,14 @@ export default {
     },
     stored: {
       question: "Is the text I paste stored?",
-      answer: "No. The check runs in your browser, and the text never leaves it. You don't need an account.",
+      answer:
+        "No. The check runs in your browser, and the text never leaves it. You don't need an account.",
     },
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "Looking for real jobs? Otto ranks them for your resume.",
-    cta: "Open the studio",
-    note: "Building, checking and PDF downloads are free.",
+    title: "Not sure about a job post? See your match on it as you read.",
+    cta: "Add Otto to Chrome",
+    note: "The extension shows your match on any job post and fills in the application.",
   },
 } as const;

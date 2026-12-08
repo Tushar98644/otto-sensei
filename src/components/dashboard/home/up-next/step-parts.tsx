@@ -51,6 +51,13 @@ function StepTarget({
   className: string;
   children: ReactNode;
 }) {
+  if (view.href && view.external) {
+    return (
+      <a href={view.href} target="_blank" rel="noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  }
   return view.href ? (
     <Link href={view.href} className={className}>
       {children}

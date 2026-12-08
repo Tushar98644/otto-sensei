@@ -22,7 +22,8 @@ export default {
     hours: "Stunden pro Woche",
     days: "Tage pro Woche",
     weeks: "Bezahlte Wochen im Jahr",
-    weeksHint: "52, wenn dein Urlaub bezahlt ist. Zieh die Wochen ab, für die du nicht bezahlt wirst.",
+    weeksHint:
+      "52, wenn dein Urlaub bezahlt ist. Zieh die Wochen ab, für die du nicht bezahlt wirst.",
     periods: {
       hour: "Stunde",
       day: "Tag",
@@ -113,7 +114,8 @@ export default {
       partTime: {
         questionHour: "Wie viel sind {amount} pro Stunde in Teilzeit?",
         questionYear: "Wie viel pro Stunde sind {amount} im Jahr in Teilzeit?",
-        answer: "Bei {hours} Stunden pro Woche und 52 Wochen sind es {answer}. Die Tabelle oben zeigt andere Stunden.",
+        answer:
+          "Bei {hours} Stunden pro Woche und 52 Wochen sind es {answer}. Die Tabelle oben zeigt andere Stunden.",
       },
       month: {
         question: "Wie viel ist das im Monat?",
@@ -124,8 +126,8 @@ export default {
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Du willst mehr verdienen? Fang bei deinem Lebenslauf an.",
-    cta: "Studio öffnen",
-    note: "Erstellen, Prüfen und PDF-Downloads sind kostenlos.",
+    title: "Mehr Stundenlohn im Blick? Finde Jobs, die zu deinem Lebenslauf passen.",
+    cta: "Jobs ansehen, die zu deinem Lebenslauf passen",
+    note: "Otto findet jeden Tag Jobs, die zu deinem Lebenslauf passen.",
   },
 } satisfies Translation<Messages["salaryCalculator"]>;

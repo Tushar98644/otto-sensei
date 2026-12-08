@@ -113,7 +113,8 @@ export default {
       partTime: {
         questionHour: "Combien font {amount} de l'heure à temps partiel ?",
         questionYear: "Combien de l'heure font {amount} par an à temps partiel ?",
-        answer: "À {hours} heures par semaine sur 52 semaines, cela fait {answer}. Le tableau ci-dessus montre d'autres horaires.",
+        answer:
+          "À {hours} heures par semaine sur 52 semaines, cela fait {answer}. Le tableau ci-dessus montre d'autres horaires.",
       },
       month: {
         question: "Combien ça fait par mois ?",
@@ -124,8 +125,8 @@ export default {
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Tu vises mieux payé ? Commence par ton CV.",
-    cta: "Ouvrir le studio",
-    note: "Créer, vérifier et télécharger en PDF est gratuit.",
+    title: "Tu vises mieux payé ? Trouve des offres qui correspondent à ton CV.",
+    cta: "Voir les offres qui correspondent à ton CV",
+    note: "Otto trouve chaque jour des offres qui correspondent à ton CV.",
   },
 } satisfies Translation<Messages["salaryCalculator"]>;

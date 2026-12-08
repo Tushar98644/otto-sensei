@@ -19,7 +19,7 @@ export default {
     eyebrow: "Compare",
     title: "How {brand} compares",
     intro:
-      "{short} doesn't stop at the resume: it carries on through the jobs, the applications and the interviews. Here is how it compares, tool by tool.",
+      "{short} doesn't stop at the resume: it carries on to the jobs and the job posts. Here is how it compares, tool by tool.",
     facts:
       "Facts about each product come from its own website, as of <link>{month}</link>, with a link to every source on each page.",
     listTitle: "{brand} vs the others",
@@ -28,7 +28,7 @@ export default {
   pipeline: {
     title: "More than a resume checker",
     intro:
-      "{brand} is your whole job hunt in one account, from the first resume check to the interview.",
+      "{brand} is your job hunt in one account: a resume that hiring software reads, jobs that fit it every day and a Chrome extension that shows your match on any job post.",
     steps: {
       check: {
         title: "Check your resume",
@@ -38,28 +38,16 @@ export default {
         title: "Find jobs that fit",
         text: "Open jobs from companies' own sites, read daily and ranked for your resume.",
       },
-      tailor: {
-        title: "Tailor every application",
-        text: "A copy of your resume for each job, plus cover letters and outreach.",
-      },
-      track: {
-        title: "Track it from your inbox",
-        text: "Applications on one board that move by themselves from your job emails.",
-      },
-      prep: {
-        title: "Prep for interviews",
-        text: "Likely questions and stories from your own resume, for each interview.",
-      },
-      share: {
-        title: "Share a portfolio",
-        text: "A portfolio site made from your resume, at your own link.",
+      extension: {
+        title: "Match on any job post",
+        text: "The Chrome extension shows your match on a job post as you read it, and fills in the application.",
       },
     },
   },
   page: {
     eyebrow: "{name} alternative",
     intro:
-      "{brand} is your whole job hunt in one account: a resume that hiring software reads, jobs ranked for it, applications that track themselves and prep for every interview.",
+      "{brand} is your job hunt in one account: a resume that hiring software reads, jobs that fit it every day and a Chrome extension that shows your match on any job post.",
     tryTitle: "Try it on your resume",
     matchCheck: "Run the free match check",
     noSignIn: "Free, with no sign-in.",

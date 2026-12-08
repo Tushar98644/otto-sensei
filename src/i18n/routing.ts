@@ -34,7 +34,6 @@ export const APP_SECTIONS = [
 const OUTSIDE_LANG = new Set([
   "api",
   "auth",
-  "p",
   "_next",
   "brand",
   "email",
@@ -42,8 +41,6 @@ const OUTSIDE_LANG = new Set([
   "formats",
   "guides",
   "home",
-  "portfolio-shots",
-  "portfolio-templates",
 ]);
 
 // App-level metadata routes; files at public/'s root have extensions the matcher in src/proxy.ts already skips.

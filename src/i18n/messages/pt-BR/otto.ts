@@ -6,7 +6,7 @@ export default {
   comesWithPro: {
     fix: "Mais ajustes de linha vêm com o Pro.",
     tailor: "Personalizar vem com o Pro.",
-    letter: "Cartas, mensagens de contato, respostas e preparação para entrevistas vêm com o Pro.",
+    letter: "Cartas, mensagens de contato e respostas vêm com o Pro.",
     import: "A leitura com IA de arquivos enviados vem com o Pro.",
     draft: "Criar rascunhos comigo vem com o Pro.",
     github: "Rascunhos do GitHub vêm com o Pro.",
@@ -19,7 +19,6 @@ export default {
     jobs: "Filtros, vagas salvas e todas as compatíveis vêm com o Pro.",
     share: "Links de compartilhamento vêm com o Pro.",
     eligibility: "Verificar de onde uma vaga pode contratar vem com o Pro.",
-    portfolio: "Um site de portfólio no seu próprio link vem com o Pro.",
   },
   resumes: { one: "{count} currículo", other: "{count} currículos" },
   applications: { one: "{count} candidatura", other: "{count} candidaturas" },

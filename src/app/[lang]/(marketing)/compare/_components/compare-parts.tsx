@@ -13,10 +13,7 @@ type PipelineWords = CompareMessages["pipeline"];
 const PIPELINE: readonly (keyof PipelineWords["steps"])[] = [
   "check",
   "jobs",
-  "tailor",
-  "track",
-  "prep",
-  "share",
+  "extension",
 ];
 
 export function PipelineStrip({ t, className }: { t: PipelineWords; className?: string }) {

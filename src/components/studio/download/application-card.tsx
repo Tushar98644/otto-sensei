@@ -1,12 +1,11 @@
 "use client";
 
-import { FileText, MessagesSquare, PanelsTopLeft, Search, Target } from "lucide-react";
+import { FileText, PanelsTopLeft, Search, Target } from "lucide-react";
 import Link from "next/link";
 import { useProTools } from "@/components/account/pro-tools";
 import { useMe } from "@/components/account/use-me";
 import { MarkApplied, useCopyApplication } from "@/components/dashboard/applications/mark-applied";
 import { StatusIcon } from "@/components/dashboard/applications/status-menu";
-import { prepHref } from "@/components/dashboard/applications/view";
 import { ROUTES } from "@/components/site/routes";
 import { requestLetterFor } from "@/components/studio/tailor/letter-request";
 import { loadResult } from "@/components/studio/tailor/session";
@@ -105,29 +104,15 @@ function TailoredCopyCard({ resume }: { resume: Resume }) {
           <MarkApplied resume={resume} />
         )}
       </div>
-      <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
-        {letter ? null : tailoredHere ? (
+      {letter || !tailoredHere ? null : (
+        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
           <Button variant="ghost" onClick={writeLetter}>
             <FileText aria-hidden />
             {t.writeLetter}
             {proBadge}
           </Button>
-        ) : (
-          <Link href={ROUTES.dashboardLetters} className={buttonClasses({ variant: "ghost" })}>
-            <FileText aria-hidden />
-            {t.writeLetter}
-            {proBadge}
-          </Link>
-        )}
-        <Link
-          href={application ? prepHref(application.id) : ROUTES.dashboardInterview}
-          className={buttonClasses({ variant: "ghost" })}
-        >
-          <MessagesSquare aria-hidden />
-          {application?.hasPrep ? t.openPrep : t.prepare}
-          {application?.hasPrep ? null : proBadge}
-        </Link>
-      </div>
+        </div>
+      )}
     </Card>
   );
 }

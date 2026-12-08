@@ -20,7 +20,8 @@ export default {
     unit: "En",
     units: { days: "Días", weeks: "Semanas", months: "Meses" },
     countFirstDay: "Contar el día de la renuncia como día 1",
-    countFirstDayHint: "Algunas empresas cuentan así el preaviso, y termina un día antes. Revisa tu contrato o convenio.",
+    countFirstDayHint:
+      "Algunas empresas cuentan así el preaviso, y termina un día antes. Revisa tu contrato o convenio.",
     result: {
       title: "Tu último día de trabajo",
       calendar: {
@@ -31,7 +32,8 @@ export default {
         one: "{count} día laborable, de lunes a viernes",
         other: "{count} días laborables, de lunes a viernes",
       },
-      weekend: "Cae en fin de semana, así que tu último día en la oficina puede ser el viernes anterior. Pregunta a RR. HH.",
+      weekend:
+        "Cae en fin de semana, así que tu último día en la oficina puede ser el viernes anterior. Pregunta a RR. HH.",
       note: "No se restan los festivos. Tu contrato decide cómo se cuenta el preaviso.",
     },
     empty: "Elige el día de la renuncia y un preaviso.",
@@ -66,8 +68,8 @@ export default {
   },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
-    title: "¿Te vas a algo mejor? Prepara tu currículum.",
-    cta: "Abrir el estudio",
-    note: "Crear, revisar y descargar en PDF es gratis.",
+    title: "¿Te vas a algo mejor? Mira empleos que encajan con tu currículum.",
+    cta: "Ver empleos que encajan con tu currículum",
+    note: "Otto encuentra cada día empleos que encajan con tu currículum.",
   },
 } satisfies Translation<Messages["noticePeriod"]>;

@@ -105,8 +105,8 @@ describe("the dashboard layout", () => {
     expect(await redirectFor("/dashboard/jobs?resume=r1")).toBe(
       `/api/auth/expired?next=${encodeURIComponent("/dashboard/jobs?resume=r1")}`,
     );
-    expect(await redirectFor("/dashboard/portfolio")).toBe(
-      `/api/auth/expired?next=${encodeURIComponent("/dashboard/portfolio")}`,
+    expect(await redirectFor("/dashboard/jobs")).toBe(
+      `/api/auth/expired?next=${encodeURIComponent("/dashboard/jobs")}`,
     );
   });
 

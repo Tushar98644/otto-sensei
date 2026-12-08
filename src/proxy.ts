@@ -82,9 +82,9 @@ function devSession(request: NextRequest): SessionUpdate {
   };
 }
 
-// API routes refresh the session themselves; refreshing here too would double it. Portfolios (/p/) never read it.
+// API routes refresh the session themselves; refreshing here too would double it.
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\\.ico|icon|apple-icon|opengraph-image|robots\\.txt|sitemap\\.xml|api/|p/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|woff2?|ttf|otf)$).*)",
+    "/((?!_next/static|_next/image|favicon\\.ico|icon|apple-icon|opengraph-image|robots\\.txt|sitemap\\.xml|api/|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|woff2?|ttf|otf)$).*)",
   ],
 };

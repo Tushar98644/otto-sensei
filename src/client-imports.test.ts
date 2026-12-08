@@ -71,11 +71,7 @@ describe("code a page loads before anyone clicks", () => {
     ).not.toEqual([]);
   });
 
-  it.each([
-    "components/studio/studio-shell.tsx",
-    "components/portfolio/portfolio-page.tsx",
-    "components/dashboard/applications/prep/interview-prep-page.tsx",
-  ])("%s loads no zod", (entry) => {
+  it.each(["components/studio/studio-shell.tsx"])("%s loads no zod", (entry) => {
     expect(pathsTo(entry, zod)).toEqual([]);
   });
 
@@ -94,17 +90,7 @@ describe("code a page loads before anyone clicks", () => {
     );
   });
 
-  it("the portfolio view loads no PDF font tables", () => {
-    const fonts = (module: string) =>
-      module === "lib/pdf/text.ts" || module === "lib/pdf/coverage.ts";
-    expect(pathsTo("lib/portfolio/view.ts", fonts)).toEqual([]);
-  });
-
   it.each([
-    [
-      "components/dashboard/letters/letters-page.tsx",
-      "components/dashboard/letters/write-dialog.tsx",
-    ],
     [
       "components/dashboard/applications/hub/application-hub.tsx",
       "components/dashboard/letters/write-dialog.tsx",
@@ -116,10 +102,6 @@ describe("code a page loads before anyone clicks", () => {
     [
       "components/dashboard/applications/applications-page.tsx",
       "components/dashboard/applications/application-dialog.tsx",
-    ],
-    [
-      "components/dashboard/interview/interview-home.tsx",
-      "components/dashboard/interview/prepare-dialog.tsx",
     ],
     ["components/dashboard/sidebar.tsx", "components/feedback/feedback-dialog.tsx"],
     ["components/studio/account-menu.tsx", "components/feedback/feedback-dialog.tsx"],

@@ -54,8 +54,8 @@ export default {
   },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
-    title: "Veja o que o software vê.",
-    cta: "Revisar meu currículo",
-    note: "Revisar e baixar PDFs é grátis. O Pro e o Max somam mais ajuda do Otto.",
+    title: "Veja sua compatibilidade em qualquer vaga.",
+    cta: "Adicionar o Otto ao Chrome",
+    note: "A extensão mostra sua compatibilidade em qualquer vaga e preenche a candidatura.",
   },
 } satisfies Translation<Messages["jobMatch"]>;

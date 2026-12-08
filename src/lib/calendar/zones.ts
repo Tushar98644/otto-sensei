@@ -48,7 +48,7 @@ export function wallTime(at: number, zone: string): WallTime {
 }
 
 // Minutes east of UTC at that instant ("+330" for India, "-300" for New York in winter).
-export function offsetAt(at: number, zone: string): number {
+function offsetAt(at: number, zone: string): number {
   const wall = parts(at, zone);
   const read = Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute, wall.second);
   return Math.round((read - Math.floor(at / 1000) * 1000) / MINUTE_MS);

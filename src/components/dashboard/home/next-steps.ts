@@ -5,27 +5,25 @@ import { lintResume } from "@/lib/lint/bullets";
 import { firstWeakLine } from "@/lib/lint/weak-lines";
 import { resumeTitle } from "@/lib/resume/ops";
 import type { Resume } from "@/lib/resume/schema";
-import type { SetupItem, WeakLineState, WeakLineTarget } from "@/lib/setup/checklist";
+import type { SetupItem, WeakLineTarget } from "@/lib/setup/checklist";
 import type { DashboardMessages } from "../i18n";
 
 export const UP_NEXT_ROWS = 4;
 export const INTERVIEW_DAYS = 7;
 const INTERVIEW_ROWS = 2;
 
-export type SetupStepId = "work" | "looking_for" | "weak_line";
+export type SetupStepId = "looking_for" | "extension" | "matches";
 
 export type FixTarget = WeakLineTarget & { title: string; lines: number; remember: boolean };
 export type TailorTarget = { resumeId: string; company: string; ran: boolean };
-export type MatchCounts = { strong: number; newToday: number };
 
 export type NextStep =
   | { kind: "upload" }
-  | { kind: "interview"; application: Application; prepped: boolean }
+  | { kind: "interview"; application: Application }
   | { kind: "follow_up"; due: Application[] }
   | ({ kind: "fix" } & FixTarget)
   | ({ kind: "tailor" } & TailorTarget)
-  | { kind: "setup"; id: SetupStepId }
-  | ({ kind: "matches" } & MatchCounts);
+  | { kind: "setup"; id: SetupStepId };
 
 export type NextStepFacts = {
   now: number;
@@ -33,8 +31,7 @@ export type NextStepFacts = {
   applications: readonly Application[];
   fix: FixTarget | null;
   tailor: TailorTarget | null;
-  setup: { items: readonly SetupItem[]; weakLine: WeakLineState["status"] } | null;
-  matches: MatchCounts | null;
+  setup: { items: readonly SetupItem[] } | null;
 };
 
 function startOfDay(time: number): number {
@@ -70,7 +67,7 @@ export function followUpsDue(applications: readonly Application[], now: number):
     .sort((a, b) => (a.followUpAt ?? 0) - (b.followUpAt ?? 0));
 }
 
-// Dated things first, then work in progress, then setup, then news.
+// Dated things first, then the first-run steps in order, then work in progress.
 export function nextSteps(facts: NextStepFacts): NextStep[] {
   const steps: NextStep[] = [];
   if (facts.ownResumes === 0) steps.push({ kind: "upload" });
@@ -78,21 +75,17 @@ export function nextSteps(facts: NextStepFacts): NextStep[] {
     0,
     INTERVIEW_ROWS,
   )) {
-    steps.push({ kind: "interview", application, prepped: application.hasPrep });
+    steps.push({ kind: "interview", application });
   }
   const due = followUpsDue(facts.applications, facts.now);
   if (due.length > 0) steps.push({ kind: "follow_up", due });
-  if (facts.fix) steps.push({ kind: "fix", ...facts.fix });
-  if (facts.tailor) steps.push({ kind: "tailor", ...facts.tailor });
   for (const item of facts.setup?.items ?? []) {
+    // With no resume yet, the upload above is the first step.
     if (item.done || item.id === "resume") continue;
-    // An open weak line is the fix row above; with no resume yet, the upload covers it.
-    if (item.id === "weak_line" && facts.setup?.weakLine !== "no_lines") continue;
     steps.push({ kind: "setup", id: item.id });
   }
-  if (facts.matches && facts.matches.strong > 0 && facts.matches.newToday > 0) {
-    steps.push({ kind: "matches", ...facts.matches });
-  }
+  if (facts.fix) steps.push({ kind: "fix", ...facts.fix });
+  if (facts.tailor) steps.push({ kind: "tailor", ...facts.tailor });
   return steps.slice(0, UP_NEXT_ROWS);
 }
 

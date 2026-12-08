@@ -137,15 +137,9 @@ export default {
       other: "Your resume names {found} of the {count} skills this post names. Here's where.",
     },
   },
-  studio: {
-    title: "Take both to the studio",
-    opens: {
-      file: "The free studio reads your file",
-      sample: "The free studio opens with the sample resume",
-      pasted: "The free studio opens with the resume you pasted",
-    },
-    body: "{opens} and keeps this job post for Tailor. Fix lines by hand or with Otto ({fixes} line fixes a month free) and download a clean PDF. On Pro, Otto tailors your resume to this job.",
-    cta: "Fix these lines with Otto",
-    failed: "The studio didn't open. Check your connection, then try again.",
+  extension: {
+    title: "Check any job post as you read it",
+    body: "The Chrome extension shows your match on a job post while you browse, and Fill with Otto fills in the application.",
+    cta: "Add Otto to Chrome",
   },
 } as const;

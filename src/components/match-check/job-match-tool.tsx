@@ -27,7 +27,7 @@ import type { StudioHandoff } from "./open-studio";
 import { ResumeCard } from "./resume-card";
 import { readResumeFile, type UploadState } from "./resume-upload";
 import type { SampleTexts } from "./sample";
-import { StudioCta } from "./studio-cta";
+import { ExtensionCta } from "./extension-cta";
 import { TextHint } from "./text-hint";
 import { useJobLink } from "./use-job-link";
 
@@ -316,12 +316,7 @@ export function JobMatchTool({
               {t.stale.body}
             </Alert>
           ) : null}
-          <MatchResult
-            check={result.check}
-            t={t}
-            format={format}
-            footer={<StudioCta handoff={result.handoff} t={t} format={format} />}
-          />
+          <MatchResult check={result.check} t={t} format={format} footer={<ExtensionCta t={t} />} />
         </div>
       ) : null}
     </div>

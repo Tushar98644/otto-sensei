@@ -45,7 +45,7 @@ describe("the public pages' footer", () => {
       }
     }
     const product = (await siteFooterColumns("en"))[0]?.links.map((link) => link.href);
-    expect(product).toEqual(["/#how", "/#jobs", "/#chrome", "/interview-prep", "/pricing"]);
+    expect(product).toEqual(["/#how", "/#jobs", "/#chrome", "/pricing"]);
   });
 
   it("keeps who takes the payments and the language links", async () => {

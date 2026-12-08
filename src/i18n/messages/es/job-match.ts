@@ -54,8 +54,8 @@ export default {
   },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
-    title: "Mira lo que ve el software.",
-    cta: "Revisar mi currículum",
-    note: "Revisar y descargar PDF es gratis. Pro y Max suman más ayuda de Otto.",
+    title: "Mira tu compatibilidad en cualquier oferta.",
+    cta: "Añadir Otto a Chrome",
+    note: "La extensión muestra tu compatibilidad en cualquier oferta y rellena la solicitud.",
   },
 } satisfies Translation<Messages["jobMatch"]>;

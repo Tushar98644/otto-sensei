@@ -9,9 +9,7 @@ const SRC = path.join(process.cwd(), "src");
 const APP = path.join(SRC, "app");
 const SCREENS = new Set(["page.tsx", "not-found.tsx", "error.tsx", "loading.tsx", "template.tsx"]);
 
-// Public portfolios draw in their design's own fonts.
-const OWN_FONTS = new Set(["p/[slug]/page.tsx"]);
-const ROOT_LAYOUTS = ["[lang]/layout.tsx", "p/[slug]/layout.tsx"];
+const ROOT_LAYOUTS = ["[lang]/layout.tsx"];
 
 function screens(dir: string): string[] {
   return readdirSync(path.join(APP, dir), { withFileTypes: true }).flatMap((entry) => {
@@ -50,14 +48,12 @@ function fontSource(file: string): string | null {
 }
 
 describe("the app's fonts", () => {
-  it("reach every screen through a layout below the root, so /p preloads none of them", () => {
-    const missing = screens(".")
-      .filter((file) => !OWN_FONTS.has(file))
-      .filter((file) => fontSource(file) === null);
+  it("reach every screen through a layout below the root", () => {
+    const missing = screens(".").filter((file) => fontSource(file) === null);
     expect(missing).toEqual([]);
   });
 
-  it("are left out of the root layouts and the document they share with /p", () => {
+  it("are left out of the root layout and the document", () => {
     for (const file of [
       ...ROOT_LAYOUTS.map((layout) => path.join(APP, layout)),
       path.join(SRC, "components/site/root-document.tsx"),
@@ -117,30 +113,13 @@ function fontLoads(source: string): { calls: number; unpreloaded: number } {
 
 const fromSrc = (file: string) => path.relative(SRC, file);
 
-// /p carries its own root layout and the global error, then its page and its not-found.
-const PORTFOLIO_ROOT = ["p/[slug]/layout.tsx", "global-error.tsx"];
-const PORTFOLIO = ["p/[slug]/page.tsx", "p/[slug]/not-found.tsx"];
-
-describe("/p's HTML", () => {
-  it("preloads no app fonts: nothing it is built from loads the app's fonts or preloads a font", () => {
-    const modules = modulesOf([...PORTFOLIO_ROOT, ...PORTFOLIO]);
-    expect(modules.has(path.join(SRC, "components/site/site-fonts.tsx"))).toBe(false);
-    const preloading = [...modules]
-      .filter(([, source]) => {
-        const { calls, unpreloaded } = fontLoads(source);
-        return calls > unpreloaded;
-      })
-      .map(([file]) => fromSrc(file));
-    expect(preloading).toEqual([]);
-  });
-
+describe("the not-found pages", () => {
   it("gets no font stylesheet from the not-found pages, which draw in faces the root CSS declares", () => {
     const modules = modulesOf([
-      ...PORTFOLIO_ROOT,
+      "global-error.tsx",
       ...ROOT_LAYOUTS,
       "global-not-found.tsx",
       "[lang]/not-found.tsx",
-      "p/[slug]/not-found.tsx",
     ]);
     const loaders = [...modules].filter(([, source]) => fontLoads(source).calls > 0);
     expect(loaders.map(([file]) => fromSrc(file))).toEqual([]);

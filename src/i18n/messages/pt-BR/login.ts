@@ -13,7 +13,6 @@ export default {
     trial: "Entre para começar seu teste",
     upgrade: "Entre para fazer o upgrade",
     jobs: "Entre para ver suas vagas compatíveis",
-    portfolio: "Entre para criar seu portfólio",
   },
   otto: "Use o Google, ou eu envio um código de 6 dígitos para o seu e-mail. Nenhuma senha para lembrar.",
   studio: "Só quer revisar um currículo? <link>Abra o estúdio</link>. Não precisa de conta.",

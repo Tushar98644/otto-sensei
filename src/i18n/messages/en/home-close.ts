@@ -1,33 +1,14 @@
-// The home page's day timeline, pricing, closing call to action, nav and footer.
+// The home page's pricing, closing call to action, nav and footer.
 export default {
   cta: {
-    check: "Check my resume",
+    check: "Add my resume",
     continueWith: "Continue with {title}",
-  },
-  day: {
-    eyebrow: "A day with Otto",
-    title: "Start your day with jobs that fit.",
-    dim: "Each next step, drafted for you to check.",
-    lead: "<b>One short list each day.</b> Otto finds the jobs that fit you and drafts the next steps. You check each draft, change what you like, then send.",
-    sample: "Sample day",
-    // The company names come from close-sample.ts.
-    steps: {
-      checked: { title: "Resume checked", text: "Two lines fixed" },
-      jobs: { title: "6 new jobs that fit", text: "Top 3 tailored" },
-      filled: { title: "{company} form filled", text: "You pressed Submit" },
-      interview: { title: "{company} interview", text: "Prep pack ready" },
-    },
-    done: "Done",
-    next: "Next",
-    now: "Now",
-    progress: "Done today <b>{done} of {total}</b>",
-    caption: "Sample data. Tailoring, form filling and interview prep packs are part of {plans}.",
   },
   pricing: {
     eyebrow: "Pricing",
     title: "Start free.",
     dim: "Pay when the hunt gets busy.",
-    lead: "<b>{free} covers the resume check and your {matches} closest jobs.</b> {pro} adds tailoring, letters and follow-ups.",
+    lead: "<b>{free} covers the resume check and your {matches} closest jobs.</b> {pro} adds every job match, Fill with Otto and Draft with Otto in Chrome, and tailoring.",
     trialLead: "Try {pro} for {days} days for {price}.",
     compare: "Compare every plan",
     audience: {
@@ -54,9 +35,9 @@ export default {
         one: "<b>{count}</b> tailored resume",
         other: "<b>{count}</b> tailored resumes",
       },
-      letters: "<b>{count}</b> letters, follow-ups and prep packs",
+      fill: "<b>Fill with Otto</b> and <b>Draft with Otto</b> on application forms",
       everyMatch: "<b>Every</b> job match, with filters",
-      proFiles: "{resumes}, Word files, portfolio site",
+      proFiles: "{resumes} and Word files",
       everything: "Everything in {plan}, and more:",
       resumes: { one: "{count} resume", other: "{count} resumes" },
       templates: { one: "{count} template", other: "{count} templates" },
@@ -73,9 +54,10 @@ export default {
   },
   closing: {
     otterAlt: "Otto the otter",
-    title: "Know what to do today.",
-    lead: "Start with a free resume check. <b>No card needed.</b>",
-    sample: "See a sample day",
+    title: "Let Otto find your next job.",
+    lead: "Add your resume once, then install the extension. <b>No card needed.</b>",
+    add: "Add my resume",
+    extension: "Get the Chrome extension",
   },
   footer: {
     tagline: "Your whole job hunt, in one place. Otto drafts. You decide.",

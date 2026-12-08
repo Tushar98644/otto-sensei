@@ -38,9 +38,9 @@ describe("OttoWorking", () => {
   });
 
   it("once shown, keeps Otto out of the accessibility tree and says what he's doing", () => {
-    const html = renderToStaticMarkup(<OttoWorking task="interview" delayMs={0} />);
+    const html = renderToStaticMarkup(<OttoWorking task="letter" delayMs={0} />);
     expect(html).toMatch(/<span aria-hidden="true"[^>]*><svg[^>]*role="img"/);
-    expect(html).toMatch(new RegExp(`<p role="status"[^>]*>${OTTO.working.interview}</p>`));
+    expect(html).toMatch(new RegExp(`<p role="status"[^>]*>${OTTO.working.letter}</p>`));
   });
 
   it("takes the pose for the job and the small size for dialogs", () => {

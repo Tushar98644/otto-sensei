@@ -6,7 +6,7 @@ export default {
   meta: {
     title: "Tarifs et forfaits : {free}, {pro} et {max}",
     description:
-      "Vérifie, corrige et télécharge un CV en PDF gratuitement. {pro} coûte {proPrice} par mois pour l'adaptation, les lettres de motivation et tous les formats ; {max} coûte {maxPrice}. {close}",
+      "Free montre tes offres les plus compatibles. {pro} coûte {proPrice} par mois pour toutes les offres compatibles et Remplir avec Otto sur les formulaires ; {max} coûte {maxPrice}. {close}",
     trialClose: "Essaie {pro} pendant {days} jours pour {trialPrice}.",
   },
   prices: {
@@ -29,8 +29,7 @@ export default {
   features: {
     fix: "corrections de ligne",
     tailor: "versions adaptées",
-    letter:
-      "lettres de motivation, messages de prise de contact, réponses et préparations d'entretien",
+    letter: "lettres de motivation, messages de prise de contact et réponses",
     import: "lectures par IA d'un CV importé",
     draft: "brouillons « Créer avec Otto »",
     github: "brouillons de projets GitHub",
@@ -61,7 +60,7 @@ export default {
     title: "Gratuit pour l'essentiel.",
     titleEm: "Plus d'aide quand la recherche s'intensifie.",
     intro:
-      "Vérifier, corriger et télécharger, c'est gratuit. Pro ajoute l'aide IA d'Otto, toutes les offres compatibles et le suivi des candidatures.",
+      "Tes offres les plus compatibles et la vérification de ton CV sont gratuites. Pro ajoute toutes les offres compatibles, Remplir avec Otto sur les formulaires de candidature et l'aide IA d'Otto.",
     otto: "Les forfaits changent combien je t'aide chaque mois, jamais ce que j'accepte ou refuse de faire.",
     footnote:
       "Prix en dollars américains. Des taxes peuvent s'appliquer. Les forfaits payants se renouvellent chaque {periods} jusqu'à ce que tu annules.",
@@ -100,30 +99,32 @@ export default {
   },
   copy: {
     free: {
-      summary: "Vérifie, corrige et télécharge un CV.",
+      summary: "Tes offres les plus compatibles, et un CV à vérifier et corriger.",
       note: "Sans carte bancaire",
       outcomes: {
         upload: "Importe un CV et vois ce que lit le logiciel de recrutement",
         fix: "Corrige chaque ligne à la main, ou avec Otto",
         download: "Télécharge un PDF propre au format {formats}",
-        matches: "Tes {count} offres les plus compatibles",
+        matches: "Tes {count} offres les plus compatibles, trouvées chaque jour",
+        extension: "Ta compatibilité sur n'importe quelle offre, avec Otto pour Chrome",
         track: "Suis {applications}, avec un rappel de relance",
       },
     },
     pro: {
-      summary: "L'aide d'Otto pour une recherche d'emploi intense.",
+      summary: "Toutes les offres compatibles, et des formulaires remplis pour toi.",
       lead: "Tout ce qu'offre Free, plus :",
       note: "Annule quand tu veux depuis ton compte",
       ai: {
-        tailor: "Otto adapte ton CV à chaque offre",
-        letters: "Lettres de motivation, prises de contact et préparation aux entretiens par Otto",
+        tailor: "Otto adapte ton CV à chaque offre et écrit tes lettres de motivation",
       },
       tools: {
+        apply:
+          "Remplir avec Otto remplit les formulaires de candidature, et Rédiger avec Otto écrit les réponses",
         formats: "Les {formats} formats, jusqu'à {resumes} CV et les téléchargements Word",
         jobs: "Toutes tes offres compatibles parmi {open} offres ouvertes, avec filtres et offres enregistrées",
         jobsNoCount: "Des offres ouvertes associées à ton CV, avec filtres et offres enregistrées",
         track: "Suis jusqu'à {applications} candidatures, avec des rappels de relance",
-        share: "Des liens de partage, et un site portfolio avec les {designs} modèles",
+        share: "Des liens pour partager ton CV",
       },
     },
     max: {
@@ -132,7 +133,7 @@ export default {
       note: "Annule quand tu veux depuis ton compte",
       more: {
         tailor: "versions adaptées",
-        letter: "lettres de motivation, prises de contact et préparations d'entretien",
+        letter: "lettres de motivation et prises de contact",
         fix: "corrections de ligne",
         import: "fichiers importés lus par l'IA",
         drafts: "brouillons à partir de tes notes et de GitHub",
@@ -157,7 +158,7 @@ export default {
       free: "{resumes} · {fix} {fixLabel} d'Otto {period}",
       paid: "{items} {period}",
       item: "{count} {label}",
-      letters: "lettres et préparations",
+      letters: "lettres et messages",
     },
   },
   table: {
@@ -170,14 +171,13 @@ export default {
     groups: {
       ai: "L'aide IA d'Otto, chaque mois",
       resumes: "CV et téléchargements",
-      jobs: "Offres et candidatures",
+      jobs: "Offres, candidatures et Otto pour Chrome",
     },
     ai: {
       tailor: { label: "Versions adaptées", detail: "Ton CV réécrit pour une offre précise" },
       letter: {
-        label: "Lettres et préparation aux entretiens",
-        detail:
-          "Lettres de motivation, messages de prise de contact, réponses et préparations, comptés ensemble",
+        label: "Lettres et messages",
+        detail: "Lettres de motivation, messages de prise de contact et réponses, comptés ensemble",
       },
       fix: { label: "Corrections de ligne avec Otto" },
       import: {
@@ -196,8 +196,6 @@ export default {
       pdf: "Téléchargements PDF",
       word: "Téléchargements Word (.docx)",
       share: "Liens de partage",
-      portfolio: "Site portfolio",
-      portfolioDetail: "{count} modèles, créés à partir de ton CV",
       matches: "Offres compatibles",
       allMatches: "Toutes",
       closestMatches: "Les {count} plus proches",
@@ -205,18 +203,21 @@ export default {
       tracked: "Candidatures suivies",
       reminders: "Rappels de relance",
       hireFrom: "Pays d'où chaque offre peut recruter",
+      extension: "Ta compatibilité sur les offres, avec Otto pour Chrome",
+      fill: "Remplir avec Otto et Rédiger avec Otto",
+      fillDetail: "Les réponses de Rédiger avec Otto comptent dans les lettres et messages",
     },
   },
   faq: {
     trial: {
       question: "Comment fonctionne l'essai Pro ?",
       answer:
-        "Les nouveaux comptes peuvent essayer Pro pendant {days} jours, une fois par personne. Tu ajoutes une carte au paiement et tu paies {price} (plus les éventuelles taxes) au début de l'essai. À la fin de l'essai, Pro démarre à {priceLabel}. Annule quand tu veux avant la fin de l'essai et tu ne paies rien de plus. Pendant l'essai, tu peux créer et prévisualiser un portfolio ; il est mis en ligne une fois Pro démarré.",
+        "Les nouveaux comptes peuvent essayer Pro pendant {days} jours, une fois par personne. Tu ajoutes une carte au paiement et tu paies {price} (plus les éventuelles taxes) au début de l'essai. À la fin de l'essai, Pro démarre à {priceLabel}. Annule quand tu veux avant la fin de l'essai et tu ne paies rien de plus.",
     },
     free: {
       question: "Qu'est-ce qui reste gratuit ?",
       answer:
-        "L'import avec le lecteur de base, la vue recruteur, la modification et la correction à la main, {fix} corrections de ligne par mois avec Otto, {resumes}, les formats Classic et Compact, les téléchargements PDF, tes {matches} offres les plus compatibles et {applications} avec son rappel. Sans carte bancaire, sans limite de durée. Plus de corrections de ligne et le reste de l'aide IA d'Otto, les autres formats, jusqu'à {proResumes} CV, les téléchargements Word, la liste complète des offres compatibles avec filtres, le suivi d'un maximum de {proApplications} candidatures, les liens de partage et la vérification de l'autorisation de travail sont inclus avec Pro. Si un forfait payant prend fin, tout ce que tu as créé reste : tu peux toujours l'ouvrir, le modifier et le télécharger.",
+        "Tes {matches} offres les plus compatibles, ta compatibilité sur les offres avec Otto pour Chrome, l'import avec le lecteur de base, la vue recruteur, la modification et la correction à la main, {fix} corrections de ligne par mois avec Otto, {resumes}, les formats Classic et Compact, les téléchargements PDF et {applications} avec son rappel. Sans carte bancaire, sans limite de durée. La liste complète des offres compatibles avec filtres, Remplir avec Otto et Rédiger avec Otto, plus de corrections de ligne et le reste de l'aide IA d'Otto, les autres formats, jusqu'à {proResumes} CV, les téléchargements Word, le suivi d'un maximum de {proApplications} candidatures, les liens de partage et la vérification de l'autorisation de travail sont inclus avec Pro. Si un forfait payant prend fin, tout ce que tu as créé reste : tu peux toujours l'ouvrir, le modifier et le télécharger.",
     },
     payments: {
       question: "Qui gère les paiements ?",
@@ -259,7 +260,7 @@ export default {
     cancelled: {
       question: "Que deviennent mes CV si j'annule ?",
       answer:
-        "Rien ne change. Ils restent à toi, et tu peux continuer à les modifier et à les télécharger gratuitement. Un portfolio publié est mis hors ligne jusqu'à ton retour sur Pro ou Max ; il n'est pas supprimé.",
+        "Rien ne change. Ils restent à toi, et tu peux continuer à les modifier et à les télécharger gratuitement.",
     },
     credit: {
       question: "Et si j'arrive au bout avant le renouvellement de mon forfait ?",

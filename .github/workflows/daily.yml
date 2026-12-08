@@ -133,14 +133,6 @@ jobs:
         id: job_alerts
         continue-on-error: true
         run: bash .github/scripts/cron-call.sh job-alerts
-      - name: Career check-ins
-        id: career_checkins
-        continue-on-error: true
-        run: bash .github/scripts/cron-call.sh career-checkins
-      - name: View alerts
-        id: view_alerts
-        continue-on-error: true
-        run: bash .github/scripts/cron-call.sh view-alerts
       - name: Trial reminders
         id: trial_reminders
         continue-on-error: true
@@ -183,8 +175,6 @@ jobs:
             Cleanup|${{ steps.cleanup.outcome }}
             Job matches|${{ steps.job_matches.outcome }}
             Job alerts|${{ steps.job_alerts.outcome }}
-            Career check-ins|${{ steps.career_checkins.outcome }}
-            View alerts|${{ steps.view_alerts.outcome }}
             Trial reminders|${{ steps.trial_reminders.outcome }}
             Follow-ups|${{ steps.follow_ups.outcome }}
             Interview briefs|${{ steps.interview_briefs.outcome }}

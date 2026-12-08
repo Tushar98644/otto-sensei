@@ -141,9 +141,9 @@ describe("proxy", () => {
   it("tells the layout the same with dev sign-in", async () => {
     vi.stubEnv("NODE_ENV", "development");
     resetEnvForTests();
-    const res = await proxy(visit("/dashboard/portfolio", "otto_dev_session=token"));
+    const res = await proxy(visit("/dashboard/applications", "otto_dev_session=token"));
     expect(res.headers.get(`x-middleware-request-${REQUEST_PATH_HEADER}`)).toBe(
-      "/dashboard/portfolio",
+      "/dashboard/applications",
     );
     expect(supabase.created).toBe(0);
   });
@@ -175,9 +175,9 @@ describe("proxy", () => {
 
   it("keeps a refreshed session on /login's heading page", async () => {
     supabase.refreshTo = "fresh";
-    const res = await proxy(visit("/login?next=%2Fdashboard%2Fportfolio", `${COOKIE}=stale`));
+    const res = await proxy(visit("/login?next=%2Fdashboard%2Fjobs", `${COOKIE}=stale`));
     expect(res.headers.get("x-middleware-rewrite")).toBe(
-      "https://otto.test/en/login/portfolio?next=%2Fdashboard%2Fportfolio",
+      "https://otto.test/en/login/jobs?next=%2Fdashboard%2Fjobs",
     );
     expect(res.cookies.get(COOKIE)?.value).toBe("fresh");
     expect(res.headers.get("cache-control")).toContain("no-store");
@@ -194,13 +194,13 @@ describe("proxy", () => {
     expect((await proxy(visit("/pricing"))).cookies.get("otto_promo")).toBeUndefined();
   });
 
-  it("runs on pages, but not on assets, API routes or public portfolios, which never need it", () => {
+  it("runs on pages, but not on assets or API routes, which never need it", () => {
     const runsOn = (url: string) => unstable_doesMiddlewareMatch({ config, url });
     for (const url of [
       "/",
       "/dashboard",
       "/dashboard/jobs",
-      "/dashboard/portfolio",
+      "/dashboard/applications",
       "/studio?step=fix",
       "/auth/callback",
       "/s/abc123def456",
@@ -231,10 +231,6 @@ describe("proxy", () => {
       "/robots.txt",
       "/sitemap.xml",
       "/favicon.ico",
-      "/p/maya-chen",
-      "/p/maya-chen?_rsc=1x2y3",
-      "/p/maya-chen/opengraph-image",
-      "/p/maya-chen/opengraph-image-abc123",
     ]) {
       expect(runsOn(url), url).toBe(false);
     }
@@ -340,7 +336,7 @@ describe("proxy", () => {
       for (const path of [
         "/auth/callback?code=x",
         "/guides/jobs-board.mp4",
-        "/portfolio-templates/reel/draco/LICENSE",
+        "/fonts/pdf/carlito/Carlito-Regular.ttf",
       ]) {
         const res = await proxy(visit(path));
         expect(rewrite(res), path).toBeNull();

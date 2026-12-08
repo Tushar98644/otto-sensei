@@ -15,7 +15,6 @@ export const STUDIO_NAMESPACES = [
   "lint",
   "fileChecks",
   "matchCheck",
-  "careerLogLines",
   "workProfile",
   "share",
   "shareLinks",

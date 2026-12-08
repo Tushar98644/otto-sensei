@@ -49,7 +49,6 @@ vi.mock("next/server", async (importOriginal) => ({
     scheduled.tasks.push(task);
   },
 }));
-vi.mock("@/lib/portfolio/cache", () => ({ refreshPortfolioPages: vi.fn() }));
 
 const {
   proMonth: PRO_MONTH,

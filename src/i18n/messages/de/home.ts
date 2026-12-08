@@ -4,12 +4,53 @@ import type { Translation } from "../../types";
 // The home page, in German.
 export default {
   meta: {
-    title: "Kostenloser ATS-Lebenslauf-Check und -Generator mit KI",
+    title: "Passende Jobs und ausgefüllte Bewerbungen",
     description:
-      "Kostenloser ATS-Lebenslauf-Check und -Generator mit KI-Hilfe von Otto, dazu Jobs passend zu deinem Lebenslauf, Bewerbungstracking, Interviewvorbereitung und eine Portfolio-Website.",
+      "Lade deinen Lebenslauf einmal hoch. Otto findet täglich passende Jobs auf Karriereseiten, und die Chrome-Erweiterung füllt die Bewerbung aus. Du klickst auf Absenden.",
+  },
+  // The home page's Job Matches row and the two set-up steps.
+  focus: {
+    jobs: {
+      eyebrow: "Passende Jobs",
+      title: "Jobs, die zu deinem Lebenslauf passen,",
+      dim: "jeden Tag neu gefunden.",
+      body: "Otto liest jeden Tag die Karriereseiten der Unternehmen und sortiert die neuen Jobs nach deinem Lebenslauf, die besten zuerst. Bei jedem Treffer steht in einer Zeile, warum er passt.",
+      count: "{count} offene Jobs, aktualisiert am {date}.",
+      countOnly: "{count} offene Jobs.",
+      points: {
+        direct:
+          "Von Karriereseiten der Unternehmen und öffentlichen Job-Feeds, mit Link zur Originalanzeige",
+        reason: "Die besten zuerst, jeweils mit einem kurzen Grund",
+        filters: "Deine Rolle, dein Level und dein Ort, oder nur remote",
+      },
+      link: "Meine passenden Jobs ansehen",
+      caption: "Die echte Jobs-Seite in Otto.",
+      play: "Abspielen",
+      pause: "Pause",
+    },
+    setup: {
+      eyebrow: "Einmal einrichten",
+      title: "Zwei Schritte.",
+      dim: "Dann sucht Otto für dich.",
+      note: "{free} zeigt deine {matches} am besten passenden Jobs. Mit Otto ausfüllen gehört zu {pro} und {max}.",
+      resume: {
+        step: "Schritt 1",
+        title: "Lebenslauf hinzufügen",
+        body: "Lade eine PDF- oder Word-Datei hoch. Otto liest sie einmal und nutzt sie für jeden Treffer und jedes Formular.",
+        alt: "Ottos erster Blick auf einen hochgeladenen Lebenslauf",
+        link: "Lebenslauf hinzufügen",
+      },
+      extension: {
+        step: "Schritt 2",
+        title: "Otto für Chrome installieren",
+        body: "Öffne eine Stellenanzeige und sieh, wie gut dein Lebenslauf passt. In der Bewerbung klickst du auf Mit Otto ausfüllen.",
+        alt: "Otto für Chrome: Sieh, wie gut du zu einem Job passt, direkt dort, wo du ihn liest",
+        link: "Chrome-Erweiterung holen",
+      },
+    },
   },
   cta: {
-    check: "Lebenslauf prüfen",
+    check: "Lebenslauf hinzufügen",
     continueWith: "Weiter mit {title}",
   },
   hero: {
@@ -183,40 +224,6 @@ export default {
       },
     },
   },
-  interviewPrep: {
-    eyebrow: "Interviewvorbereitung · Pro",
-    title: "Wissen, was sie fragen werden,",
-    titleEm: "und was du antwortest.",
-    intro:
-      "Für jedes Interview liest Otto die Stellenanzeige und deinen Lebenslauf und schreibt ein Vorbereitungspaket für genau diesen Job. Dann übst du es laut, und Otto stellt die Fragen.",
-    caption:
-      "Ein echtes Vorbereitungspaket für ein Interview als Produktdesigner bei Northwind: die wahrscheinlichen Fragen, eine Geschichte aus dem Lebenslauf, die Runde zum Design-Handwerk und der Übungsmodus.",
-    points: {
-      questions: {
-        title: "Wahrscheinliche Fragen, Runde für Runde",
-        text: "Vom Einstieg bis zum Abschluss steht bei jeder Frage, was damit geprüft wird, welche Punkte du treffen solltest und welche Nachfrage zu erwarten ist. Danach kommen Fragen, die du selbst stellen kannst.",
-      },
-      stories: {
-        title: "Geschichten aus deinen eigenen Zeilen",
-        text: "Jede Geschichte beginnt bei einer Zeile in deinem Lebenslauf, erzählt als Situation, Aufgabe, Handlung und Ergebnis. Was dein Lebenslauf nicht sagt, bleibt eine Lücke, die du füllst, nie erfunden.",
-      },
-      craft: {
-        title: "Eine Runde zu deinem Fach, dann üben",
-        text: "Technische Rollen bekommen eine technische Runde zu deinen Projekten, Kernkonzepten und Systemdesign. Rollen in Design und Produktmanagement bekommen eine zu ihrem Handwerk. Dann führt Otto das Interview, eine Frage nach der anderen.",
-      },
-    },
-    also: {
-      title: "Außerdem in Otto",
-      letters: {
-        label: "Anschreiben",
-        text: "Anschreiben, Kontaktnachrichten und Antworten auf Bewerbungsfragen, nur aus deinem Lebenslauf und der Stellenanzeige geschrieben.",
-      },
-      careerLog: {
-        label: "Karrieretagebuch",
-        text: "Jeden Monat eine Notiz von einer Minute zu deiner Arbeit, kostenlos in jedem Tarif. Bei Pro macht Otto aus den Notizen Lebenslaufzeilen mit deinen eigenen Zahlen.",
-      },
-    },
-  },
   extension: {
     eyebrow: "Otto für Chrome",
     eyebrowSoon: "Otto für Chrome · bald verfügbar",
@@ -289,24 +296,6 @@ export default {
     newTab: "(öffnet in neuem Tab)",
     comingSoon: "Bald verfügbar",
     notInStore: "Noch nicht im Chrome Web Store.",
-  },
-  portfolio: {
-    eyebrow: "Portfolio · für dich gehostet",
-    title: "Ein echtes Portfolio,",
-    titleEm: "online unter deinem eigenen Link.",
-    intro:
-      "Nicht einfach dein Lebenslauf als Webseite. Wähle eines von {count} Designs, und Otto füllt es mit deinen Projekten, deiner Arbeit, deinen Texten und Links. Wir hosten es, du musst also nichts einrichten. {offer}",
-    offer: "Es ist in Pro enthalten.",
-    offerTrial:
-      "Es ist in Pro enthalten, und du kannst mit einer {days}-tägigen Testphase starten.",
-    templates: {
-      paper:
-        "Von Hand gezeichnet: dein Name in Marker über einem Fuchs am Meer, getuschte Karten und wellige Unterstreichungen, bei Tag oder Nacht.",
-      gazette:
-        "Deine Seite als Zeitung von 1926: ein Titel in Frakturschrift, deine Schlagzeile, linierte Spalten und ein Nachrichtenticker.",
-      reel: "Ein riesiger, rotierender Titel über einer 3D-Kugel, dann jedes Projekt in einem Geräterahmen.",
-    },
-    link: "Mein Portfolio erstellen",
   },
   wontDo: {
     title: "Was Otto nicht tut",

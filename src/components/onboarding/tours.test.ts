@@ -43,7 +43,6 @@ describe("dashboardTourEligible", () => {
     for (const pathname of [
       ROUTES.dashboardResumes,
       ROUTES.dashboardApplications,
-      ROUTES.dashboardFormats,
       ROUTES.dashboardAccount,
       `${ROUTES.dashboard}/trash`,
     ]) {

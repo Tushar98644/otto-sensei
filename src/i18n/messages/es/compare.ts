@@ -21,7 +21,7 @@ export default {
     eyebrow: "Comparativas",
     title: "Cómo se compara {brand}",
     intro:
-      "{short} no se queda en el currículum: sigue con los empleos, las postulaciones y las entrevistas. Así se compara, herramienta por herramienta.",
+      "{short} no se queda en el currículum: sigue con los empleos y las ofertas. Así se compara, herramienta por herramienta.",
     facts:
       "Los datos de cada producto vienen de su propio sitio web, tal como estaban en <link>{month}</link>, y cada página enlaza a todas sus fuentes.",
     listTitle: "{brand} frente a los demás",
@@ -30,7 +30,7 @@ export default {
   pipeline: {
     title: "Más que un revisor de currículum",
     intro:
-      "{brand} es toda tu búsqueda de empleo en una sola cuenta, desde la primera revisión del currículum hasta la entrevista.",
+      "{brand} es toda tu búsqueda de empleo en una sola cuenta: un currículum que el software de selección puede leer, empleos que encajan con él cada día y una extensión de Chrome que muestra tu compatibilidad en cualquier oferta.",
     steps: {
       check: {
         title: "Revisa tu currículum",
@@ -40,28 +40,16 @@ export default {
         title: "Encuentra empleos a tu medida",
         text: "Vacantes abiertas de los propios sitios de las empresas, leídas cada día y ordenadas según tu currículum.",
       },
-      tailor: {
-        title: "Adapta cada postulación",
-        text: "Una copia de tu currículum para cada empleo, más cartas de presentación y mensajes de contacto.",
-      },
-      track: {
-        title: "Síguelas desde tu bandeja de entrada",
-        text: "Tus postulaciones en un tablero, que se mueven solas con tus correos de empleo.",
-      },
-      prep: {
-        title: "Prepara tus entrevistas",
-        text: "Preguntas probables e historias a partir de tu propio currículum, para cada entrevista.",
-      },
-      share: {
-        title: "Comparte un portafolio",
-        text: "Un sitio de portafolio creado a partir de tu currículum, en tu propio enlace.",
+      extension: {
+        title: "Compatibilidad en cualquier oferta",
+        text: "La extensión de Chrome muestra tu compatibilidad con una oferta mientras la lees y rellena la solicitud.",
       },
     },
   },
   page: {
     eyebrow: "Alternativa a {name}",
     intro:
-      "{brand} es toda tu búsqueda de empleo en una sola cuenta: un currículum que el software de selección puede leer, empleos ordenados según él, postulaciones que se siguen solas y preparación para cada entrevista.",
+      "{brand} es toda tu búsqueda de empleo en una sola cuenta: un currículum que el software de selección puede leer, empleos que encajan con él cada día y una extensión de Chrome que muestra tu compatibilidad en cualquier oferta.",
     tryTitle: "Pruébalo con tu currículum",
     matchCheck: "Haz gratis la verificación de compatibilidad",
     noSignIn: "Gratis, sin iniciar sesión.",

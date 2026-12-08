@@ -3,33 +3,14 @@ import type { Translation } from "../../types";
 
 export default {
   cta: {
-    check: "Revisar meu currículo",
+    check: "Adicionar meu currículo",
     continueWith: "Continuar com {title}",
-  },
-  day: {
-    eyebrow: "Um dia com o Otto",
-    title: "Comece o dia com vagas que combinam com você.",
-    dim: "Cada próximo passo, preparado para você conferir.",
-    lead: "<b>Uma lista curta por dia.</b> O Otto encontra as vagas que combinam com você e rascunha os próximos passos. Você confere cada rascunho, muda o que quiser e envia.",
-    sample: "Dia de exemplo",
-    steps: {
-      checked: { title: "Currículo revisado", text: "Duas linhas ajustadas" },
-      jobs: { title: "6 vagas novas que combinam", text: "As 3 melhores personalizadas" },
-      filled: { title: "Formulário da {company} preenchido", text: "Você clicou em Enviar" },
-      interview: { title: "Entrevista na {company}", text: "Pacote de preparação pronto" },
-    },
-    done: "Feito",
-    next: "Próximo",
-    now: "Agora",
-    progress: "Feito hoje <b>{done} de {total}</b>",
-    caption:
-      "Dados de exemplo. Personalização, preenchimento de formulários e pacotes de preparação fazem parte dos planos {plans}.",
   },
   pricing: {
     eyebrow: "Preços",
     title: "Comece grátis.",
     dim: "Pague quando a busca apertar.",
-    lead: "<b>O {free} inclui a revisão do currículo e as suas {matches} vagas mais compatíveis.</b> O {pro} adiciona personalização, cartas e follow-ups.",
+    lead: "<b>O {free} inclui a revisão do currículo e as suas {matches} vagas mais compatíveis.</b> O {pro} adiciona todas as vagas compatíveis, Preencher com o Otto e Escrever com o Otto no Chrome, e personalização.",
     trialLead: "Teste o {pro} por {days} dias por {price}.",
     compare: "Comparar todos os planos",
     audience: {
@@ -56,9 +37,9 @@ export default {
         one: "<b>{count}</b> currículo personalizado",
         other: "<b>{count}</b> currículos personalizados",
       },
-      letters: "<b>{count}</b> cartas, follow-ups e pacotes de preparação",
+      fill: "<b>Preencher com o Otto</b> e <b>Escrever com o Otto</b> nos formulários de candidatura",
       everyMatch: "<b>Todas</b> as vagas compatíveis, com filtros",
-      proFiles: "{resumes}, arquivos Word, site de portfólio",
+      proFiles: "{resumes} e arquivos Word",
       everything: "Tudo do {plan}, e mais:",
       resumes: { one: "{count} currículo", other: "{count} currículos" },
       templates: { one: "{count} modelo", other: "{count} modelos" },
@@ -75,9 +56,10 @@ export default {
   },
   closing: {
     otterAlt: "Otto, a lontra",
-    title: "Saiba o que fazer hoje.",
-    lead: "Comece com uma revisão grátis do currículo. <b>Sem cartão.</b>",
-    sample: "Ver um dia de exemplo",
+    title: "Deixe o Otto encontrar seu próximo emprego.",
+    lead: "Adicione seu currículo uma vez e depois instale a extensão. <b>Sem cartão.</b>",
+    add: "Adicionar meu currículo",
+    extension: "Instalar a extensão do Chrome",
   },
   footer: {
     tagline: "Toda a sua busca de emprego em um só lugar. O Otto rascunha. Você decide.",

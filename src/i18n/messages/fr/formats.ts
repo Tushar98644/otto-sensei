@@ -3,21 +3,9 @@ import type { Translation } from "../../types";
 
 // The resume formats, in French.
 export default {
-  lead: {
-    looks: "Un CV, {count} styles.",
-    free: "{looks} {names} sont gratuits. Les {proCount} autres sont inclus dans {pro}, et tu peux les essayer d'abord sur ton CV.",
-    paid: "{looks} Change quand tu veux : ton texte reste le même.",
-    and: "{first} et {last}",
-  },
   gallery: {
-    appliesTo: "Choisir un format l'applique à <b>{name}</b> et ouvre l'étape de téléchargement.",
-    noResume:
-      "Pas encore de CV. Choisis un format, puis ajoute ton CV ou essaie-le avec un exemple.",
-    applyTo: "Appliquer à",
-    appliesHint: "Choisir un format l'applique à ce CV et ouvre l'étape de téléchargement.",
     download: "Télécharger",
     use: "Utiliser ce format",
-    inUse: "Utilisé",
     preview: "Aperçu",
     close: "Fermer",
     alt: "Page 1 d'un CV d'exemple au format {name}",

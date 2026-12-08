@@ -7,6 +7,5 @@
     "extension/src/{background,content,bridge}.ts",
     "workers/inbound-email/src/index.ts"
   ],
-  "ignore": ["public/**"],
   "ignoreDependencies": ["server-only", "@react-pdf/reconciler", "@react-pdf/hyphenate"]
 }

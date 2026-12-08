@@ -1,6 +1,6 @@
 # Otto for Chrome
 
-A Manifest V3 extension that meets job seekers on the pages where they read job posts. On a job post it shows a small Otto badge: the role and company, how many of the post's skills the person's resume has and which are missing, and whether they can take the job (place and work rights). Save puts the job in To apply on the Applications board with a copy of the post; Tailor and Letter open Otto on that saved job.
+A Manifest V3 extension that meets job seekers on the pages where they read job posts. On a job post it shows a small Otto badge: the role and company, how many of the post's skills the person's resume has and which are missing, and whether they can take the job (place and work rights). Save puts the job in To apply on the Applications board with a copy of the post. The Tailor and Letter buttons were removed in 0.2.5.
 
 On a Greenhouse, Lever, Ashby or Workday application form, **Fill with Otto** (Pro and Max) fills the form from the resume the person picked and their saved answers, attaches the resume's PDF, and puts a **Draft with Otto** button beside each question to write. The person checks everything and presses Submit themselves: Otto never sends a form, never answers self-identification (gender, race, veteran, disability) or consent questions, and never touches LinkedIn's or Naukri's own Easy Apply. Once the company's page thanks them, the application is added to their board, with an Undo.
 
@@ -58,14 +58,14 @@ Edge's [developer policies](https://learn.microsoft.com/en-us/legal/microsoft-ed
 
 ## What runs where
 
-| File                | Where                                                                                            | What                                                                                                                      |
-| ------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| File                          | Where                                                                                                      | What                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `extension/src/content.ts`    | Job pages listed in `extension/manifest.ts` (`JOB_MATCHES`), and any page the toolbar button is pressed on | Reads the post, runs the match in the page, draws the badge in a shadow root                                              |
-| `extension/src/bridge.ts`     | Otto's own site                                                                                  | Hands the connect page's token to the worker; asks for fresh match data after a visit to Otto                             |
-| `extension/src/background.ts` | Service worker                                                                                   | Keeps the token and match data in `chrome.storage.local`, calls `/api/extension/*`, opens Otto tabs                       |
-| `extension/src/page/`         | Content script                                                                                   | One reader per site (`sites/`), falling back from JSON-LD to the site's selectors to the page's largest block of text     |
-| `extension/src/match.ts`      | Content script                                                                                   | `src/lib/match-check` and `src/lib/eligibility`, run locally: the badge never sends the post anywhere                     |
-| `extension/src/forms/`        | Content script, on Greenhouse, Lever, Ashby and Workday forms                                    | Finds the questions, maps each to what fills it, fills with real input events, drafts, and watches for the thank-you page |
+| `extension/src/bridge.ts`     | Otto's own site                                                                                            | Hands the connect page's token to the worker; asks for fresh match data after a visit to Otto                             |
+| `extension/src/background.ts` | Service worker                                                                                             | Keeps the token and match data in `chrome.storage.local`, calls `/api/extension/*`, opens Otto tabs                       |
+| `extension/src/page/`         | Content script                                                                                             | One reader per site (`sites/`), falling back from JSON-LD to the site's selectors to the page's largest block of text     |
+| `extension/src/match.ts`      | Content script                                                                                             | `src/lib/match-check` and `src/lib/eligibility`, run locally: the badge never sends the post anywhere                     |
+| `extension/src/forms/`        | Content script, on Greenhouse, Lever, Ashby and Workday forms                                              | Finds the questions, maps each to what fills it, fills with real input events, drafts, and watches for the thank-you page |
 
 Supported sites: LinkedIn (`/jobs/view/*` and the search pane, `currentJobId`), Naukri, Indeed, Greenhouse (boards and the embed frame on company sites), Lever, Ashby, Workday, SmartRecruiters and Workable. On any other page the toolbar button reads a schema.org JobPosting, or asks the person to select the post's text. There is no `<all_urls>` permission: `activeTab` plus `scripting` covers that one tab.
 
@@ -86,8 +86,8 @@ Supported sites: LinkedIn (`/jobs/view/*` and the search pane, `currentJobId`), 
   - `GET /api/extension/profile[?known=<version>]`: resume text without contacts (up to 10, newest first, tailored copies left out), work profile, where they look, plan access, saved post keys. An unchanged version answers without reading any resume.
   - `POST /api/extension/posts`: saves a post (table `saved_posts`, one row per account and canonical link).
   - Fill with Otto, Pro and Max only (`fillRequired`, 402 `upgrade_required` otherwise): `GET /api/extension/fill?url=&resume=`, `GET /api/extension/resume-file?id=&size=A4|LETTER` (the server PDF needs `public/fonts/pdf`, traced into that function in `next.config.ts`), `GET`/`POST /api/extension/answers` (`user_settings.apply_answers`, one JSON object per account, a partial update per call, in the data export), `POST /api/extension/answer` (Draft with Otto: the app's own metered answer flow, `runMetered` with the token's account, so the same plan rule, allowance, burst limit and replay by request id apply), `POST /api/extension/applications` and `DELETE /api/extension/applications/<id>`.
-- Saved posts show in To apply (`GET /api/saved-posts`), open in Tailor (`/studio?post=<id>[&resume=<id>]&start=1`) and Letter (`/dashboard/letters?post=<id>…&start=1`). Only `start=1`, sent by the extension's own buttons, starts a generation; without it the page waits for a press.
-- Plan rules live in `src/lib/extension/plan.ts`: badge and Save for everyone, Tailor and Letter where the plan includes them (Free gets the app's own upgrade path), Fill with Otto (phase 2) Pro and Max only.
+- Saved posts show in To apply (`GET /api/saved-posts`).
+- Plan rules live in `src/lib/extension/plan.ts`: badge and Save for everyone, Fill with Otto and Draft with Otto Pro and Max only (Free gets the app's own upgrade path).
 
 ## Tests
 

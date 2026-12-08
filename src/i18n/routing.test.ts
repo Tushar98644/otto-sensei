@@ -115,8 +115,6 @@ describe("routeLocale", () => {
     for (const pathname of [
       "/api/me",
       "/auth/callback",
-      "/p/maya-chen",
-      "/p/maya-chen/opengraph-image",
       "/_next/static/chunks/app.js",
       "/opengraph-image",
       "/apple-icon",
@@ -129,7 +127,7 @@ describe("routeLocale", () => {
       expect(routeLocale(pathname, undefined), pathname).toEqual({ action: "pass" });
     }
     // A bare section name has no route: it goes to the 404 like any unknown path.
-    for (const pathname of ["/api", "/auth", "/p"]) {
+    for (const pathname of ["/api", "/auth"]) {
       expect(routeLocale(pathname, undefined).action, pathname).toBe("serve");
     }
   });
@@ -157,7 +155,7 @@ describe("routeLocale", () => {
         (entry) => entry.isDirectory() && !entry.name.startsWith("[") && entry.name !== "fonts",
       )
       .map((entry) => entry.name);
-    expect(outside.sort()).toEqual(["api", "auth", "llms-full.txt", "llms.txt", "p"]);
+    expect(outside.sort()).toEqual(["api", "auth", "llms-full.txt", "llms.txt"]);
     for (const name of outside) {
       const url = name.includes(".") ? `/${name}` : `/${name}/x`;
       expect(routeLocale(url, undefined), url).toEqual({ action: "pass" });

@@ -16,7 +16,6 @@ import { FREE_TEMPLATES, PLANS, PRO_TRIAL } from "@/config/plans";
 import { pageKey } from "@/i18n/pages";
 import { planPrice, trialPrice } from "@/lib/billing/prices";
 import { TEMPLATE_INFO } from "@/lib/pdf/templates";
-import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
 import { TEMPLATE_IDS } from "@/lib/resume/schema";
 import { SEO_LIMITS } from "@/lib/seo/limits";
 import {
@@ -97,9 +96,9 @@ export function fitTitle(title: string): Pick<SeoPage, "title" | "absoluteTitle"
 
 export const HOME_PAGE: SeoPage = {
   path: ROUTES.home,
-  title: `Free ATS resume checker and builder with AI${TITLE_SUFFIX}`,
+  title: `Jobs that fit you, applications filled for you${TITLE_SUFFIX}`,
   absoluteTitle: true,
-  description: `Free ATS resume checker and builder with ${BRAND.mascotName}'s AI help, plus jobs ranked for your resume, application tracking, interview prep and a portfolio site.`,
+  description: `Add your resume once. ${BRAND.mascotName} finds jobs that fit you every day on company career sites, and its Chrome extension fills the application. You press Submit.`,
   lastModified: PRODUCT_PAGES_UPDATED,
 };
 
@@ -111,7 +110,7 @@ export function pricingPage(trial: boolean): SeoPage {
   return {
     path: ROUTES.pricing,
     title: `Pricing and plans: ${free.name}, ${pro.name} and ${max.name}`,
-    description: `One resume is free to check, fix and download as a PDF. ${pro.name} is ${planPrice("pro", "month")} a month for tailoring, cover letters and all formats; ${max.name} is ${planPrice("max", "month")}. ${close}`,
+    description: `Free shows your closest job matches. ${pro.name} is ${planPrice("pro", "month")} a month for every match and Fill with Otto on application forms; ${max.name} is ${planPrice("max", "month")}. ${close}`,
     lastModified: PRODUCT_PAGES_UPDATED,
   };
 }
@@ -153,13 +152,6 @@ export const RESUME_BUILDER_PAGE: SeoPage = {
   lastModified: PRODUCT_PAGES_UPDATED,
 };
 
-export const COVER_LETTER_PAGE: SeoPage = {
-  path: SEO_PATHS.coverLetterGenerator,
-  ...fitTitle("AI cover letter generator from your resume"),
-  description: `${BRAND.mascotName} writes cover letters, outreach and application answers from your resume and the job post, and flags any line it can't back up. Comes with ${PLANS.pro.name}.`,
-  lastModified: PRODUCT_PAGES_UPDATED,
-};
-
 export const TRACKER_PAGE: SeoPage = {
   path: SEO_PATHS.applicationTracker,
   ...fitTitle("Job application tracker with email updates"),
@@ -167,28 +159,8 @@ export const TRACKER_PAGE: SeoPage = {
   lastModified: PRODUCT_PAGES_UPDATED,
 };
 
-export const INTERVIEW_PREP_PAGE: SeoPage = {
-  path: SEO_PATHS.interviewPrep,
-  ...fitTitle("AI interview prep from your resume and the job"),
-  description:
-    "Prep for each interview with likely questions, stories from your own resume lines and questions to ask. Technical roles also get a technical round.",
-  lastModified: PRODUCT_PAGES_UPDATED,
-};
-
-export const PORTFOLIO_PAGE: SeoPage = {
-  path: SEO_PATHS.portfolioBuilder,
-  ...fitTitle(`Resume to portfolio website in ${PORTFOLIO_TEMPLATE_IDS.length} designs`),
-  description: `Turn your resume into a portfolio website. Pick one of ${PORTFOLIO_TEMPLATE_IDS.length} designs, ${BRAND.mascotName} fills it in from your resume, and we host it at your own link. Comes with ${PLANS.pro.name}.`,
-  lastModified: PRODUCT_PAGES_UPDATED,
-};
-
 // The pages for Otto's tools, in the order the footer and llms.txt list them.
-export const TOOL_PAGES: readonly SeoPage[] = [
-  COVER_LETTER_PAGE,
-  TRACKER_PAGE,
-  INTERVIEW_PREP_PAGE,
-  PORTFOLIO_PAGE,
-];
+export const TOOL_PAGES: readonly SeoPage[] = [TRACKER_PAGE];
 
 export const RESUME_CHECKER_PAGE: SeoPage = {
   path: SEO_PATHS.resumeChecker,
@@ -269,13 +241,6 @@ export const HIRING_SIGNALS_PAGE: SeoPage = {
   ...fitTitle("Hiring signals: which companies are hiring for a role"),
   description:
     "See which companies are hiring for a role or skill right now, counted from their own careers pages, or ask Claude or ChatGPT through Otto Jobs. Free.",
-  lastModified: FREE_TOOLS_UPDATED,
-};
-
-export const GITHUB_PORTFOLIO_PAGE: SeoPage = {
-  path: SEO_PATHS.githubPortfolio,
-  title: "Turn your GitHub into a portfolio website",
-  description: `Connect GitHub and ${BRAND.mascotName} drafts portfolio projects from your public repos and merged pull requests. You check each line, then publish. With ${PLANS.pro.name}.`,
   lastModified: FREE_TOOLS_UPDATED,
 };
 
@@ -376,7 +341,6 @@ export function seoPages(): SeoPage[] {
   return [
     RESUME_BUILDER_PAGE,
     ...TOOL_PAGES,
-    ...[GITHUB_PORTFOLIO_PAGE].filter(isServed),
     FREE_TOOLS_PAGE,
     ...FREE_TOOL_PAGES.filter(isServed),
     ...(isServed(SALARY_CALCULATOR_PAGE) ? PAY_AMOUNTS.map(payAmountPage) : []),
@@ -393,17 +357,7 @@ export function seoPages(): SeoPage[] {
 export type RelatedLink = { href: string; title: string; text: string };
 
 export const RELATED: Record<
-  | "builder"
-  | "examples"
-  | "jobMatch"
-  | "templates"
-  | "ats"
-  | "compare"
-  | "pricing"
-  | "coverLetters"
-  | "tracker"
-  | "interviewPrep"
-  | "portfolio",
+  "builder" | "examples" | "jobMatch" | "templates" | "ats" | "compare" | "pricing" | "tracker",
   RelatedLink
 > = {
   builder: {
@@ -441,24 +395,10 @@ export const RELATED: Record<
     title: "Pricing",
     text: "What's free, and what Pro and Max add.",
   },
-  coverLetters: {
-    href: COVER_LETTER_PAGE.path,
-    title: "AI cover letter generator",
-    text: "Cover letters, outreach messages and answers to application questions, from your resume and the job post.",
-  },
+
   tracker: {
     href: TRACKER_PAGE.path,
     title: "Job application tracker",
     text: "Your applications on one board, with the resume you sent, follow-up reminders and interview dates.",
-  },
-  interviewPrep: {
-    href: INTERVIEW_PREP_PAGE.path,
-    title: "AI interview prep",
-    text: "Likely questions, stories from your own resume lines and questions to ask, for each interview.",
-  },
-  portfolio: {
-    href: PORTFOLIO_PAGE.path,
-    title: "Portfolio website builder",
-    text: `A portfolio site made from your resume in one of ${PORTFOLIO_TEMPLATE_IDS.length} designs, hosted at your own link.`,
   },
 };

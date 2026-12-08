@@ -171,7 +171,7 @@ export default async function PayAmountPage({ params }: Props) {
         title={t.closing.title}
         pose="read"
         art={t.closing.otto}
-        href={ROUTES.studio}
+        href={ROUTES.dashboardJobs}
         action={t.closing.cta}
         note={t.closing.note}
         variant="ghost"

@@ -1,12 +1,52 @@
 // The home page (P2). The demo's names, emails, phone, file names and company names stay in code.
 export default {
   meta: {
-    title: "Free ATS resume checker and builder with AI",
+    title: "Jobs that fit you, applications filled for you",
     description:
-      "Free ATS resume checker and builder with Otto's AI help, plus jobs ranked for your resume, application tracking, interview prep and a portfolio site.",
+      "Add your resume once. Otto finds jobs that fit you every day on company career sites, and its Chrome extension fills the application. You press Submit.",
+  },
+  // The home page's Job Matches row and the two set-up steps.
+  focus: {
+    jobs: {
+      eyebrow: "Job Matches",
+      title: "Jobs that fit your resume,",
+      dim: "found every day.",
+      body: "Otto reads company career sites every day and ranks the new jobs against your resume, best fit first. Each match says in a line why it fits you.",
+      count: "{count} open jobs, updated {date}.",
+      countOnly: "{count} open jobs.",
+      points: {
+        direct: "From company career sites and public job feeds, linked to the original post",
+        reason: "Best fit first, with a short reason for each one",
+        filters: "Your role, level and place, or remote only",
+      },
+      link: "See my job matches",
+      caption: "The real Jobs page in Otto.",
+      play: "Play",
+      pause: "Pause",
+    },
+    setup: {
+      eyebrow: "Set up once",
+      title: "Two steps.",
+      dim: "Then Otto does the searching.",
+      note: "{free} shows your {matches} closest jobs. Fill with Otto comes with {pro} and {max}.",
+      resume: {
+        step: "Step 1",
+        title: "Add your resume",
+        body: "Upload a PDF or Word file. Otto reads it once and uses it for every match and every form.",
+        alt: "Otto's first read of an uploaded resume",
+        link: "Add my resume",
+      },
+      extension: {
+        step: "Step 2",
+        title: "Install Otto for Chrome",
+        body: "Open a job post to see how your resume matches. On the application, press Fill with Otto.",
+        alt: "Otto for Chrome: see how you match a job, right where you read it",
+        link: "Get the Chrome extension",
+      },
+    },
   },
   cta: {
-    check: "Check my resume",
+    check: "Add my resume",
     continueWith: "Continue with {title}",
   },
   hero: {
@@ -177,40 +217,6 @@ export default {
       },
     },
   },
-  interviewPrep: {
-    eyebrow: "Interview prep · Pro",
-    title: "Know what they'll ask,",
-    titleEm: "and what you'll say.",
-    intro:
-      "For each interview, Otto reads the job post and your resume and writes a prep pack for that one job. Then you practice it out loud, with Otto asking.",
-    caption:
-      "A real prep pack for a Product Designer interview at Northwind: the likely questions, a story from the resume, the design craft round and practice mode.",
-    points: {
-      questions: {
-        title: "Likely questions, round by round",
-        text: "From the opening to the closing, each question says what the interviewer is checking, the points to hit and the follow-up to expect. Then come questions for you to ask them.",
-      },
-      stories: {
-        title: "Stories from your own lines",
-        text: "Each story starts from a line on your resume, told as situation, task, action and result. Anything your resume doesn't say stays a blank for you to fill, never made up.",
-      },
-      craft: {
-        title: "A round on your craft, then practice",
-        text: "Technical roles get a technical round on your projects, core concepts and system design. Designers and product managers get one on their craft. Then Otto plays the interviewer, one question at a time.",
-      },
-    },
-    also: {
-      title: "Also in Otto",
-      letters: {
-        label: "Letters",
-        text: "Cover letters, outreach messages and answers to application questions, written only from your resume and the job post.",
-      },
-      careerLog: {
-        label: "Career log",
-        text: "A one-minute note on your work each month, free on every plan. On Pro, Otto turns the notes into resume lines with your own numbers.",
-      },
-    },
-  },
   extension: {
     eyebrow: "Otto for Chrome",
     eyebrowSoon: "Otto for Chrome · coming soon",
@@ -282,24 +288,6 @@ export default {
     newTab: "(opens in a new tab)",
     comingSoon: "Coming soon",
     notInStore: "Not in the Chrome Web Store yet.",
-  },
-  portfolio: {
-    eyebrow: "Portfolio · hosted for you",
-    title: "A real portfolio,",
-    titleEm: "live at your own link.",
-    intro:
-      "Not your resume as a web page. Pick one of {count} designs and Otto fills it with your projects, work, writing and links. We host it, so there's nothing to set up. {offer}",
-    offer: "It comes with Pro.",
-    offerTrial: "It comes with Pro, and you can start with a {days}-day trial.",
-    // PORTFOLIO_TEMPLATE_INFO descriptions in src/lib/portfolio/templates.ts, for the designs shown.
-    templates: {
-      paper:
-        "Drawn by hand: your name in marker over a fox by the sea, inked cards and wavy underlines, by day or night.",
-      gazette:
-        "Your page as a 1926 broadsheet: a blackletter masthead, your headline, ruled columns and a ticker.",
-      reel: "A huge rotating title over a 3D sphere, then each project in a device frame.",
-    },
-    link: "Make my portfolio",
   },
   wontDo: {
     title: "What Otto won’t do",

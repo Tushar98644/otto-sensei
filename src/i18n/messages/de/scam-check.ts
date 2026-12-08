@@ -52,7 +52,7 @@ export default {
       },
       pay: {
         title: "Verspricht leichtes oder sicheres Geld",
-        why: "\"Keine Erfahrung nötig\" ist bei Einstiegsjobs normal. Zusammen mit hohem oder garantiertem Verdienst ist es ein typischer Köder.",
+        why: '"Keine Erfahrung nötig" ist bei Einstiegsjobs normal. Zusammen mit hohem oder garantiertem Verdienst ist es ein typischer Köder.',
       },
       urgency: {
         title: "Macht Druck",
@@ -64,7 +64,7 @@ export default {
       },
       riskyRole: {
         title: "Eine Stelle, die Betrüger oft nutzen",
-        why: "Paketweiterleitung, Testkäufe und \"Finanzagenten\" dienen oft dazu, gestohlene Ware oder Geld zu bewegen, und du kannst dafür haften.",
+        why: 'Paketweiterleitung, Testkäufe und "Finanzagenten" dienen oft dazu, gestohlene Ware oder Geld zu bewegen, und du kannst dafür haften.',
       },
     },
     next: {
@@ -72,9 +72,11 @@ export default {
       steps: {
         site: "Such die Stelle auf der Karriereseite der Firma, indem du die Adresse selbst eintippst, nicht über einen Link aus der Anzeige.",
         call: "Ruf die Firma an oder schreib ihr über die Kontaktdaten auf ihrer eigenen Website und frag, ob Stelle und Recruiter echt sind.",
-        search: "Such den Firmennamen zusammen mit \"Betrug\" oder \"Erfahrungen\".",
-        never: "Zahl nie etwas, kauf keine Ausrüstung, lös keinen Scheck für sie ein und gib vor einem unterschriebenen Vertrag keine Ausweis- oder Bankdaten heraus.",
-        report: "Ist es ein Betrug, melde ihn der Jobbörse und der Polizei, in Deutschland über die Onlinewache deines Bundeslandes.",
+        search: 'Such den Firmennamen zusammen mit "Betrug" oder "Erfahrungen".',
+        never:
+          "Zahl nie etwas, kauf keine Ausrüstung, lös keinen Scheck für sie ein und gib vor einem unterschriebenen Vertrag keine Ausweis- oder Bankdaten heraus.",
+        report:
+          "Ist es ein Betrug, melde ihn der Jobbörse und der Polizei, in Deutschland über die Onlinewache deines Bundeslandes.",
       },
     },
     sampleText:
@@ -95,7 +97,7 @@ export default {
     common: {
       question: "Was ist der häufigste Job-Betrug?",
       answer:
-        "Ein falsches Angebot für Homeoffice nach einem \"Gespräch\" per Chat-App, danach ein Scheck für Ausrüstung. Der Scheck platzt, nachdem du Geld an den \"Händler\" geschickt hast.",
+        'Ein falsches Angebot für Homeoffice nach einem "Gespräch" per Chat-App, danach ein Scheck für Ausrüstung. Der Scheck platzt, nachdem du Geld an den "Händler" geschickt hast.',
     },
     paid: {
       question: "Ich habe schon gezahlt oder Daten geteilt. Was jetzt?",
@@ -104,13 +106,14 @@ export default {
     },
     stored: {
       question: "Wird der eingefügte Text gespeichert?",
-      answer: "Nein. Der Check läuft in deinem Browser, und der Text verlässt ihn nie. Du brauchst kein Konto.",
+      answer:
+        "Nein. Der Check läuft in deinem Browser, und der Text verlässt ihn nie. Du brauchst kein Konto.",
     },
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Auf der Suche nach echten Jobs? Otto sortiert sie nach deinem Lebenslauf.",
-    cta: "Studio öffnen",
-    note: "Erstellen, Prüfen und PDF-Downloads sind kostenlos.",
+    title: "Unsicher bei einer Anzeige? Sieh dein Match beim Lesen.",
+    cta: "Otto zu Chrome hinzufügen",
+    note: "Die Erweiterung zeigt dein Match bei jeder Stellenanzeige und füllt die Bewerbung aus.",
   },
 } satisfies Translation<Messages["scamCheck"]>;

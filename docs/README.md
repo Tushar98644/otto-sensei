@@ -4,41 +4,41 @@ Every document about the project lives in this folder. The repo root keeps only 
 
 ## Start here
 
-| Doc | What it covers |
-| --- | --- |
-| [handoff.md](handoff.md) | New laptop, the gate to run before every push, deploys, house rules and open to-dos |
-| [setup.md](setup.md) | Every outside service, step by step: Supabase, Google, Resend, Dodo, OpenRouter, Vercel, crons |
-| [architecture.md](architecture.md) | How the code fits: stack, contracts, folders, ownership, security, scale |
-| [design.md](design.md) | How every screen looks: the paper, ink and orange-pencil design language |
-| [database.md](database.md) | Every table, one line each, and how long rows are kept |
+| Doc                                | What it covers                                                                                 |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [handoff.md](handoff.md)           | New laptop, the gate to run before every push, deploys, house rules and open to-dos            |
+| [setup.md](setup.md)               | Every outside service, step by step: Supabase, Google, Resend, Dodo, OpenRouter, Vercel, crons |
+| [architecture.md](architecture.md) | How the code fits: stack, contracts, folders, ownership, security, scale                       |
+| [design.md](design.md)             | How every screen looks: the paper, ink and orange-pencil design language                       |
+| [database.md](database.md)         | Every table, one line each, and how long rows are kept                                         |
 
 ## Features
 
-| Doc | What it covers |
-| --- | --- |
-| [job-sources.md](job-sources.md) | Where jobs come from, per source and country, and the ingest limits |
-| [matching.md](matching.md) | How the Jobs tab picks and orders openings: role gate, title vectors, weights, eval |
-| [mcp.md](mcp.md) | Otto Jobs, the public MCP server that lets Claude and ChatGPT search open jobs; [mcp/server.json](mcp/server.json) is its registry entry |
-| [i18n.md](i18n.md) | Serving Otto in Spanish, Portuguese, French and German: decisions, phases, guardrails |
-| [extension.md](extension.md) | Otto for Chrome: build, Chrome and Edge store upload, rating ask, scripts, security |
-| [extension-store-listing.md](extension-store-listing.md) | Chrome Web Store listing text (draft) |
-| [extension-store-listing.es.md](extension-store-listing.es.md) | The store listing in Spanish (draft) |
-| [extension-store-listing.pt-BR.md](extension-store-listing.pt-BR.md) | The store listing in Portuguese–Brazil (draft) |
-| [extension-store-listing.fr.md](extension-store-listing.fr.md) | The store listing in French (draft) |
-| [extension-store-listing.de.md](extension-store-listing.de.md) | The store listing in German (draft) |
-| [extension-store-privacy.md](extension-store-privacy.md) | Chrome Web Store privacy tab (draft) |
-| [inbound-email.md](inbound-email.md) | The Cloudflare Email Worker that tracks applications from forwarded email |
-| [google-calendar.md](google-calendar.md) | Plan for writing interviews into Google Calendar (not built yet) |
-| [evals.md](evals.md) | AI feature evals: running them, the report, adding a suite |
+| Doc                                                                  | What it covers                                                                                                                           |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [job-sources.md](job-sources.md)                                     | Where jobs come from, per source and country, and the ingest limits                                                                      |
+| [matching.md](matching.md)                                           | How the Jobs tab picks and orders openings: role gate, title vectors, weights, eval                                                      |
+| [mcp.md](mcp.md)                                                     | Otto Jobs, the public MCP server that lets Claude and ChatGPT search open jobs; [mcp/server.json](mcp/server.json) is its registry entry |
+| [i18n.md](i18n.md)                                                   | Serving Otto in Spanish, Portuguese, French and German: decisions, phases, guardrails                                                    |
+| [extension.md](extension.md)                                         | Otto for Chrome: build, Chrome and Edge store upload, rating ask, scripts, security                                                      |
+| [extension-store-listing.md](extension-store-listing.md)             | Chrome Web Store listing text (draft)                                                                                                    |
+| [extension-store-listing.es.md](extension-store-listing.es.md)       | The store listing in Spanish (draft)                                                                                                     |
+| [extension-store-listing.pt-BR.md](extension-store-listing.pt-BR.md) | The store listing in Portuguese–Brazil (draft)                                                                                           |
+| [extension-store-listing.fr.md](extension-store-listing.fr.md)       | The store listing in French (draft)                                                                                                      |
+| [extension-store-listing.de.md](extension-store-listing.de.md)       | The store listing in German (draft)                                                                                                      |
+| [extension-store-privacy.md](extension-store-privacy.md)             | Chrome Web Store privacy tab (draft)                                                                                                     |
+| [inbound-email.md](inbound-email.md)                                 | The Cloudflare Email Worker that tracks applications from forwarded email                                                                |
+| [google-calendar.md](google-calendar.md)                             | Shelved plan for writing interviews into Google Calendar                                                                                 |
+| [evals.md](evals.md)                                                 | AI feature evals: running them, the report, adding a suite                                                                               |
 
 ## Marketing
 
-| Doc | What it covers |
-| --- | --- |
+| Doc                              | What it covers                                                                |
+| -------------------------------- | ----------------------------------------------------------------------------- |
 | [blog-topics.md](blog-topics.md) | The first 15 blog articles, ranked, with target searches, rivals and outlines |
 
 ## Legal
 
-| Doc | What it covers |
-| --- | --- |
+| Doc                                              | What it covers                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------ |
 | [third-party-notices.md](third-party-notices.md) | Code, designs, fonts and models from other projects, with their licences |

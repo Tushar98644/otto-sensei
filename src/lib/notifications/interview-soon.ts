@@ -3,7 +3,7 @@ import { fmt } from "@/i18n/format";
 import { formatFor } from "@/i18n/intl";
 import { DAY_MS } from "@/lib/time";
 import { clip, NAME_CHARS } from "./follow-up";
-import { interviewPrepPath } from "./links";
+import { applicationHref } from "@/lib/applications/thread";
 import { emailMessages } from "./locale";
 import { zoneOf } from "./trial-ending";
 import { NOTIFICATION_LIMITS } from "./types";
@@ -64,7 +64,7 @@ export function interviewSoonNotice(
   return {
     title: titleOf(item, now, timeZone, locale),
     body: clip(body, NOTIFICATION_LIMITS.body),
-    link: interviewPrepPath(item.id),
+    link: applicationHref(item.id),
     applicationId: item.id,
   };
 }

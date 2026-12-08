@@ -1,38 +1,32 @@
 import type { Messages } from "..";
 import type { Translation } from "../../types";
 
-// The home page's hero, product window, floating cards, open-jobs strip and Works-with marquee, in German.
+// The home page's hero, product window, open-jobs strip and Works-with marquee, in German.
 export default {
   announce: {
-    tag: "Neu",
-    text: "<b>Heute</b> · deine nächsten Schritte auf einen Blick",
+    tag: "Chrome",
+    text: "<b>Mit Otto ausfüllen</b> im Bewerbungsformular",
   },
-  title: { line1: "Deine ganze Jobsuche,", line2: "an einem Ort." },
-  sub: "Otto prüft deinen Lebenslauf, sortiert Jobs für dich und entwirft jeden nächsten Schritt. <b>Du siehst alles durch, dann sendest du.</b>",
+  title: {
+    line1: "Otto findet Jobs, die zu dir passen,",
+    line2: "und füllt die Bewerbungen für dich aus.",
+  },
+  sub: "Lade deinen Lebenslauf einmal hoch. Otto sucht die Jobs und füllt die Formulare aus. <b>Du klickst nur noch auf Absenden.</b>",
   cta: {
-    check: "Lebenslauf prüfen",
+    add: "Lebenslauf hinzufügen",
     continueWith: "Weiter mit {title}",
-    sample: "Einen Beispieltag ansehen",
+    extension: "Chrome-Erweiterung holen",
   },
   assure: {
     card: "Keine Karte nötig",
+    direct: "Jobs direkt von den Karriereseiten der Unternehmen",
     submit: "Auf Absenden drückst immer du",
-    deleted: "Deine Datei wird gelesen, dann gelöscht",
+    mcp: "Funktioniert in Claude und ChatGPT (MCP)",
   },
   tabs: {
     label: "Otto bei der Arbeit sehen",
-    long: {
-      home: "Start",
-      check: "Lebenslauf-Check",
-      jobs: "Jobs",
-      chrome: "Otto für Chrome",
-    },
-    short: {
-      home: "Start",
-      check: "Lebenslauf",
-      jobs: "Jobs",
-      chrome: "Chrome",
-    },
+    long: { jobs: "Passende Jobs", chrome: "Otto für Chrome" },
+    short: { jobs: "Jobs", chrome: "Chrome" },
   },
   sample: {
     data: "Beispieldaten",
@@ -48,10 +42,6 @@ export default {
       resumes: "Lebensläufe",
       jobs: "Jobs",
       applications: "Bewerbungen",
-      letters: "Anschreiben",
-      interview: "Interviews",
-      portfolio: "Portfolio",
-      careerLog: "Karrieretagebuch",
     },
   },
   jobs: {
@@ -74,93 +64,6 @@ export default {
   match: {
     strong: "Starker Treffer",
     good: "Guter Treffer",
-  },
-  home: {
-    sr: "Beispiel für Ottos Startseite: ein Willkommen zurück, der nächste Schritt (Vorbereitung auf das heutige Interview bei Woodgrove) und drei Werkzeuge: Lebenslauf prüfen, auf eine Stelle anpassen und ein Format wählen.",
-    meta: "3 Lebensläufe",
-    title: "Willkommen zurück",
-    phrase:
-      "Mach weiter, wo du aufgehört hast, oder passe einen Lebenslauf an eine neue Stelle an.",
-    upNext: "Als Nächstes",
-    when: "Heute · 14:30",
-    step: "Bereite dich auf dein Interview bei {company} vor",
-    role: "Produktdesigner",
-    start: "Vorbereitung starten",
-    month: "Dez",
-    weekday: "Dienstag",
-    tools: {
-      check: {
-        tab: "Recruiter-Ansicht",
-        title: "Lebenslauf prüfen",
-      },
-      tailor: {
-        tab: "Anpassen",
-        title: "Auf eine Stelle anpassen",
-      },
-      formats: {
-        tab: "Formate",
-        title: "Format wählen",
-      },
-    },
-  },
-  check: {
-    sr: "Beispiel für einen Lebenslauf-Check in Otto: Bewerbungssoftware liest Name, Berufserfahrung und Jobtitel, aber nicht die Kenntnisse in einer Tabelle, und die Daten mischen zwei Formate. Zwei Dinge zuerst korrigieren.",
-    title: "Lebenslauf-Check",
-    fix: "Beheben",
-    steps: {
-      upload: "Hochladen",
-      review: "Recruiter-Ansicht",
-      fix: "Zeilen korrigieren",
-      tailor: "Anpassen",
-      download: "Herunterladen",
-    },
-    stepOf: "Schritt 2 von 5",
-    read: "gelesen: 1 Seite, 212 Wörter",
-    says: "Bewerbungssoftware liest das meiste. Ein Recruiter würde zuerst 2 Punkte bemerken.",
-    toFix: "2 Punkte zu korrigieren",
-    passed: "11 Dateiprüfungen bestanden",
-    first: {
-      title: "Zuerst korrigieren",
-      note: "Die wenigen Dinge, die du vor allem anderen ändern solltest.",
-      skills: {
-        title: "Deine Kenntnisse stehen in einer Tabelle",
-        detail:
-          "Bewerbungssoftware überspringt Tabellen. Schreib deine Kenntnisse als einfache Liste.",
-      },
-      dates: {
-        title: "Deine Daten mischen zwei Formate",
-        detail: "Wähl ein Format, etwa März 2023, und nutze es überall.",
-      },
-      show: "Zeile zeigen",
-    },
-    notices: {
-      title: "Was einem Recruiter auffällt",
-      line: "1 Zeile sagt nicht, was sich geändert hat",
-    },
-    reads: {
-      title: "Was das Bewerbermanagementsystem liest",
-      meta: "PDF · 1 Seite · 212 Wörter",
-      contact: "{email} · London",
-      work: "Berufserfahrung",
-      role: "Produktdesigner, Tailspin · 2021 – heute",
-      line: "Checkout-Seite mit dem Zahlungsteam neu gestaltet.",
-    },
-    fields: {
-      work: {
-        label: "Berufserfahrung",
-        value: "4 Stellen",
-      },
-      dates: {
-        label: "Daten",
-        value: "2 Formate gemischt",
-        short: "2 Formate",
-      },
-      skills: {
-        label: "Kenntnisse",
-        value: "In einer Tabelle, nicht gelesen",
-        short: "Nicht gelesen",
-      },
-    },
   },
   jobsView: {
     sr: "Beispiel für Ottos Jobseite: Jobs, sortiert für den Lebenslauf, jeweils mit dem Grund, warum sie passen, als Liste neben einer Karte.",
@@ -213,12 +116,6 @@ export default {
     never: "<b>Otto drückt nie auf Absenden.</b> Hier hält es an und wartet auf dich.",
   },
   phone: {
-    home: {
-      sr: "Beispiel für Ottos Startseite: ein Willkommen zurück und der nächste Schritt, die Vorbereitung auf das heutige Interview bei Woodgrove.",
-    },
-    check: {
-      sr: "Beispiel für einen Lebenslauf-Check in Otto: Kenntnisse in einer Tabelle werden nicht gelesen und die Daten mischen zwei Formate, also sind das die zwei Dinge, die du zuerst korrigierst.",
-    },
     jobs: {
       sr: "Beispiel für Ottos Jobseite: Jobs, sortiert für den Lebenslauf, jeweils mit dem Grund, warum sie passen.",
     },
@@ -228,11 +125,6 @@ export default {
       why: "Warum {company}",
       saved: "Gespeicherte Antwort",
     },
-  },
-  cards: {
-    toFix: "<b>2 Dinge</b> zu beheben",
-    moved: "{company} ist jetzt bei Interview",
-    fromEmail: "Beispiel · aus deinen E-Mails",
   },
   proof: {
     region: "Offene Jobs und wo Otto arbeitet",

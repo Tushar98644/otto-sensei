@@ -10,7 +10,7 @@ import { firstFollowUpAt, FOLLOW_UP_DAYS } from "@/lib/applications/follow-up";
 import { APPLICATION_LIMITS, cleanLine, normalizeJobUrl } from "@/lib/applications/schema";
 import { isStage, stageAfter } from "@/lib/applications/status";
 import { getQueryClient, useAppQueryClient } from "@/lib/queries/client";
-import { APPLICATIONS, PREP_PACKS, queryKeys } from "@/lib/queries/keys";
+import { APPLICATIONS, queryKeys } from "@/lib/queries/keys";
 import {
   APPLICATIONS_STALE_MS,
   fetchAllApplications,
@@ -148,23 +148,6 @@ export async function changeApplication(
   }
 }
 
-// The prep pack lives on the application's row, so it goes with it.
-function forgetPrepOf(application: Application): void {
-  if (application.hasPrep) void getQueryClient().invalidateQueries({ queryKey: PREP_PACKS });
-}
-
-export async function removeApplication(application: Application): Promise<void> {
-  apply((items) => withoutApplication(items, application.id));
-  try {
-    await created(application.id);
-    await api.deleteApplication(application.id);
-    forgetPrepOf(application);
-  } catch (error) {
-    apply((items) => upsertApplication(items, application));
-    throw error;
-  }
-}
-
 export function hideApplication(application: Application): void {
   hidden.add(application.id);
   apply((items) => withoutApplication(items, application.id));
@@ -180,12 +163,6 @@ export function keepApplication(application: Application): void {
   apply((items) => upsertApplication(items, application));
 }
 
-export function markPrepped(id: string): void {
-  apply((items) =>
-    items.map((item): Application => (item.id === id ? { ...item, hasPrep: true } : item)),
-  );
-}
-
 export async function commitDelete(
   application: Application,
   options: { keepalive: boolean },
@@ -194,7 +171,6 @@ export async function commitDelete(
     await created(application.id);
     await api.deleteApplication(application.id, options);
     hidden.delete(application.id);
-    forgetPrepOf(application);
   } catch (error) {
     restoreApplication(application);
     throw error;

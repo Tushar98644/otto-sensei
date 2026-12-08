@@ -125,7 +125,7 @@ export default {
     title: "Utilisation",
     meters: {
       tailor: "Versions adaptées",
-      letter: "Lettres, réponses et préparation",
+      letter: "Lettres et réponses",
       fix: "Corrections de ligne",
       import: "Lectures de CV par l'IA",
       draft: "Brouillons avec Otto",
@@ -140,8 +140,7 @@ export default {
     allUsedOn: "Tout est utilisé. Tu en auras plus le {day}.",
     used: "{used} sur {limit} utilisés",
     of: "sur {limit}",
-    proOnly:
-      "L'adaptation, les lettres, les lectures de CV par l'IA et les portfolios sont inclus dans {pro}.",
+    proOnly: "L'adaptation, les lettres et les lectures de CV par l'IA sont inclus dans {pro}.",
     hideRest: "Masquer les autres limites",
     showRest: "Afficher toutes les limites",
     basicReader:
@@ -233,8 +232,7 @@ export default {
     jobSearchIntro:
       "Où tu peux travailler et ce que tu cherches, pour qu'Emplois affiche d'abord les bonnes offres.",
     reminders: "Rappels",
-    remindersIntro:
-      "Des rappels pour relancer les offres auxquelles tu postules, dans la cloche ; tes entretiens dans ton agenda ; et ton journal de carrière mensuel.",
+    remindersIntro: "Des rappels pour relancer les offres auxquelles tu postules, dans la cloche.",
   },
   style: {
     loadFailed: "Ton style d'écriture ne s'est pas chargé",
@@ -294,7 +292,6 @@ export default {
     pick: "Touche une partie pour choisir un poste et un niveau. Tout s'enregistre au fur et à mesure.",
   },
   reminders: {
-    calendar: "Agenda",
     saved: "Les rappels arrivent maintenant {days} jours après ta candidature.",
     title: "Rappels de relance",
     intro:
@@ -303,49 +300,6 @@ export default {
     after: "Me rappeler de relancer après",
     counted: "Compté à partir du jour de ta candidature.",
     days: "{count} jours",
-  },
-  careerLog: {
-    title: "Journal de carrière",
-    intro:
-      "Une note d'une minute chaque mois sur ce que tu as accompli, pour que ton prochain CV s'écrive tout seul. Gratuit dans tous les forfaits, même si tu arrêtes de payer.",
-    checkinsOn: "Les bilans mensuels sont activés.",
-    checkinsOff: "Les bilans mensuels sont désactivés.",
-    emailsOn: "Les e-mails de bilan sont activés.",
-    emailsOff: "Les e-mails de bilan sont désactivés.",
-    resumed: "Les bilans sont réactivés.",
-    paused: "Les bilans sont en pause.",
-    daySaved: "Jour du bilan enregistré.",
-    monthly: "Bilan mensuel",
-    monthlyHint:
-      "Trois questions rapides une fois par mois, dans la cloche et sur l'Accueil. Désactivé jusqu'à ce que tu l'actives.",
-    askOn: "Me demander le",
-    next: "Prochain : {day}.",
-    onceAMonth: "Une fois par mois.",
-    week: "Semaine du mois",
-    weekday: "Jour de la semaine",
-    weeks: {
-      first: "Premier",
-      second: "Deuxième",
-      third: "Troisième",
-      fourth: "Quatrième",
-      last: "Dernier",
-    },
-    pause: "Pause",
-    pausedUntil: "En pause jusqu'au {day}.",
-    busy: "Mois chargé ? Saute un bilan, ou trois.",
-    pausedOption: "En pause jusqu'au {day}",
-    resumeNow: "Reprendre maintenant",
-    notPaused: "Pas en pause",
-    pauseMonth: "Pause d'un mois",
-    pauseThree: "Pause de 3 mois",
-    email: "E-mail de bilan",
-    emailHint:
-      "Un court e-mail le jour même, jamais plus d'un par mois. La cloche et l'Accueil te posent la question de toute façon.",
-    keep: "Tu penses à résilier ? <link>Ton journal de carrière reste gratuit</link> : il reste sur tous les plans, bilans mensuels compris.",
-    open: "Ouvrir ton journal de carrière",
-    loadFailed: "Les réglages de ton journal de carrière ne se sont pas chargés",
-    on: "Activé",
-    off: "Désactivé",
   },
   profile: {
     title: "E-mail et connexion",

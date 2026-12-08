@@ -84,7 +84,7 @@ describe("PricingPlans", () => {
     expect(html).toContain("Try Pro for 7 days");
     expect(html).toContain("We'll email you the day before it renews.");
     expect(html).toContain(
-      "10 tailored versions · 15 letters and prep · 50 line fixes during the trial",
+      "10 tailored versions · 15 letters and messages · 50 line fixes during the trial",
     );
   });
 

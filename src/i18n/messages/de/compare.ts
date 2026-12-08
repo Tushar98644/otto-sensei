@@ -21,7 +21,7 @@ export default {
     eyebrow: "Vergleich",
     title: "{brand} im Vergleich",
     intro:
-      "{short} hört nicht beim Lebenslauf auf: Er begleitet dich weiter durch die Jobs, die Bewerbungen und die Interviews. So schneidet er im Vergleich ab, Tool für Tool.",
+      "{short} hört nicht beim Lebenslauf auf: Er begleitet dich weiter zu den Jobs und den Stellenanzeigen. So schneidet er im Vergleich ab, Tool für Tool.",
     facts:
       "Die Angaben zu jedem Produkt stammen von seiner eigenen Website, Stand <link>{month}</link>, und jede Seite verlinkt alle ihre Quellen.",
     listTitle: "{brand} vs die anderen",
@@ -30,7 +30,7 @@ export default {
   pipeline: {
     title: "Mehr als ein Lebenslauf-Check",
     intro:
-      "{brand} ist deine ganze Jobsuche in einem Konto, vom ersten Lebenslauf-Check bis zum Interview.",
+      "{brand} ist deine ganze Jobsuche in einem Konto: ein Lebenslauf, den Bewerbermanagementsysteme lesen, jeden Tag passende Jobs und eine Chrome-Erweiterung, die dein Match bei jeder Stellenanzeige zeigt.",
     steps: {
       check: {
         title: "Prüfe deinen Lebenslauf",
@@ -40,28 +40,16 @@ export default {
         title: "Finde passende Jobs",
         text: "Offene Stellen von den eigenen Websites der Unternehmen, täglich gelesen und nach deinem Lebenslauf sortiert.",
       },
-      tailor: {
-        title: "Passe jede Bewerbung an",
-        text: "Eine Kopie deines Lebenslaufs für jeden Job, dazu Anschreiben und Kontaktnachrichten.",
-      },
-      track: {
-        title: "Verfolge sie aus deinem Postfach",
-        text: "Bewerbungen auf einem Board, die sich anhand deiner Job-E-Mails von selbst weiterbewegen.",
-      },
-      prep: {
-        title: "Bereite dich auf Interviews vor",
-        text: "Wahrscheinliche Fragen und Geschichten aus deinem eigenen Lebenslauf, für jedes Interview.",
-      },
-      share: {
-        title: "Teile ein Portfolio",
-        text: "Eine Portfolio-Website aus deinem Lebenslauf, unter deinem eigenen Link.",
+      extension: {
+        title: "Match bei jeder Stellenanzeige",
+        text: "Die Chrome-Erweiterung zeigt dein Match bei einer Stellenanzeige, während du sie liest, und füllt die Bewerbung aus.",
       },
     },
   },
   page: {
     eyebrow: "{name}-Alternative",
     intro:
-      "{brand} ist deine ganze Jobsuche in einem Konto: ein Lebenslauf, den Bewerbermanagementsysteme lesen, passend dazu gerankte Jobs, Bewerbungen, die sich selbst verfolgen, und Vorbereitung auf jedes Interview.",
+      "{brand} ist deine ganze Jobsuche in einem Konto: ein Lebenslauf, den Bewerbermanagementsysteme lesen, jeden Tag passende Jobs und eine Chrome-Erweiterung, die dein Match bei jeder Stellenanzeige zeigt.",
     tryTitle: "Teste es mit deinem Lebenslauf",
     matchCheck: "Kostenlosen Job-Abgleich starten",
     noSignIn: "Kostenlos, ohne Anmeldung.",

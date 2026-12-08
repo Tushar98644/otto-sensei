@@ -66,7 +66,6 @@ export default {
   row: {
     jobPost: "Stellenanzeige von {name} (öffnet in einem neuen Tab)",
     appliedSent: "Beworben am {day} · Gesendet: {sent}",
-    prepare: "Vorbereiten",
     actionsFor: "Aktionen für {name}",
     moreActionsFor: "Weitere Aktionen für {name}",
     open: "Bewerbung öffnen",
@@ -187,8 +186,6 @@ export default {
   },
   card: {
     moveOn: "Weiter nach {column}",
-    openPrep: "Interviewvorbereitung öffnen",
-    prepare: "Auf dieses Interview vorbereiten",
     moveTo: "Nach {status} verschieben",
     delete: "Löschen",
     removePost: "Aus „Zu bewerben“ entfernen",
@@ -204,7 +201,6 @@ export default {
     closeDetail: "Abgesagt oder keine Antwort",
     followUp: "Zeit zum Nachfassen",
     noReplyYet: ", noch keine Antwort",
-    prep: "Vorbereitung",
     postClosed: "Anzeige geschlossen",
     openLetter: "Anschreiben öffnen",
     letter: "Anschreiben",
@@ -237,11 +233,6 @@ export default {
     applied: "Beworben am {day}",
     interview: "Interview am {day}",
     sent: "Gesendet: {sent}",
-    gotJob: "Ich habe den Job",
-    prepReady: "Vorbereitung fertig",
-    movedInterview: "Nach „Im Interview“ verschoben",
-    prepareAction: "Auf dieses Interview vorbereiten",
-    prepareActionPro: "Vorbereiten (Pro)",
     cantChange: "Status ließ sich nicht ändern",
     deleted: "Bewerbung gelöscht",
     cantDelete: "Löschen hat nicht geklappt",
@@ -258,7 +249,6 @@ export default {
     now: " (jetzt)",
     notYet: " (noch nicht)",
     done: " (erledigt)",
-    prep: "Interviewvorbereitung",
     prepMade: "Erstellt am {day}",
     prepSummary: "{questions} und {stories} aus deinen eigenen Lebenslaufzeilen.",
     likelyQuestions: {
@@ -266,13 +256,10 @@ export default {
       other: "{count} wahrscheinliche Fragen",
     },
     stories: { one: "{count} Geschichte", other: "{count} Geschichten" },
-    samplePrep: " Beispiel-Vorbereitung, ohne KI erstellt.",
-    openPrep: "Vorbereitung öffnen",
     prepPitch:
       "Wahrscheinliche Fragen zu dieser Stelle, Geschichten aus deinen eigenen Zeilen und Fragen, die du stellen kannst.",
     prepLater:
       "Sobald ein Interview feststeht, startet die Vorbereitung mit dieser Stelle und dem Lebenslauf, den du geschickt hast.",
-    prepare: "Auf dieses Interview vorbereiten",
     job: "Die Stelle",
     remote: "Remote",
     roleNotNamed: "Rolle ohne Titel",
@@ -307,7 +294,6 @@ export default {
     writeLetter: "Anschreiben verfassen",
     openOutreach: "Deine Kontaktnachricht öffnen",
     writeOutreach: "Kontaktnachricht schreiben",
-    allLetters: "Alle Anschreiben und Nachrichten",
   },
   nextStep: {
     dueApplied: "Zeit zum Nachfassen. Eine kurze, freundliche Nachricht an den Recruiter reicht.",
@@ -315,9 +301,8 @@ export default {
       "Zeit zum Nachfassen. Eine kurze Nachricht nach einem Interview hält dich in Erinnerung.",
     scheduled: "Warte auf Antwort. Ich erinnere dich am {day} ans Nachfassen.",
     waiting: "Warte auf Antwort. Schieb sie hier weiter, wenn sie sich melden.",
-    prepReady: "Deine Vorbereitung ist fertig. Übe deine Antworten vorher laut.",
     interview:
-      "Du hast ein Interview. Ich kann aus dieser Stelle und dem geschickten Lebenslauf eine Vorbereitung erstellen.",
+      "Du hast ein Interview. Lies die Stellenanzeige noch einmal und such dir zwei Geschichten aus deinem Lebenslauf aus.",
     offer: "Du hast ein Angebot. Lies es genau und nimm dir die Zeit, die du brauchst.",
     rejected:
       "Diesmal war es eine Absage. Sie zählt trotzdem in deiner Übersicht, was funktioniert.",
@@ -448,6 +433,5 @@ export default {
     day: "Interviewtag",
     time: "Uhrzeit",
     move: "Verschieben",
-    movePrepare: "Verschieben und vorbereiten",
   },
 } satisfies Translation<Messages["applications"]>;

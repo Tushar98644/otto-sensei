@@ -8,8 +8,6 @@ import {
   type DeletionCancelResult,
 } from "@/lib/billing";
 import { log } from "@/lib/log";
-import { refreshPortfolioPages } from "@/lib/portfolio/cache";
-import { portfolioSlugsOf } from "@/lib/portfolio/records";
 import { deleteUserData } from "@/lib/users";
 import { withApiLocale } from "@/lib/api/localize";
 
@@ -52,10 +50,7 @@ export const DELETE = withApiLocale(async function DELETE(): Promise<Response> {
         : fail("billing_unavailable", CANCEL_FAILED_MESSAGE, 502);
     }
 
-    // The public page is cached; it must stop showing once the rows are gone.
-    const portfolioAddresses = await portfolioSlugsOf(user.id);
     await deleteUserData(user.id);
-    refreshPortfolioPages(portfolioAddresses);
     try {
       await deleteAuthUser(user.id);
     } catch (error) {

@@ -87,7 +87,6 @@ vi.mock("@/i18n/client", async (importOriginal) => {
   const alone = new Set<keyof Messages>([
     "accountMenu",
     "app",
-    "calendar",
     "formats",
     "letters",
     "onboarding",

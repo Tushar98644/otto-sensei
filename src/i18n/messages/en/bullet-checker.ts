@@ -90,8 +90,8 @@ export default {
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "Write the rest of your resume with Otto.",
-    cta: "Open the studio",
-    note: "Building, checking and PDF downloads are free.",
+    title: "Resume lines sorted? Otto finds jobs that fit your resume.",
+    cta: "See jobs that fit your resume",
+    note: "Otto finds jobs that fit your resume every day.",
   },
 } as const;

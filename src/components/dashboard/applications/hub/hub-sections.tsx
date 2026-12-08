@@ -1,14 +1,6 @@
 "use client";
 
-import {
-  ArrowUpRight,
-  Check,
-  FileText,
-  MessagesSquare,
-  PanelsTopLeft,
-  PenLine,
-} from "lucide-react";
-import Link from "next/link";
+import { ArrowUpRight, Check, FileText, PanelsTopLeft, PenLine } from "lucide-react";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -22,7 +14,6 @@ import type { Resume } from "@/lib/resume/schema";
 import { cn } from "@/lib/utils";
 import { formatDay } from "../../i18n";
 import { StatusIcon } from "../status-menu";
-import { prepHref } from "../view";
 import type { TimelineStep } from "./timeline";
 
 export function HubCard({
@@ -114,72 +105,6 @@ export function TimelineCard({ steps, now }: { steps: TimelineStep[]; now: numbe
           );
         })}
       </ol>
-    </HubCard>
-  );
-}
-
-export function PrepCard({
-  application,
-  prep,
-  now,
-  pro,
-  onPrepare,
-}: {
-  application: Application;
-  prep: ApplicationThread["prep"];
-  now: number;
-  pro: boolean | null;
-  onPrepare: () => void;
-}) {
-  const { hub } = useMessages("applications");
-  const format = useFormat();
-  return (
-    <HubCard
-      title={hub.prep}
-      meta={
-        prep
-          ? fmt(hub.prepMade, { day: formatDay(format, prep.createdAt, now || prep.createdAt) })
-          : undefined
-      }
-    >
-      {prep ? (
-        <>
-          <p className="text-sm/6 text-muted">
-            {fmt(hub.prepSummary, {
-              questions: format.plural(hub.likelyQuestions, prep.questions),
-              stories: format.plural(hub.stories, prep.stories),
-            })}
-            {prep.demo ? hub.samplePrep : ""}
-          </p>
-          <Link
-            href={prepHref(application.id)}
-            className={buttonClasses({ size: "sm", className: "self-start" })}
-          >
-            <MessagesSquare aria-hidden />
-            {hub.openPrep}
-          </Link>
-        </>
-      ) : (
-        <>
-          <p className="text-sm/6 text-muted">
-            {application.status === "interview" ? hub.prepPitch : hub.prepLater}
-          </p>
-          <Button
-            variant={application.status === "interview" ? "primary" : "secondary"}
-            size="sm"
-            className="self-start"
-            onClick={onPrepare}
-          >
-            <MessagesSquare aria-hidden />
-            {hub.prepare}
-            {pro === false ? (
-              <Badge variant="ink" className="h-5 px-1.5">
-                Pro
-              </Badge>
-            ) : null}
-          </Button>
-        </>
-      )}
     </HubCard>
   );
 }

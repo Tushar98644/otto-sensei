@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { useProTools } from "@/components/account/pro-tools";
+import { useExtensionStatus } from "@/components/extension/use-extension-connection";
 import { useWorkProfile } from "@/components/eligibility/use-work-profile";
 import { undoToast } from "@/components/ui/undo-toast";
 import { useMessages } from "@/i18n/client";
@@ -17,6 +17,7 @@ import {
 import { weakLineState, type WeakLineState } from "@/lib/setup/weak-line";
 import { useResumeList } from "@/lib/store/resume-store";
 import { useFirstLoadPending } from "@/lib/sync/use-cloud-sync";
+import { useMatchesSeen } from "./matches-seen";
 import { rememberWeakLine, setChecklistHidden, useAccountSetup } from "./use-account-setup";
 
 export type SetupChecklist = {
@@ -31,8 +32,8 @@ export type SetupChecklist = {
 
 // Null until every fact behind the ticks has loaded, so no row flips from to-do to done.
 export function useSetupChecklist(): SetupChecklist | null {
-  const pro = useProTools();
   const work = useWorkProfile();
+  const extension = useExtensionStatus();
   const setup = useAccountSetup();
   const resumes = useResumeList();
   const loadingResumes = useFirstLoadPending();
@@ -41,21 +42,21 @@ export function useSetupChecklist(): SetupChecklist | null {
   const userId = "userId" in setup ? setup.userId : null;
   const remembered = "weakLine" in setup ? setup.weakLine : null;
   const weakLine = useMemo(() => weakLineState(own, remembered), [own, remembered]);
+  const matchesSeen = useMatchesSeen(userId);
 
   const settled =
     userId !== null &&
-    pro !== null &&
+    extension !== "loading" &&
     !loadingResumes &&
     (work.status === "ready" || work.status === "error") &&
     (setup.status === "ready" || setup.status === "error");
   if (!settled || !userId) return null;
 
   const items = setupItems({
-    pro,
     ownResumes: own.length,
-    work: work.status === "ready" ? { profile: work.profile, lookingFor: work.lookingFor } : null,
-    guess: "guess" in setup ? setup.guess : null,
-    weakLine,
+    work: work.status === "ready" ? { lookingFor: work.lookingFor } : null,
+    extension: extension === "error" ? null : extension === "connected",
+    matchesSeen,
   });
   const hiddenAt = "checklistHiddenAt" in setup ? setup.checklistHiddenAt : null;
 

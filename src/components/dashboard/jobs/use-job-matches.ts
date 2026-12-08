@@ -2,6 +2,7 @@
 
 import { keepPreviousData, skipToken, useQuery, type Query } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo } from "react";
+import { markMatchesSeen } from "@/components/setup/matches-seen";
 import { useNow } from "@/components/studio/use-now";
 import { api } from "@/lib/api/client";
 import type { JobMatchesRequestBody, JobMatchesResponse } from "@/lib/api/types";
@@ -199,7 +200,8 @@ export function useJobMatches({
     if (!shown) return;
     noteShown(shown);
     if (queryKey) rememberShownMatches(queryKey, shown, shownAt);
-  }, [shown, queryKey, shownAt]);
+    if (userId && view === "matches") markMatchesSeen(userId);
+  }, [shown, queryKey, shownAt, userId, view]);
 
   return { state, retry, patch, profile, lookingFor, body };
 }

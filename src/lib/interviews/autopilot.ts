@@ -1,11 +1,9 @@
 import { and, eq, gte, inArray, lte, or, sql } from "drizzle-orm";
-import { hasProTools } from "@/config/plans";
 import { getDb, type Tx } from "@/db/client";
 import { lockUser } from "@/db/locks";
 import { applications, users, userSettings } from "@/db/schema";
 import { AFTER_INTERVIEW_BUSINESS_DAYS } from "@/lib/applications/follow-up";
 import { applicationHref } from "@/lib/applications/thread";
-import { prepPath } from "@/lib/calendar/feed";
 import {
   addBusinessDays,
   dayKey,
@@ -139,22 +137,17 @@ export function afterInterviewNotice(
   };
 }
 
-// The morning of the interview: the bell points at the prep, where today's brief waits.
+// The morning of the interview: the bell points at the application.
 export function todayNotice(
-  item: { id: string; company: string; hasPrep: boolean; canPrep: boolean },
+  item: { id: string; company: string },
   time: string | null,
 ): AfterNotice {
   const company = clip(item.company, NAME_CHARS);
   const who = company ? `your interview with ${company}` : "your interview";
-  const body = item.hasPrep
-    ? "Your strongest stories, likely questions and questions to ask are on your prep page."
-    : item.canPrep
-      ? "There's no prep pack for it yet. One click makes one: likely questions, stories from your own resume lines, and questions to ask."
-      : "Read the job post once more and pick two stories from your resume to tell.";
   return {
     title: clip(`Today: ${who}${time ? ` at ${time}` : ""}`, NOTIFICATION_LIMITS.title),
-    body: clip(body, NOTIFICATION_LIMITS.body),
-    link: prepPath(item.id),
+    body: "Read the job post once more and pick two stories from your resume to tell.",
+    link: applicationHref(item.id),
     applicationId: item.id,
   };
 }
@@ -256,7 +249,7 @@ async function claimForUser(
   return db.transaction(async (tx) => {
     if (!(await lockUser(tx, userId))) return null;
     const [owner] = await tx
-      .select({ plan: users.plan })
+      .select({ id: users.id })
       .from(users)
       .where(eq(users.id, userId))
       .limit(1);
@@ -277,7 +270,6 @@ async function claimForUser(
       .select({
         id: applications.id,
         company: applications.company,
-        hasPrep: sql<boolean>`${applications.prep} is not null`.mapWith(Boolean),
       })
       .from(applications)
       .where(and(eq(applications.userId, userId), inArray(applications.id, ids)));
@@ -301,7 +293,7 @@ async function claimForUser(
       const time = start === null ? null : clockTime(start, zone, found.profileZone);
       notices.push({
         kind: "interview_today",
-        ...todayNotice({ ...row, canPrep: hasProTools(owner.plan) }, time),
+        ...todayNotice(row, time),
       });
     }
     // A millisecond apart, today's interviews last so they sit on top.

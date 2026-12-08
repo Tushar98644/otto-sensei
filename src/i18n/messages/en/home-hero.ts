@@ -1,25 +1,26 @@
-// The home page's hero, product window, floating cards, open-jobs strip and Works-with marquee.
+// The home page's hero, product window, open-jobs strip and Works-with marquee.
 export default {
   announce: {
-    tag: "New",
-    text: "<b>Today</b> · your next steps on one screen",
+    tag: "Chrome",
+    text: "<b>Fill with Otto</b> on the application form",
   },
-  title: { line1: "Your whole job hunt,", line2: "in one place." },
-  sub: "Otto checks your resume, ranks jobs for you and drafts each next step. <b>You review, then send.</b>",
+  title: { line1: "Otto finds jobs that fit you,", line2: "and fills the applications for you." },
+  sub: "Add your resume once. Otto does the searching and the forms. <b>You just press Submit.</b>",
   cta: {
-    check: "Check my resume",
+    add: "Add my resume",
     continueWith: "Continue with {title}",
-    sample: "See a sample day",
+    extension: "Get the Chrome extension",
   },
   assure: {
     card: "No card needed",
+    direct: "Jobs straight from company career sites",
     submit: "You always press Submit",
-    deleted: "Your file is read, then deleted",
+    mcp: "Works in Claude and ChatGPT (MCP)",
   },
   tabs: {
     label: "See Otto at work",
-    long: { home: "Home", check: "Resume check", jobs: "Jobs", chrome: "Otto for Chrome" },
-    short: { home: "Home", check: "Resume", jobs: "Jobs", chrome: "Chrome" },
+    long: { jobs: "Job Matches", chrome: "Otto for Chrome" },
+    short: { jobs: "Jobs", chrome: "Chrome" },
   },
   sample: { data: "Sample data", tag: "Sample", site: "Sample site", form: "Sample form" },
   // The app's own sidebar words (dashboard nav), so the sample screens match the app.
@@ -30,10 +31,6 @@ export default {
       resumes: "Resumes",
       jobs: "Jobs",
       applications: "Applications",
-      letters: "Letters",
-      interview: "Interview prep",
-      portfolio: "Portfolio",
-      careerLog: "Career log",
     },
   },
   jobs: {
@@ -54,71 +51,6 @@ export default {
     },
   },
   match: { strong: "Strong match", good: "Good match" },
-  home: {
-    sr: "Sample Home page in Otto: a welcome back, the next step (prepare for the interview at Woodgrove today) and three tools: check a resume, tailor it to a job and pick a format.",
-    meta: "3 resumes",
-    title: "Welcome back",
-    phrase: "Pick up where you left off, or tailor a resume to a new job.",
-    upNext: "Up next",
-    when: "Today · 2:30 pm",
-    step: "Prepare for your {company} interview",
-    role: "Product Designer",
-    start: "Start prep",
-    month: "Dec",
-    weekday: "Tuesday",
-    tools: {
-      check: { tab: "Recruiter view", title: "Check a resume" },
-      tailor: { tab: "Tailor", title: "Tailor to a job" },
-      formats: { tab: "Formats", title: "Pick a format" },
-    },
-  },
-  check: {
-    sr: "Sample resume check in Otto: hiring software reads the name, work history and job titles, but not the skills in a table, and the dates mix two styles. Two things to fix first.",
-    title: "Resume check",
-    fix: "Fix them",
-    steps: {
-      upload: "Upload",
-      review: "Recruiter view",
-      fix: "Fix lines",
-      tailor: "Tailor",
-      download: "Download",
-    },
-    stepOf: "Step 2 of 5",
-    read: "read 1 page, 212 words",
-    says: "Hiring software reads most of it. A recruiter would notice 2 things first.",
-    toFix: "2 things to fix",
-    passed: "11 file checks passed",
-    first: {
-      title: "Fix these first",
-      note: "The few things to change before anything else.",
-      skills: {
-        title: "Your skills are in a table",
-        detail: "Hiring software skips tables. Put your skills in a plain list.",
-      },
-      dates: {
-        title: "Your dates mix two styles",
-        detail: "Pick one style, like Mar 2023, and use it everywhere.",
-      },
-      show: "Show line",
-    },
-    notices: {
-      title: "What a recruiter notices",
-      line: "1 line doesn't say what changed",
-    },
-    reads: {
-      title: "What hiring software reads",
-      meta: "PDF · 1 page · 212 words",
-      contact: "{email} · London",
-      work: "Work history",
-      role: "Product Designer, Tailspin · 2021 – now",
-      line: "Redesigned the checkout page with the payments team.",
-    },
-    fields: {
-      work: { label: "Work history", value: "4 roles" },
-      dates: { label: "Dates", value: "2 styles mixed", short: "2 styles" },
-      skills: { label: "Skills", value: "In a table, not read", short: "Not read" },
-    },
-  },
   jobsView: {
     sr: "Sample Jobs page in Otto: jobs ranked for the resume, each with the reason it fits, in a list beside a map.",
     eyebrow: "Your matches",
@@ -166,12 +98,6 @@ export default {
     never: "<b>Otto never presses Submit.</b> It stops here and waits for you.",
   },
   phone: {
-    home: {
-      sr: "Sample Home page in Otto: a welcome back and the next step, preparing for the interview at Woodgrove today.",
-    },
-    check: {
-      sr: "Sample resume check in Otto: skills in a table are not read and the dates mix two styles, so those are the two things to fix first.",
-    },
     jobs: {
       sr: "Sample Jobs page in Otto: jobs ranked for the resume, each with the reason it fits.",
     },
@@ -181,11 +107,6 @@ export default {
       why: "Why {company}",
       saved: "Saved answer",
     },
-  },
-  cards: {
-    toFix: "<b>2 things</b> to fix",
-    moved: "{company} moved to Interview",
-    fromEmail: "Sample · from your email",
   },
   proof: {
     region: "Open jobs and where Otto works",

@@ -168,63 +168,41 @@ describe("weakLineState", () => {
 });
 
 const facts = (patch: Partial<SetupFacts> = {}): SetupFacts => ({
-  pro: true,
   ownResumes: 0,
-  work: { profile: profile(), lookingFor: NO_CHOICE },
-  weakLine: { status: "no_resume" },
+  work: { lookingFor: NO_CHOICE },
+  extension: false,
+  matchesSeen: false,
   ...patch,
 });
 
 describe("setupItems", () => {
-  it("lists four on Pro, a fresh account with nothing done", () => {
+  it("lists the four first-run steps in order, a fresh account with nothing done", () => {
     const items = setupItems(facts());
-    expect(items.map((item) => item.id)).toEqual(["resume", "work", "looking_for", "weak_line"]);
+    expect(items.map((item) => item.id)).toEqual(["resume", "looking_for", "extension", "matches"]);
     expect(setupProgress(items)).toEqual({ done: 0, total: 4 });
     expect(checklistShows(items, null)).toBe(true);
   });
 
-  it("ticks each item from the real settings", () => {
+  it("ticks each step from the real settings", () => {
     const items = setupItems(
       facts({
         ownResumes: 1,
-        work: {
-          profile: profile({ country: "DE", rights: { ...profile().rights, eu: "authorized" } }),
-          lookingFor: { ...NO_CHOICE, level: "mid" },
-        },
-        weakLine: { status: "open", target: { resumeId: "a", bulletId: "a-0" } },
+        work: { lookingFor: { ...NO_CHOICE, level: "mid" } },
+        extension: true,
       }),
     );
     expect(items.filter((item) => item.done).map((item) => item.id)).toEqual([
       "resume",
-      "work",
       "looking_for",
+      "extension",
     ]);
     expect(setupProgress(items)).toEqual({ done: 3, total: 4 });
   });
 
-  it("keeps Where you can work open while Otto's guess is unconfirmed", () => {
-    const work = {
-      profile: profile({ country: "DE", rights: { ...profile().rights, eu: "authorized" } }),
-      lookingFor: NO_CHOICE,
-    };
-    const done = (guess: SetupGuess | null) =>
-      setupItems(facts({ work, guess })).find((item) => item.id === "work")?.done;
-    expect(done({ country: "DE", from: "resume", region: "eu" })).toBe(false);
-    expect(done(null)).toBe(true);
-  });
-
-  it("leaves Pro tools out on Free", () => {
-    expect(setupItems(facts({ pro: false })).map((item) => item.id)).toEqual([
-      "resume",
-      "looking_for",
-      "weak_line",
-    ]);
-  });
-
   it("leaves out what couldn't be read instead of guessing", () => {
-    expect(setupItems(facts({ work: null })).map((item) => item.id)).toEqual([
+    expect(setupItems(facts({ work: null, extension: null })).map((item) => item.id)).toEqual([
       "resume",
-      "weak_line",
+      "matches",
     ]);
   });
 
@@ -232,11 +210,9 @@ describe("setupItems", () => {
     const done = setupItems(
       facts({
         ownResumes: 2,
-        work: {
-          profile: profile({ country: "CA", rights: { ...profile().rights, ca: "authorized" } }),
-          lookingFor: { ...NO_CHOICE, place: "c:CA" },
-        },
-        weakLine: { status: "done" },
+        work: { lookingFor: { ...NO_CHOICE, place: "c:CA" } },
+        extension: true,
+        matchesSeen: true,
       }),
     );
     expect(checklistShows(done, null)).toBe(false);

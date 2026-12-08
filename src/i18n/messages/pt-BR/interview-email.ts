@@ -27,7 +27,8 @@ export default {
     role: "Cargo",
     day: "Data da entrevista ou da candidatura (opcional)",
     detail: "Algo que vocês conversaram (opcional)",
-    detailHint: "Um assunto da entrevista deixa o agradecimento pessoal, por ex. a nova ferramenta de relatórios.",
+    detailHint:
+      "Um assunto da entrevista deixa o agradecimento pessoal, por ex. a nova ferramenta de relatórios.",
     result: {
       title: "Seu e-mail",
       subject: "Assunto",
@@ -37,9 +38,12 @@ export default {
     },
     empty: "Informe seu nome, a empresa e o cargo para ver o e-mail.",
     timing: {
-      thankYou: "Envie em até um dia depois da entrevista, um e-mail para cada pessoa com quem você falou.",
-      followUp: "Espere até a data combinada, ou cerca de uma semana, antes do follow-up. Um só basta.",
-      checkIn: "Espere uma a duas semanas depois de se candidatar e escreva para um recrutador identificado, se puder.",
+      thankYou:
+        "Envie em até um dia depois da entrevista, um e-mail para cada pessoa com quem você falou.",
+      followUp:
+        "Espere até a data combinada, ou cerca de uma semana, antes do follow-up. Um só basta.",
+      checkIn:
+        "Espere uma a duas semanas depois de se candidatar e escreva para um recrutador identificado, se puder.",
     },
   },
   email: {
@@ -57,14 +61,18 @@ export default {
     },
     followUp: {
       subject: "Follow-up: entrevista para {role}",
-      withDay: "Escrevo para dar seguimento à minha entrevista do dia {day} para a vaga de {role} na {company}.",
+      withDay:
+        "Escrevo para dar seguimento à minha entrevista do dia {day} para a vaga de {role} na {company}.",
       noDay: "Escrevo para dar seguimento à minha entrevista para a vaga de {role} na {company}.",
-      middle: "Continuo com muito interesse na vaga e gostaria de saber se há novidades sobre os próximos passos ou o prazo.",
+      middle:
+        "Continuo com muito interesse na vaga e gostaria de saber se há novidades sobre os próximos passos ou o prazo.",
     },
     checkIn: {
       subject: "Consulta sobre minha candidatura: {role}",
-      withDay: "No dia {day} me candidatei à vaga de {role} na {company} e gostaria de saber em que pé está o processo.",
-      noDay: "Me candidatei à vaga de {role} na {company} e gostaria de saber em que pé está o processo.",
+      withDay:
+        "No dia {day} me candidatei à vaga de {role} na {company} e gostaria de saber em que pé está o processo.",
+      noDay:
+        "Me candidatei à vaga de {role} na {company} e gostaria de saber em que pé está o processo.",
       middle: "Tenho muito interesse na vaga e posso enviar qualquer informação que ajude.",
     },
   },
@@ -77,7 +85,8 @@ export default {
     },
     long: {
       question: "Qual deve ser o tamanho?",
-      answer: "No máximo três parágrafos curtos. Agradeça, escreva uma frase específica e diga que tem interesse. Só isso.",
+      answer:
+        "No máximo três parágrafos curtos. Agradeça, escreva uma frase específica e diga que tem interesse. Só isso.",
     },
     followUp: {
       question: "Quanto tempo esperar antes do follow-up?",
@@ -87,17 +96,18 @@ export default {
     subject: {
       question: "Que assunto usar?",
       answer:
-        "Algo simples que cite a vaga, como \"Agradecimento: entrevista para Analista de Dados\". O gerador escreve um para cada e-mail.",
+        'Algo simples que cite a vaga, como "Agradecimento: entrevista para Analista de Dados". O gerador escreve um para cada e-mail.',
     },
     stored: {
       question: "O que eu digito fica salvo?",
-      answer: "Não. O e-mail é montado no seu navegador, e nada do que você digita sai dele. Você não precisa de conta.",
+      answer:
+        "Não. O e-mail é montado no seu navegador, e nada do que você digita sai dele. Você não precisa de conta.",
     },
   },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
-    title: "Acompanhe todas as candidaturas com o Otto.",
-    cta: "Abrir o estúdio",
-    note: "Criar, revisar e baixar em PDF é grátis.",
+    title: "Procurando a próxima entrevista? O Otto encontra vagas que combinam com seu currículo.",
+    cta: "Ver vagas que combinam com seu currículo",
+    note: "O Otto encontra todo dia vagas que combinam com seu currículo.",
   },
 } satisfies Translation<Messages["interviewEmail"]>;

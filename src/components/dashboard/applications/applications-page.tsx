@@ -3,7 +3,6 @@
 import { Columns3, List, Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { errorMessage } from "@/components/account/errors";
-import { LazyCareerLogOffer, useCareerLogOfferSettled } from "@/components/career-log/lazy-offer";
 import { roomForApplication, useProTools, useTryProLabel } from "@/components/account/pro-tools";
 import { openUpgradePrompt } from "@/components/account/upgrade-prompt";
 import { useOtto } from "@/components/mascot/use-otto";
@@ -21,7 +20,6 @@ import { undoToast } from "@/components/ui/undo-toast";
 import { useFormat, useMessages } from "@/i18n/client";
 import { fmt } from "@/i18n/format";
 import { waitingTooLong } from "@/lib/applications/nudge";
-import { latestOffer } from "@/lib/career-log/resume-lines";
 import type { Application } from "@/lib/applications/schema";
 import { tally, type VersionInfo } from "@/lib/applications/stats";
 import type { ApplicationStatus } from "@/lib/applications/status";
@@ -111,8 +109,6 @@ export function ApplicationsPage() {
   const shown = useMemo(() => filterApplications(items, filter), [items, filter]);
   const stale = useMemo(() => (now === 0 ? [] : waitingTooLong(items, now)), [items, now]);
   const totals = useMemo(() => tally(items), [items]);
-  const offer = useMemo(() => latestOffer(items), [items]);
-  const offerSettled = useCareerLogOfferSettled(offer !== null);
   const toApply = useMemo(
     () => toApplyItems(extras.savedJobs, resumes, items, extras.savedPosts),
     [extras.savedJobs, resumes, items, extras.savedPosts],
@@ -213,8 +209,7 @@ export function ApplicationsPage() {
       ) : null}
 
       {/* The nudge, tracking panel and offer sit above the list: it waits until they can draw. */}
-      {status === "loading" ||
-      (items.length > 0 && (!trackingReady || !offerSettled || now === 0)) ? (
+      {status === "loading" || (items.length > 0 && (!trackingReady || now === 0)) ? (
         <LoadingState />
       ) : status === "error" ? (
         <Alert
@@ -238,11 +233,6 @@ export function ApplicationsPage() {
         <>
           <NoReplyNudge stale={stale} />
           {trackingPanel}
-          <LazyCareerLogOffer
-            moment={offer !== null}
-            job={offer ? { role: offer.role, company: offer.company } : undefined}
-          />
-
           <section aria-labelledby="applications-heading" className="flex flex-col gap-4">
             <h2 id="applications-heading" className="sr-only">
               {view === "board" ? t.page.boardHeading : t.page.listHeading}
@@ -258,7 +248,6 @@ export function ApplicationsPage() {
                 writings={extras.writings}
                 emailed={emailed}
                 now={now}
-                pro={pro}
                 onNeedsDetails={(resumeId) => {
                   opened.current += 1;
                   setDialog({ kind: "add", key: opened.current, resumeId });

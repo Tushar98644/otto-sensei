@@ -1,38 +1,32 @@
 import type { Messages } from "..";
 import type { Translation } from "../../types";
 
-// The home page's hero, product window, floating cards, open-jobs strip and Works-with marquee, in Spanish.
+// The home page's hero, product window, open-jobs strip and Works-with marquee, in Spanish.
 export default {
   announce: {
-    tag: "Nuevo",
-    text: "<b>Hoy</b> · tus próximos pasos en una sola pantalla",
+    tag: "Chrome",
+    text: "<b>Rellenar con Otto</b> en el formulario de solicitud",
   },
-  title: { line1: "Toda tu búsqueda de empleo,", line2: "en un solo lugar." },
-  sub: "Otto revisa tu currículum, ordena las vacantes para ti y prepara cada siguiente paso. <b>Tú lo repasas y lo envías.</b>",
+  title: {
+    line1: "Otto encuentra empleos que encajan contigo,",
+    line2: "y rellena las solicitudes por ti.",
+  },
+  sub: "Sube tu currículum una vez. Otto busca las vacantes y rellena los formularios. <b>Tú solo pulsas Enviar.</b>",
   cta: {
-    check: "Revisar mi currículum",
+    add: "Añadir mi currículum",
     continueWith: "Seguir con {title}",
-    sample: "Ver un día de ejemplo",
+    extension: "Instalar la extensión de Chrome",
   },
   assure: {
     card: "Sin tarjeta",
+    direct: "Vacantes directas de las páginas de empleo de las empresas",
     submit: "Tú siempre pulsas Enviar",
-    deleted: "Tu archivo se lee y luego se borra",
+    mcp: "Funciona en Claude y ChatGPT (MCP)",
   },
   tabs: {
     label: "Mira a Otto en acción",
-    long: {
-      home: "Inicio",
-      check: "Revisión del currículum",
-      jobs: "Empleos",
-      chrome: "Otto para Chrome",
-    },
-    short: {
-      home: "Inicio",
-      check: "Currículum",
-      jobs: "Empleos",
-      chrome: "Chrome",
-    },
+    long: { jobs: "Empleos para ti", chrome: "Otto para Chrome" },
+    short: { jobs: "Empleos", chrome: "Chrome" },
   },
   sample: {
     data: "Datos de ejemplo",
@@ -48,10 +42,6 @@ export default {
       resumes: "Currículums",
       jobs: "Empleos",
       applications: "Postulaciones",
-      letters: "Cartas",
-      interview: "Entrevistas",
-      portfolio: "Portafolio",
-      careerLog: "Diario de carrera",
     },
   },
   jobs: {
@@ -74,92 +64,6 @@ export default {
   match: {
     strong: "Coincidencia fuerte",
     good: "Buena coincidencia",
-  },
-  home: {
-    sr: "Ejemplo de la página de inicio de Otto: un saludo de bienvenida, el siguiente paso (preparar la entrevista de hoy en Woodgrove) y tres herramientas: revisar un currículum, adaptarlo a una oferta y elegir un formato.",
-    meta: "3 currículums",
-    title: "Hola de nuevo",
-    phrase: "Sigue donde lo dejaste, o adapta un currículum a un nuevo empleo.",
-    upNext: "Lo que sigue",
-    when: "Hoy · 14:30",
-    step: "Prepárate para tu entrevista en {company}",
-    role: "Diseñador de producto",
-    start: "Empezar a preparar",
-    month: "Dic",
-    weekday: "Martes",
-    tools: {
-      check: {
-        tab: "Vista del reclutador",
-        title: "Revisar un currículum",
-      },
-      tailor: {
-        tab: "Adaptar",
-        title: "Adaptar a una oferta",
-      },
-      formats: {
-        tab: "Formatos",
-        title: "Elegir un formato",
-      },
-    },
-  },
-  check: {
-    sr: "Ejemplo de revisión del currículum en Otto: el software de selección lee el nombre, la experiencia y los puestos, pero no las habilidades en una tabla, y las fechas mezclan dos formatos. Dos cosas que corregir primero.",
-    title: "Revisión del currículum",
-    fix: "Corregirlas",
-    steps: {
-      upload: "Subir",
-      review: "Vista del reclutador",
-      fix: "Corregir líneas",
-      tailor: "Adaptar",
-      download: "Descargar",
-    },
-    stepOf: "Paso 2 de 5",
-    read: "leí 1 página, 212 palabras",
-    says: "El software de selección lee casi todo. Un reclutador notaría primero 2 detalles.",
-    toFix: "2 detalles que corregir",
-    passed: "11 revisiones del archivo superadas",
-    first: {
-      title: "Corrige esto primero",
-      note: "Lo poco que conviene cambiar antes que nada.",
-      skills: {
-        title: "Tus habilidades están en una tabla",
-        detail:
-          "El software de selección se salta las tablas. Pon tus habilidades en una lista simple.",
-      },
-      dates: {
-        title: "Tus fechas mezclan dos formatos",
-        detail: "Elige un formato, como mar. 2023, y úsalo en todo el currículum.",
-      },
-      show: "Ver la línea",
-    },
-    notices: {
-      title: "Lo que nota un reclutador",
-      line: "1 línea no dice qué cambió",
-    },
-    reads: {
-      title: "Lo que lee el software de selección",
-      meta: "PDF · 1 página · 212 palabras",
-      contact: "{email} · Londres",
-      work: "Experiencia",
-      role: "Diseñador de producto, Tailspin · 2021 – hoy",
-      line: "Rediseñé la página de pago con el equipo de pagos.",
-    },
-    fields: {
-      work: {
-        label: "Experiencia",
-        value: "4 puestos",
-      },
-      dates: {
-        label: "Fechas",
-        value: "2 formatos mezclados",
-        short: "2 formatos",
-      },
-      skills: {
-        label: "Habilidades",
-        value: "En una tabla, no se leen",
-        short: "No se leen",
-      },
-    },
   },
   jobsView: {
     sr: "Ejemplo de la página de empleos de Otto: ofertas ordenadas según el currículum, cada una con el motivo por el que encaja, en una lista junto a un mapa.",
@@ -212,12 +116,6 @@ export default {
     never: "<b>Otto nunca pulsa Enviar.</b> Se detiene aquí y te espera.",
   },
   phone: {
-    home: {
-      sr: "Ejemplo de la página de inicio de Otto: un saludo de bienvenida y el siguiente paso, preparar la entrevista de hoy en Woodgrove.",
-    },
-    check: {
-      sr: "Ejemplo de revisión del currículum en Otto: las habilidades en una tabla no se leen y las fechas mezclan dos formatos, así que esas son las dos cosas que corregir primero.",
-    },
     jobs: {
       sr: "Ejemplo de la página de empleos de Otto: ofertas ordenadas según el currículum, cada una con el motivo por el que encaja.",
     },
@@ -227,11 +125,6 @@ export default {
       why: "Por qué {company}",
       saved: "Respuesta guardada",
     },
-  },
-  cards: {
-    toFix: "<b>2 cosas</b> por corregir",
-    moved: "{company} pasó a Entrevista",
-    fromEmail: "Ejemplo · de tu correo",
   },
   proof: {
     region: "Vacantes abiertas y dónde funciona Otto",

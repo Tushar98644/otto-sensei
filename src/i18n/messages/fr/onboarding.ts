@@ -32,18 +32,18 @@ export default {
       title: "À faire ensuite",
       none: "Quoi faire ensuite, le plus important d’abord. Chaque ligne disparaît une fois faite.",
       steps: {
-        one: "Quoi faire ensuite, le plus important d’abord. Ton étape de configuration se coche toute seule.",
+        one: "CV, poste et lieu, l'extension, puis tes offres compatibles. Ton étape se coche toute seule.",
         other:
-          "Quoi faire ensuite, le plus important d’abord. Tes {count} étapes de configuration se cochent toutes seules.",
+          "CV, poste et lieu, l'extension, puis tes offres compatibles. Tes {count} étapes se cochent toutes seules.",
       },
     },
-    actions: {
-      title: "Commence ici",
-      body: "Vérifie un fichier, adapte un CV à une offre ou essaie un nouveau modèle.",
+    matches: {
+      title: "Tes nouvelles offres compatibles",
+      body: "Des offres qui correspondent à ton CV, les meilleures d'abord. Otto en cherche de nouvelles chaque jour.",
     },
-    library: {
-      title: "Tes CV",
-      body: "Chaque CV et chaque copie adaptée vivent ici. Cherche par nom ou par entreprise.",
+    extension: {
+      title: "L'extension Chrome",
+      body: "Elle montre ta compatibilité sur n'importe quelle offre. Puis Remplir avec Otto remplit la candidature.",
     },
     jobs: {
       title: "Des offres pour toi",
@@ -51,19 +51,7 @@ export default {
     },
     applications: {
       title: "Candidatures",
-      body: "Note chaque offre à laquelle tu postules dans un tableau. Sa lettre et sa préparation y restent liées.",
-    },
-    interview: {
-      title: "Préparation aux entretiens",
-      body: "Pour chaque entretien : questions probables, récits tirés de tes lignes et questions à poser.",
-    },
-    portfolio: {
-      title: "Portfolio",
-      body: "Transforme ton CV en site portfolio, hébergé pour toi à ton propre lien.",
-    },
-    "win-rate": {
-      title: "Ce qui marche",
-      body: "Note les offres auxquelles tu postules. Je te montre quel CV te décroche des entretiens.",
+      body: "Ton tableau se remplit tout seul depuis Offres et l'extension. Fais avancer chaque offre au fil des réponses.",
     },
   },
 } satisfies Translation<Messages["onboarding"]>;

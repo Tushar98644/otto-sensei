@@ -1,11 +1,9 @@
 "use client";
 
-import { TodayBrief } from "@/components/dashboard/interview/today-brief";
 import { useNow } from "@/components/studio/use-now";
 import { FolderCard } from "@/components/ui/folder-card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useFormat, useMessages } from "@/i18n/client";
-import { dayOffset } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import type { StudioActions } from "../use-studio-actions";
 import type { NextStep } from "./next-steps";
@@ -17,18 +15,6 @@ import type { UpNext as UpNextState } from "./use-up-next";
 const COLUMNS = ["", "", "md:grid-cols-2", "md:grid-cols-3"] as const;
 
 const BEZEL = "rounded-[20px] border border-border bg-surface p-2 shadow-[var(--sh-1)]";
-
-// On the interview's day the lead carries the prep pack's brief under it.
-export function leadBrief(state: UpNextState, now: number): string | null {
-  const first = state.steps[0];
-  return first?.kind === "interview" &&
-    first.prepped &&
-    first.application.interviewAt !== null &&
-    now > 0 &&
-    dayOffset(first.application.interviewAt, now) === 0
-    ? first.application.id
-    : null;
-}
 
 // Holds the lead card's place until the steps are known, drawn like the week card's skeleton.
 export function UpNextSkeleton() {
@@ -72,7 +58,6 @@ export function UpNext({
     .filter((step) => !isUpload(step))
     .map((step) => stepView(step, state, actions, now, t, format));
   const progress = setup ? setup.progress : undefined;
-  const brief = leadBrief(state, now);
   const progressKey = setup ? (
     <SetupProgress done={setup.progress.done} total={setup.progress.total} onHide={setup.hide} />
   ) : null;
@@ -101,12 +86,6 @@ export function UpNext({
               label={t.home.upNext}
               end={progressKey}
             />
-            {brief ? (
-              <TodayBrief
-                applicationId={brief}
-                className="mx-2 mb-2 border-t border-border px-2 pt-5 pb-2 sm:px-4 lg:px-6"
-              />
-            ) : null}
           </div>
         ) : null}
         {others.length > 0 ? (

@@ -29,31 +29,6 @@ export default {
     footer:
       "Recibes este correo porque tu prueba de {plan} está por terminar. Es un aviso de facturación, así que llega aunque hayas desactivado los correos de recordatorio.",
   },
-  checkin: {
-    noticeTitle: "Tu repaso de {month}",
-    noticeBody: "Un minuto: qué lanzaste, algún número y algo que aprendiste o lideraste.",
-    subject: "Tu repaso de {month} en un minuto",
-    lead: "¿Un minuto para {month}? Tres preguntas rápidas, por voz o por texto. Sáltate las que quieras.",
-    prompts: {
-      shipped: {
-        label: "¿Qué lanzaste o mejoraste?",
-        hint: "Una función, una corrección, un proceso, una venta.",
-      },
-      numbers: {
-        label: "¿Algún número?",
-        hint: "Usuarios, %, dinero, tiempo ahorrado. Aproximado está bien.",
-      },
-      learned: {
-        label: "¿Algo que aprendiste o lideraste?",
-        hint: "Una habilidad, una herramienta, una persona a la que ayudaste.",
-      },
-    },
-    nothingNew: "¿Nada nuevo este mes? Es un solo toque en la página.",
-    free: "Tus notas son gratis en todos los planes. Cuando busques tu próximo empleo, Pro las convierte en líneas de currículum que citan tus propios datos.",
-    button: "Escribir mi repaso",
-    reason:
-      "Recibes esto porque activaste el repaso mensual del diario de carrera. Una vez al mes.",
-  },
   processorNotice: {
     subject: "Dodo Payments recibe los pagos de {brand} desde el {day}",
     intro:
@@ -98,15 +73,15 @@ export default {
       },
       views: {
         name: "Correos de visitas",
-        ask: "¿Detener los correos sobre personas que abren los enlaces de tu currículum y tu portafolio? La campana de tu panel los sigue mostrando.",
+        ask: "¿Detener los correos sobre personas que abren los enlaces de tu currículum? La campana de tu panel los sigue mostrando.",
         press: "Detener los correos de visitas",
         done: "Listo. Ya no recibirás correos de visitas. La campana de tu panel los guarda.",
       },
       career: {
-        name: "Correos del repaso del diario de carrera",
-        ask: "¿Detener el correo mensual del diario de carrera? Tu diario se queda, gratis, y la campana de tu panel te sigue preguntando una vez al mes.",
-        press: "Detener los correos de repaso",
-        done: "Listo. Ya no recibirás correos del diario de carrera. Tu diario se queda, y puedes volver a activar el correo en los ajustes de tu cuenta.",
+        name: "Correos del diario de carrera",
+        ask: "¿Detener los correos del diario de carrera? Otto ya no los envía, y las notas que escribiste siguen en tu cuenta.",
+        press: "Detener los correos del diario",
+        done: "Listo. No recibirás correos del diario de carrera. Las notas que escribiste siguen en tu cuenta.",
       },
     },
   },
@@ -139,7 +114,7 @@ export default {
     tomorrow: "mañana",
     onDay: "el {weekday}",
     role: "Para el puesto de {role}.",
-    advice: "Repasa las preguntas probables en tu preparación antes de ir.",
+    advice: "Vuelve a leer la oferta de empleo antes de ir.",
   },
   views: {
     count: { one: "{count} visita", other: "{count} visitas" },
@@ -147,10 +122,8 @@ export default {
     shareBody: "{link} lleva {views} hasta ahora.",
     namedLink: "Tu enlace de “{name}”",
     resumeLink: "El enlace de tu currículum",
-    portfolioTitle: "Tu portafolio tuvo {views} {period}",
     thisWeek: "esta semana",
     since: "desde el {day}",
-    portfolioBody: "Sin contarte a ti, las vistas previas de enlaces ni los buscadores.",
   },
   jobs: {
     title: {

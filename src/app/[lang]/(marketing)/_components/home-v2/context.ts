@@ -16,7 +16,7 @@ export type HomeContext = {
   jobsUpdated: string | null;
 };
 
-export function homeContextFrom(format: Format, href: Localize, jobs: JobCounts): HomeContext {
+function homeContextFrom(format: Format, href: Localize, jobs: JobCounts): HomeContext {
   return {
     format,
     href,
@@ -41,9 +41,8 @@ export const loadHomeContext = cache(async (): Promise<HomeContext> => {
 
 // In-page targets: the shared site header links /#how and /#jobs from every other page.
 export const HOME_ANCHORS = {
-  features: "how",
+  setup: "how",
   jobs: "jobs",
   chrome: "chrome",
-  today: "today",
   pricing: "pricing",
 } as const;

@@ -42,12 +42,6 @@ export function unsubscribeUrl(userId: string, list: EmailList = "reminders"): s
   return url.toString();
 }
 
-export function listUnsubscribeHeaders(url: string | null): Record<string, string> {
-  return url
-    ? { "List-Unsubscribe": `<${url}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" }
-    : {};
-}
-
 export const EMAIL_ACTION_PATH = "/reminder";
 
 function signAction(
@@ -86,7 +80,10 @@ export function followUpActionUrl(
   url.searchParams.set("do", action);
   url.searchParams.set("u", userId);
   url.searchParams.set("a", applicationId);
-  url.searchParams.set("t", signAction(secret, userId, applicationId, action).toString("base64url"));
+  url.searchParams.set(
+    "t",
+    signAction(secret, userId, applicationId, action).toString("base64url"),
+  );
   return url.toString();
 }
 

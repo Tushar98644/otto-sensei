@@ -75,13 +75,13 @@ export default {
     next: {
       question: "What happens after the check?",
       answer:
-        "Nothing, unless you want it to. “Fix these in the builder” opens the free builder with your file, where you can fix lines by hand or with Otto and download a clean PDF. Tailoring to a job and cover letters come with Pro. See <link>what Pro includes</link>.",
+        "Nothing, unless you want it to. “Fix these in the builder” opens the free builder with your file, where you can fix lines by hand or with Otto and download a clean PDF. Otto also finds jobs that fit your resume every day. See <link>what Pro includes</link>.",
     },
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "Have a job post in mind?",
-    cta: "Match my resume to a job",
-    note: "The job match check is free too, with no sign-in.",
+    title: "Done with your resume? Find jobs that fit it.",
+    cta: "See jobs that fit your resume",
+    note: "Otto finds jobs that fit your resume every day.",
   },
 } as const;

@@ -3,7 +3,7 @@ export default {
   meta: {
     title: "Pricing and plans: {free}, {pro} and {max}",
     description:
-      "One resume is free to check, fix and download as a PDF. {pro} is {proPrice} a month for tailoring, cover letters and all formats; {max} is {maxPrice}. {close}",
+      "Free shows your closest job matches. {pro} is {proPrice} a month for every match and Fill with Otto on application forms; {max} is {maxPrice}. {close}",
     trialClose: "Try {pro} {days} days for {trialPrice}.",
   },
   // src/lib/billing/prices.ts and src/lib/usage-copy.ts in this language.
@@ -27,7 +27,7 @@ export default {
   features: {
     fix: "line fixes",
     tailor: "tailored versions",
-    letter: "cover letters, outreach messages, answers and interview prep",
+    letter: "cover letters, outreach messages and answers",
     import: "AI reads of an uploaded resume",
     draft: "Build with Otto drafts",
     github: "GitHub project drafts",
@@ -59,7 +59,7 @@ export default {
     title: "Free for the basics.",
     titleEm: "More when the hunt gets busy.",
     intro:
-      "Checking, fixing and downloading are free. Pro adds Otto's AI help, every job match and the tracker.",
+      "Your closest job matches and resume checks are free. Pro adds every match, Fill with Otto on application forms and Otto's AI help.",
     otto: "Plans change how much I help each month, never what I will or won't do.",
     footnote:
       "Prices in US dollars. Taxes may apply. Paid plans renew each {periods} until you cancel.",
@@ -97,30 +97,31 @@ export default {
   },
   copy: {
     free: {
-      summary: "Check, fix and download one resume.",
+      summary: "Your closest jobs, and one resume to check and fix.",
       note: "No card needed",
       outcomes: {
+        matches: "Your {count} closest job matches, found every day",
+        extension: "Your match on any job post, with Otto for Chrome",
         upload: "Upload a resume and see what hiring software reads",
         fix: "Fix every line by hand, or with Otto",
         download: "Download a clean PDF in {formats}",
-        matches: "Your {count} closest job matches",
         track: "Track {applications}, with a follow-up reminder",
       },
     },
     pro: {
-      summary: "Otto's help for a busy job hunt.",
+      summary: "Every job match, and applications filled for you.",
       lead: "Everything in Free, plus:",
       note: "Cancel anytime from your account",
       ai: {
-        tailor: "Otto tailors your resume to each job",
-        letters: "Cover letters, outreach and interview prep from Otto",
+        tailor: "Otto tailors your resume to each job and writes cover letters",
       },
       tools: {
+        apply: "Fill with Otto fills in application forms, and Draft with Otto writes the answers",
         formats: "All {formats} formats, up to {resumes} resumes and Word downloads",
         jobs: "Every match from {open} open jobs, with filters and saved jobs",
         jobsNoCount: "Open jobs matched to your resume, with filters and saved jobs",
         track: "Track up to {applications} applications, with follow-up reminders",
-        share: "Share links, and a portfolio site in all {designs} designs",
+        share: "Share links to your resume",
       },
     },
     max: {
@@ -129,7 +130,7 @@ export default {
       note: "Cancel anytime from your account",
       more: {
         tailor: "tailored versions",
-        letter: "cover letters, outreach and interview prep",
+        letter: "cover letters and outreach",
         fix: "line fixes",
         import: "uploads read by AI",
         drafts: "drafts from your notes and GitHub",
@@ -150,12 +151,12 @@ export default {
       other: "{count} tracked applications",
     },
     limit: "{count} {label} {period}",
-    // The line under a card's features: "150 tailored versions · 150 letters and prep · 750 line fixes a month".
+    // The line under a card's features: "150 tailored versions · 150 letters and messages · 750 line fixes a month".
     quota: {
       free: "{resumes} · {fix} {fixLabel} {period} from Otto",
       paid: "{items} {period}",
       item: "{count} {label}",
-      letters: "letters and prep",
+      letters: "letters and messages",
     },
   },
   table: {
@@ -168,13 +169,13 @@ export default {
     groups: {
       ai: "Otto's AI help, each month",
       resumes: "Resumes and downloads",
-      jobs: "Jobs and applications",
+      jobs: "Jobs, applications and Otto for Chrome",
     },
     ai: {
       tailor: { label: "Tailored versions", detail: "Your resume rewritten for one job" },
       letter: {
-        label: "Letters and interview prep",
-        detail: "Cover letters, outreach messages, answers and prep, counted together",
+        label: "Letters and messages",
+        detail: "Cover letters, outreach messages and answers, counted together",
       },
       fix: { label: "Line fixes with Otto" },
       import: {
@@ -193,8 +194,6 @@ export default {
       pdf: "PDF downloads",
       word: "Word (.docx) downloads",
       share: "Share links",
-      portfolio: "Portfolio site",
-      portfolioDetail: "{count} designs, made from your resume",
       matches: "Job matches",
       allMatches: "All",
       closestMatches: "{count} closest",
@@ -202,18 +201,21 @@ export default {
       tracked: "Tracked applications",
       reminders: "Follow-up reminders",
       hireFrom: "Where each job can hire from",
+      extension: "Your match on job posts, with Otto for Chrome",
+      fill: "Fill with Otto and Draft with Otto",
+      fillDetail: "Draft with Otto's answers count toward letters and messages",
     },
   },
   faq: {
     trial: {
       question: "How does the Pro trial work?",
       answer:
-        "New accounts can try Pro for {days} days, once per person. You add a card at checkout and pay {price} (plus any tax) when the trial starts. When it ends, Pro starts at {priceLabel}. Cancel anytime before the trial ends and you pay nothing more. During the trial you can build and preview a portfolio; it goes public once Pro starts.",
+        "New accounts can try Pro for {days} days, once per person. You add a card at checkout and pay {price} (plus any tax) when the trial starts. When it ends, Pro starts at {priceLabel}. Cancel anytime before the trial ends and you pay nothing more.",
     },
     free: {
       question: "What stays free?",
       answer:
-        "Uploading with the basic reader, the recruiter view, editing and fixing by hand, {fix} line fixes a month with Otto, {resumes}, the Classic and Compact formats, PDF downloads, your {matches} closest job matches and {applications} with its reminder. No card, no time limit. More line fixes and the rest of Otto's AI help, the other formats, up to {proResumes} resumes, Word downloads, the full list of job matches with filters, tracking up to {proApplications} applications, share links and the work-rights check come with Pro. If a paid plan ends, everything you made stays: you can still open, edit and download it.",
+        "Your {matches} closest job matches, your match on job posts with Otto for Chrome, uploading with the basic reader, the recruiter view, editing and fixing by hand, {fix} line fixes a month with Otto, {resumes}, the Classic and Compact formats, PDF downloads and {applications} with its reminder. No card, no time limit. The full list of job matches with filters, Fill with Otto and Draft with Otto, more line fixes and the rest of Otto's AI help, the other formats, up to {proResumes} resumes, Word downloads, tracking up to {proApplications} applications, share links and the work-rights check come with Pro. If a paid plan ends, everything you made stays: you can still open, edit and download it.",
     },
     payments: {
       question: "Who handles payments?",
@@ -254,8 +256,7 @@ export default {
     },
     cancelled: {
       question: "What happens to my resumes if I cancel?",
-      answer:
-        "Nothing. They stay yours, and you can keep editing and downloading them for free. A published portfolio goes offline until you're back on Pro or Max; it isn't deleted.",
+      answer: "Nothing. They stay yours, and you can keep editing and downloading them for free.",
     },
     credit: {
       question: "What if I run out before my plan renews?",

@@ -4,14 +4,13 @@ import type { TailorResult } from "@/lib/ai/types";
 import { emptyResume, type Resume } from "@/lib/resume/schema";
 import { EN, FORMAT_EN } from "../messages-testing";
 import { homeGreeting } from "./greeting";
-import { sourceNote } from "./stats";
 import { tailorSource, unfinishedTailor } from "./tailor-draft";
 
 describe("homeGreeting", () => {
   it("says Welcome back only to someone with a resume of their own", () => {
     expect(homeGreeting({ own: 0, samples: 0 }, EN.dashboard, FORMAT_EN)).toEqual({
       title: "Welcome",
-      message: "Upload your resume and I'll show you what hiring software reads.",
+      message: "Add your resume and I'll find jobs that fit it, every day.",
     });
     expect(homeGreeting({ own: 2, samples: 1 }, EN.dashboard, FORMAT_EN)).toMatchObject({
       title: "Welcome back",
@@ -22,19 +21,9 @@ describe("homeGreeting", () => {
   it("points a sample-only account at its own file", () => {
     expect(homeGreeting({ own: 0, samples: 1 }, EN.dashboard, FORMAT_EN)).toEqual({
       title: "Welcome",
-      message: "That's the sample. Now drop in yours.",
+      message: "That's the sample. Add yours and I'll find jobs that fit it.",
       meta: "1 sample",
     });
-  });
-});
-
-describe("sourceNote", () => {
-  it("leaves samples out and never reads as a broken plural", () => {
-    expect(
-      sourceNote(["import", "sample", "sample", "scratch", "import"], EN.dashboard, FORMAT_EN),
-    ).toBe("2 uploaded · 1 from scratch");
-    expect(sourceNote(["sample"], EN.dashboard, FORMAT_EN)).toBe("None yet");
-    expect(sourceNote([], EN.dashboard, FORMAT_EN)).toBe("None yet");
   });
 });
 

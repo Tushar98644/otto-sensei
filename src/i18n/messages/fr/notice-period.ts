@@ -20,7 +20,8 @@ export default {
     unit: "En",
     units: { days: "Jours", weeks: "Semaines", months: "Mois" },
     countFirstDay: "Compter le jour de la démission comme jour 1",
-    countFirstDayHint: "En France, le préavis commence en général le lendemain de la remise de la lettre. Certains employeurs à l'étranger comptent ce jour, et le préavis finit alors un jour plus tôt.",
+    countFirstDayHint:
+      "En France, le préavis commence en général le lendemain de la remise de la lettre. Certains employeurs à l'étranger comptent ce jour, et le préavis finit alors un jour plus tôt.",
     result: {
       title: "Ton dernier jour de travail",
       calendar: {
@@ -31,7 +32,8 @@ export default {
         one: "{count} jour ouvré, du lundi au vendredi",
         other: "{count} jours ouvrés, du lundi au vendredi",
       },
-      weekend: "Il tombe un week-end, ton dernier jour au bureau sera peut-être le vendredi d'avant. Demande aux RH.",
+      weekend:
+        "Il tombe un week-end, ton dernier jour au bureau sera peut-être le vendredi d'avant. Demande aux RH.",
       note: "Les jours fériés ne sont pas retirés. C'est ton contrat qui fixe le calcul du préavis.",
     },
     empty: "Choisis le jour de la démission et une durée de préavis.",
@@ -66,8 +68,8 @@ export default {
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Tu pars pour mieux ? Prépare ton CV.",
-    cta: "Ouvrir le studio",
-    note: "Créer, vérifier et télécharger en PDF est gratuit.",
+    title: "Tu pars pour mieux ? Vois les offres qui correspondent à ton CV.",
+    cta: "Voir les offres qui correspondent à ton CV",
+    note: "Otto trouve chaque jour des offres qui correspondent à ton CV.",
   },
 } satisfies Translation<Messages["noticePeriod"]>;

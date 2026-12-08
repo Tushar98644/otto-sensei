@@ -12,7 +12,7 @@ describe("the 404 for URLs no route matches", () => {
       /^<html lang="en"><head>.*<\/head><body><a href="#main"[^>]*>Skip to content<\/a>/,
     );
     expect(html).toContain("Page not found</h1>");
-    expect(html).toContain(">Check my resume</a>");
+    expect(html).toContain(">Add my resume</a>");
   });
 
   it("keeps the root layout's head", () => {

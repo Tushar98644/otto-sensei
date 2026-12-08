@@ -25,7 +25,7 @@ export function sameJob(
   );
 }
 
-export function hasKind(
+function hasKind(
   entries: readonly LetterEntry[],
   target: Pick<WriteTarget, "company" | "title" | "url" | "applicationId">,
   kind: WritingKind,

@@ -3,21 +3,9 @@ import type { Translation } from "../../types";
 
 // The resume formats, in Spanish.
 export default {
-  lead: {
-    looks: "Un currículum, {count} estilos.",
-    free: "{looks} {names} son gratis. Los otros {proCount} vienen con {pro}, y puedes probarlos antes en tu currículum.",
-    paid: "{looks} Cambia cuando quieras: tus palabras siguen iguales.",
-    and: "{first} y {last}",
-  },
   gallery: {
-    appliesTo: "Al elegir un formato, se aplica a <b>{name}</b> y se abre el paso de descarga.",
-    noResume:
-      "Aún no tienes currículum. Elige un formato y luego agrega tu currículum o pruébalo con un ejemplo.",
-    applyTo: "Aplicar a",
-    appliesHint: "Al elegir un formato, se aplica a este currículum y se abre el paso de descarga.",
     download: "Descargar",
     use: "Usar este formato",
-    inUse: "En uso",
     preview: "Vista previa",
     close: "Cerrar",
     alt: "Página 1 de un currículum de ejemplo en el formato {name}",

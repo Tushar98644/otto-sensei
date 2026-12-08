@@ -154,16 +154,9 @@ export default {
         "Dein Lebenslauf nennt {found} von {count} Fähigkeiten aus dieser Anzeige. Hier siehst du, wo.",
     },
   },
-  studio: {
-    title: "Nimm beides mit ins Studio",
-    opens: {
-      file: "Das kostenlose Studio liest deine Datei",
-      sample: "Das kostenlose Studio öffnet sich mit dem Beispiel-Lebenslauf",
-      pasted: "Das kostenlose Studio öffnet sich mit deinem eingefügten Lebenslauf",
-    },
-    body: "{opens} und merkt sich diese Stellenanzeige für „Anpassen“. Verbessere Zeilen selbst oder mit Otto ({fixes} Zeilenkorrekturen pro Monat kostenlos) und lade ein sauberes PDF herunter. Bei Pro passt Otto deinen Lebenslauf an diesen Job an.",
-    cta: "Diese Zeilen mit Otto verbessern",
-    failed:
-      "Das Studio hat sich nicht geöffnet. Prüfe deine Verbindung und versuch es dann noch einmal.",
+  extension: {
+    title: "Prüfe jede Stellenanzeige beim Lesen",
+    body: "Die Chrome-Erweiterung zeigt dein Match bei einer Stellenanzeige beim Surfen, und Fill with Otto füllt die Bewerbung aus.",
+    cta: "Otto zu Chrome hinzufügen",
   },
 } satisfies Translation<Messages["matchCheck"]>;

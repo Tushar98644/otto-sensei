@@ -16,7 +16,6 @@ import { deleteExpiredExtensionTokens } from "@/lib/extension/tokens";
 import { releaseHandles } from "@/lib/inbound/handles";
 import { MATCH_CACHE_MAX_AGE_MS } from "@/lib/job-feed/match-cache";
 import { log } from "@/lib/log";
-import { dropExpiredRedirects } from "@/lib/portfolio/records";
 import { trimOldRecaps } from "@/lib/recap/records";
 import { DAY_MS } from "@/lib/time";
 import { cycleKey, monthKey } from "@/lib/usage";
@@ -245,7 +244,6 @@ export async function runCleanup({ now, deadline }: CronContext): Promise<CronOu
         return deleted.length;
       },
     },
-    { name: "portfolioRedirects", run: () => dropExpiredRedirects(now, CLEANUP_BATCH) },
     { name: "recaps", run: () => trimOldRecaps(now, CLEANUP_BATCH) },
   ];
 

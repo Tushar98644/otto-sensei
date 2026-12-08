@@ -6,7 +6,6 @@ import {
   Ellipsis,
   FileText,
   GripVertical,
-  MessagesSquare,
   PanelsTopLeft,
   SquareArrowOutUpRight,
   Trash2,
@@ -39,7 +38,6 @@ export type CardAction =
   | { kind: "column"; column: BoardColumn }
   | { kind: "status"; status: ApplicationStatus }
   | { kind: "close" }
-  | { kind: "prepare" }
   | { kind: "delete" }
   | { kind: "remove-post"; postId: string }
   | { kind: "open-copy"; copyId: string };
@@ -85,7 +83,6 @@ export function BoardCardView({
   const handleRef = useRef<HTMLButtonElement>(null);
   const name = cardName(card, words);
   const next = onward(card);
-  const column = cardColumn(card);
 
   useEffect(() => {
     if (!focusHandle) return;
@@ -104,15 +101,6 @@ export function BoardCardView({
         ]
       : []),
     ...links(card, (href) => router.push(href), onAction, words),
-    ...(column === "interview" && card.kind === "application"
-      ? [
-          {
-            label: card.application.hasPrep ? words.openPrep : words.prepare,
-            icon: MessagesSquare,
-            onSelect: () => onAction(card, { kind: "prepare" }),
-          },
-        ]
-      : []),
     "separator",
     ...menuStatuses(card).map((status) => ({
       label: fmt(words.moveTo, { status: t.statuses[status] }),

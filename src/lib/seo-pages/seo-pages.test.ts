@@ -7,7 +7,6 @@ import { BRAND } from "@/config/brand";
 import { FREE_TEMPLATES, PRICES_USD, PRO_PRICE_COMPARISON } from "@/config/plans";
 import { HIRING_SYSTEMS } from "@/lib/ats/systems";
 import { TEMPLATE_LIST, isProTemplate } from "@/lib/pdf/templates";
-import { PORTFOLIO_TEMPLATE_IDS } from "@/lib/portfolio/types";
 import { SEO_LIMITS } from "@/lib/seo/limits";
 import {
   ATS_GUIDES,
@@ -38,19 +37,15 @@ import {
 import { englishMessages } from "@/i18n/messages";
 import { pageKey } from "@/i18n/pages";
 import { CHROME_STORE_URL } from "@/lib/extension/store";
-import { HUB_TOOLS, claudeCodeCommand, noAccountTools, servedHubTools } from "./free-tools";
+import { HUB_TOOLS, claudeCodeCommand, servedHubTools } from "./free-tools";
 import { atsGuideJsonLd, breadcrumbJsonLd, compareJsonLd, templateListJsonLd } from "./json-ld";
 import { llmsTxt } from "./llms";
 import {
-  COVER_LETTER_PAGE,
   BULLET_CHECKER_PAGE,
   FREE_TOOLS_PAGE,
   FREE_TOOL_PAGES,
-  GITHUB_PORTFOLIO_PAGE,
   HOME_PAGE,
-  INTERVIEW_PREP_PAGE,
   JOB_MATCH_PAGE,
-  PORTFOLIO_PAGE,
   RELATED,
   RESUME_CHECKER_PAGE,
   RESUME_EXAMPLES_PAGE,
@@ -75,7 +70,7 @@ import {
 
 const BASE = "https://www.ottosensei.com";
 // The hub and the tool pages it lists, served on this branch or not.
-const HUB_PAGES = [FREE_TOOLS_PAGE, ...FREE_TOOL_PAGES, GITHUB_PORTFOLIO_PAGE];
+const HUB_PAGES = [FREE_TOOLS_PAGE, ...FREE_TOOL_PAGES];
 const LOCAL_ONLY =
   /₹|\blakh|\bcrore|mumbai|delhi|bengaluru|bangalore|chennai|hyderabad|pune|kolkata|diwali/i;
 const PROMISES =
@@ -349,23 +344,10 @@ describe("public SEO pages", () => {
   it("lists the tool pages after the resume builder, each titled with what people search for", () => {
     expect(pages.slice(0, 1 + TOOL_PAGES.length).map((page) => page.path)).toEqual([
       SEO_PATHS.resumeBuilder,
-      SEO_PATHS.coverLetterGenerator,
       SEO_PATHS.applicationTracker,
-      SEO_PATHS.interviewPrep,
-      SEO_PATHS.portfolioBuilder,
     ]);
-    expect(TOOL_PAGES).toEqual([
-      COVER_LETTER_PAGE,
-      TRACKER_PAGE,
-      INTERVIEW_PREP_PAGE,
-      PORTFOLIO_PAGE,
-    ]);
-    expect(COVER_LETTER_PAGE.title).toMatch(/^AI cover letter generator/);
+    expect(TOOL_PAGES).toEqual([TRACKER_PAGE]);
     expect(TRACKER_PAGE.title).toMatch(/^Job application tracker/);
-    expect(INTERVIEW_PREP_PAGE.title).toMatch(/^AI interview prep/);
-    expect(PORTFOLIO_PAGE.title).toBe(
-      `Resume to portfolio website in ${PORTFOLIO_TEMPLATE_IDS.length} designs`,
-    );
     for (const page of TOOL_PAGES) {
       expect(page.lastModified, page.path).toBe(PRODUCT_PAGES_UPDATED);
       expect(page.absoluteTitle, page.path).toBeUndefined();
@@ -603,7 +585,7 @@ describe("llms.txt", () => {
   it("says plainly what Otto won't do", () => {
     expect(text).toMatch(/No made-up score/);
     expect(text).toMatch(/doesn't charge to download a PDF/);
-    expect(text).toMatch(/doesn't apply to jobs/);
+    expect(text).toMatch(/never sends an application/);
   });
 
   it("lists the free tools, Otto for Chrome and Otto Jobs after the main pages", () => {
@@ -624,7 +606,7 @@ describe("llms.txt", () => {
 
   it("says which parts of Otto for Chrome are Pro, that it never presses Submit, and where to get it", () => {
     const chrome = text.slice(text.indexOf("## Otto for Chrome"), text.indexOf("## Otto Jobs MCP"));
-    expect(chrome).toMatch(/Tailor, Letter and Fill with Otto come with Pro and Max/);
+    expect(chrome).toMatch(/Fill with Otto and Draft with Otto come with Pro and Max/);
     expect(chrome).toContain("Otto never presses Submit.");
     expect(chrome).toContain("Needs a free Otto Sensei account.");
     if (CHROME_STORE_URL) expect(chrome).toContain(CHROME_STORE_URL);
@@ -656,7 +638,6 @@ describe("free tools hub", () => {
     "/is-this-job-a-scam",
     "/job-post-checker",
     "/hiring-signals",
-    "/github-portfolio",
   ];
 
   it("registers every new public route, each with its own page entry", () => {
@@ -692,17 +673,10 @@ describe("free tools hub", () => {
       "noticePeriod",
       "interviewEmail",
       "scamCheck",
-      "githubPortfolio",
       "jobPostChecker",
       "hiringSignals",
     ]);
-    expect(all.filter((tool) => tool.pro).map((tool) => tool.page)).toEqual([
-      GITHUB_PORTFOLIO_PAGE,
-    ]);
-    expect(GITHUB_PORTFOLIO_PAGE.description).toMatch(/With Pro\.$/);
-    expect(noAccountTools(() => true)).not.toContainEqual(
-      expect.objectContaining({ id: "githubPortfolio" }),
-    );
+    expect(all.filter((tool) => tool.pro)).toEqual([]);
     for (const tool of servedHubTools()) expect(isServed(tool.page), tool.id).toBe(true);
   });
 

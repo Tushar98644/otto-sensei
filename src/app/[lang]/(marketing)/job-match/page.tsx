@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { JobMatchTool } from "@/components/match-check/job-match-tool";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
@@ -55,13 +56,13 @@ export default async function JobMatchPage() {
         <FaqSection id="job-match-faq-title" title={t.faqTitle} items={faq} />
         <FrameGap />
       </Frames>
-      {/* The check above is this page's main action, so the studio link here is a second one. */}
+      {/* The check above is this page's main action, so the extension link here is a second one. */}
       <ClosingCta
         titleId="job-match-end-title"
         title={t.closing.title}
         pose="read"
         art={t.closing.otto}
-        href={ROUTES.studio}
+        href={CHROME_STORE_URL ?? ROUTES.dashboardJobs}
         action={t.closing.cta}
         note={t.closing.note}
         variant="ghost"

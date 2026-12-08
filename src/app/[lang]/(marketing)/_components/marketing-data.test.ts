@@ -49,35 +49,38 @@ describe("plan copy", () => {
 
   it("lists what Free has and puts the rest on Pro", () => {
     expect(planCopy("free").features).toEqual([
+      "Your 5 closest job matches, found every day",
+      "Your match on any job post, with Otto for Chrome",
       "Upload a resume and see what hiring software reads",
       "Fix every line by hand, or with Otto",
       "Download a clean PDF in Classic or Compact",
-      "Your 5 closest job matches",
       "Track 1 application, with a follow-up reminder",
     ]);
     expect(planCopy("free").quota).toBe("1 resume · 3 line fixes a month from Otto");
     expect(planCopy("free").features.join(" ")).not.toMatch(/tracker|share|word|AI help/i);
     expect(planCopy("pro").features).toEqual([
-      "Otto tailors your resume to each job",
-      "Cover letters, outreach and interview prep from Otto",
       ...proTools(),
+      "Otto tailors your resume to each job and writes cover letters",
     ]);
+    expect(proTools()[1]).toBe(
+      "Fill with Otto fills in application forms, and Draft with Otto writes the answers",
+    );
     expect(proTools().join(" ")).toMatch(/All 6 formats, up to 25 resumes and Word downloads/);
-    expect(proTools().join(" ")).toMatch(/Every match from [0-9,]+\+ open jobs/);
+    expect(proTools()[0]).toMatch(/^Every match from [0-9,]+\+ open jobs/);
     expect(proTools().join(" ")).toMatch(
       /Track up to 1,000 applications, with follow-up reminders/,
     );
     expect(proTools().join(" ")).not.toMatch(/every application/i);
-    expect(proTools().join(" ")).toMatch(/Share links, and a portfolio site in all \d+ designs/);
+    expect(proTools().join(" ")).toMatch(/Share links to your resume/);
     expect(planCopy("pro", "month").lead).toBe("Everything in Free, plus:");
   });
 
   it("writes Pro's and Max's quota lines from PLANS", () => {
     expect(planCopy("pro").quota).toBe(
-      `${PLANS.pro.limits.tailor} tailored versions · ${PLANS.pro.limits.letter} letters and prep · ${PLANS.pro.limits.fix} line fixes a month`,
+      `${PLANS.pro.limits.tailor} tailored versions · ${PLANS.pro.limits.letter} letters and messages · ${PLANS.pro.limits.fix} line fixes a month`,
     );
     expect(planCopy("max").quota).toBe(
-      "300 tailored versions · 300 letters and prep · 2,000 line fixes a month",
+      "300 tailored versions · 300 letters and messages · 2,000 line fixes a month",
     );
     expect(planCopy("max").quota).not.toMatch(/week/);
   });
@@ -86,7 +89,7 @@ describe("plan copy", () => {
     expect(planCopy("max", "month").lead).toBe("Everything in Pro, with more:");
     expect(planCopy("max").features).toEqual([
       "Twice the tailored versions",
-      "Twice the cover letters, outreach and interview prep",
+      "Twice the cover letters and outreach",
       "Over twice the line fixes",
       "3 times the uploads read by AI",
       "3 times the drafts from your notes and GitHub",
@@ -96,7 +99,7 @@ describe("plan copy", () => {
 
   it("writes the trial's allowance for the whole trial", () => {
     expect(quotaLine("pro", "trial")).toBe(
-      `${PRO_TRIAL.limits.tailor} tailored versions · ${PRO_TRIAL.limits.letter} letters and prep · ${PRO_TRIAL.limits.fix} line fixes during the trial`,
+      `${PRO_TRIAL.limits.tailor} tailored versions · ${PRO_TRIAL.limits.letter} letters and messages · ${PRO_TRIAL.limits.fix} line fixes during the trial`,
     );
     expect(PRO_TRIAL).toMatchObject({ plan: "pro", interval: "month", days: 7, priceUsd: 1 });
     expect(planCopy("free", "trial")).toEqual(planCopy("free", "month"));

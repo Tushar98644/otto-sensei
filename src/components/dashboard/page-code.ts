@@ -6,14 +6,7 @@ import { lazyComponent, lazyModule } from "@/components/ui/lazy";
 
 // Each page's split-out parts, in one place so the shell can fetch them before a visit.
 export const resumeSections = lazyModule(() => import("./resume-sections"));
-export const interviewSections = lazyModule(() => import("./interview/interview-sections"));
-export const prepSections = lazyModule(() => import("./applications/prep/prep-sections"));
-export const letterCards = lazyModule(() => import("./letters/letters-sections"));
-export const letterReader = lazyModule(() => import("./letters/letter-reader"));
 export const jobCards = lazyModule(() => import("./jobs/job-card"));
-export const checkinHomeCard = lazyComponent(() =>
-  import("@/components/career-log/checkin-home-card").then((m) => m.CheckinHomeCard),
-);
 export const skillGapsPanel = lazyComponent(() =>
   import("./applications/skill-gaps").then((m) => m.SkillGapsPanel),
 );
@@ -29,15 +22,12 @@ export const emailActivity = lazyComponent(() => emailSections().then((m) => m.E
 type Loader = { load: () => Promise<unknown> };
 
 const PAGE_CODE: Record<string, readonly Loader[]> = {
-  [ROUTES.dashboard]: [resumeSections, checkinHomeCard],
+  [ROUTES.dashboard]: [resumeSections],
   [ROUTES.dashboardResumes]: [resumeSections],
-  [ROUTES.dashboardInterview]: [interviewSections, prepSections],
-  [ROUTES.dashboardLetters]: [letterCards, letterReader],
   [ROUTES.dashboardJobs]: [jobCards, workProfileDialog],
   [ROUTES.dashboardApplications]: [
     skillGapsPanel,
     whatsWorkingPanel,
-    prepSections,
     emailTrackingPanel,
     emailActivity,
   ],

@@ -24,7 +24,8 @@ export default {
     role: "Job title",
     day: "Interview or application date (optional)",
     detail: "Something you talked about (optional)",
-    detailHint: "One topic from the interview makes a thank-you personal, e.g. the new reporting tool.",
+    detailHint:
+      "One topic from the interview makes a thank-you personal, e.g. the new reporting tool.",
     result: {
       title: "Your email",
       subject: "Subject",
@@ -35,8 +36,10 @@ export default {
     empty: "Add your name, the company and the job title to see your email.",
     timing: {
       thankYou: "Send it within a day of the interview, one email to each person you met.",
-      followUp: "Wait until the date they gave you, or about a week, before you follow up. One follow-up is enough.",
-      checkIn: "Give it one to two weeks after applying, and send it to a named recruiter if you can find one.",
+      followUp:
+        "Wait until the date they gave you, or about a week, before you follow up. One follow-up is enough.",
+      checkIn:
+        "Give it one to two weeks after applying, and send it to a named recruiter if you can find one.",
     },
   },
   email: {
@@ -61,9 +64,12 @@ export default {
     },
     checkIn: {
       subject: "Checking in: {role} application",
-      withDay: "I applied for the {role} role at {company} on {day}, and wanted to check in on where things stand.",
-      noDay: "I applied for the {role} role at {company}, and wanted to check in on where things stand.",
-      middle: "I'm very interested in the role, and I'm happy to share anything else that would help.",
+      withDay:
+        "I applied for the {role} role at {company} on {day}, and wanted to check in on where things stand.",
+      noDay:
+        "I applied for the {role} role at {company}, and wanted to check in on where things stand.",
+      middle:
+        "I'm very interested in the role, and I'm happy to share anything else that would help.",
     },
   },
   faqTitle: "Emails after an interview",
@@ -75,7 +81,8 @@ export default {
     },
     long: {
       question: "How long should it be?",
-      answer: "Three short paragraphs at most. Thank them, add one specific line, and say you're interested. That's it.",
+      answer:
+        "Three short paragraphs at most. Thank them, add one specific line, and say you're interested. That's it.",
     },
     followUp: {
       question: "How long should I wait before following up?",
@@ -85,17 +92,18 @@ export default {
     subject: {
       question: "What subject line should I use?",
       answer:
-        "Something plain that names the role, like \"Thank you: Data Analyst interview\". The generator writes one for each email.",
+        'Something plain that names the role, like "Thank you: Data Analyst interview". The generator writes one for each email.',
     },
     stored: {
       question: "Is what I type stored?",
-      answer: "No. The email is put together in your browser, and nothing you type leaves it. You don't need an account.",
+      answer:
+        "No. The email is put together in your browser, and nothing you type leaves it. You don't need an account.",
     },
   },
   closing: {
     otto: "Otto the otter, reading a resume",
-    title: "Keep track of every application with Otto.",
-    cta: "Open the studio",
-    note: "Building, checking and PDF downloads are free.",
+    title: "Looking for your next interview? Otto finds jobs that fit your resume.",
+    cta: "See jobs that fit your resume",
+    note: "Otto finds jobs that fit your resume every day.",
   },
 } as const;

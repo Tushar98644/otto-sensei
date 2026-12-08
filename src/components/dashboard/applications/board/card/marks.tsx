@@ -1,8 +1,7 @@
-import { BellRing, CircleSlash, Clock, FileText, Mail, MessagesSquare } from "lucide-react";
+import { BellRing, CircleSlash, Clock, FileText, Mail } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { StatusIcon } from "@/components/dashboard/applications/status-menu";
-import { interviewHref } from "@/components/dashboard/interview/view";
 import { useFormat, useMessages } from "@/i18n/client";
 import { applicationHref } from "@/lib/applications/thread";
 import { cn } from "@/lib/utils";
@@ -68,21 +67,6 @@ export function CardMarks({
             <StatusIcon status={application.status} />
             {t.statuses[application.status]}
           </span>
-        ),
-      });
-    }
-    if (application.hasPrep) {
-      marks.push({
-        key: "prep",
-        node: (
-          <Link
-            href={interviewHref(application.id)}
-            aria-label={t.card.openPrep}
-            className={cn(CHIP, TONES.attachment, TONES.link)}
-          >
-            <MessagesSquare aria-hidden />
-            {t.card.prep}
-          </Link>
         ),
       });
     }

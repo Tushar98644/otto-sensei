@@ -27,7 +27,8 @@ export default {
     role: "Puesto",
     day: "Fecha de la entrevista o la candidatura (opcional)",
     detail: "Algo de lo que hablasteis (opcional)",
-    detailHint: "Un tema de la entrevista hace el agradecimiento personal, p. ej. la nueva herramienta de informes.",
+    detailHint:
+      "Un tema de la entrevista hace el agradecimiento personal, p. ej. la nueva herramienta de informes.",
     result: {
       title: "Tu correo",
       subject: "Asunto",
@@ -37,9 +38,12 @@ export default {
     },
     empty: "Escribe tu nombre, la empresa y el puesto para ver tu correo.",
     timing: {
-      thankYou: "Envíalo en el día siguiente a la entrevista, un correo a cada persona con la que hablaste.",
-      followUp: "Espera a la fecha que te dieron, o una semana, antes de hacer seguimiento. Con uno basta.",
-      checkIn: "Deja pasar una o dos semanas desde la candidatura y escribe a un reclutador con nombre si puedes.",
+      thankYou:
+        "Envíalo en el día siguiente a la entrevista, un correo a cada persona con la que hablaste.",
+      followUp:
+        "Espera a la fecha que te dieron, o una semana, antes de hacer seguimiento. Con uno basta.",
+      checkIn:
+        "Deja pasar una o dos semanas desde la candidatura y escribe a un reclutador con nombre si puedes.",
     },
   },
   email: {
@@ -57,14 +61,19 @@ export default {
     },
     followUp: {
       subject: "Seguimiento: entrevista para {role}",
-      withDay: "Le escribo para hacer seguimiento de mi entrevista del {day} para el puesto de {role} en {company}.",
-      noDay: "Le escribo para hacer seguimiento de mi entrevista para el puesto de {role} en {company}.",
-      middle: "Sigo con mucho interés en el puesto y quería saber si hay novedades sobre los próximos pasos o los plazos.",
+      withDay:
+        "Le escribo para hacer seguimiento de mi entrevista del {day} para el puesto de {role} en {company}.",
+      noDay:
+        "Le escribo para hacer seguimiento de mi entrevista para el puesto de {role} en {company}.",
+      middle:
+        "Sigo con mucho interés en el puesto y quería saber si hay novedades sobre los próximos pasos o los plazos.",
     },
     checkIn: {
       subject: "Consulta sobre mi candidatura: {role}",
-      withDay: "El {day} envié mi candidatura al puesto de {role} en {company} y quería saber en qué punto está el proceso.",
-      noDay: "Envié mi candidatura al puesto de {role} en {company} y quería saber en qué punto está el proceso.",
+      withDay:
+        "El {day} envié mi candidatura al puesto de {role} en {company} y quería saber en qué punto está el proceso.",
+      noDay:
+        "Envié mi candidatura al puesto de {role} en {company} y quería saber en qué punto está el proceso.",
       middle: "El puesto me interesa mucho y puedo enviar cualquier información que ayude.",
     },
   },
@@ -77,7 +86,8 @@ export default {
     },
     long: {
       question: "¿Qué extensión debe tener?",
-      answer: "Tres párrafos cortos como mucho. Da las gracias, añade una frase concreta y di que te interesa. Nada más.",
+      answer:
+        "Tres párrafos cortos como mucho. Da las gracias, añade una frase concreta y di que te interesa. Nada más.",
     },
     followUp: {
       question: "¿Cuánto espero antes de hacer seguimiento?",
@@ -87,17 +97,18 @@ export default {
     subject: {
       question: "¿Qué asunto pongo?",
       answer:
-        "Algo sencillo que nombre el puesto, como \"Gracias: entrevista para Analista de datos\". El generador escribe uno para cada correo.",
+        'Algo sencillo que nombre el puesto, como "Gracias: entrevista para Analista de datos". El generador escribe uno para cada correo.',
     },
     stored: {
       question: "¿Se guarda lo que escribo?",
-      answer: "No. El correo se crea en tu navegador y nada de lo que escribes sale de él. No necesitas una cuenta.",
+      answer:
+        "No. El correo se crea en tu navegador y nada de lo que escribes sale de él. No necesitas una cuenta.",
     },
   },
   closing: {
     otto: "Otto, la nutria, leyendo un currículum",
-    title: "Sigue todas tus candidaturas con Otto.",
-    cta: "Abrir el estudio",
-    note: "Crear, revisar y descargar en PDF es gratis.",
+    title: "¿Buscas tu próxima entrevista? Otto encuentra empleos que encajan con tu currículum.",
+    cta: "Ver empleos que encajan con tu currículum",
+    note: "Otto encuentra cada día empleos que encajan con tu currículum.",
   },
 } satisfies Translation<Messages["interviewEmail"]>;

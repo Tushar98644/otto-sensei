@@ -1,7 +1,8 @@
 // The upgrade and add-credit dialogs, their plan cards and billing notes, wherever the app opens them (P3).
 export default {
   otto: {
-    pitch: "Tailoring, letters and line fixes each month, for a busy job hunt.",
+    pitch:
+      "Every job match, Fill with Otto on application forms, and more help from Otto each month.",
     billingOff: "Payments aren't switched on yet, but you can still email us about a plan.",
     alreadyMax: "You're on Max, the biggest plan. Email us if you need more.",
     biggest: "You're on {plan}, the biggest plan on sale here. Email us if you need more.",
@@ -71,12 +72,12 @@ export default {
     labels: {
       fix: "line fixes",
       tailor: "tailored versions",
-      letter: "cover letters, outreach messages, answers and interview prep",
+      letter: "cover letters, outreach messages and answers",
       import: "AI reads of an uploaded resume",
       draft: "Build with Otto drafts",
       github: "GitHub project drafts",
     },
-    proHighlight: "All {formats} formats, Word downloads and every job match",
+    proHighlight: "Every job match, Fill with Otto, all {formats} formats and Word downloads",
     limitsHighlight: "Up to {resumes} resumes and {applications} tracked applications",
     tryPlan: "Try {plan} for {days} days",
     upgradeTo: "Upgrade to {plan}",

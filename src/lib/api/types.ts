@@ -30,7 +30,6 @@ import type { PromoOffer } from "@/lib/billing/promo-code";
 import type { BillingMode } from "@/lib/billing/types";
 import type { ReferralClaimOutcome, ReferralSummary } from "@/lib/referrals/referrals";
 import type { RecruiterReport } from "@/lib/checks/types";
-import type { InterviewPrep, InterviewResult, PrepSummary, PrepTarget } from "@/lib/insights/prep";
 import { type Resume } from "@/lib/resume/schema";
 import { ResumeSchema } from "@/lib/resume/validation";
 
@@ -138,25 +137,6 @@ export type OutreachResponse = {
   usage: UsageSnapshot;
   demo: boolean;
 };
-
-export { InterviewRequestSchema } from "@/lib/insights/prep";
-export type {
-  InterviewPrep,
-  InterviewRequestBody,
-  InterviewResult,
-  PrepQuestion,
-  PrepSummary,
-  PrepTarget,
-  StarStory,
-} from "@/lib/insights/prep";
-export type InterviewResponse = {
-  ok: true;
-  result: InterviewResult;
-  usage: UsageSnapshot;
-  demo: boolean;
-};
-export type InterviewPrepResponse = { ok: true; target: PrepTarget; prep: InterviewPrep | null };
-export type InterviewPacksResponse = { ok: true; packs: PrepSummary[] };
 
 export const SummaryRequestSchema = z.discriminatedUnion("mode", [
   z.object({ mode: z.literal("write"), resume: ResumeSchema }),
@@ -320,20 +300,6 @@ export type {
   SharesResponse,
   UpdateShareBody,
 } from "@/lib/share/types";
-
-export {
-  CreatePortfolioSchema,
-  PortfolioViewSchema,
-  UpdatePortfolioSchema,
-} from "@/lib/portfolio/validation";
-export type {
-  CreatePortfolioBody,
-  Portfolio,
-  PortfolioResponse,
-  PortfolioSaveResponse,
-  PortfolioSlugResponse,
-  UpdatePortfolioBody,
-} from "@/lib/portfolio/types";
 
 export { WorkProfileSchema } from "@/lib/eligibility/validation";
 export type { WorkProfile, WorkProfileBody, WorkProfileResponse } from "@/lib/eligibility/profile";

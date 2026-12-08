@@ -55,7 +55,6 @@ export function timelineSteps(application: Timed, history: readonly StatusEvent[
 
 export function nextStepLine(
   application: Pick<Application, "status" | "followUpAt">,
-  hasPrep: boolean,
   now: number,
   { nextStep: t }: ApplicationsMessages,
   format: Format,
@@ -75,7 +74,7 @@ export function nextStepLine(
       if (state === "scheduled" && application.followUpAt !== null) {
         return fmt(t.scheduled, { day: formatDay(format, application.followUpAt, now) });
       }
-      return hasPrep ? t.prepReady : t.interview;
+      return t.interview;
     }
     case "offer":
       return t.offer;

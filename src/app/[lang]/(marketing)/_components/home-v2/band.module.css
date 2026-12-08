@@ -1,47 +1,22 @@
-/* The dark Otto for Chrome band (c4 mockup). It redefines the colour tokens; the sample form inside sets light ones again. */
+/* The Otto for Chrome band, in the page's own light theme. */
 
 .band {
-  --surface: #0e1613;
-  --surface-2: #0b120f;
-  --surface-3: #16211c;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.14);
-  --ink: #eef3f0;
-  --ink-2: #a3aea8;
-  --ink-3: #7f8984;
-  --brand: #3fcf8e;
-  --brand-2: #7ee2b3;
-  --on-brand: #04130c;
-  --accent: #3fcf8e;
-  --accent-ink: #7ee2b3;
-  --accent-soft: rgba(63, 207, 142, 0.12);
-  --accent-line: rgba(63, 207, 142, 0.3);
-  --acc: #3fcf8e;
-  --warn: #f0b453;
-  --warn-soft: rgba(240, 180, 83, 0.13);
-  --ring: 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --sh-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 20px -10px rgba(0, 0, 0, 0.7);
-  --hl: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --bg: #06100c;
   position: relative;
   overflow: hidden;
-  background: #06100c;
   color: var(--ink);
-  color-scheme: dark;
 }
 .band::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(44% 360px at 50% 0%, rgba(63, 207, 142, 0.16), transparent 72%);
+  background: radial-gradient(44% 360px at 50% 0%, var(--accent-soft), transparent 72%);
 }
 .band > div {
   z-index: 1;
 }
 .band .title .dim {
-  color: #6d7873;
+  color: var(--ink-3);
 }
 
 /* Words on the left, the sample browser on the right */
@@ -94,10 +69,10 @@
   position: relative;
   align-self: stretch;
   border-radius: 12px 12px 0 0;
-  background: #0b1310;
+  background: var(--surface);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 -20px 60px -20px rgba(63, 207, 142, 0.25);
+    inset 0 0 0 1px var(--line),
+    var(--sh-2);
   overflow: hidden;
 }
 .bBar {
@@ -106,12 +81,12 @@
   gap: 12px;
   height: 40px;
   padding: 0 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--line);
 }
 .bBar .dots i {
   width: 9px;
   height: 9px;
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--line-2);
 }
 .bUrl {
   flex: 1;
@@ -123,7 +98,7 @@
   height: 24px;
   padding: 0 12px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-2);
   font: 400 12px/1 var(--mono);
   color: var(--ink-2);
 }
@@ -467,7 +442,7 @@
   color: var(--warn);
 }
 .st.stLeft {
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
 }
 .opNote {
   margin-top: auto;

@@ -148,15 +148,9 @@ export default {
         "Seu currículo menciona {found} das {count} habilidades citadas nesta vaga. Veja onde.",
     },
   },
-  studio: {
-    title: "Leve os dois para o estúdio",
-    opens: {
-      file: "O estúdio grátis lê seu arquivo",
-      sample: "O estúdio grátis abre com o currículo de exemplo",
-      pasted: "O estúdio grátis abre com o currículo que você colou",
-    },
-    body: "{opens} e guarda esta vaga para o Personalizar. Ajuste linhas à mão ou com o Otto ({fixes} ajustes de linha grátis por mês) e baixe um PDF limpo. No Pro, o Otto personaliza seu currículo para esta vaga.",
-    cta: "Ajustar estas linhas com o Otto",
-    failed: "O estúdio não abriu. Confira sua conexão e tente de novo.",
+  extension: {
+    title: "Confira qualquer vaga enquanto lê",
+    body: "A extensão do Chrome mostra sua compatibilidade com uma vaga enquanto você navega, e o Fill with Otto preenche a candidatura.",
+    cta: "Adicionar o Otto ao Chrome",
   },
 } satisfies Translation<Messages["matchCheck"]>;

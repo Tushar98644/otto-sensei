@@ -20,7 +20,8 @@ export default {
     unit: "Em",
     units: { days: "Dias", weeks: "Semanas", months: "Meses" },
     countFirstDay: "Contar o dia do pedido como dia 1",
-    countFirstDayHint: "No Brasil, o aviso começa a contar no dia seguinte à comunicação. Algumas empresas no exterior contam o próprio dia, e o aviso termina um dia antes.",
+    countFirstDayHint:
+      "No Brasil, o aviso começa a contar no dia seguinte à comunicação. Algumas empresas no exterior contam o próprio dia, e o aviso termina um dia antes.",
     result: {
       title: "Seu último dia de trabalho",
       calendar: {
@@ -31,7 +32,8 @@ export default {
         one: "{count} dia útil, de segunda a sexta",
         other: "{count} dias úteis, de segunda a sexta",
       },
-      weekend: "Cai num fim de semana, então seu último dia no trabalho pode ser a sexta anterior. Pergunte ao RH.",
+      weekend:
+        "Cai num fim de semana, então seu último dia no trabalho pode ser a sexta anterior. Pergunte ao RH.",
       note: "Feriados não são descontados. O contrato e a lei definem como o aviso é contado.",
     },
     empty: "Escolha o dia do pedido e um aviso prévio.",
@@ -66,8 +68,8 @@ export default {
   },
   closing: {
     otto: "Otto, a lontra, lendo um currículo",
-    title: "Vai para algo melhor? Deixe seu currículo pronto.",
-    cta: "Abrir o estúdio",
-    note: "Criar, revisar e baixar em PDF é grátis.",
+    title: "Vai para algo melhor? Veja vagas que combinam com seu currículo.",
+    cta: "Ver vagas que combinam com seu currículo",
+    note: "O Otto encontra todo dia vagas que combinam com seu currículo.",
   },
 } satisfies Translation<Messages["noticePeriod"]>;

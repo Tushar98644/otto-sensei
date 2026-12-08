@@ -20,7 +20,6 @@ const TASK_POSE: Record<OttoTask, OttoPose> = {
   answer: "think",
   outreach: "think",
   draft: "think",
-  interview: "point",
   githubLookup: "point",
   github: "point",
 };

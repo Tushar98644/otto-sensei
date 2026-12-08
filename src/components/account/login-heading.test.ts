@@ -9,8 +9,6 @@ describe("loginHeading", () => {
   it("names the page the visitor was heading to", () => {
     expect(heading("/dashboard/jobs", true)).toBe("Sign in to see your job matches");
     expect(heading("/dashboard/jobs?resume=abc", true)).toBe("Sign in to see your job matches");
-    expect(heading("/dashboard/portfolio", true)).toBe("Sign in to make your portfolio");
-    expect(heading("/dashboard/portfolio/edit", false)).toBe("Sign in to make your portfolio");
   });
 
   it("says trial only for the plan and period the trial is on, and only while it's offered", () => {

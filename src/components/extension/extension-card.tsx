@@ -14,6 +14,7 @@ import type { Messages } from "@/i18n/messages";
 import { api } from "@/lib/api/client";
 import { CHROME_STORE_URL } from "@/lib/extension/store";
 import type { ExtensionConnection } from "@/lib/extension/types";
+import { forgetExtensionStatus } from "./use-extension-connection";
 
 type ExtensionWords = Messages["account"]["extension"];
 
@@ -59,6 +60,7 @@ export function ExtensionCard() {
     try {
       await api.disconnectExtension();
       setConnection(null);
+      forgetExtensionStatus();
       toast({ title: words.disconnected, description: words.everyBrowser });
     } catch (error) {
       toast({

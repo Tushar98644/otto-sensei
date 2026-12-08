@@ -124,7 +124,7 @@ export default {
     title: "Uso",
     meters: {
       tailor: "Versiones adaptadas",
-      letter: "Cartas, respuestas y preparación",
+      letter: "Cartas y respuestas",
       fix: "Correcciones de línea",
       import: "Lecturas de currículum con IA",
       draft: "Borradores con Otto",
@@ -139,8 +139,7 @@ export default {
     allUsedOn: "Todo usado. Tendrás más el {day}.",
     used: "{used} de {limit} usados",
     of: "de {limit}",
-    proOnly:
-      "Las adaptaciones, las cartas, las lecturas de currículum con IA y los portafolios vienen con {pro}.",
+    proOnly: "Las adaptaciones, las cartas y las lecturas de currículum con IA vienen con {pro}.",
     hideRest: "Ocultar los demás límites",
     showRest: "Mostrar todos los límites",
     basicReader:
@@ -236,7 +235,7 @@ export default {
       "Dónde puedes trabajar y qué estás buscando, para que Empleos muestre primero las ofertas adecuadas.",
     reminders: "Recordatorios",
     remindersIntro:
-      "Recordatorios para hacer seguimiento de los empleos a los que postulas, en la campanita; tus entrevistas en tu calendario, y tu diario de carrera mensual.",
+      "Recordatorios para hacer seguimiento de los empleos a los que postulas, en la campanita.",
   },
   style: {
     loadFailed: "No se pudo cargar tu estilo de escritura",
@@ -287,7 +286,6 @@ export default {
     pick: "Toca una parte para elegir un puesto y un nivel. Se guarda solo.",
   },
   reminders: {
-    calendar: "Calendario",
     saved: "Ahora los recordatorios llegan {days} días después de postular.",
     title: "Recordatorios de seguimiento",
     intro:
@@ -296,49 +294,6 @@ export default {
     after: "Recordarme hacer seguimiento después de",
     counted: "Se cuenta desde el día en que postulaste.",
     days: "{count} días",
-  },
-  careerLog: {
-    title: "Diario de carrera",
-    intro:
-      "Una nota de un minuto cada mes sobre lo que lograste, para que tu próximo currículum se escriba solo. Gratis en todos los planes, aunque dejes de pagar.",
-    checkinsOn: "Los repasos mensuales están activados.",
-    checkinsOff: "Los repasos mensuales están desactivados.",
-    emailsOn: "Los correos de repaso están activados.",
-    emailsOff: "Los correos de repaso están desactivados.",
-    resumed: "Los repasos están activados de nuevo.",
-    paused: "Los repasos están en pausa.",
-    daySaved: "Se guardó el día del repaso.",
-    monthly: "Repaso mensual",
-    monthlyHint:
-      "Tres preguntas rápidas una vez al mes, en la campanita y en Inicio. Desactivado hasta que lo actives.",
-    askOn: "Preguntarme el",
-    next: "Próximo: {day}.",
-    onceAMonth: "Una vez al mes.",
-    week: "Semana del mes",
-    weekday: "Día de la semana",
-    weeks: {
-      first: "Primer",
-      second: "Segundo",
-      third: "Tercer",
-      fourth: "Cuarto",
-      last: "Último",
-    },
-    pause: "Pausa",
-    pausedUntil: "En pausa hasta el {day}.",
-    busy: "¿Mes ocupado? Sáltate uno o tres repasos.",
-    pausedOption: "En pausa hasta el {day}",
-    resumeNow: "Reanudar ahora",
-    notPaused: "Sin pausa",
-    pauseMonth: "Pausar un mes",
-    pauseThree: "Pausar 3 meses",
-    email: "Correo de repaso",
-    emailHint:
-      "Un correo corto ese día, nunca más de uno al mes. La campanita e Inicio te preguntan de todos modos.",
-    keep: "¿Pensando en cancelar? <link>Tu diario de carrera sigue gratis</link>: se queda en todos los planes, con los repasos mensuales incluidos.",
-    open: "Abrir tu diario de carrera",
-    loadFailed: "No se pudo cargar la configuración de tu diario de carrera",
-    on: "Activado",
-    off: "Desactivado",
   },
   profile: {
     title: "Correo e inicio de sesión",

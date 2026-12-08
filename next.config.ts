@@ -13,6 +13,39 @@ const securityHeaders = [
   },
 ];
 
+const REMOVED_APP_PAGES = [
+  "/dashboard/career-log",
+  "/dashboard/interview",
+  "/dashboard/letters",
+  "/dashboard/portfolio",
+  "/dashboard/formats",
+  "/dashboard/applications/:id/prep",
+];
+const REMOVED_PUBLIC_PAGES = [
+  "/interview-prep",
+  "/github-portfolio",
+  "/portfolio-website-builder",
+  "/cover-letter-generator",
+];
+const LANGS = "es|pt-br|fr|de";
+
+// Old links to removed features land on the dashboard or the home page instead of a 404.
+function removedPageRedirects() {
+  const app = REMOVED_APP_PAGES.flatMap((path) =>
+    [path, `${path}/:rest*`].flatMap((source) => [
+      { source, destination: "/dashboard", permanent: false },
+      { source: `/:lang(en|${LANGS})${source}`, destination: "/dashboard", permanent: false },
+    ]),
+  );
+  const marketing = REMOVED_PUBLIC_PAGES.flatMap((source) => [
+    { source, destination: "/", permanent: false },
+    { source: `/en${source}`, destination: "/", permanent: false },
+    { source: `/:lang(${LANGS})${source}`, destination: "/:lang", permanent: false },
+  ]);
+  const portfolios = [{ source: "/p/:slug*", destination: "/", permanent: false }];
+  return [...app, ...marketing, ...portfolios];
+}
+
 // E2E's own output folder (e2e/server.ts); its tsconfig only extends ours, so next dev leaves tsconfig.json alone.
 const distDir = process.env.OTTO_NEXT_DIST_DIR?.trim() || undefined;
 
@@ -73,6 +106,7 @@ const nextConfig: NextConfig = {
         destination: "/:lang/resume-examples/new-grad",
         permanent: true,
       },
+      ...removedPageRedirects(),
     ];
   },
 };

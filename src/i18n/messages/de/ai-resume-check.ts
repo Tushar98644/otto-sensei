@@ -40,7 +40,7 @@ export default {
       },
       tails: {
         title: "Ergebnisse, nach einem Komma angehängt",
-        why: "Zeilen, die mit \", wodurch…\" oder \", was zu…\" enden, hängen ein vages Ergebnis an statt eines echten. Sag, was sich geändert hat und um wie viel, oder streich den Zusatz.",
+        why: 'Zeilen, die mit ", wodurch…" oder ", was zu…" enden, hängen ein vages Ergebnis an statt eines echten. Sag, was sich geändert hat und um wie viel, oder streich den Zusatz.',
       },
       dashes: {
         title: "Viele lange Gedankenstriche",
@@ -85,8 +85,8 @@ export default {
   },
   closing: {
     otto: "Otto, der Otter, liest einen Lebenslauf",
-    title: "Schreib die Zeilen mit Otto in deinen eigenen Worten neu.",
-    cta: "Studio öffnen",
-    note: "Erstellen, Prüfen und PDF-Downloads sind kostenlos.",
+    title: "Bereit zum Bewerben? Otto findet Jobs, die zu deinem Lebenslauf passen.",
+    cta: "Jobs ansehen, die zu deinem Lebenslauf passen",
+    note: "Otto findet jeden Tag Jobs, die zu deinem Lebenslauf passen.",
   },
 } satisfies Translation<Messages["aiResumeCheck"]>;

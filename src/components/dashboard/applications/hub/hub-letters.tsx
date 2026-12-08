@@ -1,10 +1,8 @@
 "use client";
 
 import { Copy, PenLine, Send } from "lucide-react";
-import Link from "next/link";
-import { ROUTES } from "@/components/site/routes";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonClasses } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { copyText } from "@/components/ui/copy-text";
 import { useFormat, useMessages } from "@/i18n/client";
 import type { Format } from "@/i18n/intl";
@@ -148,18 +146,6 @@ export function LettersCard({
           {messaged ? hub.openOutreach : hub.writeOutreach}
           {messaged ? null : proBadge}
         </Button>
-        {letters.length > 0 ? (
-          <Link
-            href={ROUTES.dashboardLetters}
-            className={buttonClasses({
-              variant: "ghost",
-              size: "sm",
-              className: "text-muted hover:text-ink",
-            })}
-          >
-            {hub.allLetters}
-          </Link>
-        ) : null}
       </div>
     </HubCard>
   );

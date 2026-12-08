@@ -21,7 +21,7 @@ export default {
     eyebrow: "Comparer",
     title: "{brand} face aux autres outils",
     intro:
-      "{short} ne s'arrête pas au CV : il continue avec les offres, les candidatures et les entretiens. Voici comment il se compare, outil par outil.",
+      "{short} ne s'arrête pas au CV : il continue avec les offres et les annonces. Voici comment il se compare, outil par outil.",
     facts:
       "Les informations sur chaque produit viennent de son propre site, à jour en <link>{month}</link>, avec un lien vers chaque source sur chaque page.",
     listTitle: "{brand} vs les autres",
@@ -30,7 +30,7 @@ export default {
   pipeline: {
     title: "Plus qu'un vérificateur de CV",
     intro:
-      "{brand}, c'est toute ta recherche d'emploi dans un seul compte, de la première vérification de CV jusqu'à l'entretien.",
+      "{brand}, c'est toute ta recherche d'emploi dans un seul compte : un CV que le logiciel de recrutement sait lire, des offres qui lui correspondent chaque jour et une extension Chrome qui montre ta compatibilité sur n'importe quelle offre.",
     steps: {
       check: {
         title: "Vérifie ton CV",
@@ -40,28 +40,16 @@ export default {
         title: "Trouve des offres qui te correspondent",
         text: "Des offres ouvertes issues des sites des entreprises, lues chaque jour et classées pour ton CV.",
       },
-      tailor: {
-        title: "Adapte chaque candidature",
-        text: "Une copie de ton CV pour chaque offre, plus des lettres de motivation et des messages de prise de contact.",
-      },
-      track: {
-        title: "Suis tout depuis ta boîte mail",
-        text: "Tes candidatures sur un seul tableau, qui avancent toutes seules grâce à tes e-mails de candidature.",
-      },
-      prep: {
-        title: "Prépare tes entretiens",
-        text: "Les questions probables et des histoires tirées de ton propre CV, pour chaque entretien.",
-      },
-      share: {
-        title: "Partage un portfolio",
-        text: "Un site portfolio créé à partir de ton CV, avec ton propre lien.",
+      extension: {
+        title: "Compatibilité sur toute offre",
+        text: "L'extension Chrome montre ta compatibilité avec une offre pendant que tu la lis, et remplit la candidature.",
       },
     },
   },
   page: {
     eyebrow: "Alternative à {name}",
     intro:
-      "{brand}, c'est toute ta recherche d'emploi dans un seul compte : un CV que le logiciel de recrutement sait lire, des offres classées pour lui, des candidatures qui se suivent toutes seules et la préparation de chaque entretien.",
+      "{brand}, c'est toute ta recherche d'emploi dans un seul compte : un CV que le logiciel de recrutement sait lire, des offres qui lui correspondent chaque jour et une extension Chrome qui montre ta compatibilité sur n'importe quelle offre.",
     tryTitle: "Essaie-le sur ton CV",
     matchCheck: "Lancer le test de compatibilité gratuit",
     noSignIn: "Gratuit, sans connexion.",

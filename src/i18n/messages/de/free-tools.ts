@@ -66,10 +66,6 @@ export default {
       name: "Ist dieser Job ein Betrug?",
       text: "Füge eine Stellenanzeige oder Recruiter-Nachricht ein und sieh die Warnzeichen falscher Jobs und was du vor einer Antwort prüfen solltest.",
     },
-    githubPortfolio: {
-      name: "Von GitHub zum Portfolio",
-      text: "Otto entwirft Projektzeilen aus deinen öffentlichen Repos für eine Portfolio-Seite unter deinem eigenen Link. Braucht ein Konto.",
-    },
     jobPostChecker: {
       name: "Stellenanzeigen-Check",
       text: "Füge eine Stellenanzeige ein und sieh, wie die verlangte Erfahrung und die Fähigkeiten im Vergleich zu ähnlichen offenen Stellen abschneiden.",
@@ -84,14 +80,14 @@ export default {
     intro:
       "Otto prüft Stellenanzeigen gegen deinen Lebenslauf, direkt auf der Seite, auf der du sie liest.",
     free: "Kostenlos: das Otto-Abzeichen auf jeder Stellenanzeige, der Abgleich der Fähigkeiten, der Check der Arbeitserlaubnis und Speichern auf deinem Board.",
-    pro: "Mit {pro} und {max}: Anpassen, Anschreiben und Mit Otto ausfüllen, das Bewerbungsformulare aus deinem Lebenslauf ausfüllt.",
+    pro: "Mit {pro} und {max}: Mit Otto ausfüllen, das Bewerbungsformulare aus deinem Lebenslauf ausfüllt, und Mit Otto entwerfen, das Antworten auf ihre Fragen schreibt.",
     submit: "Otto drückt nie auf Absenden. Du prüfst jedes Formular und schickst es selbst ab.",
     account: "Braucht ein kostenloses {brand}-Konto.",
     cta: "Zu Chrome hinzufügen",
     soon: "Bald im Chrome Web Store.",
     newTab: "(öffnet in einem neuen Tab)",
     summary:
-      "Eine Chrome-Erweiterung, die Stellenanzeigen direkt auf der Seite gegen deinen Lebenslauf prüft. Abzeichen, Abgleich, Check der Arbeitserlaubnis und Speichern sind kostenlos; Anpassen, Anschreiben und Mit Otto ausfüllen gehören zu {pro} und {max}.",
+      "Eine Chrome-Erweiterung, die Stellenanzeigen direkt auf der Seite gegen deinen Lebenslauf prüft. Abzeichen, Abgleich, Check der Arbeitserlaubnis und Speichern sind kostenlos; Mit Otto ausfüllen und Mit Otto entwerfen gehören zu {pro} und {max}.",
   },
   mcp: {
     title: "Otto Jobs in Claude und ChatGPT",

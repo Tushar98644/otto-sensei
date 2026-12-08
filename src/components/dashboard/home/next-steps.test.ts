@@ -73,7 +73,6 @@ const facts = (patch: Partial<NextStepFacts> = {}): NextStepFacts => ({
   fix: null,
   tailor: null,
   setup: null,
-  matches: null,
   ...patch,
 });
 
@@ -84,20 +83,29 @@ const items = (...list: [SetupItem["id"], boolean][]): SetupItem[] =>
   list.map(([id, done]) => ({ id, done }));
 
 describe("nextSteps", () => {
-  it("starts a new account on the upload, then the setup rows it still needs", () => {
+  it("starts a new account on the upload, then the first-run steps in order", () => {
     const steps = nextSteps(
       facts({
         ownResumes: 0,
         setup: {
-          items: items(["resume", false], ["looking_for", false], ["weak_line", false]),
-          weakLine: "no_resume",
+          items: items(
+            ["resume", false],
+            ["looking_for", false],
+            ["extension", false],
+            ["matches", false],
+          ),
         },
       }),
     );
-    expect(kinds(steps)).toEqual(["upload", "setup:looking_for"]);
+    expect(kinds(steps)).toEqual([
+      "upload",
+      "setup:looking_for",
+      "setup:extension",
+      "setup:matches",
+    ]);
   });
 
-  it("puts dated things first, then the work in progress, then setup and matches", () => {
+  it("puts dated things first, then the first-run steps, then the work in progress", () => {
     const steps = nextSteps(
       facts({
         applications: [
@@ -106,28 +114,11 @@ describe("nextSteps", () => {
         ],
         fix: { resumeId: "r", bulletId: "b", title: "Mine", lines: 2, remember: false },
         tailor: { resumeId: "r", company: "Acme", ran: false },
-        setup: { items: items(["resume", true], ["work", false]), weakLine: "done" },
-        matches: { strong: 4, newToday: 2 },
+        setup: { items: items(["resume", true], ["extension", false]) },
       }),
     );
-    expect(kinds(steps)).toEqual(["interview", "follow_up", "fix", "tailor"]);
+    expect(kinds(steps)).toEqual(["interview", "follow_up", "setup:extension", "fix"]);
     expect(steps).toHaveLength(UP_NEXT_ROWS);
-  });
-
-  it("folds an open weak line into the fix row and keeps the waiting one as setup", () => {
-    const open = nextSteps(
-      facts({
-        fix: { resumeId: "r", bulletId: "b", title: "Mine", lines: 1, remember: true },
-        setup: { items: items(["resume", true], ["weak_line", false]), weakLine: "open" },
-      }),
-    );
-    expect(kinds(open)).toEqual(["fix"]);
-    const waiting = nextSteps(
-      facts({
-        setup: { items: items(["resume", true], ["weak_line", false]), weakLine: "no_lines" },
-      }),
-    );
-    expect(kinds(waiting)).toEqual(["setup:weak_line"]);
   });
 
   it("groups every due follow-up into one row, oldest first, and skips scheduled and closed ones", () => {
@@ -157,17 +148,18 @@ describe("nextSteps", () => {
     ]);
   });
 
-  it("shows matches only when some are strong and some are new today", () => {
-    expect(kinds(nextSteps(facts({ matches: { strong: 3, newToday: 1 } })))).toEqual(["matches"]);
-    expect(nextSteps(facts({ matches: { strong: 0, newToday: 5 } }))).toEqual([]);
-    expect(nextSteps(facts({ matches: { strong: 3, newToday: 0 } }))).toEqual([]);
-  });
-
   it("has nothing to say when everything is done", () => {
     expect(
       nextSteps(
         facts({
-          setup: { items: items(["resume", true], ["looking_for", true]), weakLine: "done" },
+          setup: {
+            items: items(
+              ["resume", true],
+              ["looking_for", true],
+              ["extension", true],
+              ["matches", true],
+            ),
+          },
         }),
       ),
     ).toEqual([]);

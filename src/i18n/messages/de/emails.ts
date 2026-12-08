@@ -29,32 +29,6 @@ export default {
     footer:
       "Du bekommst diese E-Mail, weil deine {plan}-Testphase bald endet. Es ist ein Abrechnungshinweis, deshalb kommt er auch, wenn Erinnerungs-E-Mails aus sind.",
   },
-  checkin: {
-    noticeTitle: "Dein Monatsrückblick für {month}",
-    noticeBody:
-      "Eine Minute: was du umgesetzt hast, ein paar Zahlen und was du gelernt oder geleitet hast.",
-    subject: "Dein Monatsrückblick für {month} in einer Minute",
-    lead: "Eine Minute für den {month}? Drei kurze Fragen, per Sprache oder Text. Überspring, was du willst.",
-    prompts: {
-      shipped: {
-        label: "Was hast du umgesetzt oder verbessert?",
-        hint: "Ein Feature, ein Fix, ein Prozess, ein Abschluss.",
-      },
-      numbers: {
-        label: "Irgendwelche Zahlen?",
-        hint: "Nutzer, %, Geld, gesparte Zeit. Grob reicht.",
-      },
-      learned: {
-        label: "Etwas gelernt oder geleitet?",
-        hint: "Eine Fähigkeit, ein Tool, eine Person, der du geholfen hast.",
-      },
-    },
-    nothingNew: "Nichts Neues diesen Monat? Das ist ein Tipp auf der Seite.",
-    free: "Deine Notizen bleiben in jedem Tarif kostenlos. Wenn du deinen nächsten Job suchst, macht Pro daraus Lebenslaufzeilen, die deine eigenen Fakten zitieren.",
-    button: "Meinen Rückblick schreiben",
-    reason:
-      "Du bekommst diese E-Mail, weil du den Monatsrückblick im Karrieretagebuch eingeschaltet hast. Einmal im Monat.",
-  },
   processorNotice: {
     subject: "Dodo Payments nimmt ab dem {day} die Zahlungen für {brand} an",
     intro:
@@ -99,15 +73,15 @@ export default {
       },
       views: {
         name: "Aufrufe-E-Mails",
-        ask: "Die E-Mails stoppen, wenn jemand deine Lebenslauf-Links oder dein Portfolio öffnet? Die Glocke in deiner Übersicht zeigt sie weiterhin.",
+        ask: "Die E-Mails stoppen, wenn jemand deine Lebenslauf-Links öffnet? Die Glocke in deiner Übersicht zeigt sie weiterhin.",
         press: "Aufrufe-E-Mails stoppen",
         done: "Erledigt. Du bekommst keine Aufrufe-E-Mails mehr. Die Glocke in deiner Übersicht behält sie.",
       },
       career: {
-        name: "E-Mails zum Monatsrückblick",
-        ask: "Die monatliche E-Mail zum Karrieretagebuch stoppen? Dein Tagebuch bleibt, kostenlos, und die Glocke in deiner Übersicht fragt weiterhin einmal im Monat.",
-        press: "Rückblick-E-Mails stoppen",
-        done: "Erledigt. Du bekommst keine E-Mails zum Karrieretagebuch mehr. Dein Tagebuch bleibt, und du kannst die E-Mail in deinen Kontoeinstellungen wieder einschalten.",
+        name: "E-Mails zum Karrieretagebuch",
+        ask: "E-Mails zum Karrieretagebuch stoppen? Otto verschickt sie nicht mehr, und deine Notizen bleiben in deinem Konto.",
+        press: "Tagebuch-E-Mails stoppen",
+        done: "Erledigt. Du bekommst keine E-Mails zum Karrieretagebuch. Deine Notizen bleiben in deinem Konto.",
       },
     },
   },
@@ -137,7 +111,7 @@ export default {
     tomorrow: "morgen",
     onDay: "am {weekday}",
     role: "Für die Stelle als {role}.",
-    advice: "Geh vorher die wahrscheinlichen Fragen in deiner Vorbereitung durch.",
+    advice: "Lies dir die Stellenanzeige vorher noch einmal durch.",
   },
   views: {
     count: { one: "{count} Aufruf", other: "{count} Aufrufe" },
@@ -145,10 +119,8 @@ export default {
     shareBody: "{link} hat bisher {views}.",
     namedLink: "Dein Link für „{name}“",
     resumeLink: "Dein Lebenslauf-Link",
-    portfolioTitle: "Dein Portfolio hatte {period} {views}",
     thisWeek: "diese Woche",
     since: "seit dem {day}",
-    portfolioBody: "Ohne deine eigenen Aufrufe, Link-Vorschauen und Suchmaschinen.",
   },
   jobs: {
     title: {

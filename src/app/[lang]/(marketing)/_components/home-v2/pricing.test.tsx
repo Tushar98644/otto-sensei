@@ -11,9 +11,9 @@ import {
 } from "@/config/plans";
 import { setRootLang } from "@/i18n/testing";
 import { billingOffer, trialOffered } from "@/lib/billing/intervals";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { JOB_COUNTS_FALLBACK } from "@/lib/job-feed/counts";
 import { Closing } from "./closing";
-import { DaySection, dayPlans } from "./day";
 import { HomePricing } from "./pricing";
 
 vi.mock("@/lib/job-feed/live-counts", () => ({
@@ -52,9 +52,9 @@ describe("the home page's pricing", () => {
     expect(copy).toContain(`Your ${FREE_JOB_MATCHES} closest job matches`);
     expect(copy).toContain(`${RESUME_LIMITS.free} resume, 2 templates, PDF`);
     expect(copy).toContain(`${n(PLANS.pro.limits.tailor)} tailored resumes`);
-    expect(copy).toContain(`${n(PLANS.pro.limits.letter)} letters, follow-ups and prep packs`);
+    expect(copy).toContain("Fill with Otto");
     expect(copy).toContain(`${n(PLANS.max.limits.fix)} line fixes`);
-    expect(copy).toContain(`${RESUME_LIMITS.pro} resumes, Word files, portfolio site`);
+    expect(copy).toContain(`${RESUME_LIMITS.pro} resumes and Word files`);
     expect(copy).toContain(`${RESUME_LIMITS.max} resumes, ${n(TRACKER_LIMITS.max)} tracked jobs`);
     expect(copy).toContain("Everything in Pro, and more:");
   });
@@ -91,7 +91,7 @@ describe("the home page's pricing", () => {
 
   it("starts Free with the resume check and links the full pricing page", async () => {
     const html = await pricing();
-    expect(html).toMatch(/href="\/studio"[^>]*>Check my resume</);
+    expect(html).toMatch(/href="\/studio"[^>]*>Add my resume</);
     expect(html).toMatch(/href="\/pricing"[^>]*>Compare every plan/);
     expect(html).toContain('id="pricing"');
   });
@@ -104,34 +104,13 @@ describe("the home page's pricing", () => {
   });
 });
 
-describe("the home page's sample day", () => {
-  it("names the plans its Pro steps come with", () => {
-    expect(dayPlans()).toEqual([PLANS.pro.name, PLANS.max.name]);
-  });
-
-  it("is labelled sample data, with the steps as a list and the decoration hidden", async () => {
-    const html = renderToStaticMarkup(await DaySection());
-    const copy = text(html);
-    expect(html).toContain('id="today"');
-    expect(copy).toContain("Sample day");
-    expect(copy).toContain("Northwind form filled");
-    expect(copy).toContain("Woodgrove interview");
-    expect(copy).toContain("Done today 3 of 4");
-    expect(copy).toContain("Tuesday · December 1");
-    expect(copy).toContain(
-      "Sample data. Tailoring, form filling and interview prep packs are part of Pro and Max.",
-    );
-    expect(html.match(/<li/g)).toHaveLength(4);
-    expect(html).toMatch(/<span aria-hidden="true" class="[^"]*"><b>Now<\/b><\/span>/);
-  });
-});
-
 describe("the home page's closing call to action", () => {
-  it("offers the resume check and the sample day", async () => {
+  it("offers the two set-up steps: add a resume and get the extension", async () => {
     const html = renderToStaticMarkup(await Closing());
-    expect(html).toMatch(/<h2 id="closing-title"[^>]*>Know what to do today\.<\/h2>/);
-    expect(html).toMatch(/href="\/studio"[^>]*>Check my resume/);
-    expect(html).toMatch(/href="#today"[^>]*>See a sample day</);
+    expect(html).toMatch(/<h2 id="closing-title"[^>]*>Let Otto find your next job\.<\/h2>/);
+    expect(html).toMatch(/href="\/studio"[^>]*>Add my resume/);
+    expect(html).toContain(`href="${CHROME_STORE_URL}" target="_blank"`);
+    expect(html).toContain("Get the Chrome extension");
     expect(html).toContain('alt="Otto the otter"');
   });
 });

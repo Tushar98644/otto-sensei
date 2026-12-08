@@ -9,7 +9,7 @@ import { getLocalize, localizedMetadata, requirePublished } from "@/i18n/publish
 import { getFormat, getLocale, getMessages, MessagesFor } from "@/i18n/server";
 import { appUrl } from "@/lib/env";
 import { faqJsonLd, freeToolJsonLd } from "@/lib/seo/json-ld";
-import { SEO_PATHS } from "@/lib/seo-pages/paths";
+import { ROUTES } from "@/components/site/routes";
 import { CHECK_IDS, CHECK_NAMES, RESUME_CHECKER_PAGE } from "@/lib/seo-pages/tools/resume-checker";
 import { cn } from "@/lib/utils";
 import { faqEntries } from "../_components/faq-list";
@@ -87,13 +87,13 @@ export default async function ResumeCheckerPage() {
         <FaqSection id="resume-checker-faq-title" title={t.faqTitle} items={faq} />
         <FrameGap />
       </Frames>
-      {/* The check above is this page's main action, so the job match link here is a second one. */}
+      {/* The check above is this page's main action, so the jobs link here is a second one. */}
       <ClosingCta
         titleId="resume-checker-end-title"
         title={t.closing.title}
         pose="read"
         art={t.closing.otto}
-        href={href(SEO_PATHS.jobMatch)}
+        href={ROUTES.dashboardJobs}
         action={t.closing.cta}
         note={t.closing.note}
         variant="ghost"

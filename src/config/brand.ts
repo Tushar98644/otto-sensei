@@ -4,7 +4,7 @@ export const BRAND = {
   mascotName: "Otto",
   tagline: "Your whole job hunt, in one place.",
   description:
-    "Check and fix your resume with Otto, find open jobs ranked for it, track every application from your inbox, prep for interviews and share a portfolio site. Free downloads, always.",
+    "Otto finds jobs that fit your resume every day. His Chrome extension shows your match on any job post and fills in the application for you to check and send.",
   supportEmail: "hello@ottosensei.com",
 } as const;
 

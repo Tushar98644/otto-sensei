@@ -15,15 +15,15 @@ The playbook: find what people really search for, write the page you would send 
 
 ## What is free (from `src/config/plans.ts` and the pricing copy)
 
-| Plan                   | What you get                                                                                                                                                                                                                                       |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No account             | Resume checker (see what hiring software reads), resume bullet checker, job match check, job post checker, hiring signals, 2 resume templates (Classic, Compact) as PDFs, resume examples                                                          |
-| Free account           | 1 resume; 3 AI line fixes a month; PDF download in 2 formats; your 5 closest job matches; track 1 application with a follow-up reminder. Otto for Chrome: badge, skills match, work-rights check, Save                                             |
-| Pro, $15/mo or $144/yr | Tailoring (150), cover letters, outreach, answers and interview prep (150), line fixes (750), up to 25 resumes, all formats and Word, every job match, tracker up to 1,000 that updates from job emails, portfolio site, Chrome Tailor/Letter/Fill |
-| Max, $29/mo or $278/yr | The same with higher limits (300 tailoring, 300 letters, 2,000 fixes, 50 resumes, 2,000 tracked)                                                                                                                                                   |
-| Trial                  | Pro for 7 days for $1, with smaller limits                                                                                                                                                                                                         |
+| Plan                   | What you get                                                                                                                                                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No account             | Resume checker (see what hiring software reads), resume bullet checker, job match check, job post checker, hiring signals, 2 resume templates (Classic, Compact) as PDFs, resume examples                                             |
+| Free account           | 1 resume; 3 AI line fixes a month; PDF download in 2 formats; your 5 closest job matches; track 1 application with a follow-up reminder. Otto for Chrome: badge, skills match, work-rights check, Save                                |
+| Pro, $15/mo or $144/yr | Every job match, Fill with Otto and Draft with Otto in Chrome, tailoring (150), cover letters, outreach and answers (150), line fixes (750), up to 25 resumes, all formats and Word, tracker up to 1,000 that updates from job emails |
+| Max, $29/mo or $278/yr | The same with higher limits (300 tailoring, 300 letters, 2,000 fixes, 50 resumes, 2,000 tracked)                                                                                                                                      |
+| Trial                  | Pro for 7 days for $1, with smaller limits                                                                                                                                                                                            |
 
-So tailoring, cover letters, interview prep, the email-reading tracker, the portfolio and Fill with Otto are **paid**. Every "useful thing at the top" below is either free or a template we write into the post.
+So every job match, Fill with Otto, tailoring, cover letters and the email-reading tracker are **paid**. Every "useful thing at the top" below is either free or a template we write into the post.
 
 ## Don't compete with our own pages
 
@@ -190,7 +190,7 @@ Why this order: 1 to 4 have weak pages on top and facts only Otto has (vendor-do
   6. Save each version and note which one you sent (links to #6).
   7. Time per application, and when to stop tailoring (a bad fit, or a knockout must-have you don't meet).
   8. The shortcut: Otto tailors from the post and flags any line it can't back up (Pro).
-- **Link to:** `/job-match`, `/resume-bullet-checker`, `/ats/greenhouse`, `/ats/taleo`, `/cover-letter-generator`, `/pricing`, #3, #12.
+- **Link to:** `/job-match`, `/resume-bullet-checker`, `/ats/greenhouse`, `/ats/taleo`, `/pricing`, #3, #12.
 
 ### 8. How to Quantify Your Resume When You Don't Have Numbers
 
@@ -335,7 +335,7 @@ Why this order: 1 to 4 have weak pages on top and facts only Otto has (vendor-do
   6. Read the status page first (links to #1 and #10).
   7. After an interview: a thank-you note (a later article).
   8. Keep follow-ups on one list (links to #6).
-- **Link to:** `/job-application-tracker`, `/cover-letter-generator` (outreach messages, Pro), #1, #6, #10.
+- **Link to:** `/job-application-tracker`, #1, #6, #10.
 
 ---
 

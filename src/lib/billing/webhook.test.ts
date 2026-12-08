@@ -6,7 +6,6 @@ import { users } from "@/db/schema";
 import { captureServerEvent } from "@/lib/analytics/server";
 import { insertUserRow, resetDb } from "@/lib/auth/test-helpers";
 import { resetEnvForTests } from "@/lib/env";
-import { refreshPortfolioPages } from "@/lib/portfolio/cache";
 import { DAY_MS, HOUR_MS } from "@/lib/time";
 import { signBillingId } from "./billing-sign";
 import { cancelSubscription, getSubscription, refundPayment, succeededPayments } from "./dodo";
@@ -41,7 +40,6 @@ vi.mock("@/lib/analytics/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/analytics/server")>()),
   captureServerEvent: vi.fn(),
 }));
-vi.mock("@/lib/portfolio/cache", () => ({ refreshPortfolioPages: vi.fn() }));
 vi.mock("@/lib/billing/dodo", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./dodo")>()),
   cancelSubscription: vi.fn(),
@@ -51,7 +49,6 @@ vi.mock("@/lib/billing/dodo", async (importOriginal) => ({
 }));
 
 const captured = vi.mocked(captureServerEvent);
-const refreshed = vi.mocked(refreshPortfolioPages);
 const cancel = vi.mocked(cancelSubscription);
 const refund = vi.mocked(refundPayment);
 const payments = vi.mocked(succeededPayments);
@@ -140,7 +137,6 @@ const tracked = (overrides: Partial<typeof users.$inferInsert> = {}) =>
 
 beforeEach(async () => {
   captured.mockReset();
-  refreshed.mockReset();
   cancel.mockReset();
   cancel.mockResolvedValue("cancelled");
   refund.mockReset();
@@ -999,18 +995,6 @@ describe("checkout_completed analytics", () => {
     const body = event("subscription.active", { metadata: { user_id: user.id, ...choice() } });
     expect(await deliver(body)).toEqual(APPLIED);
     expect(captured.mock.calls).toEqual([[user.id, "$set", {}, { set: { plan: "pro" } }]]);
-  });
-});
-
-describe("published portfolios", () => {
-  it("refresh when the plan crosses between paid and Free, and only then", async () => {
-    const user = await createUser();
-    await deliver(event("subscription.active", { metadata: { user_id: user.id } }, 1_000));
-    expect(refreshed).toHaveBeenCalledTimes(1);
-    await deliver(event("subscription.plan_changed", { product_id: MAX_YEAR }, 2_000));
-    expect(refreshed).toHaveBeenCalledTimes(1);
-    await deliver(event("subscription.cancelled", {}, 3_000));
-    expect(refreshed).toHaveBeenCalledTimes(2);
   });
 });
 

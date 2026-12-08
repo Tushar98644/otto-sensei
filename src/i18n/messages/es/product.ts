@@ -1,7 +1,7 @@
 import type { Messages } from "..";
 import type { Translation } from "../../types";
 
-// Product and tool pages (resume builder, cover letters, tracker, interview prep, portfolio), in Spanish.
+// Product and tool pages (resume builder, tracker), in Spanish.
 export default {
   common: {
     breadcrumb: "Ruta de navegación",
@@ -34,21 +34,9 @@ export default {
       title: "Compara Otto Sensei",
       text: "En qué se diferencia Otto de {names}, según las páginas de cada producto.",
     },
-    coverLetters: {
-      title: "Generador de cartas de presentación con IA",
-      text: "Cartas de presentación, mensajes de contacto y respuestas a preguntas de postulación, a partir de tu currículum y la oferta de empleo.",
-    },
     tracker: {
       title: "Seguimiento de postulaciones",
       text: "Tus postulaciones en un tablero, con el currículum que enviaste, recordatorios de seguimiento y fechas de entrevista.",
-    },
-    interviewPrep: {
-      title: "Preparación para entrevistas con IA",
-      text: "Preguntas probables, historias a partir de las líneas de tu currículum y preguntas para hacer, para cada entrevista.",
-    },
-    portfolio: {
-      title: "Creador de sitios de portafolio",
-      text: "Un sitio de portafolio creado a partir de tu currículum en uno de {count} diseños, alojado en tu propio enlace.",
     },
   },
   builder: {
@@ -195,99 +183,6 @@ export default {
       note: "Gratis y sin necesidad de cuenta.",
     },
   },
-  coverLetters: {
-    meta: {
-      title: "Cartas de presentación con IA desde tu currículum",
-      description:
-        "Otto escribe cartas de presentación, mensajes de contacto y respuestas de postulación con tu currículum y la oferta, y marca lo que no puede respaldar. Viene con {pro}.",
-    },
-    crumb: "Generador de cartas de presentación",
-    eyebrow: "Cartas de presentación · {pro}",
-    title: "Un generador de cartas de presentación con IA",
-    titleEm: "que se apega a tus datos.",
-    action: "Escribir una carta de presentación",
-    planNote:
-      "Viene con {pro}, {price} al mes por {letters} cartas, mensajes, respuestas y preparaciones de entrevista.",
-    check: {
-      title: "Revisa la compatibilidad antes de escribir",
-      text: "Una carta funciona mejor cuando tu currículum ya muestra lo que pide la oferta. La verificación de compatibilidad y la vista del reclutador son gratis, sin tarjeta.",
-    },
-    closing: {
-      title: "Una carta para cada empleo, a partir de tu propio currículum.",
-      art: "Otto, la nutria, señalando una carta",
-    },
-    intro:
-      "Pega una oferta de empleo o su enlace. Otto escribe la carta de presentación a partir de esa oferta y tu currículum, y señala todo lo que deberías revisar antes de enviarla.",
-    featuresTitle: "Lo que Otto escribe por ti",
-    features: {
-      letter: {
-        title: "Una carta de presentación para cada empleo",
-        text: "Tres párrafos cortos: el puesto y tu mejor dato para él, dos o tres resultados que coinciden con lo que más pide la oferta, y luego por qué este empleo. El saludo y la despedida se agregan por ti.",
-      },
-      answers: {
-        title: "Respuestas a preguntas de postulación",
-        text: "Pega una pregunta como “¿Por qué quieres trabajar aquí?” y Otto la responde a partir de tu currículum. Lo que solo tú sabes, como la fecha de inicio o el salario, queda como un espacio en blanco entre corchetes para que lo completes.",
-      },
-      outreach: {
-        title: "Contacto, seguimientos y agradecimientos",
-        text: "Un correo corto y una nota de LinkedIn para alguien de la empresa, un seguimiento cuando una postulación se queda en silencio y un agradecimiento después de una entrevista.",
-      },
-      facts: {
-        title: "Nada inventado",
-        text: "Otto escribe solo a partir de tu currículum y la oferta de empleo. Si un borrador tiene una cifra que tu currículum no tiene, un verbo más fuerte que el de tu línea o una frase hecha, lo señala para que lo revises.",
-      },
-      style: {
-        title: "Tu tono, tu ortografía",
-        text: "Elige un tono ({tones}), una extensión estándar o más corta, y ortografía de EE. UU. o del Reino Unido. Configúralo una vez y todas las cartas lo seguirán.",
-      },
-      send: {
-        title: "Lista para enviar",
-        text: "Cópiala, ábrela como correo o descárgala en PDF o Word. Cada una se guarda con el empleo para el que se escribió.",
-      },
-    },
-    steps: {
-      job: {
-        title: "Elige el empleo",
-        text: "Elige un empleo que guardaste, una postulación de tu tablero o una copia adaptada de tu currículum. O pega una oferta de empleo o su enlace.",
-      },
-      kind: {
-        title: "Elige qué escribir",
-        text: "Una carta de presentación, una respuesta a una pregunta de postulación o un mensaje de contacto. Otto lo escribe a partir de tu currículum y la oferta.",
-      },
-      send: {
-        title: "Revísalo y envíalo",
-        text: "Lee el borrador, corrige lo que Otto señaló y luego cópialo, envíalo por correo o descárgalo.",
-      },
-    },
-    faq: {
-      free: {
-        question: "¿El generador de cartas de presentación con IA es gratis?",
-        answer:
-          "Viene con {pro} y {max}. {pro} cuesta {price} al mes e incluye {letters} al mes, compartidas entre cartas de presentación, mensajes de contacto, respuestas y preparación para entrevistas. En {free}, revisar tu currículum, editarlo y descargarlo en PDF sigue siendo gratis. <link>Ver todos los planes</link>.",
-      },
-      madeUp: {
-        question: "¿Otto inventará cosas?",
-        answer:
-          "No. Escribe solo a partir de tu currículum y la oferta de empleo, y luego compara el borrador con ambos. Una cifra que tu currículum no tiene, un verbo más fuerte que el de tu línea o una frase hecha quedan señalados, para que los corrijas, o los conserves si son ciertos.",
-      },
-      link: {
-        question: "¿Puede escribir a partir del enlace de una oferta?",
-        answer:
-          "Sí. Pega el enlace y Otto lee la oferta. Si un sitio no la comparte, pega el texto de la oferta.",
-      },
-      tone: {
-        question: "¿Puedo cambiar el tono o la extensión?",
-        answer:
-          "Sí. Elige un tono {tones}, una extensión estándar o más corta, ortografía de EE. UU. o del Reino Unido, y tu propia despedida. También puedes dejarle una nota a Otto, como “Menciona que puedo mudarme”.",
-      },
-      why: {
-        question: "¿Cómo responde a “¿Por qué quieres trabajar aquí?”?",
-        answer:
-          "Pega la pregunta y elige el empleo. Otto responde a partir de tu currículum y la oferta en uno o dos párrafos cortos. Lo que solo tú sabes, como qué te atrae de la empresa, queda como un espacio en blanco entre corchetes para que lo completes.",
-      },
-    },
-    tones: { natural: "natural", warm: "cálido", direct: "directo", formal: "formal" },
-  },
   tracker: {
     meta: {
       title: "Seguimiento de postulaciones con avisos por correo",
@@ -328,7 +223,7 @@ export default {
       },
       interviews: {
         title: "Fechas de entrevista",
-        text: "Agrega el día y la hora de la entrevista, y luego agrégala a tu calendario con un recordatorio para practicar la mañana anterior.",
+        text: "Añade el día y la hora de la entrevista, y Otto te lo recuerda en la campana esa misma mañana.",
       },
       emails: {
         title: "Avisos desde tus correos de empleo ({pro})",
@@ -378,190 +273,6 @@ export default {
         question: "¿Puedo ver qué currículum consigue entrevistas?",
         answer:
           "Sí. Cada postulación guarda el currículum que enviaste, así que el tablero cuenta las entrevistas y ofertas que consiguió cada versión. Cuando dos versiones tienen {minForRate} o más postulaciones cada una, Otto compara sus tasas de entrevista.",
-      },
-    },
-  },
-  interviewPrep: {
-    meta: {
-      title: "Preparación para entrevistas con IA según tu currículum",
-      description:
-        "Prepara cada entrevista con preguntas probables, historias con las líneas de tu currículum y preguntas para hacer. Los puestos técnicos suman una ronda técnica.",
-    },
-    crumb: "Preparación para entrevistas",
-    eyebrow: "Preparación para entrevistas · {pro}",
-    title: "Preparación para entrevistas con IA",
-    titleEm: "basada en tu propio currículum.",
-    action: "Preparar una entrevista",
-    planNote:
-      "Viene con {pro}, {price} al mes por {letters} preparaciones de entrevista, cartas, mensajes y respuestas.",
-    check: {
-      title: "Mira lo que pide la oferta",
-      text: "La verificación de compatibilidad enumera las habilidades que menciona una oferta y dónde las muestra tu currículum, un buen punto de partida para prepararte. Es gratis y sin iniciar sesión.",
-    },
-    closing: {
-      title: "Llega sabiendo qué vas a decir.",
-      art: "Otto, la nutria, pensando en una pregunta de entrevista",
-    },
-    intro:
-      "Elige el empleo y el currículum que enviaste. Otto arma tu preparación a partir de ambos: las preguntas que probablemente te harán, historias a partir de las líneas de tu currículum y preguntas para hacerles.",
-    featuresTitle: "Qué trae cada guía de preparación",
-    features: {
-      questions: {
-        title: "Preguntas probables, ronda por ronda",
-        text: "De la apertura al cierre, cada pregunta dice qué está evaluando el entrevistador, los puntos que debes tocar y la repregunta que puedes esperar.",
-      },
-      stories: {
-        title: "Historias a partir de tus propias líneas",
-        text: "Cada historia parte de una línea de tu currículum, contada como situación, tarea, acción y resultado. Lo que tu currículum no dice queda en blanco para que lo completes, nunca inventado.",
-      },
-      technical: {
-        title: "Una ronda técnica para puestos técnicos",
-        text: "Para {roles} tipos de puesto, desde ingenieros y científicos de datos hasta gerentes de producto y diseñadores: análisis a fondo de tu propio trabajo, conceptos clave del puesto y una pregunta de diseño, un caso o un ejercicio. Cada uno dice qué cubre una respuesta sólida y los errores que hay que evitar.",
-      },
-      ask: {
-        title: "Preguntas para hacerles",
-        text: "Cuatro o cinco preguntas para el final de la entrevista, sobre el producto, el equipo o los objetivos de la oferta. Ninguna sobre sueldo o días libres.",
-      },
-      practice: {
-        title: "Modo práctica",
-        text: "Otto hace de entrevistador, una pregunta a la vez. Responde en voz alta con el micrófono o escribiendo, con un temporizador de dos minutos y tu esquema a un toque. Luego vuelve a practicar las que fallaste.",
-      },
-      day: {
-        title: "Todo listo para el día",
-        text: "Agrega la entrevista a tu calendario con un recordatorio para practicar la mañana anterior, o imprime la guía para leerla en el camino.",
-      },
-    },
-    steps: {
-      job: {
-        title: "Elige el empleo",
-        text: "Una postulación que llega a Entrevistas te espera con un botón Preparar. O empieza desde el enlace de cualquier empleo, su oferta o solo el título del puesto.",
-      },
-      setup: {
-        title: "Revisa la configuración",
-        text: "Usa el currículum que enviaste. Otto elige la ronda técnica según el empleo; si quieres, cambia el puesto o el nivel, de {firstLevel} a {lastLevel}.",
-      },
-      practice: {
-        title: "Lee, completa, practica",
-        text: "Repasa las preguntas y las historias, completa cada espacio en blanco con tus propios datos y luego usa el modo práctica.",
-      },
-    },
-    faq: {
-      free: {
-        question: "¿La preparación para entrevistas con IA es gratis?",
-        answer:
-          "Viene con {pro} y {max}. Cada guía de preparación cuenta para la misma asignación mensual que las cartas de presentación y los mensajes: {letters} al mes en {pro} y {maxLetters} en {max}. {pro} cuesta {price} al mes.",
-      },
-      backUp: {
-        question: "¿Me dará respuestas que no puedo respaldar?",
-        answer:
-          "No. Los datos sobre ti salen solo de tu currículum. Cuando una respuesta necesita algo que tu currículum no dice, Otto deja una pregunta entre corchetes, como “[¿Cuántas personas lo usaron?]”, para que la respondas. En la ronda técnica, el conocimiento general se escribe como orientación, nunca como algo que hiciste.",
-      },
-      roles: {
-        question: "¿Qué puestos tienen ronda técnica?",
-        answer:
-          "{roles} tipos, desde ingenieros de backend, frontend e IA/ML hasta analistas de datos, gerentes de producto y diseñadores. Otto elige uno según el título del puesto y la oferta, y puedes cambiarlo o desactivarlo.",
-      },
-      aloud: {
-        question: "¿Puedo practicar en voz alta?",
-        answer:
-          "Sí. En el modo práctica, presiona el micrófono y responde en voz alta, y tu respuesta aparece como texto. Marca cada pregunta como lista o para practicar de nuevo, y las notas que guardes se quedan en tu navegador.",
-      },
-      noPost: {
-        question: "¿Puedo prepararme sin la oferta de empleo?",
-        answer:
-          "Sí. Pega la oferta completa para tener preguntas más precisas, o déjala fuera y Otto trabaja a partir del título del puesto.",
-      },
-    },
-    levels: { junior: "júnior", mid: "intermedio", senior: "sénior", staff: "staff" },
-  },
-  portfolio: {
-    meta: {
-      title: "Del currículum a un sitio de portafolio en {designs} diseños",
-      description:
-        "Convierte tu currículum en un sitio de portafolio. Elige uno de {designs} diseños, Otto lo completa a partir de tu currículum y lo alojamos en tu propio enlace. Viene con {pro}.",
-    },
-    crumb: "Creador de sitios de portafolio",
-    eyebrow: "Portafolio · {pro}",
-    title: "Del currículum al sitio de portafolio,",
-    titleEm: "alojado en tu propio enlace.",
-    action: "Crear mi portafolio",
-    planNote: "Viene con {pro}, {price} al mes con alojamiento incluido.",
-    check: {
-      title: "Empieza con un currículum que se lea bien",
-      text: "Tu portafolio se crea a partir de tu currículum, así que revísalo primero: mira lo que el software de selección lee de tu archivo, o compáralo con un empleo. Las dos cosas son gratis.",
-    },
-    closing: {
-      title: "Tu currículum, como un sitio propio.",
-      art: "Otto, la nutria, saludando",
-    },
-    intro:
-      "Elige uno de {designs} diseños y Otto lo completa a partir de tu currículum: tus proyectos, experiencia, habilidades y enlaces. Lo alojamos en tu propio enlace, así que no tienes nada que configurar.",
-    featuresTitle: "Lo que obtienes",
-    features: {
-      designs: {
-        title: "{designs} diseños",
-        text: "Desde una columna tranquila hasta una página oscura con grandes proyectos destacados. Abre cada uno a tamaño completo con tu propio currículum antes de elegir.",
-      },
-      filled: {
-        title: "Completado a partir de tu currículum",
-        text: "Otto redacta la sección sobre ti, los proyectos, la experiencia, las habilidades, la educación y los enlaces a partir de tu currículum. Edita cualquier parte u oculta una sección que no necesites.",
-      },
-      hosted: {
-        title: "Alojado en tu propio enlace",
-        text: "La página tiene un enlace con tu nombre, y nosotros la alojamos. Si cambias el nombre más tarde, el enlace anterior sigue funcionando durante {redirectDays} días.",
-      },
-      sync: {
-        title: "Al día con tu currículum",
-        text: "Con la sincronización activada, los cambios en tu currículum aparecen solos en la página. Desactívala para actualizar la página solo cuando tú lo decidas.",
-      },
-      private: {
-        title: "Tus datos privados no se muestran",
-        text: "Tu correo y tu teléfono empiezan ocultos, y se les pide a los buscadores que omitan la página hasta que les permitas encontrarla.",
-      },
-      views: {
-        title: "Visitas y GitHub",
-        text: "Mira cuántas veces se ha visto tu página. Conecta GitHub y la página también puede mostrar tus cifras de GitHub.",
-      },
-    },
-    steps: {
-      pick: {
-        title: "Elige un currículum y un diseño",
-        text: "Mira cada diseño con tu propio currículum y luego elige uno. Otto lo completa.",
-      },
-      check: {
-        title: "Revisa lo que escribió Otto",
-        text: "Edita los textos, oculta secciones y elige si quieres mostrar tu correo y tu teléfono.",
-      },
-      publish: {
-        title: "Publica y comparte",
-        text: "Nada queda en línea hasta que publiques. Luego envía el enlace a reclutadores, o ponlo en tu currículum y en LinkedIn.",
-      },
-    },
-    faq: {
-      free: {
-        question: "¿El sitio de portafolio es gratis?",
-        answer:
-          "Los portafolios vienen con {pro} y {max}, con alojamiento incluido. {pro} cuesta {price} al mes. Si tu plan termina, la página queda fuera de línea, pero se conservan ella y su configuración, así que vuelve tal como estaba cuando regreses.",
-      },
-      code: {
-        question: "¿Necesito programar o comprar hosting?",
-        answer:
-          "No. Otto crea la página a partir de tu currículum y nosotros la alojamos. No hay nada que instalar ni dominio que comprar.",
-      },
-      google: {
-        question: "¿Google encontrará mi portafolio?",
-        answer:
-          "Solo si tú quieres. Hasta que actives “Permitir que los buscadores la encuentren”, se les pide a los buscadores que no muestren la página en sus resultados.",
-      },
-      update: {
-        question: "¿Qué pasa cuando actualizo mi currículum?",
-        answer:
-          "Con la sincronización activada, la página toma el cambio sola. Con la sincronización desactivada, Otto te avisa que el currículum cambió, y tú actualizas la página cuando quieras.",
-      },
-      design: {
-        question: "¿Puedo cambiar el diseño después?",
-        answer:
-          "Sí. Cambia a cualquiera de los {designs} diseños cuando quieras. Tu página conserva su enlace y su configuración.",
       },
     },
   },

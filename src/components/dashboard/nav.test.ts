@@ -17,18 +17,9 @@ const byLabel = (label: string): AppNavItem => {
 const labels = (items: readonly AppNavItem[]) => items.map((item) => item.label);
 
 describe("dashboard nav", () => {
-  it("lists the main sections in order, with Formats and trash in the quieter group", () => {
-    expect(labels(APP_NAV)).toEqual([
-      "Home",
-      "Resumes",
-      "Jobs",
-      "Applications",
-      "Letters",
-      "Interview prep",
-      "Portfolio",
-      "Career log",
-    ]);
-    expect(labels(APP_NAV_FOOTER)).toEqual(["Formats", "Recently deleted"]);
+  it("lists the main sections in order, with trash in the quieter group", () => {
+    expect(labels(APP_NAV)).toEqual(["Home", "Jobs", "Applications", "Resumes"]);
+    expect(labels(APP_NAV_FOOTER)).toEqual(["Recently deleted"]);
     expect(labels([...APP_NAV, ...APP_NAV_FOOTER])).not.toContain("Account");
     expect(labels(APP_NAV)).not.toContain("Tailor to a job");
   });
@@ -37,22 +28,13 @@ describe("dashboard nav", () => {
     const all = [...APP_NAV, ...APP_NAV_FOOTER];
     const hrefs = all.map((item) => item.href);
     expect(new Set(hrefs).size).toBe(hrefs.length);
-    expect(byLabel("Letters").href).toBe("/dashboard/letters");
     expect(byLabel("Applications").href).toBe("/dashboard/applications");
-    expect(byLabel("Interview prep").href).toBe("/dashboard/interview");
     for (const item of all) expect(Object.keys(item)).not.toContain("short");
   });
 
-  it("puts Home, Resumes, Jobs and Applications on the phone strip and the rest under More", () => {
-    expect(labels(PHONE_TABS)).toEqual(["Home", "Resumes", "Jobs", "Applications"]);
-    expect(labels(PHONE_MORE)).toEqual([
-      "Letters",
-      "Interview prep",
-      "Portfolio",
-      "Career log",
-      "Formats",
-      "Recently deleted",
-    ]);
+  it("puts Home, Jobs, Applications and Resumes on the phone strip and the rest under More", () => {
+    expect(labels(PHONE_TABS)).toEqual(["Home", "Jobs", "Applications", "Resumes"]);
+    expect(labels(PHONE_MORE)).toEqual(["Recently deleted"]);
   });
 
   it("reaches every section from a phone exactly once", () => {
@@ -66,13 +48,12 @@ describe("dashboard nav", () => {
     const pro = [...APP_NAV, ...APP_NAV_FOOTER]
       .filter((item) => item.pro)
       .map((item) => item.label);
-    expect(pro).toEqual(["Letters", "Interview prep", "Portfolio"]);
+    expect(pro).toEqual([]);
 
-    const letters = byLabel("Letters");
-    expect(showsProMark(letters, false)).toBe(true);
-    expect(showsProMark(letters, true)).toBe(false);
-    expect(showsProMark(letters, null)).toBe(false);
-    expect(showsProMark(byLabel("Formats"), false)).toBe(false);
+    const locked = { pro: true };
+    expect(showsProMark(locked, false)).toBe(true);
+    expect(showsProMark(locked, true)).toBe(false);
+    expect(showsProMark(locked, null)).toBe(false);
     expect(showsProMark(byLabel("Home"), false)).toBe(false);
   });
 });
@@ -85,11 +66,9 @@ describe("isCurrent", () => {
 
   it("matches a section and its sub-pages, but not look-alike paths", () => {
     expect(isCurrent(byLabel("Resumes"), "/dashboard/resumes")).toBe(true);
-    expect(isCurrent(byLabel("Formats"), "/dashboard/formats/modern")).toBe(true);
+    expect(isCurrent(byLabel("Applications"), "/dashboard/applications/0b9f")).toBe(true);
     expect(isCurrent(byLabel("Resumes"), "/dashboard/resumes-old")).toBe(false);
     expect(isCurrent(byLabel("Applications"), "/dashboard/applications")).toBe(true);
-    expect(isCurrent(byLabel("Interview prep"), "/dashboard/interview/0b9f")).toBe(true);
-    expect(isCurrent(byLabel("Letters"), "/dashboard/letters")).toBe(true);
     expect(isCurrent(byLabel("Jobs"), "/dashboard/resumes")).toBe(false);
   });
 });

@@ -40,7 +40,7 @@ import { firstTarget, readTargetPost, writeTargets, type WriteTarget } from "./w
 
 export type WriteKind = WritingKind;
 
-export type Written =
+type Written =
   | { kind: "saved"; writing: Writing; show: boolean }
   | { kind: "unsaved"; entry: LetterEntry; show: boolean };
 
@@ -94,7 +94,7 @@ export type WriteDialogProps = {
   autoWrite?: boolean;
 };
 
-export type WriteStart = {
+type WriteStart = {
   draft: TailorDraft;
   resumeId: string | null;
   applicationId: string | null;

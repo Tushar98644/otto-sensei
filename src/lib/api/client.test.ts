@@ -178,7 +178,6 @@ describe("api JSON requests", () => {
     ["letter", () => api.letter(BODY), "POST", "/api/letter"],
     ["answer", () => api.answer(BODY), "POST", "/api/answer"],
     ["outreach", () => api.outreach(BODY), "POST", "/api/outreach"],
-    ["interview", () => api.interview(BODY), "POST", "/api/interview"],
     ["saveWriting", () => api.saveWriting(BODY), "POST", "/api/writings"],
     ["editWriting", () => api.editWriting("w/1", BODY), "PATCH", "/api/writings/w%2F1"],
     ["summary", () => api.summary(BODY), "POST", "/api/summary"],
@@ -210,8 +209,6 @@ describe("api JSON requests", () => {
     ],
     ["share", () => api.share(BODY), "POST", "/api/share"],
     ["updateShare", () => api.updateShare("s?1", BODY), "PATCH", "/api/share/s%3F1"],
-    ["createPortfolio", () => api.createPortfolio(BODY), "POST", "/api/portfolio"],
-    ["updatePortfolio", () => api.updatePortfolio(BODY), "PATCH", "/api/portfolio"],
   ];
 
   it.each(cases)("%s sends its body as JSON", async (_name, call, method, url) => {
@@ -263,8 +260,6 @@ describe("api JSON requests", () => {
 
 describe("api reads", () => {
   const cases: [string, () => Promise<unknown>, string][] = [
-    ["interviewPrep", () => api.interviewPrep("app/1"), "/api/interview/app%2F1"],
-    ["interviewPacks", () => api.interviewPacks(), "/api/interview"],
     ["writings", () => api.writings(), "/api/writings"],
     ["jobPost", () => api.jobPost("gh:12 34"), "/api/jobs/gh%3A12%2034"],
     ["savedJobs", () => api.savedJobs(), "/api/jobs/saved"],
@@ -281,13 +276,6 @@ describe("api reads", () => {
     ["writingStyle", () => api.writingStyle(), "/api/writing-style"],
     ["reminderSettings", () => api.reminderSettings(), "/api/notifications/settings"],
     ["shares", () => api.shares(), "/api/share"],
-    ["portfolio", () => api.portfolio(), "/api/portfolio"],
-    [
-      "checkPortfolioSlug",
-      () => api.checkPortfolioSlug("ada lovelace"),
-      "/api/portfolio/slug?value=ada%20lovelace",
-    ],
-    ["portfolioContent", () => api.portfolioContent(), "/api/portfolio/content"],
   ];
 
   it.each(cases)("%s reads fresh, never from the browser cache", async (_name, call, url) => {
@@ -325,8 +313,6 @@ describe("api writes without a body", () => {
     ["portal", () => api.portal(), "POST", "/api/billing/portal"],
     ["deleteAccount", () => api.deleteAccount(), "DELETE", "/api/account"],
     ["disconnectGitHub", () => api.disconnectGitHub(), "DELETE", "/api/github/connection"],
-    ["deletePortfolio", () => api.deletePortfolio(), "DELETE", "/api/portfolio"],
-    ["refreshPortfolioGitHub", () => api.refreshPortfolioGitHub(), "POST", "/api/portfolio/github"],
   ];
 
   it.each(cases)("%s uses its method and sends no body", async (_name, call, method, url) => {
@@ -388,19 +374,6 @@ describe("api resume sync requests", () => {
 
     await api.putResume(resume, { base: 1_500, keepalive: true });
     expect([last().url, last().init.keepalive]).toEqual(["/api/resumes/cv%2F1?base=1500", true]);
-  });
-
-  it("saves portfolio content as JSON, kept alive only when asked", async () => {
-    await api.savePortfolioContent(BODY);
-    expect([last().url, last().init.method, last().init.keepalive, jsonSent()]).toEqual([
-      "/api/portfolio/content",
-      "PUT",
-      false,
-      { sample: "body" },
-    ]);
-
-    await api.savePortfolioContent(BODY, { keepalive: true });
-    expect(last().init.keepalive).toBe(true);
   });
 });
 

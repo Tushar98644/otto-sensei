@@ -73,8 +73,10 @@ export default {
         site: "Cherche le poste sur la page carrières de l'entreprise, en tapant l'adresse toi-même, pas via un lien de l'offre.",
         call: "Appelle ou écris à l'entreprise avec les coordonnées de son propre site, et demande si le poste et le recruteur existent.",
         search: "Cherche le nom de l'entreprise avec « arnaque » ou « avis ».",
-        never: "Ne paie jamais, n'achète pas de matériel, n'encaisse pas de chèque pour eux et ne partage ni pièce d'identité ni coordonnées bancaires avant un contrat signé.",
-        report: "Si c'est une arnaque, signale-la au site d'emploi et aux autorités, en France sur internet-signalement.gouv.fr.",
+        never:
+          "Ne paie jamais, n'achète pas de matériel, n'encaisse pas de chèque pour eux et ne partage ni pièce d'identité ni coordonnées bancaires avant un contrat signé.",
+        report:
+          "Si c'est une arnaque, signale-la au site d'emploi et aux autorités, en France sur internet-signalement.gouv.fr.",
       },
     },
     sampleText:
@@ -104,13 +106,14 @@ export default {
     },
     stored: {
       question: "Le texte collé est-il enregistré ?",
-      answer: "Non. Le test tourne dans ton navigateur, et le texte n'en sort jamais. Tu n'as pas besoin de compte.",
+      answer:
+        "Non. Le test tourne dans ton navigateur, et le texte n'en sort jamais. Tu n'as pas besoin de compte.",
     },
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Tu cherches de vraies offres ? Otto les classe selon ton CV.",
-    cta: "Ouvrir le studio",
-    note: "Créer, vérifier et télécharger en PDF est gratuit.",
+    title: "Un doute sur une offre ? Vois ta compatibilité en la lisant.",
+    cta: "Ajouter Otto à Chrome",
+    note: "L'extension montre ton niveau de compatibilité sur n'importe quelle offre et remplit la candidature.",
   },
 } satisfies Translation<Messages["scamCheck"]>;

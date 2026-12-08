@@ -4,12 +4,53 @@ import type { Translation } from "../../types";
 // The home page, in French.
 export default {
   meta: {
-    title: "Vérificateur et créateur de CV ATS gratuit, avec IA",
+    title: "Des offres pour toi et des candidatures remplies",
     description:
-      "Vérifie et crée ton CV ATS gratuitement avec l'aide de l'IA d'Otto, plus des offres classées selon ton CV, le suivi de tes candidatures, la préparation aux entretiens et un site portfolio.",
+      "Ajoute ton CV une fois. Otto trouve chaque jour des offres pour toi sur les sites carrières, et son extension Chrome remplit la candidature. Tu cliques sur Envoyer.",
+  },
+  // The home page's Job Matches row and the two set-up steps.
+  focus: {
+    jobs: {
+      eyebrow: "Offres pour toi",
+      title: "Des offres faites pour ton CV,",
+      dim: "trouvées chaque jour.",
+      body: "Chaque jour, Otto lit les sites carrières des entreprises et classe les nouvelles offres selon ton CV, les plus proches d'abord. Chaque offre dit en une ligne pourquoi elle te correspond.",
+      count: "{count} offres ouvertes, mises à jour le {date}.",
+      countOnly: "{count} offres ouvertes.",
+      points: {
+        direct:
+          "Des sites carrières des entreprises et de flux d'offres publics, avec le lien vers l'annonce d'origine",
+        reason: "Les plus proches d'abord, chacune avec une courte raison",
+        filters: "Ton poste, ton niveau et ton lieu, ou seulement en télétravail",
+      },
+      link: "Voir mes offres",
+      caption: "La vraie page Emplois d'Otto.",
+      play: "Lire",
+      pause: "Pause",
+    },
+    setup: {
+      eyebrow: "À faire une seule fois",
+      title: "Deux étapes.",
+      dim: "Ensuite, Otto cherche pour toi.",
+      note: "{free} montre tes {matches} offres les plus proches. Remplir avec Otto fait partie de {pro} et {max}.",
+      resume: {
+        step: "Étape 1",
+        title: "Ajoute ton CV",
+        body: "Importe un fichier PDF ou Word. Otto le lit une fois et s'en sert pour chaque offre et chaque formulaire.",
+        alt: "La première lecture par Otto d'un CV importé",
+        link: "Ajouter mon CV",
+      },
+      extension: {
+        step: "Étape 2",
+        title: "Installe Otto pour Chrome",
+        body: "Ouvre une offre d'emploi pour voir comment ton CV y correspond. Sur la candidature, clique sur Remplir avec Otto.",
+        alt: "Otto pour Chrome : vois si tu corresponds à une offre, là où tu la lis",
+        link: "Installer l'extension Chrome",
+      },
+    },
   },
   cta: {
-    check: "Vérifier mon CV",
+    check: "Ajouter mon CV",
     continueWith: "Continuer avec {title}",
   },
   hero: {
@@ -182,40 +223,6 @@ export default {
       },
     },
   },
-  interviewPrep: {
-    eyebrow: "Préparation aux entretiens · Pro",
-    title: "Sache ce qu'on va te demander,",
-    titleEm: "et ce que tu vas répondre.",
-    intro:
-      "Pour chaque entretien, Otto lit l'offre d'emploi et ton CV, et rédige un dossier de préparation pour ce poste précis. Ensuite, tu t'entraînes à voix haute, avec Otto qui pose les questions.",
-    caption:
-      "Un vrai dossier de préparation pour un entretien de designer produit chez Northwind : les questions probables, une histoire tirée du CV, l'entretien métier en design et le mode entraînement.",
-    points: {
-      questions: {
-        title: "Les questions probables, étape par étape",
-        text: "De l'ouverture à la conclusion, chaque question indique ce que le recruteur cherche à évaluer, les points à aborder et la relance à prévoir. Viennent ensuite des questions à lui poser.",
-      },
-      stories: {
-        title: "Des histoires tirées de tes propres lignes",
-        text: "Chaque histoire part d'une ligne de ton CV, racontée en situation, tâche, action et résultat. Ce que ton CV ne dit pas reste un blanc à compléter, jamais inventé.",
-      },
-      craft: {
-        title: "Un entretien métier, puis l'entraînement",
-        text: "Les postes techniques ont droit à un entretien technique sur tes projets, les concepts clés et la conception de systèmes. Les designers et les product managers en ont un sur leur métier. Puis Otto joue le recruteur, une question à la fois.",
-      },
-    },
-    also: {
-      title: "Aussi dans Otto",
-      letters: {
-        label: "Lettres",
-        text: "Lettres de motivation, messages de prise de contact et réponses aux questions de candidature, rédigés uniquement à partir de ton CV et de l'offre d'emploi.",
-      },
-      careerLog: {
-        label: "Journal de carrière",
-        text: "Une note d'une minute sur ton travail chaque mois, gratuite avec tous les forfaits. Avec Pro, Otto transforme ces notes en lignes de CV avec tes propres chiffres.",
-      },
-    },
-  },
   extension: {
     eyebrow: "Otto pour Chrome",
     eyebrowSoon: "Otto pour Chrome · bientôt disponible",
@@ -288,23 +295,6 @@ export default {
     newTab: "(s'ouvre dans un nouvel onglet)",
     comingSoon: "Bientôt disponible",
     notInStore: "Pas encore sur le Chrome Web Store.",
-  },
-  portfolio: {
-    eyebrow: "Portfolio · hébergé pour toi",
-    title: "Un vrai portfolio,",
-    titleEm: "en ligne, avec ton propre lien.",
-    intro:
-      "Pas ton CV transformé en page web. Choisis l'un des {count} modèles et Otto le remplit avec tes projets, ton expérience, tes écrits et tes liens. On l'héberge pour toi, donc tu n'as rien à configurer. {offer}",
-    offer: "Il est inclus avec Pro.",
-    offerTrial: "Il est inclus avec Pro, et tu peux commencer par un essai de {days} jours.",
-    templates: {
-      paper:
-        "Dessiné à la main : ton nom au marqueur au-dessus d'un renard au bord de la mer, des cartes à l'encre et des soulignements ondulés, de jour comme de nuit.",
-      gazette:
-        "Ta page façon journal grand format de 1926 : un titre en lettres gothiques, ton accroche, des colonnes séparées par des filets et un bandeau défilant.",
-      reel: "Un immense titre qui tourne au-dessus d'une sphère 3D, puis chaque projet dans un cadre d'appareil.",
-    },
-    link: "Créer mon portfolio",
   },
   wontDo: {
     title: "Ce qu'Otto ne fera pas",

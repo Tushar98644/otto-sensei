@@ -32,18 +32,18 @@ export default {
       title: "A seguir",
       none: "O que fazer agora, do mais importante para o menos. Cada linha some quando você termina.",
       steps: {
-        one: "O que fazer agora, do mais importante para o menos. Sua {count} etapa de configuração se marca sozinha.",
+        one: "Currículo, cargo e lugar, a extensão e suas vagas compatíveis. Sua {count} etapa se marca sozinha.",
         other:
-          "O que fazer agora, do mais importante para o menos. Suas {count} etapas de configuração se marcam sozinhas.",
+          "Currículo, cargo e lugar, a extensão e suas vagas compatíveis. Suas {count} etapas se marcam sozinhas.",
       },
     },
-    actions: {
-      title: "Comece aqui",
-      body: "Confira um arquivo, personalize um currículo para uma vaga ou teste um formato novo.",
+    matches: {
+      title: "Suas novas vagas compatíveis",
+      body: "Vagas que combinam com seu currículo, as melhores primeiro. O Otto busca novas todos os dias.",
     },
-    library: {
-      title: "Seus currículos",
-      body: "Todo currículo e cópia personalizada fica aqui. Busque por nome ou empresa.",
+    extension: {
+      title: "A extensão do Chrome",
+      body: "Ela mostra sua compatibilidade em qualquer vaga. Depois o Preencher com o Otto completa a candidatura.",
     },
     jobs: {
       title: "Vagas para você",
@@ -51,19 +51,7 @@ export default {
     },
     applications: {
       title: "Candidaturas",
-      body: "Registre cada vaga a que você se candidata em um quadro. A carta e a preparação ficam ligadas a ela.",
-    },
-    interview: {
-      title: "Preparação para entrevistas",
-      body: "Para cada entrevista: perguntas prováveis, histórias das suas próprias linhas e perguntas para fazer.",
-    },
-    portfolio: {
-      title: "Portfólio",
-      body: "Transforme seu currículo em um site de portfólio, hospedado para você no seu próprio link.",
-    },
-    "win-rate": {
-      title: "O que está funcionando",
-      body: "Registre as vagas a que você se candidata. Eu mostro qual currículo rende entrevistas.",
+      body: "Seu quadro se preenche sozinho a partir de Vagas e da extensão. Avance cada vaga conforme você recebe respostas.",
     },
   },
 } satisfies Translation<Messages["onboarding"]>;

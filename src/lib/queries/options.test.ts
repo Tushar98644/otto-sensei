@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   APPLICATIONS_STALE_MS,
-  portfolioQuery,
-  prepPacksQuery,
   reminderSettingsQuery,
   savedJobsQuery,
   sharesQuery,
@@ -18,9 +16,7 @@ describe("how long each account list stays fresh", () => {
     for (const options of [
       savedJobsQuery("ada"),
       writingsQuery("ada"),
-      prepPacksQuery("ada"),
       sharesQuery("ada"),
-      portfolioQuery("ada"),
       reminderSettingsQuery("ada"),
       workProfileQuery("ada"),
     ]) {

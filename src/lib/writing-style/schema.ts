@@ -31,13 +31,6 @@ export const DEFAULT_WRITING_STYLE: WritingStyle = {
 
 type Choice = { label: string; hint: string };
 
-export const TONE_CHOICES: Record<WritingTone, Choice> = {
-  natural: { label: "Natural", hint: "Plain and friendly, like a careful person writes." },
-  warm: { label: "Warm", hint: "Friendly and personal, still professional." },
-  direct: { label: "Direct", hint: "Short sentences, straight to the point." },
-  formal: { label: "Formal", hint: "Polished and traditional, no contractions." },
-};
-
 export const LENGTH_CHOICES: Record<WritingLength, Choice> = {
   standard: { label: "Standard", hint: "About 200 words for a letter, 120 for a message." },
   shorter: { label: "Shorter", hint: "About 140 words for a letter, 80 for a message." },

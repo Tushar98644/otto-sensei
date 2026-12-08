@@ -101,14 +101,9 @@ describe("paletteCommands", () => {
     ]);
     expect(labels(list.filter((command) => command.group === "Pages"))).toEqual([
       "Home",
-      "Resumes",
       "Jobs",
       "Applications",
-      "Letters",
-      "Interview prep",
-      "Portfolio",
-      "Career log",
-      "Formats",
+      "Resumes",
       "Recently deleted",
       "Account",
     ]);
@@ -119,7 +114,6 @@ describe("paletteCommands", () => {
 
   it("finds pages by their other names and resumes by title", () => {
     expect(labels(commands("tracker"))).toEqual(["Applications"]);
-    expect(labels(commands("cover letter"))).toEqual(["Letters"]);
     expect(labels(commands("trash"))).toEqual(["Recently deleted"]);
     expect(labels(commands("frontend"))).toEqual(["Frontend engineer"]);
     expect(labels(commands("new resume"))).toEqual([
@@ -133,8 +127,8 @@ describe("paletteCommands", () => {
   it("runs the handler each command stands for", () => {
     const on = handlers();
     const list = commands("", {}, on);
-    list.find((command) => command.label === "Letters")?.run();
-    expect(on.go).toHaveBeenCalledWith("/dashboard/letters");
+    list.find((command) => command.label === "Jobs")?.run();
+    expect(on.go).toHaveBeenCalledWith("/dashboard/jobs");
     list.find((command) => command.label === "Product designer")?.run();
     expect(on.openResume).toHaveBeenCalledWith(older.id);
     list.find((command) => command.label === "Upload a resume")?.run();
@@ -173,7 +167,7 @@ describe("paletteCommands", () => {
     const on = handlers();
     const list = commands("", { proTools: false, tailorLocked: true }, on);
     const marked = list.filter((command) => command.pro).map((command) => command.label);
-    expect(marked).toEqual(["Tailor to a job", "Letters", "Interview prep", "Portfolio"]);
+    expect(marked).toEqual(["Tailor to a job"]);
     list[0]?.run();
     expect(on.lockedTailor).toHaveBeenCalledOnce();
     expect(on.tailor).not.toHaveBeenCalled();

@@ -32,18 +32,18 @@ export default {
       title: "Lo siguiente",
       none: "Lo que sigue, de lo más importante a lo menos. Cada fila desaparece cuando la terminas.",
       steps: {
-        one: "Lo que sigue, de lo más importante a lo menos. Tu {count} paso de configuración se marca solo.",
+        one: "Currículum, puesto y lugar, la extensión y tus coincidencias. Tu {count} paso se marca solo.",
         other:
-          "Lo que sigue, de lo más importante a lo menos. Tus {count} pasos de configuración se marcan solos.",
+          "Currículum, puesto y lugar, la extensión y tus coincidencias. Tus {count} pasos se marcan solos.",
       },
     },
-    actions: {
-      title: "Empieza aquí",
-      body: "Revisa un archivo, adapta un currículum a un empleo o prueba un formato nuevo.",
+    matches: {
+      title: "Tus nuevas coincidencias",
+      body: "Ofertas que encajan con tu currículum, las mejores primero. Otto busca nuevas cada día.",
     },
-    library: {
-      title: "Tus currículums",
-      body: "Aquí están todos tus currículums y copias adaptadas. Busca por nombre o empresa.",
+    extension: {
+      title: "La extensión de Chrome",
+      body: "Muestra tu compatibilidad en cualquier oferta. Luego Rellenar con Otto completa la solicitud.",
     },
     jobs: {
       title: "Empleos para ti",
@@ -51,19 +51,7 @@ export default {
     },
     applications: {
       title: "Postulaciones",
-      body: "Registra cada empleo al que te postulas en un tablero. Su carta y su preparación quedan vinculadas.",
-    },
-    interview: {
-      title: "Preparación para entrevistas",
-      body: "Para cada entrevista: preguntas probables, historias de tus propias líneas y preguntas para hacer.",
-    },
-    portfolio: {
-      title: "Portafolio",
-      body: "Convierte tu currículum en un sitio de portafolio, alojado para ti en tu propio enlace.",
-    },
-    "win-rate": {
-      title: "Lo que funciona",
-      body: "Registra los empleos a los que te postulas. Te muestro qué currículum te consigue entrevistas.",
+      body: "Tu tablero se llena solo desde Empleos y la extensión. Mueve cada oferta según te respondan.",
     },
   },
 } satisfies Translation<Messages["onboarding"]>;

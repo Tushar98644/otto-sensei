@@ -66,10 +66,6 @@ export default {
       name: "Cette offre est-elle une arnaque ?",
       text: "Colle une offre ou un message de recruteur pour voir les signaux d'alerte des fausses offres et ce qu'il faut vérifier avant de répondre.",
     },
-    githubPortfolio: {
-      name: "De GitHub au portfolio",
-      text: "Otto rédige des lignes de projet à partir de tes dépôts publics pour un site portfolio à ton propre lien. Il faut un compte.",
-    },
     jobPostChecker: {
       name: "Vérificateur d'offres d'emploi",
       text: "Colle une offre pour voir comment l'expérience et les compétences qu'elle demande se comparent à des offres ouvertes similaires.",
@@ -83,7 +79,7 @@ export default {
     title: "Otto pour Chrome",
     intro: "Otto compare les offres d'emploi à ton CV, sur la page même où tu les lis.",
     free: "Gratuit : le badge Otto sur chaque offre, la compatibilité des compétences, la vérification du droit de travailler et Enregistrer dans ton tableau.",
-    pro: "Avec {pro} et {max} : Adapter, Lettre et Remplir avec Otto, qui remplit les formulaires de candidature à partir de ton CV.",
+    pro: "Avec {pro} et {max} : Remplir avec Otto, qui remplit les formulaires de candidature à partir de ton CV, et Rédiger avec Otto, qui écrit les réponses à leurs questions.",
     submit:
       "Otto n'appuie jamais sur Envoyer. Tu vérifies chaque formulaire et tu l'envoies toi-même.",
     account: "Nécessite un compte {brand} gratuit.",
@@ -91,7 +87,7 @@ export default {
     soon: "Bientôt sur le Chrome Web Store.",
     newTab: "(s'ouvre dans un nouvel onglet)",
     summary:
-      "Une extension Chrome qui compare les offres d'emploi à ton CV, sur la page. Le badge, la compatibilité, la vérification du droit de travailler et Enregistrer sont gratuits ; Adapter, Lettre et Remplir avec Otto viennent avec {pro} et {max}.",
+      "Une extension Chrome qui compare les offres d'emploi à ton CV, sur la page. Le badge, la compatibilité, la vérification du droit de travailler et Enregistrer sont gratuits ; Remplir avec Otto et Rédiger avec Otto viennent avec {pro} et {max}.",
   },
   mcp: {
     title: "Otto Jobs dans Claude et ChatGPT",

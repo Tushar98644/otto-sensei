@@ -35,12 +35,6 @@ export function emailConfigured(): boolean {
   return emailConfig() !== null;
 }
 
-// The sender's postal address for the footer of optional emails, which US law asks of promotional ones.
-export function senderPostalAddress(): string | null {
-  const address = process.env.EMAIL_POSTAL_ADDRESS?.replace(/\s+/g, " ").trim().slice(0, 200);
-  return address || null;
-}
-
 type Attempt =
   | { ok: true; result: BatchResult }
   | { ok: false; retry: boolean; refused: boolean; reason: string };

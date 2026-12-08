@@ -5,7 +5,7 @@ import type { Translation } from "../../types";
 export default {
   otto: {
     pitch:
-      "Personalizações, cartas e ajustes de linha todo mês, para uma busca de emprego intensa.",
+      "Todas as vagas compatíveis, o Preencher com o Otto nos formulários e mais ajuda do Otto todo mês.",
     billingOff:
       "Os pagamentos ainda não estão ativos, mas você pode nos mandar um e-mail sobre um plano.",
     alreadyMax: "Você está no Max, o maior plano. Mande um e-mail se precisar de mais.",
@@ -78,13 +78,13 @@ export default {
     labels: {
       fix: "ajustes de linha",
       tailor: "versões personalizadas",
-      letter:
-        "cartas de apresentação, mensagens de contato, respostas e preparações para entrevistas",
+      letter: "cartas de apresentação, mensagens de contato e respostas",
       import: "leituras com IA de um currículo enviado",
       draft: "rascunhos do Criar com o Otto",
       github: "rascunhos de projetos do GitHub",
     },
-    proHighlight: "Todos os {formats} formatos, downloads em Word e todas as vagas compatíveis",
+    proHighlight:
+      "Todas as vagas compatíveis, o Preencher com o Otto, todos os {formats} formatos e downloads em Word",
     limitsHighlight: "Até {resumes} currículos e {applications} candidaturas acompanhadas",
     tryPlan: "Experimente o {plan} por {days} dias",
     upgradeTo: "Mude para o {plan}",

@@ -1,19 +1,5 @@
-import {
-  BriefcaseBusiness,
-  FileText,
-  Globe,
-  House,
-  LayoutTemplate,
-  Mail,
-  MessagesSquare,
-  NotebookPen,
-  Search,
-  Trash2,
-  type LucideIcon,
-} from "lucide-react";
-import { PORTFOLIO_ROUTE } from "@/components/portfolio/route";
+import { BriefcaseBusiness, FileText, House, Search, Trash2, type LucideIcon } from "lucide-react";
 import { ROUTES } from "@/components/site/routes";
-import { CAREER_LOG_ROUTE } from "@/lib/career-log/links";
 import type { DashboardMessages } from "./i18n";
 import { TRASH_ROUTE } from "./trash/trash-route";
 
@@ -33,13 +19,6 @@ export type AppNavItem = {
 
 export const APP_NAV: readonly AppNavItem[] = [
   { href: ROUTES.dashboard, label: "Home", key: "home", icon: House },
-  {
-    href: ROUTES.dashboardResumes,
-    label: "Resumes",
-    key: "resumes",
-    icon: FileText,
-    tour: "dashboard-library",
-  },
   { href: ROUTES.dashboardJobs, label: "Jobs", key: "jobs", icon: Search, tour: "dashboard-jobs" },
   {
     href: ROUTES.dashboardApplications,
@@ -48,42 +27,18 @@ export const APP_NAV: readonly AppNavItem[] = [
     icon: BriefcaseBusiness,
     tour: "dashboard-applications",
   },
-  { href: ROUTES.dashboardLetters, label: "Letters", key: "letters", icon: Mail, pro: true },
-  {
-    href: ROUTES.dashboardInterview,
-    label: "Interview prep",
-    key: "interview",
-    icon: MessagesSquare,
-    pro: true,
-    tour: "dashboard-interview",
-  },
-  {
-    href: PORTFOLIO_ROUTE,
-    label: "Portfolio",
-    key: "portfolio",
-    icon: Globe,
-    pro: true,
-    tour: "dashboard-portfolio",
-  },
-  { href: CAREER_LOG_ROUTE, label: "Career log", key: "careerLog", icon: NotebookPen },
+  { href: ROUTES.dashboardResumes, label: "Resumes", key: "resumes", icon: FileText },
 ];
 
 export const APP_NAV_FOOTER: readonly AppNavItem[] = [
-  {
-    href: ROUTES.dashboardFormats,
-    label: "Formats",
-    key: "formats",
-    icon: LayoutTemplate,
-    eager: true,
-  },
   { href: TRASH_ROUTE, label: "Recently deleted", key: "trash", icon: Trash2 },
 ];
 
 const PHONE_TAB_HREFS: readonly string[] = [
   ROUTES.dashboard,
-  ROUTES.dashboardResumes,
   ROUTES.dashboardJobs,
   ROUTES.dashboardApplications,
+  ROUTES.dashboardResumes,
 ];
 export const PHONE_TABS: readonly AppNavItem[] = PHONE_TAB_HREFS.flatMap((href) =>
   APP_NAV.filter((item) => item.href === href),

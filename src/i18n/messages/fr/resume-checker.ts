@@ -79,13 +79,13 @@ export default {
     next: {
       question: "Que se passe-t-il après la vérification ?",
       answer:
-        "Rien, sauf si tu le veux. « Corriger dans le studio » ouvre le studio gratuit avec ton fichier, où tu peux corriger les lignes à la main ou avec Otto et télécharger un PDF propre. L'adaptation à une offre et les lettres de motivation viennent avec Pro. Vois <link>ce que Pro inclut</link>.",
+        "Rien, sauf si tu le veux. « Corriger dans le studio » ouvre le studio gratuit avec ton fichier, où tu peux corriger les lignes à la main ou avec Otto et télécharger un PDF propre. Otto trouve aussi chaque jour des offres qui correspondent à ton CV. Vois <link>ce que Pro inclut</link>.",
     },
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Tu as une offre en tête ?",
-    cta: "Comparer mon CV à une offre",
-    note: "Le test de compatibilité est gratuit lui aussi, sans connexion.",
+    title: "Ton CV est prêt ? Trouve des offres qui lui correspondent.",
+    cta: "Voir les offres qui correspondent à ton CV",
+    note: "Otto trouve chaque jour des offres qui correspondent à ton CV.",
   },
 } satisfies Translation<Messages["resumeChecker"]>;

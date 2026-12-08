@@ -54,8 +54,8 @@ export default {
   },
   closing: {
     otto: "Otto la loutre, en train de lire un CV",
-    title: "Vois ce que voit le logiciel.",
-    cta: "Vérifier mon CV",
-    note: "La vérification et les PDF sont gratuits. Pro et Max ajoutent plus d'aide d'Otto.",
+    title: "Vois ta compatibilité sur n'importe quelle offre.",
+    cta: "Ajouter Otto à Chrome",
+    note: "L'extension montre ton niveau de compatibilité sur n'importe quelle offre et remplit la candidature.",
   },
 } satisfies Translation<Messages["jobMatch"]>;

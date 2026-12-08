@@ -3,19 +3,19 @@ import {
   BriefcaseBusiness,
   CalendarClock,
   Compass,
-  Globe,
   PenLine,
+  Puzzle,
   Search,
   type LucideIcon,
 } from "lucide-react";
 import { accountSectionHref } from "@/components/setup/links";
 import { ROUTES } from "@/components/site/routes";
+import { CONNECT_PATH } from "@/lib/extension/links";
+import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { openLineOnArrival } from "@/components/studio/tailor/jump";
 import { fmt } from "@/i18n/format";
 import type { Format } from "@/i18n/intl";
 import { applicationHref } from "@/lib/applications/thread";
-import type { Application } from "@/lib/applications/schema";
-import { prepHref } from "../../applications/view";
 import { formatDay, type DashboardMessages } from "../../i18n";
 import type { StudioActions } from "../../use-studio-actions";
 import { interviewDay, type NextStep, type SetupStepId } from "../next-steps";
@@ -34,28 +34,18 @@ export type StepView = {
   cta: string;
   badge?: string;
   at?: number;
+  // Off the site, so it opens in a new tab.
+  external?: true;
 } & ({ href: string; onSelect?: never } | { onSelect: () => void; href?: never });
-
-// ?start=1 makes the prep page start by itself; an existing pack just opens.
-function prepareHref(application: Pick<Application, "id" | "hasPrep">): string {
-  return application.hasPrep ? prepHref(application.id) : `${prepHref(application.id)}?start=1`;
-}
 
 type Steps = DashboardMessages["steps"];
 
 function setupStep(
   id: SetupStepId,
-  steps: Steps,
-): { title: string; detail: string; icon: LucideIcon; cta: string; href?: string } {
+  t: DashboardMessages,
+): { title: string; detail: string; icon: LucideIcon; cta: string; href: string; external?: true } {
+  const { steps } = t;
   switch (id) {
-    case "work":
-      return {
-        title: steps.workTitle,
-        detail: steps.workDetail,
-        icon: Globe,
-        cta: steps.setUp,
-        href: accountSectionHref("work"),
-      };
     case "looking_for":
       return {
         title: steps.lookingTitle,
@@ -64,9 +54,25 @@ function setupStep(
         cta: steps.setUp,
         href: accountSectionHref("lookingFor"),
       };
-    // Only while the resume has no lines yet: an open weak line is the fix row instead.
-    case "weak_line":
-      return { title: steps.weakTitle, detail: steps.weakDetail, icon: PenLine, cta: steps.start };
+    // The store first; once added, the extension opens the connect page by itself.
+    case "extension":
+      return {
+        title: steps.extensionTitle,
+        detail: steps.extensionDetail,
+        icon: Puzzle,
+        cta: CHROME_STORE_URL ? t.extension.add : t.extension.connect,
+        ...(CHROME_STORE_URL
+          ? { href: CHROME_STORE_URL, external: true as const }
+          : { href: CONNECT_PATH }),
+      };
+    case "matches":
+      return {
+        title: steps.matchesTitle,
+        detail: steps.matchesDetail,
+        icon: Search,
+        cta: steps.seeMatchesCta,
+        href: ROUTES.dashboardJobs,
+      };
   }
 }
 
@@ -91,21 +97,19 @@ export function stepView(
   const { steps } = t;
   switch (step.kind) {
     case "interview": {
-      const { application, prepped } = step;
+      const { application } = step;
       const at = application.interviewAt ?? undefined;
       return {
         key: `interview-${application.id}`,
         scene: "interview",
         icon: CalendarClock,
         tone: "forest",
-        title: fmt(prepped ? steps.practiceFor : steps.prepareFor, {
-          company: application.company,
-        }),
+        title: fmt(steps.interviewWith, { company: application.company }),
         detail: application.role,
         badge: at === undefined ? undefined : interviewDay(at, now, t, format),
         at,
-        cta: prepped ? steps.practice : steps.startPrep,
-        href: prepareHref(application),
+        cta: steps.openApplication,
+        href: applicationHref(application.id),
       };
     }
     case "follow_up": {
@@ -174,34 +178,18 @@ export function stepView(
         cta: steps.continue,
         onSelect: () => actions.open(step.resumeId, "tailor"),
       };
-    case "matches":
-      return {
-        key: "matches",
-        scene: "matches",
-        icon: Search,
-        tone: "green",
-        title: format.plural(steps.seeMatches, step.strong),
-        detail: steps.matchesDetail,
-        badge: fmt(steps.newToday, { count: format.number(step.newToday) }),
-        cta: steps.seeMatchesCta,
-        href: ROUTES.dashboardJobs,
-      };
     case "setup": {
-      const { title, detail, icon, cta, href } = setupStep(step.id, steps);
-      const base = {
+      const { title, detail, icon, cta, href, external } = setupStep(step.id, t);
+      return {
         key: `setup-${step.id}`,
-        scene: "setup",
+        scene: step.id === "matches" ? "matches" : "setup",
         icon,
-        tone: step.id === "weak_line" ? "sepia" : "mist",
+        tone: step.id === "matches" ? "green" : "mist",
         title,
         detail,
         cta,
-      } as const;
-      if (href) return { ...base, href };
-      const first = state.setup?.own[0];
-      return {
-        ...base,
-        onSelect: () => (first ? actions.open(first.id, "fix") : actions.upload()),
+        href,
+        ...(external ? { external } : {}),
       };
     }
   }

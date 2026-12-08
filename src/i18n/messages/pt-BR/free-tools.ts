@@ -66,10 +66,6 @@ export default {
       name: "Essa vaga é golpe?",
       text: "Cole uma vaga ou mensagem de recrutador para ver os sinais de alerta de vagas falsas e o que conferir antes de responder.",
     },
-    githubPortfolio: {
-      name: "Do GitHub ao portfólio",
-      text: "O Otto escreve linhas de projeto a partir dos seus repositórios públicos para um site de portfólio no seu próprio link. Precisa de conta.",
-    },
     jobPostChecker: {
       name: "Verificador de vagas",
       text: "Cole uma vaga para ver como a experiência e as habilidades que ela pede se comparam com vagas abertas parecidas.",
@@ -83,14 +79,14 @@ export default {
     title: "Otto para Chrome",
     intro: "O Otto compara as vagas com seu currículo, na mesma página onde você as lê.",
     free: "Grátis: o selo do Otto em cada vaga, a compatibilidade de habilidades, a checagem da permissão de trabalho e Salvar no seu quadro.",
-    pro: "Com {pro} e {max}: Adaptar, Carta e Preencher com o Otto, que preenche formulários de candidatura com seu currículo.",
+    pro: "Com {pro} e {max}: Preencher com o Otto, que preenche formulários de candidatura com seu currículo, e Escrever com o Otto, que escreve respostas às perguntas dos formulários.",
     submit: "O Otto nunca aperta Enviar. Você confere cada formulário e envia.",
     account: "Precisa de uma conta grátis do {brand}.",
     cta: "Adicionar ao Chrome",
     soon: "Em breve na Chrome Web Store.",
     newTab: "(abre em uma nova aba)",
     summary:
-      "Uma extensão do Chrome que compara as vagas com seu currículo, na própria página. O selo, a compatibilidade, a checagem da permissão de trabalho e Salvar são grátis; Adaptar, Carta e Preencher com o Otto vêm com {pro} e {max}.",
+      "Uma extensão do Chrome que compara as vagas com seu currículo, na própria página. O selo, a compatibilidade, a checagem da permissão de trabalho e Salvar são grátis; Preencher com o Otto e Escrever com o Otto vêm com {pro} e {max}.",
   },
   mcp: {
     title: "Otto Jobs no Claude e no ChatGPT",

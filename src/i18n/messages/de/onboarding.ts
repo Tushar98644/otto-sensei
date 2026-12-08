@@ -32,18 +32,18 @@ export default {
       title: "Als Nächstes",
       none: "Was als Nächstes ansteht, das Wichtigste zuerst. Jede Zeile verschwindet, sobald sie erledigt ist.",
       steps: {
-        one: "Was als Nächstes ansteht, das Wichtigste zuerst. Dein {count} Einrichtungsschritt hakt sich selbst ab.",
+        one: "Lebenslauf, Rolle und Ort, die Erweiterung, dann deine Treffer. Dein {count} Schritt hakt sich selbst ab.",
         other:
-          "Was als Nächstes ansteht, das Wichtigste zuerst. Deine {count} Einrichtungsschritte haken sich selbst ab.",
+          "Lebenslauf, Rolle und Ort, die Erweiterung, dann deine Treffer. Deine {count} Schritte haken sich selbst ab.",
       },
     },
-    actions: {
-      title: "Hier anfangen",
-      body: "Prüf eine Datei, pass einen Lebenslauf an einen Job an oder probier eine neue Vorlage.",
+    matches: {
+      title: "Deine neuen Treffer",
+      body: "Stellen, die zu deinem Lebenslauf passen, die besten zuerst. Otto sucht jeden Tag neue.",
     },
-    library: {
-      title: "Deine Lebensläufe",
-      body: "Hier liegen alle Lebensläufe und angepassten Kopien. Such nach Name oder Firma.",
+    extension: {
+      title: "Die Chrome-Erweiterung",
+      body: "Sie zeigt dein Match bei jeder Stellenanzeige. Dann füllt Mit Otto ausfüllen die Bewerbung aus.",
     },
     jobs: {
       title: "Jobs für dich",
@@ -51,19 +51,7 @@ export default {
     },
     applications: {
       title: "Bewerbungen",
-      body: "Trag jede Stelle, auf die du dich bewirbst, auf einem Board ein. Anschreiben und Vorbereitung bleiben verknüpft.",
-    },
-    interview: {
-      title: "Interviewvorbereitung",
-      body: "Für jedes Interview: wahrscheinliche Fragen, Geschichten aus deinen eigenen Zeilen und Fragen, die du stellen kannst.",
-    },
-    portfolio: {
-      title: "Portfolio",
-      body: "Mach aus deinem Lebenslauf eine Portfolio-Website, für dich gehostet unter deinem eigenen Link.",
-    },
-    "win-rate": {
-      title: "Was funktioniert",
-      body: "Trag die Jobs ein, auf die du dich bewirbst. Ich zeige dir, welcher Lebenslauf dir Interviews bringt.",
+      body: "Dein Board füllt sich von selbst aus Jobs und der Erweiterung. Schieb jede Stelle weiter, sobald du etwas hörst.",
     },
   },
 } satisfies Translation<Messages["onboarding"]>;

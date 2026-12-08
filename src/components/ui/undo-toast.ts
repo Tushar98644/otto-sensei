@@ -2,7 +2,7 @@
 
 import { dismissToast, toast } from "./toast";
 
-export const UNDO_MS = 6_000;
+const UNDO_MS = 6_000;
 
 export type UndoToastOptions = {
   title: string;

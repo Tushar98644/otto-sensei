@@ -25,7 +25,7 @@ describe("interviewDay", () => {
 });
 
 describe("interviewSoonNotice", () => {
-  it("names the company and role and links to the prep, started", () => {
+  it("names the company and role and links to the application", () => {
     const notice = interviewSoonNotice(
       {
         id: "a1",
@@ -39,8 +39,8 @@ describe("interviewSoonNotice", () => {
     );
     expect(notice).toEqual({
       title: "Your interview with Stripe is tomorrow",
-      body: "For the Backend Engineer role. Go over the likely questions in your prep before you go.",
-      link: "/dashboard/applications/a1/prep?start=1",
+      body: "For the Backend Engineer role. Read the job post once more before you go.",
+      link: "/dashboard/applications/a1",
       applicationId: "a1",
     });
   });
@@ -53,7 +53,7 @@ describe("interviewSoonNotice", () => {
       "en",
     );
     expect(blank.title).toBe("Your interview is tomorrow");
-    expect(blank.body).toBe("Go over the likely questions in your prep before you go.");
+    expect(blank.body).toBe("Read the job post once more before you go.");
     const long = interviewSoonNotice(
       { id: "a1", company: "A".repeat(300), role: "", interviewAt: Date.UTC(2026, 10, 21, 12) },
       RUN,
@@ -69,7 +69,7 @@ describe("interviewSoonNotice", () => {
     const sunday = { ...item, interviewAt: Date.UTC(2026, 10, 22, 2) };
     expect(interviewSoonNotice(sunday, RUN, null, "es")).toMatchObject({
       title: "Tu entrevista con Stripe es el domingo",
-      body: "Para el puesto de Backend Engineer. Repasa las preguntas probables en tu preparación antes de ir.",
+      body: "Para el puesto de Backend Engineer. Vuelve a leer la oferta de empleo antes de ir.",
     });
     expect(interviewSoonNotice(sunday, RUN, null, "de").title).toBe(
       "Dein Interview bei Stripe ist am Sonntag",

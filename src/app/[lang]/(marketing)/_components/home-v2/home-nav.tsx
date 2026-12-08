@@ -75,7 +75,7 @@ export async function HomeNav({ locale }: { locale: Locale }) {
   const href = localizer(locale, published);
   const { nav, footer } = site;
   const links = [
-    { href: `#${HOME_ANCHORS.features}`, label: footer.groups.product },
+    { href: `#${HOME_ANCHORS.setup}`, label: footer.groups.product },
     { href: `#${HOME_ANCHORS.jobs}`, label: nav.jobs },
     { href: SEO_PATHS.freeTools, label: footer.links.freeTools },
     { href: `#${HOME_ANCHORS.pricing}`, label: nav.pricing },

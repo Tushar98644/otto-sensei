@@ -16,7 +16,7 @@ import { icon } from "./icons";
 import { ottoHead } from "./otto";
 
 export type Mode = "mini" | "card" | "panel" | "answers";
-export type Busy = "save" | "tailor" | "letter" | null;
+export type Busy = "save" | null;
 
 export type MatchView = {
   kind: "match";
@@ -111,11 +111,6 @@ function verdict(tone: EligibilityTone, text: string): string {
   return `<p class="verdict ${tone}">${icon(VERDICT_ICON[tone])}<span>${esc(text)}</span></p>`;
 }
 
-// Without the plan, the Pro mark takes the icon's place, so three buttons still fit.
-function withPlan(included: boolean, glyph: Parameters<typeof icon>[0], label: string): string {
-  return included ? `${icon(glyph)}${label}` : `${label}<span class="pro">PRO</span>`;
-}
-
 function actions(view: MatchView): string {
   const busy = (name: Busy) => (view.busy === name ? ' aria-busy="true"' : "");
   const any = view.busy !== null ? " disabled" : "";
@@ -126,8 +121,6 @@ function actions(view: MatchView): string {
     : `<button class="btn ${saveStyle}" data-action="save"${busy("save")}${any}>${icon("bookmark")}${t("save")}</button>`;
   return `<div class="actions">
     ${save}
-    <button class="btn secondary" data-action="tailor"${busy("tailor")}${any}>${withPlan(view.access.tailor, "wand", t("tailor"))}</button>
-    <button class="btn secondary" data-action="letter"${busy("letter")}${any}>${withPlan(view.access.letter, "pen", t("letter"))}</button>
   </div>`;
 }
 

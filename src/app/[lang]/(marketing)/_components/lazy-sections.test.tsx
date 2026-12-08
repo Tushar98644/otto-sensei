@@ -9,9 +9,7 @@ import { Faq, homeFaq } from "./faq";
 import { FinalCta } from "./final-cta";
 import { Hero } from "./hero";
 import { HowItWorks } from "./how-it-works";
-import { InterviewPrepShowcase } from "./interview-prep-showcase";
 import { JobsShowcase } from "./jobs-showcase";
-import { PortfolioShowcase } from "./portfolio-showcase";
 import { priceCopy } from "./price-copy";
 import { PricingTeaser } from "./pricing-teaser";
 import { Section } from "./section";
@@ -29,9 +27,7 @@ describe("home sections below the fold", () => {
     <HowItWorks key="how" {...HOME} />,
     <JobsShowcase key="jobs" {...HOME} jobCounts={JOB_COUNTS_FALLBACK} />,
     <EmailTrackingShowcase key="email" {...HOME} />,
-    <InterviewPrepShowcase key="interview" {...HOME} />,
     <ExtensionShowcase key="extension" {...HOME} />,
-    <PortfolioShowcase key="portfolio" {...HOME} />,
     <WontDo key="wont-do" {...HOME} />,
     <PricingTeaser key="pricing" {...HOME} prices={PRICES} />,
     <Faq key="faq" t={HOME.t} items={homeFaq(HOME.t, HOME.format, HOME.href, PRICES)} />,

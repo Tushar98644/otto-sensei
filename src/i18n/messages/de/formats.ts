@@ -3,23 +3,9 @@ import type { Translation } from "../../types";
 
 // The resume formats, in German.
 export default {
-  lead: {
-    looks: "Ein Lebenslauf, {count} Looks.",
-    free: "{looks} {names} sind kostenlos. Die anderen {proCount} gibt es mit {pro}, und du kannst sie vorher an deinem Lebenslauf ausprobieren.",
-    paid: "{looks} Wechsle, wann du willst: Deine Texte bleiben gleich.",
-    and: "{first} und {last}",
-  },
   gallery: {
-    appliesTo:
-      "Ein Format zu wählen, wendet es auf <b>{name}</b> an und öffnet den Download-Schritt.",
-    noResume:
-      "Noch kein Lebenslauf. Wähl ein Format, dann füg deinen Lebenslauf hinzu oder probier es mit einem Beispiel.",
-    applyTo: "Anwenden auf",
-    appliesHint:
-      "Ein Format zu wählen, wendet es auf diesen Lebenslauf an und öffnet den Download-Schritt.",
     download: "Herunterladen",
     use: "Dieses Format nutzen",
-    inUse: "Aktiv",
     preview: "Vorschau",
     close: "Schließen",
     alt: "Seite 1 eines Beispiel-Lebenslaufs im Format {name}",

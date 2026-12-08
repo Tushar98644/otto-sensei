@@ -1,12 +1,11 @@
 "use client";
 
-import { ArrowLeft, PartyPopper, PenLine, Trash2 } from "lucide-react";
+import { ArrowLeft, PenLine, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { errorMessage } from "@/components/account/errors";
 import { useProTools } from "@/components/account/pro-tools";
-import { LazyCareerLogOffer } from "@/components/career-log/lazy-offer";
 import { openFeaturePrompt } from "@/components/account/upgrade-prompt";
 import { OttoNote } from "@/components/mascot/otto-note";
 import { ROUTES } from "@/components/site/routes";
@@ -48,9 +47,8 @@ import {
 import { formatDay } from "../../i18n";
 import { sentLine } from "../copy";
 import { useStatusMenuCopy } from "../use-status-copy";
-import { prepHref } from "../view";
 import { hubLetters, hubTally, LettersCard, withWriting } from "./hub-letters";
-import { JobCard, NotesCard, PrepCard, ResumeSentCard, TimelineCard } from "./hub-sections";
+import { JobCard, NotesCard, ResumeSentCard, TimelineCard } from "./hub-sections";
 import { nextStepLine, timelineSteps } from "./timeline";
 
 type Load =
@@ -90,7 +88,6 @@ export function ApplicationHub({
   const [dialog, setDialog] = useState<ApplicationDialogTarget | null>(null);
   const [writing, setWriting] = useState<{ key: number; open: boolean } | null>(null);
   const [outreach, setOutreach] = useState<OutreachJob | null>(null);
-  const [hired, setHired] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -128,12 +125,10 @@ export function ApplicationHub({
   const thread = load.status === "ready" ? load.thread : null;
   const application: Application | null =
     items.find((item) => item.id === applicationId) ?? thread?.application ?? null;
+  const sentId = application?.resumeId ?? null;
   const sent = useMemo(
-    () =>
-      application?.resumeId
-        ? (resumes.find((resume) => resume.id === application.resumeId) ?? null)
-        : null,
-    [application?.resumeId, resumes],
+    () => (sentId ? (resumes.find((resume) => resume.id === sentId) ?? null) : null),
+    [sentId, resumes],
   );
   const copy = sent?.tailor ? sent : null;
   const letters = useMemo(
@@ -147,28 +142,10 @@ export function ApplicationHub({
 
   function setStatus(target: Application, status: ApplicationStatus) {
     changeApplication(target, { status }).then(
-      () => {
-        reload();
-        if (status === "interview" && !target.hasPrep) {
-          toast({
-            title: hub.movedInterview,
-            description: target.company,
-            durationMs: 8000,
-            action: {
-              label: pro === false ? hub.prepareActionPro : hub.prepareAction,
-              onAction: () => prepare(target),
-            },
-          });
-        }
-      },
+      () => reload(),
       (error: unknown) =>
         toast({ title: hub.cantChange, description: errorMessage(error), variant: "error" }),
     );
-  }
-
-  function prepare(target: Application) {
-    if (pro === false) openFeaturePrompt("letter");
-    else router.push(prepHref(target.id));
   }
 
   function write() {
@@ -231,11 +208,7 @@ export function ApplicationHub({
     [resumes],
   );
   const facts = application
-    ? [
-        t.statuses[application.status],
-        letters.length > 0 ? hubTally(letters, t, format) : null,
-        thread?.prep ? hub.prepReady : null,
-      ]
+    ? [t.statuses[application.status], letters.length > 0 ? hubTally(letters, t, format) : null]
         .filter(Boolean)
         .join(" · ")
     : "";
@@ -298,11 +271,6 @@ export function ApplicationHub({
                     ? t.next[application.status]
                     : next.label}
                 </Button>
-              ) : application.status === "offer" && !hired ? (
-                <Button variant="ghost" size="sm" onClick={() => setHired(true)}>
-                  <PartyPopper aria-hidden />
-                  {hub.gotJob}
-                </Button>
               ) : null}
             </div>
           </div>
@@ -349,16 +317,7 @@ export function ApplicationHub({
         </Alert>
       ) : thread && application ? (
         <>
-          <LazyCareerLogOffer
-            moment={application.status === "offer"}
-            hired={hired}
-            job={{ role: application.role, company: application.company }}
-          />
-          <OttoNote
-            live={false}
-            meta={facts}
-            message={nextStepLine(application, thread.prep !== null, now, t, format)}
-          >
+          <OttoNote live={false} meta={facts} message={nextStepLine(application, now, t, format)}>
             {followsUp(application.status) ? (
               <FollowUpChip application={application} now={now} />
             ) : null}
@@ -367,13 +326,6 @@ export function ApplicationHub({
           <div className="grid items-start gap-6 lg:grid-cols-3">
             <div className="flex flex-col gap-6 lg:col-span-2">
               <TimelineCard steps={steps} now={now} />
-              <PrepCard
-                application={application}
-                prep={thread.prep}
-                now={now}
-                pro={pro}
-                onPrepare={() => prepare(application)}
-              />
               <LettersCard
                 letters={letters}
                 now={now}

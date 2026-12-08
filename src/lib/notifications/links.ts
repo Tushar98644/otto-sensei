@@ -9,10 +9,6 @@ export function followUpWritePath(id: string): string {
   return `${applicationHref(id)}?${WRITE_PARAM}=${WRITE_FOLLOW_UP}`;
 }
 
-export function interviewPrepPath(id: string): string {
-  return `${applicationHref(id)}/prep?start=1`;
-}
-
 // The application's page with the outreach writer open on a thank-you after the interview.
 export function thankYouWritePath(id: string): string {
   return `${applicationHref(id)}?${WRITE_PARAM}=${WRITE_THANK_YOU}`;

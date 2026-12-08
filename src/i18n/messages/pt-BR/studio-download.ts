@@ -284,7 +284,5 @@ export default {
     openIt: ": abrir esta candidatura",
     everything: "Ver tudo desta vaga",
     writeLetter: "Escrever a carta de apresentação",
-    openPrep: "Abrir a preparação para entrevistas",
-    prepare: "Preparar-se para a entrevista",
   },
 } satisfies Translation<Messages["studioDownload"]>;

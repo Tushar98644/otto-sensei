@@ -21,7 +21,7 @@ export default {
     eyebrow: "Comparativos",
     title: "Como o {brand} se compara",
     intro:
-      "O {short} não para no currículo: ele segue pelas vagas, pelas candidaturas e pelas entrevistas. Veja como ele se compara, ferramenta por ferramenta.",
+      "O {short} não para no currículo: ele segue pelas vagas e pelos anúncios. Veja como ele se compara, ferramenta por ferramenta.",
     facts:
       "Os fatos sobre cada produto vêm do próprio site dele, como estavam em <link>{month}</link>, e cada página traz o link de cada fonte.",
     listTitle: "{brand} vs os outros",
@@ -30,7 +30,7 @@ export default {
   pipeline: {
     title: "Mais do que um revisor de currículo",
     intro:
-      "O {brand} é toda a sua busca de emprego em uma só conta, da primeira revisão do currículo até a entrevista.",
+      "O {brand} é toda a sua busca de emprego em uma só conta: um currículo que o software de recrutamento lê, vagas que combinam com ele todo dia e uma extensão do Chrome que mostra sua compatibilidade em qualquer vaga.",
     steps: {
       check: {
         title: "Revise seu currículo",
@@ -40,28 +40,16 @@ export default {
         title: "Encontre vagas que combinam com você",
         text: "Vagas abertas dos próprios sites das empresas, lidas todo dia e ranqueadas para o seu currículo.",
       },
-      tailor: {
-        title: "Personalize cada candidatura",
-        text: "Uma cópia do seu currículo para cada vaga, além de cartas de apresentação e mensagens de contato.",
-      },
-      track: {
-        title: "Acompanhe pela sua caixa de entrada",
-        text: "Candidaturas em um só quadro, que se movem sozinhas com os seus e-mails de vagas.",
-      },
-      prep: {
-        title: "Prepare-se para entrevistas",
-        text: "Perguntas prováveis e histórias do seu próprio currículo, para cada entrevista.",
-      },
-      share: {
-        title: "Compartilhe um portfólio",
-        text: "Um site de portfólio feito a partir do seu currículo, no seu próprio link.",
+      extension: {
+        title: "Compatibilidade em qualquer vaga",
+        text: "A extensão do Chrome mostra sua compatibilidade com uma vaga enquanto você lê e preenche a candidatura.",
       },
     },
   },
   page: {
     eyebrow: "Alternativa ao {name}",
     intro:
-      "O {brand} é toda a sua busca de emprego em uma só conta: um currículo que o software de recrutamento lê, vagas ranqueadas para ele, candidaturas que se acompanham sozinhas e preparação para cada entrevista.",
+      "O {brand} é toda a sua busca de emprego em uma só conta: um currículo que o software de recrutamento lê, vagas que combinam com ele todo dia e uma extensão do Chrome que mostra sua compatibilidade em qualquer vaga.",
     tryTitle: "Teste no seu currículo",
     matchCheck: "Fazer a verificação de compatibilidade grátis",
     noSignIn: "Grátis, sem login.",

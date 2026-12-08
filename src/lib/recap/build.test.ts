@@ -178,7 +178,7 @@ describe("buildRecap", () => {
     );
     expect(recap.next.map((step) => step.kind)).toEqual(["prep", "follow_up", "tailor"]);
     expect(recap.next[0]).toMatchObject({
-      href: `/dashboard/applications/${interview.id}/prep?start=1`,
+      href: `/dashboard/applications/${interview.id}`,
     });
     expect(recap.next[2]).toMatchObject({
       href: "/studio?job=https%3A%2F%2Flinear.app%2Fcareers%2F1",

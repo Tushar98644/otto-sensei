@@ -24,7 +24,7 @@ export function useShareLinksWords() {
   return useMessages("shareLinks");
 }
 
-export function useCopyLink() {
+function useCopyLink() {
   const t = useShareLinksWords().copy;
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
