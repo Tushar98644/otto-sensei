@@ -34,16 +34,13 @@ export async function JobMatches() {
       <div className={cn(ui.fr, ui.gap, ui.hatch, ui.xr)} aria-hidden="true" />
       <div className={cn(ui.fr, s.split)}>
         <figure className={cn(ui.gc, s.media)}>
-          <div className={s.crop}>
-            {/* Shifted left so the app's sidebar stays out of the frame. */}
-            <div className={s.cropIn}>
-              <GuideVideo
-                src={JOBS_CLIP}
-                width={1440}
-                height={1000}
-                labels={{ play: t.play, pause: t.pause }}
-              />
-            </div>
+          <div className={s.frame}>
+            <GuideVideo
+              src={JOBS_CLIP}
+              width={1440}
+              height={1000}
+              labels={{ play: t.play, pause: t.pause }}
+            />
           </div>
           <figcaption className={s.cap}>{t.caption}</figcaption>
         </figure>

@@ -16,18 +16,13 @@
   margin: 0;
   background: linear-gradient(180deg, var(--mint-2), var(--mint));
 }
-.crop {
+.frame {
   overflow: hidden;
   border-radius: 12px;
   background: var(--surface);
   box-shadow: var(--ring), var(--sh-3);
 }
-/* The recording is 1440 wide with a 240 sidebar: 1440 / 1200 = 120%, 240 / 1200 = 20%. */
-.cropIn {
-  width: 120%;
-  margin-left: -20%;
-}
-.cropIn > div {
+.frame > div {
   border-radius: 0;
 }
 .cap {
