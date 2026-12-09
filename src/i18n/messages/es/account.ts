@@ -393,14 +393,14 @@ export default {
       failed: "No se pudo conectar",
       tryAgain: "Intentar de nuevo",
       connectedAs: "Conectado como {email}",
-      steps: [
-        { title: "Abre una oferta", text: "La insignia de Otto te muestra tu encaje sola." },
-        {
+      steps: {
+        open: { title: "Abre una oferta", text: "La insignia de Otto te muestra tu encaje sola." },
+        fill: {
           title: "Empieza la solicitud",
           text: "Pulsa Rellenar con Otto (Pro). Tus datos y tu currículum entran solos.",
         },
-        { title: "Revisa y envía", text: "Lee cada respuesta y pulsa Enviar tú." },
-      ],
+        send: { title: "Revisa y envía", text: "Lee cada respuesta y pulsa Enviar tú." },
+      },
       allSites: {
         title: "Deja que Otto se abra solo en cualquier web de empleo",
         text: "Un clic en una ventanita de Otto. Después Otto aparece en las ofertas de cualquier web y no molesta en las demás.",

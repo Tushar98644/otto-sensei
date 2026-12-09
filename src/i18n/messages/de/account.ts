@@ -398,14 +398,20 @@ export default {
       failed: "Das hat nicht geklappt",
       tryAgain: "Erneut versuchen",
       connectedAs: "Verbunden als {email}",
-      steps: [
-        { title: "Öffne eine Stellenanzeige", text: "Ottos Badge zeigt deinen Match von selbst." },
-        {
+      steps: {
+        open: {
+          title: "Öffne eine Stellenanzeige",
+          text: "Ottos Badge zeigt deinen Match von selbst.",
+        },
+        fill: {
           title: "Starte die Bewerbung",
           text: "Drück auf Mit Otto ausfüllen (Pro). Deine Daten und dein Lebenslauf landen im Formular.",
         },
-        { title: "Prüfen und senden", text: "Lies jede Antwort und klick selbst auf Absenden." },
-      ],
+        send: {
+          title: "Prüfen und senden",
+          text: "Lies jede Antwort und klick selbst auf Absenden.",
+        },
+      },
       allSites: {
         title: "Lass Otto auf jeder Jobseite von selbst aufgehen",
         text: "Ein Klick in einem kleinen Otto-Fenster. Danach erscheint Otto bei Stellenanzeigen auf jeder Website und bleibt sonst still.",

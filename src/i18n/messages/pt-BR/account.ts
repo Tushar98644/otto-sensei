@@ -395,14 +395,20 @@ export default {
       failed: "Não conectou",
       tryAgain: "Tentar de novo",
       connectedAs: "Conectado como {email}",
-      steps: [
-        { title: "Abra uma vaga", text: "O selo do Otto mostra sua compatibilidade sozinho." },
-        {
+      steps: {
+        open: {
+          title: "Abra uma vaga",
+          text: "O selo do Otto mostra sua compatibilidade sozinho.",
+        },
+        fill: {
           title: "Comece a candidatura",
           text: "Clique em Preencher com o Otto (Pro). Seus dados e seu currículo entram sozinhos.",
         },
-        { title: "Confira e envie", text: "Leia cada resposta e clique em Enviar você mesmo." },
-      ],
+        send: {
+          title: "Confira e envie",
+          text: "Leia cada resposta e clique em Enviar você mesmo.",
+        },
+      },
       allSites: {
         title: "Deixe o Otto abrir sozinho em qualquer site de vagas",
         text: "Um clique numa janelinha do Otto. Depois o Otto aparece nas vagas de qualquer site e fica quieto no resto.",

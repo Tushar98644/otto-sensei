@@ -39,6 +39,7 @@ export type ConnectWords = Messages["account"]["extension"]["connect"];
 
 // The bridge script loads with the page, but may answer a moment after it.
 const LOOK_MS = 2_500;
+const STEP_KEYS = ["open", "fill", "send"] as const;
 
 function post(message: PageMessage) {
   window.postMessage(message, window.location.origin);
@@ -170,7 +171,7 @@ function ConnectedCard({
     <div className={cn(k.card, "w-full max-w-3xl items-center gap-6 p-5 shadow-(--sh-2) sm:p-8")}>
       <LivePill>{fmt(words.connectedAs, { email })}</LivePill>
       <ol className="grid w-full gap-3 text-left sm:grid-cols-3">
-        {words.steps.map((step, index) => (
+        {STEP_KEYS.map((key, index) => (
           <li
             key={step.title}
             className="flex flex-col gap-2 rounded-2xl bg-(--surface-2) p-4 sm:p-5"
@@ -178,8 +179,10 @@ function ConnectedCard({
             <span className="flex size-7 items-center justify-center rounded-full bg-(--brand) text-[13px] font-semibold text-white tabular-nums">
               {index + 1}
             </span>
-            <span className="text-[15px] font-semibold text-(--ink)">{step.title}</span>
-            <span className="text-sm/relaxed text-pretty text-(--ink-2)">{step.text}</span>
+            <span className="text-[15px] font-semibold text-(--ink)">{words.steps[key].title}</span>
+            <span className="text-sm/relaxed text-pretty text-(--ink-2)">
+              {words.steps[key].text}
+            </span>
           </li>
         ))}
       </ol>

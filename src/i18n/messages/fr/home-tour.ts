@@ -62,7 +62,7 @@ export default {
     copied: "Copiée",
     claude: "Ajouter à Claude",
     chatgpt: "Ajouter à ChatGPT",
-    steps: "Toutes les étapes, et Claude Code",
+    steps: "Guide d'installation complet, Claude Code compris",
   },
   more: {
     eyebrow: "Après ta candidature",

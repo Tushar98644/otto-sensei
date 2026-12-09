@@ -399,17 +399,20 @@ export default {
       failed: "La connexion n'a pas abouti",
       tryAgain: "Réessayer",
       connectedAs: "Connecté en tant que {email}",
-      steps: [
-        { title: "Ouvre une offre", text: "Le badge d'Otto montre ta compatibilité tout seul." },
-        {
+      steps: {
+        open: {
+          title: "Ouvre une offre",
+          text: "Le badge d'Otto montre ta compatibilité tout seul.",
+        },
+        fill: {
           title: "Lance la candidature",
           text: "Appuie sur Remplir avec Otto (Pro). Tes infos et ton CV s'ajoutent.",
         },
-        {
+        send: {
           title: "Vérifie et envoie",
           text: "Relis chaque réponse, puis clique toi-même sur Envoyer.",
         },
-      ],
+      },
       allSites: {
         title: "Laisse Otto s'ouvrir tout seul sur chaque site d'emploi",
         text: "Un clic dans une petite fenêtre d'Otto. Ensuite Otto apparaît sur les offres de n'importe quel site et reste discret ailleurs.",

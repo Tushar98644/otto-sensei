@@ -61,7 +61,7 @@ export default {
     copied: "Kopiert",
     claude: "Zu Claude hinzufügen",
     chatgpt: "Zu ChatGPT hinzufügen",
-    steps: "Alle Schritte, auch für Claude Code",
+    steps: "Vollständige Einrichtungsanleitung, auch für Claude Code",
   },
   more: {
     eyebrow: "Nach der Bewerbung",

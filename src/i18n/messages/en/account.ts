@@ -372,14 +372,14 @@ export default {
       failed: "That didn't connect",
       tryAgain: "Try again",
       connectedAs: "Connected as {email}",
-      steps: [
-        { title: "Open a job post", text: "Otto's badge shows your match by itself." },
-        {
+      steps: {
+        open: { title: "Open a job post", text: "Otto's badge shows your match by itself." },
+        fill: {
           title: "Start the application",
           text: "Press Fill with Otto (Pro). Your details and resume go in.",
         },
-        { title: "Check and send", text: "Read every answer, then press Submit yourself." },
-      ],
+        send: { title: "Check and send", text: "Read every answer, then press Submit yourself." },
+      },
       allSites: {
         title: "Let Otto open by itself on every job site",
         text: "One click in a small Otto window. Then Otto shows up on job posts on any site, and stays quiet everywhere else.",
