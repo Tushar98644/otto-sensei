@@ -173,7 +173,7 @@ function ConnectedCard({
       <ol className="grid w-full gap-3 text-left sm:grid-cols-3">
         {STEP_KEYS.map((key, index) => (
           <li
-            key={step.title}
+            key={key}
             className="flex flex-col gap-2 rounded-2xl bg-(--surface-2) p-4 sm:p-5"
           >
             <span className="flex size-7 items-center justify-center rounded-full bg-(--brand) text-[13px] font-semibold text-white tabular-nums">
