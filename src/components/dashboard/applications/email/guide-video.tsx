@@ -30,12 +30,15 @@ export function GuideVideo({
   width = 960,
   height = 600,
   labels = ENGLISH,
+  controls = true,
 }: {
   src?: string;
   width?: number;
   height?: number;
   // The play and pause keys in the reader's language; the home page passes none.
   labels?: { play: string; pause: string };
+  // Off: a plain looping clip like a GIF, with no Play or Pause button.
+  controls?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const still = useSyncExternalStore(subscribe, reduced, () => true);
@@ -88,7 +91,7 @@ export function GuideVideo({
           </>
         ) : null}
       </video>
-      {playing ? (
+      {!controls ? null : playing ? (
         <Button
           variant="secondary"
           size="icon-sm"

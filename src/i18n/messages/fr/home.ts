@@ -25,8 +25,6 @@ export default {
       },
       link: "Voir mes offres",
       caption: "La vraie page Emplois d'Otto.",
-      play: "Lire",
-      pause: "Pause",
     },
     setup: {
       eyebrow: "À faire une seule fois",

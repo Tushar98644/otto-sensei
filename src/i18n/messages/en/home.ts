@@ -21,8 +21,6 @@ export default {
       },
       link: "See my job matches",
       caption: "The real Jobs page in Otto.",
-      play: "Play",
-      pause: "Pause",
     },
     setup: {
       eyebrow: "Set up once",

@@ -25,8 +25,6 @@ export default {
       },
       link: "Ver mis empleos para ti",
       caption: "La página real de Empleos en Otto.",
-      play: "Reproducir",
-      pause: "Pausa",
     },
     setup: {
       eyebrow: "Se configura una vez",

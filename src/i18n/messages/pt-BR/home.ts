@@ -25,8 +25,6 @@ export default {
       },
       link: "Ver minhas vagas",
       caption: "A página real de Vagas no Otto.",
-      play: "Reproduzir",
-      pause: "Pausar",
     },
     setup: {
       eyebrow: "Configure uma vez",

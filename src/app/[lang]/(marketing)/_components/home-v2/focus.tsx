@@ -39,7 +39,7 @@ export async function JobMatches() {
               src={JOBS_CLIP}
               width={1440}
               height={1000}
-              labels={{ play: t.play, pause: t.pause }}
+              controls={false}
             />
           </div>
           <figcaption className={s.cap}>{t.caption}</figcaption>
