@@ -30,6 +30,7 @@ const listWithOutcome = lazyModule(() =>
 const GUTTER_PX = 16;
 const OFFSET_PX = 8;
 const MIN_HEIGHT_PX = 160;
+const HEIGHT_SHARE = 0.5;
 
 export function NotificationBell({
   align = "start",
@@ -175,7 +176,7 @@ function place(trigger: HTMLElement | null, panel: HTMLElement | null, align: "s
   const viewportWidth = document.documentElement.clientWidth;
   const top = rect.bottom + OFFSET_PX;
   panel.style.top = `${top}px`;
-  panel.style.maxHeight = `${Math.max(MIN_HEIGHT_PX, window.innerHeight - top - GUTTER_PX)}px`;
+  panel.style.maxHeight = `${Math.max(MIN_HEIGHT_PX, Math.round((window.innerHeight - top - GUTTER_PX) * HEIGHT_SHARE))}px`;
   if (align === "end") {
     const right = Math.max(GUTTER_PX, viewportWidth - rect.right);
     panel.style.right = `${right}px`;
