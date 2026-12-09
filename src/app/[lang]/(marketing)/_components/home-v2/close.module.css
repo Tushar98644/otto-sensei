@@ -282,12 +282,16 @@
   margin-top: 28px;
 }
 .plan .planBtnMax {
-  color: var(--ink);
-  background: #f3f4f6;
-  box-shadow: inset 0 0 0 1px var(--ink), var(--sh-1);
+  color: #fff;
+  background: linear-gradient(180deg, #2b302e, #141816 70%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 0 0 1px #0c0f0e,
+    0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .plan .planBtnMax:hover {
-  background: #e9ebee;
+  transform: translateY(-1px);
 }
 .feats {
   display: flex;
