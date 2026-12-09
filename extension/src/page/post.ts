@@ -4,7 +4,8 @@ import { findJsonLdJob } from "@/lib/jobs/jsonld";
 import { all, attribute, blockText, oneLine, type Page, type PageNode } from "./dom";
 import { SITE_READERS } from "./sites";
 
-export type PostSource = "jsonld" | "page" | "readable" | "selection";
+// "form": an application form's own title and words, standing in until the job's post is found.
+export type PostSource = "jsonld" | "page" | "readable" | "selection" | "form";
 
 export type JobPost = {
   site: JobSite;
@@ -179,9 +180,33 @@ export function readPagePost(page: Page): JobPost | null {
   return finish(
     site,
     page.url,
-    { title: micro?.title || readable.title || page.title, company, text: readable.text },
+    {
+      title: micro?.title || bareless(readable.title ?? "", page.title) || page.title,
+      company,
+      text: readable.text,
+    },
     "readable",
   );
+}
+
+const BARE_HEADING =
+  /^(?:apply|apply now|application|application form|job application|apply for this (?:job|role|position)|submit (?:your )?application)$/i;
+
+// "Apply" says nothing about the job: the tab's title does.
+function bareless(heading: string, tabTitle: string): string {
+  return heading && !BARE_HEADING.test(heading) ? heading : oneLine(tabTitle) || heading;
+}
+
+// A form with no post anywhere: its heading (or the tab's title) and its words, so the badge and Fill with Otto still show.
+export function readFormPost(page: Page): JobPost | null {
+  const title = bareless(oneLine(page.root.querySelector("h1")?.textContent), page.title);
+  const company = attribute(page.root, "meta[property='og:site_name']", "content");
+  const readable = readReadable(page.root).text;
+  const body = page.root.querySelector("body") ?? page.root;
+  // Words inside a form don't count as a post's text; its questions still say what the job is about.
+  const questions = all(body, "label, legend").map((node) => oneLine(node.textContent));
+  const text = readable || [blockText(body), ...new Set(questions)].filter(Boolean).join("\n");
+  return finish(jobSiteOf(page.url), page.url, { title, company, text }, "form");
 }
 
 export function postFromSelection(page: Page, selected: string): JobPost | null {

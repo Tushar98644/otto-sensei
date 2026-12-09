@@ -24,6 +24,7 @@ export default {
         filters: "Deine Rolle, dein Level und dein Ort, oder nur remote",
       },
       link: "Meine passenden Jobs ansehen",
+      browse: "Startup-Jobs ansehen",
       caption: "Die echte Jobs-Seite in Otto.",
     },
     setup: {

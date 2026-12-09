@@ -1,4 +1,4 @@
-import { jobSiteOf } from "@/lib/extension/urls";
+import { manifestCovers } from "./all-sites";
 import { chrome } from "./chrome";
 import { OTTO_ORIGIN } from "./config";
 import { detectJobPage } from "./page/detect";
@@ -10,15 +10,9 @@ const DEBOUNCE_MS = 700;
 // Pages that draw late get this long after each load or in-page navigation; then the scout goes quiet.
 const WATCH_MS = 20_000;
 
-// The manifest's own content script already runs there.
-function covered(framed: boolean): boolean {
-  const site = jobSiteOf(location.href);
-  return site === "greenhouse" || (!framed && site !== "other");
-}
-
 function scout() {
   const framed = window !== window.top;
-  if (location.origin === OTTO_ORIGIN || covered(framed)) return;
+  if (location.origin === OTTO_ORIGIN || manifestCovers(location.href, framed)) return;
   let done = false;
   let timer = 0;
   let stopTimer = 0;

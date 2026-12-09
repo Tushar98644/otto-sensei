@@ -37,6 +37,8 @@ export type Target =
   | { kind: "link" }
   | { kind: "answer"; field: AnswerField }
   | { kind: "rights"; need: "authorized" | "sponsorship" }
+  // "Are you located in the US?": yes or no from the country the person lives in.
+  | { kind: "located" }
   // Self-identification and consent: Otto never touches them.
   | { kind: "protected"; why: "self-id" | "consent" }
   // A question to write in words: Draft with Otto.
@@ -63,6 +65,8 @@ const NOT_A_QUESTION =
 // Facts about the person a draft must never make up: asked once and remembered instead.
 const FACTS =
   /\b(?:citizen\w*|nationalit\w*|passport|clearance|criminal|convict\w*|non-?compete|related to|relatives?)\b/i;
+// "Who referred you? Enter their name" asks for someone else's name, never the person's own.
+const REFERRAL = /\breferr(?:ed|al|er|ing)\b/i;
 const ATTENDED = /\b(?:university|college|school)\b.*\b(?:attend\w*|graduat\w*|studied|study)\b/i;
 
 type Rule = [RegExp, Target];
@@ -104,7 +108,7 @@ const CONTACT_RULES: Rule[] = [
   [/\bcountry\b/i, { kind: "contact", field: "country" }],
   [/\bcity\b|addresssection_city/i, { kind: "contact", field: "city" }],
   [
-    /^(?:current |your )?location\b|\bwhere (?:are you|do you) (?:currently )?(?:based|live|located)\b|candidate-location/i,
+    /^(?:current |your )?location\b|\bwhere (?:are you|do you) (?:currently )?(?:based|live|located)\b|\bwhere (?:do|will|would) you (?:plan (?:on|to) )?(?:be )?work(?:ing)? from\b|candidate-location|_systemfield_location/i,
     { kind: "contact", field: "location" },
   ],
   [
@@ -140,11 +144,15 @@ const ANSWER_RULES: Rule[] = [
   ],
   [/\brelocat\w*\b/i, { kind: "answer", field: "relocate" }],
   [
+    /^(?:are|do) you (?:currently )?(?:located|based|resid\w*|liv\w*)\s+(?:in|within)\b/i,
+    { kind: "located" },
+  ],
+  [
     /\b(?:earliest|soonest)\b.*\b(?:start|join|begin|available)\b|\bstart date\b|\bwhen (?:can|could|would) you (?:start|join|begin)\b|\bavailab\w* to (?:start|join|begin)\b|\bdate (?:of )?availab\w*\b|\bjoining date\b/i,
     { kind: "answer", field: "startDate" },
   ],
   [
-    /\bhow did you (?:hear|learn|find|come across)\b|\bwhere did you (?:hear|find|learn|see)\b|\bhow you (?:heard|found)\b|\bhear about (?:us|this)\b|^source$|\bformfield-source\b|sourceprompt/i,
+    /\bhow did you (?:hear|learn|find|come across)\b|\bwhere did you (?:hear|find|learn|see)\b|\bhow you (?:heard|found)\b|\bhear about (?:us|this)\b|\breferral source\b|^source$|\bformfield-source\b|sourceprompt/i,
     { kind: "answer", field: "heardFrom" },
   ],
 ];
@@ -262,6 +270,7 @@ export function classify(question: Question): Target {
   if (auto) return auto;
   for (const [pattern, target] of ANSWER_RULES) if (pattern.test(label)) return target;
   for (const [pattern, target] of ANSWER_RULES) if (pattern.test(hints)) return target;
+  if (REFERRAL.test(label)) return { kind: "custom" };
   const questionLike = YES_NO_QUESTION.test(label);
   if (!questionLike) {
     for (const [pattern, target] of CONTACT_RULES) {
@@ -272,6 +281,9 @@ export function classify(question: Question): Target {
         /linkedin|github|twitter|portfolio|website/.test(target.field)
       ) {
         if (label.length > 80 && !LINK_HINT.test(label)) continue;
+        // "Share 2–3 of your open-source contributions" asks for words, not the profile link.
+        if (label.length > 40 && DESCRIBE.test(label) && !/\b(?:url|profile)\b/i.test(label))
+          continue;
       }
       return target;
     }

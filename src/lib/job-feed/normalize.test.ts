@@ -45,6 +45,11 @@ describe("normalizeJob", () => {
     expect(job.postedAt).toBe(NOW);
   });
 
+  it("stores a company name a board sent HTML-escaped as plain text", () => {
+    const [raw] = parseGreenhouse(GREENHOUSE_BOARD, "Vercel");
+    expect(normalizeJob({ ...raw!, company: "Hims &#038; Hers" }, NOW).company).toBe("Hims & Hers");
+  });
+
   it("leaves a board's shared lines out of each job's skills", () => {
     const shared = "Everyone here uses AI to support research, analysis and prototyping in Python.";
     const texts = [
@@ -146,9 +151,9 @@ describe("normalizeJob", () => {
   });
 
   it("keeps a job's search words once each, sorted, each after a space", () => {
-    expect(searchText(["Senior Engineer", "Acme", "Zürich, Switzerland", "Node.js", "Zürich"])).toBe(
-      " acme engineer js node senior switzerland zurich ",
-    );
+    expect(
+      searchText(["Senior Engineer", "Acme", "Zürich, Switzerland", "Node.js", "Zürich"]),
+    ).toBe(" acme engineer js node senior switzerland zurich ");
     expect(searchText(["İstanbul", "ÉCOLE"])).toBe(" ecole istanbul ");
     expect(searchText(["", " – "])).toBe("  ");
   });
@@ -185,7 +190,12 @@ describe("BOARD_SEEDS", () => {
     const workdayHosts = new Set<string>();
     for (const seed of BOARD_SEEDS) {
       expect(seed.company.trim()).not.toBe("");
+      if (seed.yc !== undefined) {
+        expect(seed.yc).toMatch(/^[WSXF]\d{2}$/);
+        expect(seed.startup).toBe(true);
+      }
       if (seed.ats === "workday") {
+        expect(seed.startup).toBeUndefined();
         // One site per tenant host, so each host gets one request at a time.
         const { host } = workdayBoard(seed.token);
         expect(workdayHosts.has(host)).toBe(false);

@@ -26,6 +26,6 @@ A comparação roda no seu computador. Analisar uma vaga não envia nada para lu
 
 Nos formulários de candidatura compatíveis, Preencher com o Otto preenche o formulário com seu currículo e as respostas que você salvou, anexa seu currículo e pode escrever respostas para perguntas abertas. Você confere tudo e toca em Enviar: o Otto nunca envia uma candidatura e nunca responde perguntas de autoidentificação ou de consentimento. Quando a página da empresa agradece, o Otto adiciona a candidatura ao seu quadro.
 
-O selo, a comparação, a análise de autorização de trabalho e o Salvar são grátis. Preencher com o Otto vem com o Otto Pro e o Max.
+O selo, a comparação e o Salvar são grátis. A análise de autorização de trabalho e Preencher com o Otto vêm com o Otto Pro e o Max.
 
 Você precisa de uma conta grátis do Otto Sensei: a extensão abre a página de conexão quando você a adiciona.

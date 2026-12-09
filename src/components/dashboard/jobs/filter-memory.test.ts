@@ -30,6 +30,7 @@ describe("parseFilterMemory", () => {
         lng: 13.4,
       }),
     ).toEqual({ ...NO_MEMORY, workMode: "hybrid", hiring: true, nearCity: city, nearKm: 50 });
+    expect(parseFilterMemory({ startup: true })).toEqual({ ...NO_MEMORY, startup: true });
     expect(
       parseFilterMemory({ workMode: "space", nearCity: { id: -1, name: "X" }, nearKm: 7 }),
     ).toEqual(NO_MEMORY);
@@ -162,6 +163,9 @@ describe("filter chips", () => {
     expect(
       filterChips({ ...DEFAULT_FILTERS, area: { country: "DE", admin: "02" }, hiring: true }),
     ).toEqual([place, { id: "hiring", clear: { hiring: false } }]);
+    expect(filterChips({ ...DEFAULT_FILTERS, startup: true })).toEqual([
+      { id: "startup", clear: { startup: false } },
+    ]);
   });
 
   it("shows a picked country as its own chip, unless a city or state is picked in it", () => {

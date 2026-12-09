@@ -1,4 +1,4 @@
-import { all, oneLine, type Page, type PageNode } from "./dom";
+import { all, blockText, oneLine, type Page, type PageNode } from "./dom";
 
 // Is this page a job post or a job application? Runs on every site once the person allows it, so it stays cheap and says no when unsure.
 
@@ -12,7 +12,11 @@ type Ats = { host: RegExp; job: RegExp };
 
 // Hiring systems' own job pages: the host, and what a single job's address looks like there.
 export const ATS_PAGES: readonly Ats[] = [
-  { host: /(?:^|\.)greenhouse\.io$/, job: /\/jobs\/\d+|\/embed\/job_app/ },
+  // An embed names its job ("token=123"); one without (Airbnb's "validityToken") is a form the page around it describes.
+  {
+    host: /(?:^|\.)greenhouse\.io$/,
+    job: /\/jobs\/\d+|\/embed\/job_app\?(?:.*&)?(?:token|gh_jid)=\d+/,
+  },
   { host: /^jobs(?:\.eu)?\.lever\.co$/, job: /^\/[^/]+\/[0-9a-f-]{36}/i },
   { host: /^jobs\.ashbyhq\.com$/, job: /^\/[^/]+\/[0-9a-f-]{36}/i },
   { host: /\.myworkdayjobs\.com$|\.myworkdaysite\.com$/, job: /\/(?:job\/[^/]+|details)\/[^/]+/ },
@@ -31,6 +35,16 @@ export const ATS_PAGES: readonly Ats[] = [
   { host: /(?:^|\.)applytojob\.com$/, job: /^\/apply\/[A-Za-z0-9]+/ },
   { host: /(?:^|\.)breezy\.hr$/, job: /^\/p\/[^/]+/ },
   { host: /(?:^|\.)jobvite\.com$/, job: /\/job\/[A-Za-z0-9]+/ },
+  { host: /^ats\.rippling\.com$/, job: /\/jobs\/[0-9a-f-]{36}/i },
+  { host: /^jobs\.gem\.com$/, job: /^\/[^/]+\/[A-Za-z0-9_-]{16,}/ },
+  { host: /(?:^|\.)pinpointhq\.com$/, job: /\/postings\/[0-9a-f-]{36}/i },
+  { host: /^jobs\.workable\.com$/, job: /^\/view\/[A-Za-z0-9]{10,}/ },
+  { host: /(?:^|\.)oraclecloud\.com$/, job: /\/CandidateExperience\/.*\/job\/\d+/i },
+  { host: /(?:^|\.)ultipro\.com$/, job: /OpportunityDetail\?.*opportunityId=/i },
+  { host: /(?:^|\.)paylocity\.com$/, job: /\/Recruiting\/Jobs\/Details\/\d+/i },
+  { host: /(?:^|\.)dayforcehcm\.com$/, job: /\/jobs\/\d+/ },
+  { host: /(?:^|\.)adp\.com$/, job: /[?&]jobId=\d+/i },
+  { host: /(?:^|\.)eightfold\.ai$/, job: /\/careers\/job\/\d+|[?&]pid=\d+/ },
 ];
 
 // One job's text as hiring systems print it on a company's own careers site.
@@ -53,7 +67,7 @@ const JOB_HOST = /^(?:jobs?|careers?|karriere|empleos?|vagas|emplois)\./i;
 const JOB_QUERY = /^(?:gh_jid|jobid|job_id|jobreqid|reqid|requisitionid|vacancyid|postingid)$/i;
 
 const APPLY =
-  /^(?:apply|apply now|apply for (?:this )?(?:job|role|position)|apply online|apply here|submit (?:your )?application|start (?:your )?application|easy apply|postuler|postuler maintenant|candidater|jetzt bewerben|bewerben|jetzt online bewerben|aplicar|aplicar ahora|postularse|postúlate|candidatar-se|candidatarse|inscrever-se|candidate-se)$/i;
+  /^(?:apply|apply now|apply for (?:this )?(?:job|role|position)|apply online|apply here|submit (?:your )?application|submit (?:your )?(?:resume|cv)|start (?:your )?application|easy apply|postuler|postuler maintenant|candidater|jetzt bewerben|bewerben|jetzt online bewerben|aplicar|aplicar ahora|postularse|postúlate|candidatar-se|candidatarse|inscrever-se|candidate-se)$/i;
 
 const JOB_WORDS = [
   /responsibilit/i,
@@ -94,8 +108,12 @@ function parse(url: string): URL | null {
   }
 }
 
+// An apply step on a hiring system's job address is a form, never the post itself.
+const APPLY_STEP = /\/(?:apply|applications?(?:\/new)?)\/?$/i;
+
 function atsJob(url: URL): boolean {
   const host = url.hostname.toLowerCase();
+  if (APPLY_STEP.test(url.pathname)) return false;
   return ATS_PAGES.some((ats) => ats.host.test(host) && ats.job.test(url.pathname + url.search));
 }
 
@@ -109,7 +127,16 @@ function declaredJobs(blocks: readonly string[]): number {
 }
 
 function controlHints(node: PageNode): string {
-  return ["name", "id", "autocomplete", "placeholder", "aria-label", "accept", "data-automation-id"]
+  return [
+    "name",
+    "id",
+    "autocomplete",
+    "placeholder",
+    "aria-label",
+    "accept",
+    "data-automation-id",
+    "data-testid",
+  ]
     .map((name) => node.getAttribute(name) ?? "")
     .join(" ");
 }
@@ -209,15 +236,18 @@ function heuristicPost(root: PageNode, url: URL, blocks: readonly string[]): boo
   const ogType = (root.querySelector("meta[property='og:type']")?.getAttribute("content") ?? "")
     .toLowerCase()
     .trim();
-  if (/^(?:article|product|video|music|book|profile)/.test(ogType)) return false;
+  if (/^(?:product|video|music|book|profile)/.test(ogType)) return false;
+  // WordPress careers sites call every page an article: a post there needs more of a job's sections.
+  const wanted = ogType.startsWith("article") ? MIN_JOB_WORDS + 2 : MIN_JOB_WORDS;
   const title = oneLine(root.querySelector("h1")?.textContent);
   if (title.length < 3 || title.length > 150) return false;
   const applies = applyButtons(root);
   if (applies < 1 || applies > MAX_APPLY) return false;
   const body = root.querySelector("body") ?? root;
-  const text = oneLine(body.textContent).slice(0, MAX_TEXT);
+  // The words a person reads: a page's inline scripts can be most of its text.
+  const text = oneLine(blockText(body)).slice(0, MAX_TEXT);
   if (text.length < MIN_TEXT) return false;
-  if (JOB_WORDS.filter((word) => word.test(text)).length < MIN_JOB_WORDS) return false;
+  if (JOB_WORDS.filter((word) => word.test(text)).length < wanted) return false;
   return jobLinks(root, url) <= MAX_JOB_LINKS;
 }
 

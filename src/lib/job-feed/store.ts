@@ -275,14 +275,26 @@ function rewriteValues(part: { id: number; row: Row }[]): SQL {
   return sql`(values ${sql.join(rows, sql`, `)}) as v(${names})`;
 }
 
-// `changed` counts boards added or renamed: a rename reaches its jobs' companies and search words in the rebuild.
+// `changed` counts boards added, renamed or newly marked a startup: a rename reaches its jobs' companies and search words in the rebuild.
 export async function syncBoards(
   db: Db,
   seeds: readonly BoardSeed[],
 ): Promise<{ dropped: number; changed: number }> {
   const rows = [
-    ...seeds.map((seed) => ({ source: seed.ats, token: seed.token, company: seed.company })),
-    ...FEED_SOURCES.map((source) => ({ source, token: FEED_TOKEN, company: "" })),
+    ...seeds.map((seed) => ({
+      source: seed.ats,
+      token: seed.token,
+      company: seed.company,
+      startup: seed.startup === true,
+      yc: seed.yc ?? null,
+    })),
+    ...FEED_SOURCES.map((source) => ({
+      source,
+      token: FEED_TOKEN,
+      company: "",
+      startup: false,
+      yc: null,
+    })),
   ];
   let changed = 0;
   for (const part of chunks(rows, 500)) {
@@ -291,8 +303,12 @@ export async function syncBoards(
       .values(part)
       .onConflictDoUpdate({
         target: [jobBoards.source, jobBoards.token],
-        set: { company: sql`excluded.company` },
-        setWhere: sql`${jobBoards.company} is distinct from excluded.company`,
+        set: {
+          company: sql`excluded.company`,
+          startup: sql`excluded.startup`,
+          yc: sql`excluded.yc`,
+        },
+        setWhere: sql`(${jobBoards.company}, ${jobBoards.startup}, ${jobBoards.yc}) is distinct from (excluded.company, excluded.startup, excluded.yc)`,
       })
       .returning({ id: jobBoards.id });
     changed += written.length;

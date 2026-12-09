@@ -26,6 +26,6 @@ La comparaison se fait sur ton ordinateur. Vérifier une offre n'envoie rien nul
 
 Sur les formulaires de candidature pris en charge, Remplir avec Otto remplit le formulaire avec ton CV et les réponses que tu as enregistrées, joint ton CV et peut rédiger des réponses aux questions ouvertes. Tu vérifies tout et tu appuies toi-même sur Envoyer : Otto n'envoie jamais de candidature et ne répond jamais aux questions d'auto-identification ou de consentement. Quand la page de l'entreprise te remercie, Otto ajoute la candidature à ton tableau.
 
-Le badge, la comparaison, la vérification du droit de travailler et Enregistrer sont gratuits. Remplir avec Otto est inclus dans Otto Pro et Max.
+Le badge, la comparaison et Enregistrer sont gratuits. La vérification du droit de travailler et Remplir avec Otto sont inclus dans Otto Pro et Max.
 
 Il te faut un compte Otto Sensei gratuit : l'extension ouvre la page de connexion quand tu l'ajoutes.

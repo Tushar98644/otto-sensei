@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pageFromHtml } from "../testing/mini-dom";
-import { postFromSelection, readDeclaredPost, readPost } from "./post";
+import { postFromSelection, readDeclaredPost, readFormPost, readPost } from "./post";
 
 function page(file: string, url: string) {
   return pageFromHtml(
@@ -261,5 +261,32 @@ describe("the toolbar button on other sites", () => {
       text: selected,
       source: "selection",
     });
+  });
+
+  it("stands a form's own title and questions in for a post it doesn't show", () => {
+    const form = page(
+      "auto/apply-form.html",
+      "https://www.northwind.example/careers/senior-full-stack-engineer/apply",
+    );
+    expect(readFormPost(form)).toMatchObject({
+      title: "Apply: Senior Full-Stack Engineer",
+      source: "form",
+    });
+    const bare = pageFromHtml(
+      "<html><head><title>Senior Engineer at Contoso</title></head><body><h1>Apply</h1><p>Contoso builds tools for clinics. Tell us about yourself and we will be in touch within a week.</p><form><label>First name</label><input><label>Email address</label><input><label>Resume or CV</label><input type=file><label>Why do you want to join us?</label><textarea></textarea></form></body></html>",
+      "https://contoso.example/jobs/12/apply",
+    );
+    expect(readFormPost(bare)?.title).toBe("Senior Engineer at Contoso");
+  });
+
+  it('reads a Workday post opened from a search, at its "/details/" address', () => {
+    const html = readFileSync(new URL("../../fixtures/workday.html", import.meta.url), "utf8");
+    const post = readPost(
+      pageFromHtml(
+        html,
+        "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/details/Senior-Security-Engineer_JR2022836",
+      ),
+    );
+    expect(post?.title).toMatch(/Senior Security Engineer/);
   });
 });

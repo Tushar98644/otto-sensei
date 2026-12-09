@@ -5,6 +5,7 @@ import api from "./api";
 import app from "./app";
 import applications from "./applications";
 import ats from "./ats";
+import blog from "./blog";
 import bulletChecker from "./bullet-checker";
 import common from "./common";
 import compare from "./compare";
@@ -23,6 +24,7 @@ import homeClose from "./home-close";
 import interviewEmail from "./interview-email";
 import jobForm from "./job-form";
 import jobMatch from "./job-match";
+import jobPages from "./job-pages";
 import jobPostChecker from "./job-post-checker";
 import jobs from "./jobs";
 import jobsShared from "./jobs-shared";
@@ -67,6 +69,7 @@ const en = {
   app,
   applications,
   ats,
+  blog,
   bulletChecker,
   common,
   compare,
@@ -85,6 +88,7 @@ const en = {
   interviewEmail,
   jobForm,
   jobMatch,
+  jobPages,
   jobPostChecker,
   jobs,
   jobsShared,

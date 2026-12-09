@@ -26,6 +26,7 @@ import type {
   Pending,
   RecallReply,
   Request,
+  TopPageReply,
   SaveReply,
   State,
 } from "./messages";
@@ -344,6 +345,29 @@ async function rememberJob(post: unknown, sender: MessageSender): Promise<void> 
   await chrome.storage.session.set({ [jobKey(tabId)]: { post, at: Date.now() } });
 }
 
+const TOP_PAGE_CHARS = 3_000_000;
+
+// A form framed in a company's page reads the job from that page; only with leave to run there.
+async function topPage(sender: MessageSender): Promise<TopPageReply> {
+  const tabId = sender.tab?.id;
+  if (tabId === undefined || !sender.frameId) return { ok: true, page: null };
+  try {
+    const [result] = await chrome.scripting.executeScript({
+      target: { tabId, frameIds: [0] },
+      func: (limit: number) => ({
+        html: document.documentElement.outerHTML.slice(0, limit),
+        url: location.href,
+        title: document.title,
+      }),
+      args: [TOP_PAGE_CHARS],
+    });
+    const page = result?.result as TopPageReply["page"] | undefined;
+    return { ok: true, page: page && typeof page.html === "string" ? page : null };
+  } catch {
+    return { ok: true, page: null };
+  }
+}
+
 async function recallJob(sender: MessageSender): Promise<RecallReply> {
   const tabId = sender.tab?.id;
   if (tabId === undefined) return { ok: true, post: null };
@@ -485,6 +509,8 @@ async function handle(message: Request, sender: MessageSender): Promise<unknown>
       return { ok: true };
     case "recall-job":
       return recallJob(sender);
+    case "top-page":
+      return topPage(sender);
     case "all-sites":
       await askAllSites(sender);
       return { ok: true };

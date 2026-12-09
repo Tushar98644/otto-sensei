@@ -283,6 +283,11 @@ export function JobCard({
             <div className="mt-1 overflow-hidden">
               <ul className="-ml-4 flex flex-wrap font-mono text-xs/5 text-muted">
                 <li className={cn(META_PART, "font-medium text-ink")}>{job.company}</li>
+                {job.startup ? (
+                  <li className={META_PART}>
+                    {job.yc ? fmt(card.yc, { batch: job.yc }) : card.startup}
+                  </li>
+                ) : null}
                 {meta.map((part, at) => (
                   <li key={`${at}-${part}`} className={META_PART}>
                     {part}

@@ -24,6 +24,7 @@ export default {
         filters: "Ton poste, ton niveau et ton lieu, ou seulement en télétravail",
       },
       link: "Voir mes offres",
+      browse: "Voir les offres en startup",
       caption: "La vraie page Emplois d'Otto.",
     },
     setup: {

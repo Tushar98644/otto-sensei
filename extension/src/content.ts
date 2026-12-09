@@ -5,7 +5,7 @@ import {
 } from "@/lib/extension/answers";
 import { CONNECT_PATH, FILL_UPGRADE_PATH, savedPostBoardPath } from "@/lib/extension/links";
 import type { ExtensionProfile, ExtensionResume } from "@/lib/extension/types";
-import { canonicalJobUrl, jobSiteOf, SITE_NAMES } from "@/lib/extension/urls";
+import { jobSiteOf, SITE_NAMES } from "@/lib/extension/urls";
 import { chrome } from "./chrome";
 import { formPlatformOf, type FormPlatform } from "./forms/platforms";
 import { createFormSession, payFrom, type FormSession } from "./forms/session";
@@ -17,13 +17,15 @@ import {
   type Request,
   type SaveReply,
   type State,
+  type TopPageReply,
 } from "./messages";
 import { detectJobPage } from "./page/detect";
 import { oneLine, type Page } from "./page/dom";
-import { sameJob } from "./page/job-key";
+import { jobPageUrl, sameJob } from "./page/job-key";
 import {
   postFromSelection,
   readDeclaredPost,
+  readFormPost,
   readPagePost,
   readPost,
   type JobPost,
@@ -39,6 +41,8 @@ const SCAN_GAP_MS = 1_500;
 const URL_POLL_MS = 800;
 const SETTLE_MS = 500;
 const JOB_PAGE_TRIES = 3;
+// Sites whose own apply flow Otto never fills: their pages are read by their own readers only.
+const OWN_APPLY: ReadonlySet<string> = new Set(["linkedin", "naukri", "indeed"]);
 // Keys only the badge's own look reads: a change to them needs no fresh state.
 const UI_KEYS: ReadonlySet<string> = new Set(["collapsed", "saveCount"]);
 
@@ -102,18 +106,22 @@ function answersPatch(fields: Record<string, string>, saved: ApplyAnswers): Appl
   };
 }
 
-// Lever's and Ashby's forms and Workday's steps sit beside the post: read it from the job's own page.
+// Lever's and Ashby's forms, Workday's steps and most "/apply" pages sit beside the post: read it from the job's own page.
 async function postFromJobPage(): Promise<JobPost | null> {
-  const canonical = canonicalJobUrl(location.href);
-  if (!canonical) return null;
-  const target = new URL(canonical);
+  const address = jobPageUrl(location.href);
+  if (!address) return null;
+  const target = new URL(address);
   if (target.origin !== location.origin || target.href === location.href) return null;
   try {
     // The site's own cookies, as the page itself would send: some sites challenge a request without them.
     const res = await fetch(target.href, { credentials: "same-origin" });
     if (!res.ok) return null;
     const doc = new DOMParser().parseFromString(await res.text(), "text/html");
-    return readPost({ root: doc.documentElement, url: target.href, title: doc.title });
+    const page = { root: doc.documentElement, url: target.href, title: doc.title };
+    const own = readPost(page);
+    if (own) return own;
+    const found = detectJobPage(page);
+    return found?.kind === "post" ? readPagePost(page) : null;
   } catch {
     return null;
   }
@@ -147,6 +155,8 @@ function start() {
   const framed = window !== window.top;
   const site = jobSiteOf(location.href);
   const onJobSite = site !== "other";
+  // Pages a job site's own reader doesn't know (a form, another kind of job page) are looked at like any site's.
+  const detects = !OWN_APPLY.has(site);
   const siteName = onJobSite ? SITE_NAMES[site] : location.hostname.replace(/^www\./, "");
   // LinkedIn's messaging bar sits in the bottom corner.
   const ui = mountUi(act, { framed, bottom: site === "linkedin" ? 64 : 20 });
@@ -158,6 +168,9 @@ function start() {
   let formPost: JobPost | null = null;
   let formPostFor = "";
   let formTries = 0;
+  // A framed form's job, read from the page around the frame.
+  let topPost: JobPost | null = null;
+  let topAsked = false;
   let formShown = false;
   // The job this tab showed before a reload (an apply step, a sign-in page), from the worker.
   let recalled: JobPost | null = null;
@@ -245,8 +258,9 @@ function start() {
   }
 
   function loadFormPost() {
-    const canonical = canonicalJobUrl(location.href) ?? "";
-    if (!session || post || formPostFor === canonical || !session.present()) return;
+    const canonical = jobPageUrl(location.href) ?? "";
+    if (!session || (post && post.source !== "form") || formPostFor === canonical) return;
+    if (!session.present()) return;
     if (formTries >= JOB_PAGE_TRIES) return;
     formPostFor = canonical;
     formTries += 1;
@@ -259,11 +273,27 @@ function start() {
     });
   }
 
+  function loadTopPost() {
+    if (!framed || topAsked || !session?.present()) return;
+    topAsked = true;
+    void send<TopPageReply>({ type: "top-page" }).then((reply) => {
+      const top = reply?.page;
+      if (!top) return;
+      const doc = new DOMParser().parseFromString(top.html, "text/html");
+      const page = { root: doc.documentElement, url: top.url, title: top.title };
+      const found = detectJobPage(page) ? (readPost(page) ?? readPagePost(page)) : null;
+      if (!found) return;
+      topPost = found;
+      scan();
+    });
+  }
+
   // The job already found stays through its own apply steps and sign-in pages, even when they don't show it.
   function kept(): JobPost | null {
     const here = location.href;
     if (formPost && sameJob(formPost.url, here)) return formPost;
-    if (post && post.source !== "selection" && sameJob(post.url, here)) return post;
+    if (post && post.source !== "selection" && post.source !== "form" && sameJob(post.url, here))
+      return post;
     if (!recalled) return null;
     if (sameJob(recalled.url, here)) return recalled;
     return genericForm && sameSite(recalled.url, here) && mentions(recalled.title)
@@ -306,8 +336,9 @@ function start() {
   function ownPost(page: Page): JobPost | null {
     if (onJobSite) {
       // Workday's apply steps reuse the job's address but show a form, not the post.
-      const applyStep = platform === "workday" && /\/apply(?:\/|$)/i.test(location.pathname);
-      return applyStep ? null : readPost(page);
+      if (platform === "workday" && /\/apply(?:\/|$)/i.test(location.pathname)) return null;
+      const read = readPost(page);
+      if (read || !detects) return read;
     }
     const found = detectJobPage(page, framed);
     detected = found !== null && found.kind !== "frame";
@@ -326,14 +357,17 @@ function start() {
       adopt(own ?? kept());
       return;
     }
-    let found = own ?? kept();
-    // A form with no post anywhere: its own title and words stand in, so Fill with Otto is still there.
-    if (!found && genericForm) found = readPagePost(page);
+    // A framed form that shows less of its job than the page around it (Greenhouse's embed on Airbnb's page) takes the page's.
+    if (framed) loadTopPost();
+    const fuller = topPost && session?.present() && topPost.text.length > (own?.text.length ?? 0);
+    let found = (fuller ? topPost : null) ?? own ?? kept();
+    if (!found) loadFormPost();
+    const form = session?.present() ?? false;
+    // A form with no post anywhere: its own title and words stand in, so the badge and Fill with Otto are still there.
+    if (!found && (genericForm || form)) found = readFormPost(page);
     if (found || !summoned) adopt(found);
     else if (!post) adopt(readDeclaredPost(page));
-    if (!found) loadFormPost();
     // A form drawn after the post (Ashby's tab, Workday's next step) brings Fill with Otto in.
-    const form = session?.present() ?? false;
     if (form !== formShown) {
       formShown = form;
       draw();

@@ -2,6 +2,7 @@ import { readdirSync } from "node:fs";
 import path from "node:path";
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { describe, expect, it } from "vitest";
+import { BLOG_FEED_PATH as BLOG_FEED } from "@/lib/seo-pages/paths";
 import { config } from "@/proxy";
 import { cookieLocale, internalPath, isAppPath, routeLocale } from "./routing";
 
@@ -120,6 +121,7 @@ describe("routeLocale", () => {
       "/apple-icon",
       "/icon.svg",
       "/sitemap.xml",
+      "/sitemaps/companies.xml",
       "/robots.txt",
       "/llms.txt",
       "/llms-full.txt",
@@ -155,10 +157,25 @@ describe("routeLocale", () => {
         (entry) => entry.isDirectory() && !entry.name.startsWith("[") && entry.name !== "fonts",
       )
       .map((entry) => entry.name);
-    expect(outside.sort()).toEqual(["api", "auth", "llms-full.txt", "llms.txt"]);
+    expect(outside.sort()).toEqual(["api", "auth", "blog", "llms-full.txt", "llms.txt", "sitemaps"]);
+    // The blog's pages are under [lang]; only its feed lives outside.
+    expect(readdirSync(path.join(ROOT, "src/app/blog"))).toEqual(["rss.xml"]);
     for (const name of outside) {
-      const url = name.includes(".") ? `/${name}` : `/${name}/x`;
+      const url = name.includes(".") ? `/${name}` : name === "blog" ? BLOG_FEED : `/${name}/x`;
       expect(routeLocale(url, undefined), url).toEqual({ action: "pass" });
     }
+  });
+
+  it("serves the blog's feed outside [lang] and its pages in English", () => {
+    expect(unstable_doesMiddlewareMatch({ config, url: BLOG_FEED })).toBe(false);
+    expect(routeLocale("/blog", undefined)).toEqual({
+      action: "serve",
+      locale: "en",
+      pathname: "/blog",
+    });
+    expect(routeLocale("/blog/tell-me-about-yourself", undefined)).toMatchObject({
+      action: "serve",
+      locale: "en",
+    });
   });
 });

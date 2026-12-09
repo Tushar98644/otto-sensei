@@ -489,6 +489,9 @@ export const jobBoards = pgTable(
     lastStatus: text("last_status", { enum: ["ok", "not_found", "failed"] }),
     failures: integer("failures").notNull().default(0),
     openJobs: integer("open_jobs").notNull().default(0),
+    // From the seed: a startup's board, and its Y Combinator batch ("W24") when it has one.
+    startup: boolean("startup").notNull().default(false),
+    yc: text("yc"),
   },
   (t) => [primaryKey({ columns: [t.source, t.token] })],
 );

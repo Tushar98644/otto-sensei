@@ -9,11 +9,13 @@ import { TEMPLATE_INFO } from "@/lib/pdf/templates";
 import { TEMPLATE_IDS } from "@/lib/resume/schema";
 import { absoluteUrl } from "@/lib/seo/urls";
 import { ATS_GUIDES, INDEXED_ATS_GUIDES } from "./ats";
+import { BLOG_ARTICLES } from "./blog";
 import { COMPETITORS } from "./compare";
 import { ROLE_EXAMPLES } from "./examples";
 import { claudeCodeCommand, hubAnchor, noAccountTools } from "./free-tools";
 import {
   ATS_INDEX_PAGE,
+  BLOG_INDEX_PAGE,
   COMPARE_INDEX_PAGE,
   FREE_TOOLS_PAGE,
   RELATED,
@@ -22,6 +24,7 @@ import {
   RESUME_TEMPLATES_PAGE,
   TRACKER_PAGE,
   atsGuidePage,
+  blogArticlePage,
   comparePage,
   examplePage,
   isServed,
@@ -137,7 +140,7 @@ export function llmsTxt(base: string): string {
     {
       title: "Full text",
       path: SEO_PATHS.llmsFull,
-      note: "The guides, examples, comparisons, pricing, plan limits and FAQs from these pages, in one plain-text file.",
+      note: "The guides, examples, comparisons, blog articles, pricing, plan limits and FAQs from these pages, in one plain-text file.",
     },
   ];
   // Each amount page's own answer, so an assistant can quote it.
@@ -177,6 +180,13 @@ export function llmsTxt(base: string): string {
       return { title: page.title, path: page.path, note: page.description };
     }),
   ];
+  const blog: Link[] = [
+    { title: "Blog", path: BLOG_INDEX_PAGE.path, note: BLOG_INDEX_PAGE.description },
+    ...BLOG_ARTICLES.map((article) => {
+      const page = blogArticlePage(article);
+      return { title: article.title, path: page.path, note: page.description };
+    }),
+  ];
 
   return [
     `# ${BRAND.name}`,
@@ -205,6 +215,8 @@ export function llmsTxt(base: string): string {
     section("ATS guides", guides, base),
     "",
     section("Comparisons", comparisons, base),
+    "",
+    section("Blog", blog, base),
     "",
     section("Optional", LEGAL_LINKS, base),
     "",

@@ -24,6 +24,7 @@ export default {
         filters: "Tu puesto, tu nivel y tu ubicación, o solo remoto",
       },
       link: "Ver mis empleos para ti",
+      browse: "Ver empleos en startups",
       caption: "La página real de Empleos en Otto.",
     },
     setup: {

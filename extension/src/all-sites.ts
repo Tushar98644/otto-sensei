@@ -1,4 +1,4 @@
-import { OPTIONAL_HOSTS } from "../manifest";
+import { JOB_MATCHES, OPTIONAL_HOSTS } from "../manifest";
 import type { ChromeApi, RegisteredScript } from "./chrome";
 
 // "Let Otto open on every job site": an optional permission, and while it's granted, a small scout script on every page.
@@ -37,4 +37,30 @@ export async function syncScout(
     await api.scripting.registerContentScripts([wanted]);
   }
   return granted;
+}
+
+// Chrome's match pattern ("https://*.indeed.com/*") as a test on one address.
+function matches(pattern: string, url: URL): boolean {
+  const parts = /^(https?):\/\/([^/]+)(\/.*)$/.exec(pattern);
+  if (!parts || url.protocol !== `${parts[1]}:`) return false;
+  const [, , host, path] = parts as unknown as [string, string, string, string];
+  const name = url.hostname.toLowerCase();
+  const hostOk = host.startsWith("*.")
+    ? name === host.slice(2) || name.endsWith(host.slice(1))
+    : name === host;
+  const glob = new RegExp(`^${path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`);
+  return hostOk && glob.test(url.pathname + url.search);
+}
+
+// Pages the manifest's own content script already runs on; the scout leaves those to it.
+export function manifestCovers(href: string, framed: boolean): boolean {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return false;
+  }
+  return JOB_MATCHES.some(
+    (pattern) => (!framed || pattern.includes("greenhouse")) && matches(pattern, url),
+  );
 }

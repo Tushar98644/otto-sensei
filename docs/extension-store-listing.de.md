@@ -26,6 +26,6 @@ Der Abgleich läuft auf deinem Computer. Das Prüfen einer Anzeige sendet nichts
 
 Auf unterstützten Bewerbungsformularen füllt Mit Otto ausfüllen das Formular mit deinem Lebenslauf und deinen gespeicherten Antworten aus, hängt deinen Lebenslauf an und kann Antworten auf offene Fragen entwerfen. Du prüfst alles und drückst selbst auf Absenden: Otto schickt nie eine Bewerbung ab und beantwortet nie Fragen zur Selbstauskunft oder Einwilligung. Sobald sich die Seite des Unternehmens bedankt, fügt Otto die Bewerbung deinem Board hinzu.
 
-Das Abzeichen, der Abgleich, die Prüfung der Arbeitserlaubnis und Speichern sind kostenlos. Mit Otto ausfüllen gibt es mit Otto Pro und Max.
+Das Abzeichen, der Abgleich und Speichern sind kostenlos. Die Prüfung der Arbeitserlaubnis und Mit Otto ausfüllen gibt es mit Otto Pro und Max.
 
 Du brauchst ein kostenloses Konto bei Otto Sensei: Die Erweiterung öffnet die Verbindungsseite, wenn du sie hinzufügst.

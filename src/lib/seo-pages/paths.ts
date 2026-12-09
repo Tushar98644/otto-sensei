@@ -20,9 +20,15 @@ export const SEO_PATHS = {
   noticePeriod: "/notice-period-calculator",
   jobPostChecker: "/job-post-checker",
   hiringSignals: "/hiring-signals",
+  blog: "/blog",
+  startupJobs: "/startup-jobs",
+  companies: "/companies",
   llms: "/llms.txt",
   llmsFull: "/llms-full.txt",
 } as const;
+
+// Served outside [lang] (src/app/blog/rss.xml), so src/proxy.ts never rewrites it.
+export const BLOG_FEED_PATH = "/blog/rss.xml";
 
 // The Otto Jobs MCP server (docs/mcp.md); clients need the www origin, since they may not follow redirects.
 export const OTTO_JOBS_MCP_PATH = "/api/mcp";
@@ -50,3 +56,11 @@ export function comparePath(slug: string): string {
 export function examplePath(slug: string): string {
   return `${SEO_PATHS.resumeExamples}/${slug}`;
 }
+
+export function blogPath(slug: string): string {
+  return `${SEO_PATHS.blog}/${slug}`;
+}
+
+export const startupFacetPath = (slug: string): string => `${SEO_PATHS.startupJobs}/${slug}`;
+
+export const companyPath = (slug: string): string => `${SEO_PATHS.companies}/${slug}`;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_LOCALE } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import { SalaryCalculatorTool } from "@/components/salary-calculator/salary-calculator-tool";
 import { JsonLd } from "@/components/site/json-ld";
@@ -48,8 +49,17 @@ async function amountFor(params: Props["params"]): Promise<PayAmount> {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = await amountFor(params);
   const t = await getMessages("salaryCalculator");
-  const { title, description } = amountMeta(t.amount, item, await getLocale());
-  return localizedMetadata({ title, description, path: payAmountPath(item.slug) });
+  const locale = await getLocale();
+  const { title, description } = amountMeta(t.amount, item, locale);
+  // The 99 amounts read alike in every language, so only the English ones are for search (the main calculator stays in all).
+  const english = locale === DEFAULT_LOCALE;
+  return localizedMetadata({
+    title,
+    description,
+    path: payAmountPath(item.slug),
+    noindex: !english,
+    ownLanguageOnly: true,
+  });
 }
 
 const ROW = "flex items-baseline justify-between gap-4 border-b border-border py-2.5";
@@ -74,7 +84,10 @@ export default async function PayAmountPage({ params }: Props) {
   const faq: FaqItem[] = [
     { question: words.faq.tax.question, answer: words.faq.tax.answer },
     {
-      question: fmt(hourPage ? words.faq.partTime.questionHour : words.faq.partTime.questionYear, values),
+      question: fmt(
+        hourPage ? words.faq.partTime.questionHour : words.faq.partTime.questionYear,
+        values,
+      ),
       answer: fmt(words.faq.partTime.answer, {
         hours: format.number(partTime),
         answer: atHours(partTime),

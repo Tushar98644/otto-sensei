@@ -22,7 +22,7 @@ export async function SiteNav({ locale }: { locale: Locale }) {
   const { nav, footer } = site;
   const links = [
     { href: ROUTES.howItWorks, label: footer.groups.product },
-    { href: ROUTES.jobsSection, label: nav.jobs },
+    { href: SEO_PATHS.startupJobs, label: nav.jobs },
     { href: SEO_PATHS.freeTools, label: footer.links.freeTools },
     { href: ROUTES.pricing, label: nav.pricing },
   ].flatMap((link) => publishedLink(href, published, link));

@@ -88,8 +88,15 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/jobs", destination: "/#jobs", permanent: true },
-      { source: "/jobs/:path*", destination: "/#jobs", permanent: true },
+      // The old public jobs pages became the startup jobs hub.
+      { source: "/jobs", destination: "/startup-jobs", permanent: true },
+      { source: "/jobs/:path*", destination: "/startup-jobs", permanent: true },
+      { source: "/en/jobs/:path*", destination: "/startup-jobs", permanent: true },
+      {
+        source: "/:lang(es|pt-br|fr|de)/jobs/:path*",
+        destination: "/:lang/startup-jobs",
+        permanent: true,
+      },
       // The fresher example became the new grad example; /en goes straight to the unprefixed page.
       {
         source: "/resume-examples/fresher",

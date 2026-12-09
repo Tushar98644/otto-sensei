@@ -79,15 +79,15 @@ export default {
     title: "Otto für Chrome",
     intro:
       "Otto prüft Stellenanzeigen gegen deinen Lebenslauf, direkt auf der Seite, auf der du sie liest.",
-    free: "Kostenlos: das Otto-Abzeichen auf jeder Stellenanzeige, der Abgleich der Fähigkeiten, der Check der Arbeitserlaubnis und Speichern auf deinem Board.",
-    pro: "Mit {pro} und {max}: Mit Otto ausfüllen, das Bewerbungsformulare aus deinem Lebenslauf ausfüllt, und Mit Otto entwerfen, das Antworten auf ihre Fragen schreibt.",
+    free: "Kostenlos: das Otto-Abzeichen auf jeder Stellenanzeige, der Abgleich der Fähigkeiten und Speichern auf deinem Board.",
+    pro: "Mit {pro} und {max}: der Check der Arbeitserlaubnis, Mit Otto ausfüllen, das Bewerbungsformulare aus deinem Lebenslauf ausfüllt, und Mit Otto entwerfen, das Antworten auf ihre Fragen schreibt.",
     submit: "Otto drückt nie auf Absenden. Du prüfst jedes Formular und schickst es selbst ab.",
     account: "Braucht ein kostenloses {brand}-Konto.",
     cta: "Zu Chrome hinzufügen",
     soon: "Bald im Chrome Web Store.",
     newTab: "(öffnet in einem neuen Tab)",
     summary:
-      "Eine Chrome-Erweiterung, die Stellenanzeigen direkt auf der Seite gegen deinen Lebenslauf prüft. Abzeichen, Abgleich, Check der Arbeitserlaubnis und Speichern sind kostenlos; Mit Otto ausfüllen und Mit Otto entwerfen gehören zu {pro} und {max}.",
+      "Eine Chrome-Erweiterung, die Stellenanzeigen direkt auf der Seite gegen deinen Lebenslauf prüft. Abzeichen, Abgleich und Speichern sind kostenlos; der Check der Arbeitserlaubnis, Mit Otto ausfüllen und Mit Otto entwerfen gehören zu {pro} und {max}.",
   },
   mcp: {
     title: "Otto Jobs in Claude und ChatGPT",

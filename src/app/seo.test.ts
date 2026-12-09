@@ -7,6 +7,7 @@ import { LEGAL_LAST_UPDATED, PRIVACY_LAST_UPDATED, ROUTES } from "@/components/s
 import { DEFAULT_LOCALE, ENABLED_LOCALES, localeSegment } from "@/i18n/config";
 import { PAY_AMOUNTS, payAmountPath } from "@/lib/pay/amounts";
 import { ATS_GUIDES, INDEXED_ATS_GUIDES, isIndexed } from "@/lib/seo-pages/ats";
+import { BLOG_ARTICLES, latestBlogUpdate } from "@/lib/seo-pages/blog";
 import { COMPETITORS } from "@/lib/seo-pages/compare";
 import { ROLE_EXAMPLES } from "@/lib/seo-pages/examples";
 import { FREE_TOOL_PAGES, isServed } from "@/lib/seo-pages/pages";
@@ -82,12 +83,18 @@ const EXAMPLES = [
   "administrative-assistant",
 ];
 const TOOLS = ["/job-application-tracker"];
+// The salary amounts read alike in every language, so only their English pages are listed.
+const AMOUNTS = PAY_AMOUNTS.map((item) => payAmountPath(item.slug));
+const under = (paths: readonly string[], prefix: string, name: string) =>
+  paths.filter((path) => path.startsWith(`${prefix}/${name}`));
 // The hub, and each tool page another branch builds once src/i18n/pages.ts serves it.
 const FREE_TOOLS = [
   "/free-tools",
   ...FREE_TOOL_PAGES.filter(isServed).map((page) => page.path),
   ...PAY_AMOUNTS.map((item) => payAmountPath(item.slug)),
 ];
+// English only (docs/blog.md), so no other language lists these.
+const BLOG = ["/blog", ...BLOG_ARTICLES.map((article) => `/blog/${article.slug}`)];
 const GUIDES = [
   "/resume-builder",
   ...TOOLS,
@@ -99,6 +106,7 @@ const GUIDES = [
   ...ATS_SYSTEMS.map((id) => `/ats/${id}`),
   "/compare",
   ...COMPARISONS.map((slug) => `/compare/${slug}`),
+  ...BLOG,
 ];
 const LEGAL = ["/privacy", "/terms", "/refunds", "/acceptable-use"];
 const PRODUCT = ["/", "/pricing", "/job-match", "/resume-builder", ...TOOLS];
@@ -113,6 +121,7 @@ function pageFileFor(path: string): string | undefined {
     join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[system]", "page.tsx"),
     join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[competitor]", "page.tsx"),
     join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[role]", "page.tsx"),
+    join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[slug]", "page.tsx"),
     join(APP, "[lang]", "(marketing)", ...parts.slice(0, -1), "[amount]", "page.tsx"),
   ];
   return candidates.find((file) => existsSync(file));
@@ -176,7 +185,13 @@ describe("sitemap", () => {
     expect(new Set(paths).size).toBe(paths.length);
     for (const prefix of ["/es", "/pt-br", "/fr", "/de"]) {
       const own = paths.filter((path) => path === prefix || path.startsWith(`${prefix}/`));
-      expect(own, prefix).toHaveLength(entries.length);
+      expect(own, prefix).toHaveLength(entries.length - BLOG.length - AMOUNTS.length);
+      expect(
+        own.filter((path) => path.includes("/blog")),
+        prefix,
+      ).toEqual([]);
+      expect(own, prefix).toContain(`${prefix}/salary-to-hourly-calculator`);
+      expect(under(own, prefix, "salary-to-hourly-calculator/"), prefix).toHaveLength(0);
       const area = (name: string) => own.filter((path) => path.startsWith(`${prefix}/${name}`));
       expect(area("compare/"), prefix).toHaveLength(COMPARISONS.length);
       expect(area("compare"), prefix).toHaveLength(COMPARISONS.length + 1);
@@ -185,7 +200,10 @@ describe("sitemap", () => {
       expect(area("resume-templates"), prefix).toHaveLength(1);
       expect(own).not.toContain(`${prefix}/login`);
     }
-    expect(SITEMAP).toHaveLength(entries.length * 5);
+    expect(SITEMAP).toHaveLength(entries.length * 5 - BLOG.length * 4 - AMOUNTS.length * 4);
+    expect(
+      SITEMAP.find((entry) => pathOf(entry.url) === AMOUNTS[0])?.alternates?.languages,
+    ).toBeUndefined();
     for (const slug of COMPARISONS) {
       expect(
         SITEMAP.find((entry) => pathOf(entry.url) === `/es/compare/${slug}`)?.alternates?.languages,
@@ -202,6 +220,7 @@ describe("sitemap", () => {
       const path = pathOf(entry.url);
       const example = ROLE_EXAMPLES.find((item) => path === `/resume-examples/${item.slug}`);
       const competitor = COMPETITORS.find((item) => path === `/compare/${item.slug}`);
+      const article = BLOG_ARTICLES.find((item) => path === `/blog/${item.slug}`);
       const day = LEGAL.includes(path)
         ? path === ROUTES.privacy
           ? PRIVACY_LAST_UPDATED
@@ -214,15 +233,19 @@ describe("sitemap", () => {
               ? example.updated
               : competitor
                 ? competitor.checked
-                : path === "/resume-examples"
-                  ? ROLE_EXAMPLES.map((item) => item.updated)
-                      .sort()
-                      .at(-1)
-                  : path === "/compare"
-                    ? COMPETITORS.map((item) => item.checked)
-                        .sort()
-                        .at(-1)
-                    : SEO_PAGES_UPDATED;
+                : article
+                  ? article.updated
+                  : path === "/blog"
+                    ? latestBlogUpdate()
+                    : path === "/resume-examples"
+                      ? ROLE_EXAMPLES.map((item) => item.updated)
+                          .sort()
+                          .at(-1)
+                      : path === "/compare"
+                        ? COMPETITORS.map((item) => item.checked)
+                            .sort()
+                            .at(-1)
+                        : SEO_PAGES_UPDATED;
       expect(entry.lastModified, path).toBe(day);
       expect(String(entry.lastModified), path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
@@ -281,8 +304,12 @@ describe("robots", () => {
     expect(rules).toHaveLength(2);
   });
 
-  it("points crawlers at every sitemap", () => {
-    expect(result.sitemap).toEqual([absoluteUrl("/sitemap.xml")]);
+  it("points crawlers at every sitemap: the site's pages, then the job and company pages", () => {
+    expect(result.sitemap).toEqual([
+      absoluteUrl("/sitemap.xml"),
+      absoluteUrl("/sitemaps/startup-jobs.xml"),
+      absoluteUrl("/sitemaps/companies.xml"),
+    ]);
   });
 
   it("blocks nothing a sitemap lists", async () => {
@@ -329,6 +356,22 @@ describe("redirects", () => {
     const slugs = ROLE_EXAMPLES.map((example) => example.slug);
     expect(slugs).toContain("new-grad");
     expect(slugs).not.toContain("fresher");
+  });
+  it("sends the old public jobs pages to the startup jobs hub for good, in every language", async () => {
+    const rules = (await nextConfig.redirects?.()) ?? [];
+    const follow = (path: string) => {
+      for (const rule of rules) {
+        const params = getPathMatch(rule.source, { strict: true })(path);
+        if (!params) continue;
+        const to = rule.destination.replace(/:(\w+)\*?/g, (_, key: string) => String(params[key]));
+        return { to, permanent: rule.permanent };
+      }
+    };
+    for (const path of ["/jobs", "/jobs/abc", "/en/jobs"]) {
+      expect(follow(path), path).toEqual({ to: "/startup-jobs", permanent: true });
+    }
+    expect(follow("/es/jobs/abc")).toEqual({ to: "/es/startup-jobs", permanent: true });
+    expect(follow("/startup-jobs")).toBeUndefined();
   });
   it("sends removed features' old links to the dashboard or home page, 307, in every language", async () => {
     const rules = (await nextConfig.redirects?.()) ?? [];

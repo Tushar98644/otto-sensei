@@ -109,4 +109,71 @@ describe("detectJobPage, on any site", () => {
     ).toBeNull();
     expect(detectJobPage(pageFromHtml(mail, "chrome://extensions/"))).toBeNull();
   });
+
+  it("reads a careers page whose inline scripts come before its words", () => {
+    const url = "https://jobs.fabrikam.example/en-us/details/200698543-3801/community-specialist";
+    expect(detect("auto/script-heavy.html", url)).toEqual({ kind: "post", via: "heuristic" });
+  });
+
+  it("knows Rippling's, Gem's, Pinpoint's and Workable's job boards by address", () => {
+    const blank = (url: string) =>
+      detectJobPage(pageFromHtml("<html><body><h1>Job</h1></body></html>", url));
+    for (const url of [
+      "https://ats.rippling.com/en-GB/rippling/jobs/96601a74-e7b6-469d-8c69-6fdfd1c83bc0",
+      "https://jobs.gem.com/gem/am9icG9zdDoxt66pB6mvVDH0kCIS4bLF",
+      "https://workwithus.pinpointhq.com/en/postings/6fc547ee-7139-41eb-92c8-add28d89e8c5",
+      "https://jobs.workable.com/view/kXfYPSCgvxV4fR4YZScQ7v/product-sales-executive",
+    ])
+      expect(blank(url)).toEqual({ kind: "post", via: "ats" });
+    expect(blank("https://ats.rippling.com/rippling/jobs")).toBeNull();
+    // Their apply steps are forms, found by their fields once drawn, never posts by address.
+    expect(
+      blank("https://ats.rippling.com/rippling/jobs/96601a74-e7b6-469d-8c69-6fdfd1c83bc0/apply"),
+    ).toBeNull();
+    expect(
+      blank(
+        "https://workwithus.pinpointhq.com/en/postings/6fc547ee-7139-41eb-92c8-add28d89e8c5/applications/new",
+      ),
+    ).toBeNull();
+  });
+
+  it("defers only to a Greenhouse frame that names its job", () => {
+    const around = (src: string) =>
+      detectJobPage(
+        pageFromHtml(
+          `<html><body><h1>Account Executive</h1><iframe src="${src}"></iframe></body></html>`,
+          "https://careers.airbnb.example/positions/8365363",
+        ),
+      );
+    expect(
+      around(
+        "https://job-boards.greenhouse.io/embed/job_app?for=airbnb&validityToken=X&token=8365363",
+      ),
+    ).toEqual({ kind: "frame" });
+    expect(
+      around("https://job-boards.greenhouse.io/embed/job_app?for=airbnb&validityToken=X"),
+    ).toBeNull();
+  });
+
+  it("takes a WordPress careers page called an article only with more of a job's sections", () => {
+    const sections = (count: number) =>
+      [
+        "Responsibilities",
+        "Requirements",
+        "Qualifications",
+        "Benefits",
+        "Salary range",
+        "Full-time",
+      ]
+        .slice(0, count)
+        .map(
+          (name) => `<h2>${name}</h2><p>${"Details about this part of the role. ".repeat(6)}</p>`,
+        )
+        .join("");
+    const html = (count: number) =>
+      `<html><head><meta property="og:type" content="article"></head><body><h1>Account Executive</h1>${sections(count)}<a href="#apply">Apply now</a></body></html>`;
+    const url = "https://careers.contoso.example/positions/8365363";
+    expect(detectJobPage(pageFromHtml(html(3), url))).toBeNull();
+    expect(detectJobPage(pageFromHtml(html(5), url))).toEqual({ kind: "post", via: "heuristic" });
+  });
 });

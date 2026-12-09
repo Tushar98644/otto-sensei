@@ -167,6 +167,23 @@ describe("job cities and companies", () => {
     ]);
   });
 
+  it("keeps only startups' jobs when asked, from the seed's startup flag", async () => {
+    const db = await setUp();
+    expect(await titlesWith({ startup: true })).toEqual([]);
+    await syncBoards(db, [
+      { ats: "greenhouse", token: "acme", company: "Acme" },
+      { ats: "lever", token: "globex", company: "Globex", startup: true, yc: "W24" },
+    ]);
+    expect(await titlesWith({ startup: true })).toEqual(["Backend Engineer g1"]);
+    const pool = await poolOpenings(
+      db,
+      { ...QUERY, filters: { ...DEFAULT_FILTERS, startup: true }, near: null, area: null },
+      await readStoredCounts(db),
+      NOW,
+    );
+    expect(pool.openings.map(({ row }) => [row.startup, row.yc])).toEqual([[true, "W24"]]);
+  });
+
   it("keeps a state's jobs that name it but no city", async () => {
     const db = await getDb();
     await syncBoards(db, [{ ats: "greenhouse", token: "acme", company: "Acme" }]);

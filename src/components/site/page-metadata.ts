@@ -14,6 +14,10 @@ export type PageMetadataOptions = {
   locales?: readonly Locale[];
   // The share image's alt text in the page's language.
   imageAlt?: string;
+  // An article's dates, byline and topic, which make its og:type "article".
+  article?: { publishedTime: string; modifiedTime: string; authors: string[]; section?: string };
+  // Feeds the page points readers to, by MIME type, such as the blog's RSS.
+  feeds?: Record<string, string>;
 };
 
 // The root layout's title template appends this to every page title that isn't absolute.
@@ -54,6 +58,8 @@ export function pageMetadata({
   locale = DEFAULT_LOCALE,
   locales = [locale],
   imageAlt = OG_IMAGE.alt,
+  article,
+  feeds,
 }: PageMetadataOptions): Metadata {
   const shareTitle = fullTitle({ title, absoluteTitle });
   const url = localizedPath(locale, path);
@@ -61,10 +67,14 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url, ...languageAlternates(path, locales) },
+    alternates: {
+      canonical: url,
+      ...languageAlternates(path, locales),
+      ...(feeds ? { types: feeds } : {}),
+    },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article", ...article } : { type: "website" }),
       siteName: BRAND.name,
       locale: openGraphLocale(locale),
       ...(others.length ? { alternateLocale: others } : {}),

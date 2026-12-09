@@ -26,6 +26,6 @@ La comparación se hace en tu computadora. Revisar una oferta no envía nada a n
 
 En los formularios de postulación compatibles, Rellenar con Otto completa el formulario con tu currículum y las respuestas que guardaste, adjunta tu currículum y puede redactar respuestas a preguntas abiertas. Tú revisas todo y pulsas Enviar: Otto nunca envía una postulación y nunca responde preguntas de autoidentificación o de consentimiento. Cuando la página de la empresa te da las gracias, Otto agrega la postulación a tu tablero.
 
-La insignia, la comparación, la revisión de permisos de trabajo y Guardar son gratis. Rellenar con Otto viene con Otto Pro y Max.
+La insignia, la comparación y Guardar son gratis. La revisión de permisos de trabajo y Rellenar con Otto vienen con Otto Pro y Max.
 
 Necesitas una cuenta gratis de Otto Sensei: la extensión abre la página de conexión cuando la agregas.

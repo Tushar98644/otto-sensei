@@ -1,0 +1,143 @@
+import { getDb } from "@/db/client";
+import { cityById } from "@/lib/geo/cities";
+import { log } from "@/lib/log";
+import { cachedForDay } from "./public-cache";
+import {
+  companyDetail,
+  companyEntries,
+  FAMILY_SLUGS,
+  familyBySlug,
+  isSlug,
+  PUBLIC_PAGE_LIMITS,
+  slugify,
+  startupSlice,
+  type CompanyDetail,
+  type CompanyEntry,
+  type FacetKey,
+  type StartupSlice,
+} from "./public-pages";
+import type { RoleFamily } from "./types";
+
+export type Dated<T> = T & { builtAt: number };
+
+export type Facet =
+  | { kind: "family"; slug: string; family: RoleFamily; n: number }
+  | { kind: "city"; slug: string; city: number; name: string; country: string; n: number }
+  | { kind: "remote"; slug: "remote"; n: number }
+  | { kind: "yc"; slug: "yc"; n: number };
+
+export const indexable = (n: number, min: number = PUBLIC_PAGE_LIMITS.minFacetJobs) => n >= min;
+
+// Each day's reads, dropped with the jobs cache when the ingest finishes (public-cache.ts).
+const dailySlice = cachedForDay(
+  "startup-slice",
+  async (facet: FacetKey): Promise<Dated<StartupSlice>> => {
+    const now = Date.now();
+    return { ...(await startupSlice(await getDb(), facet, now)), builtAt: now };
+  },
+);
+
+const dailyCompanies = cachedForDay(
+  "public-companies",
+  async (): Promise<Dated<{ companies: CompanyEntry[] }>> => {
+    const now = Date.now();
+    return { companies: await companyEntries(await getDb(), now), builtAt: now };
+  },
+);
+
+const dailyCompany = cachedForDay(
+  "public-company",
+  async (entry: Pick<CompanyEntry, "slug" | "boards" | "names">): Promise<CompanyDetail> =>
+    companyDetail(await getDb(), entry, Date.now()),
+);
+
+async function safely<T>(event: string, load: () => Promise<T>): Promise<T | null> {
+  try {
+    return await load();
+  } catch (error) {
+    log.warn(event, {}, error);
+    return null;
+  }
+}
+
+export const loadStartupHub = () =>
+  safely("jobs.startup_hub_failed", () => dailySlice({ kind: "all" }));
+
+export const loadStartupSlice = (facet: FacetKey) =>
+  safely("jobs.startup_facet_failed", () => dailySlice(facet));
+
+export const loadCompanies = () => safely("jobs.companies_failed", () => dailyCompanies());
+
+export const loadCompanyDetail = (entry: CompanyEntry) =>
+  safely("jobs.company_failed", () =>
+    dailyCompany({ slug: entry.slug, boards: entry.boards, names: entry.names }),
+  );
+
+// Every facet the hub's numbers give a page: role families, the top cities, remote and YC.
+export function startupFacets(hub: StartupSlice): Facet[] {
+  const families: Facet[] = hub.families.map((tally) => ({
+    kind: "family",
+    slug: FAMILY_SLUGS[tally.key],
+    family: tally.key,
+    n: tally.n,
+  }));
+  const taken = new Set<string>([...Object.values(FAMILY_SLUGS), "remote", "yc"]);
+  const cities: Facet[] = hub.cities.flatMap((tally) => {
+    const city = cityById(tally.key);
+    if (!city) return [];
+    let slug = slugify(city.ascii || city.name);
+    // Two cities of one name: the one with fewer jobs gets its country after it.
+    if (!slug || taken.has(slug)) slug = slugify(`${city.ascii || city.name} ${city.country}`);
+    if (!slug || taken.has(slug)) return [];
+    taken.add(slug);
+    return [
+      {
+        kind: "city",
+        slug,
+        city: city.id,
+        name: city.name,
+        country: city.country,
+        n: tally.n,
+      } as const,
+    ];
+  });
+  return [
+    ...families,
+    { kind: "remote", slug: "remote", n: hub.remote },
+    { kind: "yc", slug: "yc", n: hub.yc },
+    ...cities,
+  ];
+}
+
+// A facet page's address: a role family always, else what today's hub lists; null for anything else.
+export function facetBySlug(hub: StartupSlice | null, slug: string): Facet | null {
+  if (!isSlug(slug)) return null;
+  const family = familyBySlug(slug);
+  const listed = hub ? startupFacets(hub).find((facet) => facet.slug === slug) : undefined;
+  if (listed) return listed;
+  if (family) return { kind: "family", slug, family, n: 0 };
+  if (slug === "remote") return { kind: "remote", slug, n: 0 };
+  if (slug === "yc") return { kind: "yc", slug, n: 0 };
+  return null;
+}
+
+export function facetKey(facet: Facet): FacetKey {
+  switch (facet.kind) {
+    case "family":
+      return { kind: "family", family: facet.family };
+    case "city":
+      return { kind: "city", city: facet.city };
+    default:
+      return { kind: facet.kind };
+  }
+}
+
+export function companyBySlug(
+  companies: readonly CompanyEntry[] | undefined,
+  slug: string,
+): CompanyEntry | null {
+  if (!companies || !isSlug(slug)) return null;
+  return companies.find((company) => company.slug === slug) ?? null;
+}
+
+export const cityName = (id: number): string | null => cityById(id)?.name ?? null;

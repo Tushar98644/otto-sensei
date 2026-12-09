@@ -7,14 +7,18 @@ import { seoPages } from "@/lib/seo-pages/pages";
 import { PRODUCT_PAGES_UPDATED, SEO_PATHS } from "@/lib/seo-pages/paths";
 import { absoluteUrl } from "@/lib/seo/urls";
 
-type Page = { path: string; lastModified: string };
+type Page = { path: string; lastModified: string; englishOnly?: boolean };
 
 function englishPages(): Page[] {
   const pages = [ROUTES.home, ROUTES.pricing, SEO_PATHS.jobMatch].map((path) => ({
     path,
     lastModified: PRODUCT_PAGES_UPDATED,
   }));
-  const guides = seoPages().map(({ path, lastModified }) => ({ path, lastModified }));
+  const guides = seoPages().map(({ path, lastModified, englishOnly }) => ({
+    path,
+    lastModified,
+    englishOnly,
+  }));
   const legal = [ROUTES.privacy, ROUTES.terms, ROUTES.refunds, ROUTES.acceptableUse].map(
     (path) => ({
       path,
@@ -36,7 +40,10 @@ function alternates(path: string, locales: readonly Locale[]) {
 // English pages first, as before; then each page in every other language it is published in.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = await Promise.all(
-    englishPages().map(async (page) => ({ ...page, locales: await publishedLocales(page.path) })),
+    englishPages().map(async ({ englishOnly, ...page }) => ({
+      ...page,
+      locales: englishOnly ? [DEFAULT_LOCALE] : await publishedLocales(page.path),
+    })),
   );
   const entry = (page: (typeof pages)[number], locale: Locale) => ({
     url: absoluteUrl(localizedPath(locale, page.path)),

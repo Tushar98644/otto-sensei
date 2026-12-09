@@ -35,8 +35,11 @@ import {
   mcpNote,
   productOverview,
 } from "@/lib/seo-pages/llms";
+import { BLOG_ARTICLES, type BlogArticle, blockLines, topText } from "@/lib/seo-pages/blog";
+import { inlineText } from "@/lib/seo-pages/blog/inline";
 import {
   ATS_INDEX_PAGE,
+  BLOG_INDEX_PAGE,
   COMPARE_INDEX_PAGE,
   FREE_TOOLS_PAGE,
   HOME_PAGE,
@@ -48,6 +51,7 @@ import {
   type SeoPage,
   TRACKER_PAGE,
   atsGuidePage,
+  blogArticlePage,
   calendarDate,
   calendarMonth,
   comparePage,
@@ -347,6 +351,35 @@ function compareLines(base: string): string[] {
   ];
 }
 
+function articleLines(article: BlogArticle, base: string): string[] {
+  const { top } = article;
+  return [
+    `### ${article.title}`,
+    "",
+    `Page: ${absoluteUrl(blogArticlePage(article).path, base)}`,
+    `By the ${article.author}. Updated ${calendarDate(article.updated)}.`,
+    "",
+    inlineText(article.lead),
+    "",
+    ...(top ? [`#### ${top.title}`, "", inlineText(top.intro), "", topText(top), ""] : []),
+    ...article.sections.flatMap((section) => [
+      `#### ${section.title}`,
+      "",
+      ...section.blocks.flatMap((block) => [...blockLines(block), ""]),
+    ]),
+    ...article.faq.flatMap((item) => [`#### ${item.question}`, "", inlineText(item.answer), ""]),
+  ];
+}
+
+function blogLines(base: string): string[] {
+  return [
+    ...pageHeader("Blog", BLOG_INDEX_PAGE.path, base),
+    BLOG_INDEX_PAGE.description,
+    "",
+    ...BLOG_ARTICLES.flatMap((article) => articleLines(article, base)),
+  ];
+}
+
 // One short block per pay amount page: its answer and every pay period, before tax.
 function payAmountLines(base: string): string[] {
   if (!isServed(SALARY_CALCULATOR_PAGE)) return [];
@@ -389,6 +422,7 @@ export function llmsFullTxt(base: string, offer: BillingOffer): string {
     ...templateLines(base),
     ...atsLines(base),
     ...compareLines(base),
+    ...blogLines(base),
     "## Policies",
     "",
     ...LEGAL_LINKS.map((link) => linkLine(link, base)),

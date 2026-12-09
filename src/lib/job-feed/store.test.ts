@@ -190,6 +190,17 @@ describe("job store", () => {
     expect(await version()).toBe(first);
     await syncBoards(db, [{ ...SEEDS[0]!, company: "Acme Labs" }]);
     expect(await version()).not.toBe(first);
+    const second = await version();
+    expect(
+      (await syncBoards(db, [{ ...SEEDS[0]!, company: "Acme Labs", startup: true, yc: "S21" }]))
+        .changed,
+    ).toBe(1);
+    expect(await version()).not.toBe(second);
+    const [board] = await db
+      .select({ startup: jobBoards.startup, yc: jobBoards.yc })
+      .from(jobBoards)
+      .where(eq(jobBoards.token, "acme"));
+    expect(board).toEqual({ startup: true, yc: "S21" });
   });
 
   it("deletes a job missing from two reads in a row, and gives it the same id if it comes back", async () => {

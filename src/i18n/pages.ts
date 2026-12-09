@@ -34,6 +34,11 @@ export const PAGE_NAMESPACES = {
   "/resume-templates": ["product", "seo", "resumeTemplates"],
   "/ats": ["product", "seo", "ats"],
   "/compare": ["product", "seo", "compare"],
+  // English only: the articles aren't translated, so no other language publishes or links the blog.
+  "/blog": ["product", "blog"],
+  // Public job pages: startup jobs by facet, and every company with open jobs.
+  "/startup-jobs": ["product", "seo", "jobPages"],
+  "/companies": ["product", "seo", "jobPages"],
 } as const satisfies Record<string, readonly Namespace[]>;
 
 export type PageKey = keyof typeof PAGE_NAMESPACES;
@@ -46,7 +51,10 @@ export const SECTION_KEYS: readonly PageKey[] = [
   "/resume-examples",
   "/ats",
   "/compare",
+  "/blog",
   "/salary-to-hourly-calculator",
+  "/startup-jobs",
+  "/companies",
 ];
 
 const SECTIONS: ReadonlySet<PageKey> = new Set(SECTION_KEYS);

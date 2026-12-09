@@ -1,0 +1,198 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getDb } from "@/db/client";
+import { setRootLang } from "@/i18n/testing";
+import { resetDb } from "@/lib/auth/test-helpers";
+import { saveJobs, syncBoards } from "@/lib/job-feed/store";
+import type { RawJob } from "@/lib/job-feed/parsers";
+import { absoluteUrl } from "@/lib/seo/urls";
+import { GET as companiesSitemap } from "../../../sitemaps/companies.xml/route";
+import { GET as sitemapIndex } from "../../../sitemaps/index.xml/route";
+import { GET as startupSitemap } from "../../../sitemaps/startup-jobs.xml/route";
+import CompanyPage, { generateMetadata as companyMetadata } from "../companies/[slug]/page";
+import CompaniesPage from "../companies/page";
+import FacetPage, { generateMetadata as facetMetadata } from "./[facet]/page";
+import StartupJobsPage, { generateMetadata as hubMetadata } from "./page";
+
+// unstable_cache needs Next's server; here every call reads the database.
+vi.mock("@/lib/job-feed/public-cache", () => ({
+  cachedForDay: <Args extends unknown[], Result>(
+    _name: string,
+    load: (...args: Args) => Promise<Result>,
+  ) => load,
+}));
+
+const DAY = 24 * 60 * 60 * 1_000;
+const POST_TEXT = "Build streaming pipelines in Rust and Kafka.";
+
+const job = (id: string, title: string, location: string, remote = false): RawJob => ({
+  externalId: id,
+  company: "",
+  title,
+  location,
+  remote,
+  employmentType: "full_time",
+  postedAt: Date.now() - DAY,
+  validThrough: null,
+  url: `https://jobs.ashbyhq.com/rocket/${id}`,
+  text: POST_TEXT,
+});
+
+async function seed() {
+  const db = await getDb();
+  await syncBoards(db, [
+    { ats: "ashby", token: "rocket", company: "Rocket Labs", startup: true, yc: "W24" },
+    { ats: "greenhouse", token: "bigco", company: "BigCo" },
+  ]);
+  await saveJobs(
+    db,
+    { source: "ashby", board: "rocket" },
+    [
+      job("1", "Senior Software Engineer", "San Francisco, CA"),
+      job("2", "Backend Engineer", "Remote - US", true),
+      job("3", "Platform Engineer", "San Francisco, CA"),
+      job("4", "Frontend Engineer", "San Francisco, CA"),
+      job("5", "Staff Engineer", "San Francisco, CA, Hybrid"),
+      job("6", "Product Designer", "San Francisco, CA"),
+    ],
+    Date.now(),
+    { snapshot: true },
+  );
+  await saveJobs(
+    db,
+    { source: "greenhouse", board: "bigco" },
+    [
+      {
+        ...job("9", "Data Analyst", "London, UK"),
+        url: "https://job-boards.greenhouse.io/bigco/9",
+      },
+    ],
+    Date.now(),
+    { snapshot: true },
+  );
+}
+
+const params = <K extends string>(key: K, value: string) =>
+  ({ params: Promise.resolve({ [key]: value }) }) as { params: Promise<Record<K, string>> };
+const jsonLd = (html: string) =>
+  [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(
+    (match) => JSON.parse(match[1]!) as Record<string, unknown>,
+  );
+
+describe("the startup jobs pages", () => {
+  beforeEach(resetDb);
+  afterEach(() => setRootLang("en"));
+
+  it("lists startup jobs only, linking each original post as a followed link, never its text", async () => {
+    await seed();
+    const html = renderToStaticMarkup(await StartupJobsPage());
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).toMatch(
+      /<a href="https:\/\/jobs\.ashbyhq\.com\/rocket\/1" target="_blank" rel="noopener"[^>]*>Senior Software Engineer/,
+    );
+    expect(html).not.toContain("nofollow");
+    expect(html).not.toContain("Data Analyst");
+    expect(html).not.toContain(POST_TEXT);
+    expect(html).toContain("via Ashby");
+    expect(html).toContain("YC W24");
+    expect(html).toContain('href="/companies/rocket-labs"');
+    expect(html).toContain('href="/startup-jobs/engineering"');
+    expect(html).toContain('href="/startup-jobs/san-francisco"');
+    const types = jsonLd(html).map((node) => node["@type"]);
+    expect(types).toEqual(expect.arrayContaining(["BreadcrumbList", "ItemList"]));
+    expect(types).not.toContain("JobPosting");
+    const metadata = await hubMetadata();
+    expect(metadata.alternates?.canonical).toBe("/startup-jobs");
+    expect(metadata.description).toMatch(/^6 open jobs at startups/);
+    expect(metadata.robots).toBeUndefined();
+  });
+
+  it("indexes a facet with five jobs or more and keeps a thinner one out of search", async () => {
+    await seed();
+    const engineering = await facetMetadata(params("facet", "engineering"));
+    expect(engineering.title).toBe("Engineering jobs at startups");
+    expect(engineering.robots).toBeUndefined();
+    const html = renderToStaticMarkup(await FacetPage(params("facet", "engineering")));
+    expect(html).toContain("Backend Engineer");
+    expect(html).not.toContain("Product Designer");
+    const design = await facetMetadata(params("facet", "design"));
+    expect(design.robots).toEqual({ index: false, follow: true });
+    const city = await facetMetadata(params("facet", "san-francisco"));
+    expect(city.title).toBe("Startup jobs in San Francisco");
+    await expect(FacetPage(params("facet", "nowhere"))).rejects.toThrow();
+  });
+
+  it("reads in Spanish under its own canonical and every language's alternate", async () => {
+    await seed();
+    setRootLang("es");
+    const metadata = await facetMetadata(params("facet", "engineering"));
+    expect(metadata.title).toBe("Empleos de Ingeniería en startups");
+    expect(metadata.alternates?.canonical).toBe("/es/startup-jobs/engineering");
+    expect(metadata.alternates?.languages).toMatchObject({
+      en: "/startup-jobs/engineering",
+      de: "/de/startup-jobs/engineering",
+      "x-default": "/startup-jobs/engineering",
+    });
+    const html = renderToStaticMarkup(await StartupJobsPage());
+    expect(html).toContain("vía Ashby");
+    expect(html).toContain('href="/es/companies/rocket-labs"');
+  });
+});
+
+describe("the company pages", () => {
+  beforeEach(resetDb);
+  afterEach(() => setRootLang("en"));
+
+  it("lists every company with open jobs, startups first, with the hiring system linked to its guide", async () => {
+    await seed();
+    const html = renderToStaticMarkup(await CompaniesPage());
+    expect(html).toContain("Startups hiring now");
+    expect(html).toContain('href="/companies/rocket-labs"');
+    expect(html).toContain('href="/companies/bigco"');
+    expect(html).toContain('href="/ats/ashby"');
+  });
+
+  it("explains how to apply from the facts, with Organization data and a noindex below three jobs", async () => {
+    await seed();
+    const html = renderToStaticMarkup(await CompanyPage(params("slug", "rocket-labs")));
+    expect(html).toContain("How to apply to Rocket Labs jobs");
+    expect(html).toContain("Rocket Labs takes applications through Ashby, its hiring system.");
+    expect(html).toContain("Most of them are in San Francisco.");
+    expect(html).toContain('href="/ats/ashby"');
+    expect(html).toContain('href="https://jobs.ashbyhq.com/rocket"');
+    expect(html).toContain("Y Combinator W24");
+    const organization = jsonLd(html).find((node) => node["@type"] === "Organization");
+    expect(organization).toMatchObject({
+      name: "Rocket Labs",
+      sameAs: ["https://jobs.ashbyhq.com/rocket"],
+    });
+    const rocket = await companyMetadata(params("slug", "rocket-labs"));
+    expect(rocket.title).toBe("Rocket Labs jobs and how to apply");
+    expect(rocket.robots).toBeUndefined();
+    const big = await companyMetadata(params("slug", "bigco"));
+    expect(big.robots).toEqual({ index: false, follow: true });
+    await expect(CompanyPage(params("slug", "no-such-company"))).rejects.toThrow();
+  });
+});
+
+describe("the job sitemaps", () => {
+  beforeEach(resetDb);
+
+  it("list indexable startup pages in every language and companies with three jobs or more, in English", async () => {
+    await seed();
+    const startup = await (await startupSitemap()).text();
+    expect(startup).toContain(`<loc>${absoluteUrl("/startup-jobs")}</loc>`);
+    expect(startup).toContain(`<loc>${absoluteUrl("/startup-jobs/engineering")}</loc>`);
+    expect(startup).toContain(`<loc>${absoluteUrl("/de/startup-jobs/engineering")}</loc>`);
+    expect(startup).toContain(`hreflang="x-default" href="${absoluteUrl("/startup-jobs")}"`);
+    expect(startup).not.toContain("/startup-jobs/design<");
+    const companies = await (await companiesSitemap()).text();
+    expect(companies).toContain(`<loc>${absoluteUrl("/companies/rocket-labs")}</loc>`);
+    expect(companies).toContain(`<loc>${absoluteUrl("/fr/companies")}</loc>`);
+    expect(companies).not.toContain("/fr/companies/rocket-labs");
+    expect(companies).not.toContain("/companies/bigco");
+    const index = await sitemapIndex().text();
+    expect(index).toContain(`<loc>${absoluteUrl("/sitemaps/companies.xml")}</loc>`);
+    expect(index).toContain(`<loc>${absoluteUrl("/sitemap.xml")}</loc>`);
+  });
+});

@@ -191,6 +191,8 @@ function useChipLabel(memory: FilterMemory, filters: JobFilters, country: string
         return filters.postedWithin === 7 ? t.last7 : t.last30;
       case "hiring":
         return t.hiringChip;
+      case "startup":
+        return t.startupChip;
       case "eligible":
         return t.eligibleChip;
     }
@@ -417,6 +419,15 @@ export function JobFiltersBar({
                   className="size-4 accent-ink"
                 />
                 {t.hiring}
+              </label>
+              <label className={CHECKBOX}>
+                <input
+                  type="checkbox"
+                  checked={filters.startup}
+                  onChange={(event) => onFilters({ startup: event.target.checked })}
+                  className="size-4 accent-ink"
+                />
+                {t.startup}
               </label>
               {profileReady ? (
                 <label className={CHECKBOX}>

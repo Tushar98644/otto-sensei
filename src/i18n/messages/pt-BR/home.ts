@@ -24,6 +24,7 @@ export default {
         filters: "Seu cargo, nível e local, ou só remoto",
       },
       link: "Ver minhas vagas",
+      browse: "Ver vagas em startups",
       caption: "A página real de Vagas no Otto.",
     },
     setup: {

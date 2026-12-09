@@ -26,6 +26,7 @@ import {
   isIndexed,
   readsFiles,
 } from "./ats";
+import { BLOG_ARTICLES, type BlogArticle, latestBlogUpdate } from "./blog";
 import { COMPETITORS, COMPETITORS_CHECKED, type Competitor, compareTitle } from "./compare";
 import { ROLE_EXAMPLES, type RoleExample, latestExampleUpdate } from "./examples";
 import {
@@ -34,6 +35,7 @@ import {
   SEO_PAGES_UPDATED,
   SEO_PATHS,
   atsPath,
+  blogPath,
   comparePath,
   examplePath,
 } from "./paths";
@@ -46,6 +48,8 @@ export type SeoPage = {
   // Set when the title already names the brand, so the root template adds nothing.
   absoluteTitle?: boolean;
   noindex?: boolean;
+  // Indexed in English only: its other languages are served but kept out of search and the sitemap.
+  englishOnly?: boolean;
 };
 
 const freeFormats = FREE_TEMPLATES.map((id) => TEMPLATE_INFO[id].name).join(" and ");
@@ -309,7 +313,13 @@ export function examplePage(example: RoleExample): SeoPage {
 
 export function payAmountPage(item: PayAmount): SeoPage {
   const { title, description } = amountMeta(salaryCalculatorEn.amount, item, "en");
-  return { path: payAmountPath(item.slug), title, description, lastModified: FREE_TOOLS_UPDATED };
+  return {
+    path: payAmountPath(item.slug),
+    title,
+    description,
+    lastModified: FREE_TOOLS_UPDATED,
+    englishOnly: true,
+  };
 }
 
 export function atsGuidePage(guide: AtsGuide): SeoPage {
@@ -336,6 +346,22 @@ export function comparePage(competitor: Competitor): SeoPage {
   };
 }
 
+export const BLOG_INDEX_PAGE: SeoPage = {
+  path: SEO_PATHS.blog,
+  title: "Job search guides, templates and checklists",
+  description: `Practical guides to resumes, applications and interviews from the ${BRAND.name} team. Each starts with a template, checklist or tool to use today.`,
+  lastModified: latestBlogUpdate(),
+};
+
+export function blogArticlePage(article: BlogArticle): SeoPage {
+  return {
+    path: blogPath(article.slug),
+    ...fitTitle(article.title),
+    description: article.description,
+    lastModified: article.updated,
+  };
+}
+
 // The pages search engines should index, for the sitemap and llms.txt.
 export function seoPages(): SeoPage[] {
   return [
@@ -351,6 +377,8 @@ export function seoPages(): SeoPage[] {
     ...INDEXED_ATS_GUIDES.map(atsGuidePage),
     COMPARE_INDEX_PAGE,
     ...COMPETITORS.map(comparePage),
+    BLOG_INDEX_PAGE,
+    ...BLOG_ARTICLES.map(blogArticlePage),
   ];
 }
 

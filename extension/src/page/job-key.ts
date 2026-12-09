@@ -11,7 +11,7 @@ const REDIRECT_PARAMS = [
   "next",
 ];
 const APPLY_TAIL =
-  /\/(?:apply|application|apply-now|applynow|applyManually|autofillWithResume|useMyLastApplication|confirmation|thanks|thank-you)(?:\/.*)?$/i;
+  /\/(?:apply|applications?(?:\/new)?|apply-now|applynow|applyManually|autofillWithResume|useMyLastApplication|confirmation|thanks|thank-you)(?:\/.*)?$/i;
 
 function parse(input: string): URL | null {
   try {
@@ -54,4 +54,13 @@ export function jobKey(input: string, depth = 0): string | null {
 export function sameJob(a: string, b: string): boolean {
   const first = jobKey(a);
   return first !== null && first === jobKey(b);
+}
+
+// The job's own page behind an apply step: "/jobs/12/apply" is "/jobs/12".
+export function jobPageUrl(input: string): string | null {
+  const canonical = canonicalJobUrl(input);
+  if (!canonical) return null;
+  const url = new URL(canonical);
+  url.pathname = url.pathname.replace(APPLY_TAIL, "") || "/";
+  return url.href;
 }

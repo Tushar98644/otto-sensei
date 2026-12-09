@@ -59,6 +59,7 @@ import {
   pricingPage,
   seoPages,
 } from "./pages";
+import { BLOG_ARTICLES } from "./blog";
 import { ROLE_EXAMPLES } from "./examples";
 import {
   FREE_TOOLS_UPDATED,
@@ -378,6 +379,7 @@ describe("public SEO pages", () => {
       FREE_TOOLS_UPDATED,
       ...COMPETITORS.map((competitor) => competitor.checked),
       ...ROLE_EXAMPLES.map((example) => example.updated),
+      ...BLOG_ARTICLES.map((article) => article.updated),
     ];
     for (const page of pages) expect(days).toContain(page.lastModified);
   });

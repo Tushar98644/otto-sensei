@@ -79,6 +79,11 @@ export interface ChromeApi {
       target: { tabId: number; allFrames?: boolean; frameIds?: number[] };
       files: string[];
     }): Promise<unknown[]>;
+    executeScript<A extends unknown[], R>(injection: {
+      target: { tabId: number; allFrames?: boolean; frameIds?: number[] };
+      func: (...args: A) => R;
+      args: A;
+    }): Promise<{ result?: R }[]>;
     registerContentScripts(scripts: RegisteredScript[]): Promise<void>;
     getRegisteredContentScripts(filter?: { ids?: string[] }): Promise<RegisteredScript[]>;
     unregisterContentScripts(filter?: { ids?: string[] }): Promise<void>;

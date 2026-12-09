@@ -20,6 +20,7 @@ export default {
         filters: "Your role, level and place, or remote only",
       },
       link: "See my job matches",
+      browse: "Browse startup jobs",
       caption: "The real Jobs page in Otto.",
     },
     setup: {

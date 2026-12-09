@@ -42,6 +42,15 @@ const filesIn = (locale: Locale) =>
 // Words that read the same in English and this language, by path within their namespace.
 const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
   es: new Set([
+    "footer.links.blog",
+    // jobPages: brand names, and words these languages borrow from English.
+    "familyWords.marketing",
+    "familyWords.legal",
+    "card.yc",
+    "card.startup",
+    "filters.startupChip",
+    "company.eyebrowStartup",
+    "company.eyebrowYc",
     "tool.tones.formal",
     "filters.km",
     "families.marketing",
@@ -100,6 +109,15 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "announce.tag",
   ]),
   "pt-BR": new Set([
+    "footer.links.blog",
+    // jobPages: brand names, and words these languages borrow from English.
+    "familyWords.design",
+    "familyWords.marketing",
+    "card.yc",
+    "card.startup",
+    "filters.startupChip",
+    "company.eyebrowStartup",
+    "company.eyebrowYc",
     "tool.tones.formal",
     "filters.km",
     "families.design",
@@ -180,6 +198,14 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "chrome.steps.links",
   ]),
   fr: new Set([
+    "footer.links.blog",
+    // jobPages: brand names, and words these languages borrow from English.
+    "familyWords.design",
+    "familyWords.marketing",
+    "familyWords.finance",
+    "card.yc",
+    "company.eyebrowStartup",
+    "company.eyebrowYc",
     "filters.km",
     "families.design",
     "families.marketing",
@@ -322,6 +348,13 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "jobsView.chips.level",
   ]),
   de: new Set([
+    "footer.links.blog",
+    // jobPages: brand names, and words these languages borrow from English.
+    "stats.remote",
+    "stats.hybrid",
+    "card.yc",
+    "company.eyebrowStartup",
+    "company.eyebrowYc",
     "filters.km",
     "filters.remoteMode",
     "filters.hybrid",

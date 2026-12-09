@@ -3,6 +3,7 @@ import { ruleLines } from "@/lib/eligibility/check";
 import { detectLanguage } from "@/lib/i18n/detect";
 import type { ContentLang } from "@/lib/i18n/languages";
 import { postFacts } from "@/lib/eligibility/facts";
+import { decodeEntities } from "@/lib/jobs/html";
 import { capText } from "@/lib/jobs/posting";
 import { foldCase } from "@/lib/tailor/tokens";
 import { hash32 } from "./codes";
@@ -218,7 +219,8 @@ export function normalizeJob(
   textChars = 0,
 ): NormalizedJob {
   const title = oneLine(job.title, JOB_LIMITS.titleChars);
-  const company = oneLine(job.company, JOB_LIMITS.companyChars);
+  // Some boards send their name HTML-escaped ("hims &#038; hers").
+  const company = oneLine(decodeEntities(job.company), JOB_LIMITS.companyChars);
   const location = oneLine(job.location, JOB_LIMITS.locationChars);
   const text = job.text.trim();
   const own =

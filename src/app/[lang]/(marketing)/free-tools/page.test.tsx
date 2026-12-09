@@ -56,7 +56,7 @@ describe("the free tools page", () => {
     const html = renderToStaticMarkup(await FreeToolsPage());
     const text = words(html);
     expect(html).toContain('id="chrome"');
-    expect(text).toContain("With Pro and Max: Fill with Otto");
+    expect(text).toContain("With Pro and Max: the work-rights check, Fill with Otto");
     expect(text).toContain("Otto never presses Submit.");
     expect(text).toContain("Needs a free Otto Sensei account.");
     if (CHROME_STORE_URL) {

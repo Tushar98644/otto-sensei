@@ -4,6 +4,7 @@ import { ROUTES } from "@/components/site/routes";
 import { FREE_JOB_MATCHES, PLANS } from "@/config/plans";
 import { fmt } from "@/i18n/format";
 import { getMessages } from "@/i18n/server";
+import { SEO_PATHS } from "@/lib/seo-pages/paths";
 import { cn } from "@/lib/utils";
 import { HOME_STILLS, Shot } from "../home-media";
 import { CheckResumeLink } from "./check-resume-link";
@@ -35,12 +36,7 @@ export async function JobMatches() {
       <div className={cn(ui.fr, s.split)}>
         <figure className={cn(ui.gc, s.media)}>
           <div className={s.frame}>
-            <GuideVideo
-              src={JOBS_CLIP}
-              width={1440}
-              height={1000}
-              controls={false}
-            />
+            <GuideVideo src={JOBS_CLIP} width={1440} height={1000} controls={false} />
           </div>
           <figcaption className={s.cap}>{t.caption}</figcaption>
         </figure>
@@ -59,13 +55,21 @@ export async function JobMatches() {
               </li>
             ))}
           </ul>
-          <IntentLink
-            href={href(ROUTES.dashboardJobs)}
-            className={cn(ui.btn, ui.btnLg, ui.btnPri, s.cta)}
-          >
-            {t.link}
-            <Icon name="arrow" />
-          </IntentLink>
+          <div className={s.ctas}>
+            <IntentLink
+              href={href(ROUTES.dashboardJobs)}
+              className={cn(ui.btn, ui.btnLg, ui.btnPri)}
+            >
+              {t.link}
+              <Icon name="arrow" />
+            </IntentLink>
+            <IntentLink
+              href={href(SEO_PATHS.startupJobs)}
+              className={cn(ui.btn, ui.btnLg, ui.btnGhost)}
+            >
+              {t.browse}
+            </IntentLink>
+          </div>
         </div>
       </div>
     </section>

@@ -251,7 +251,15 @@ export function placeKey(label: string, post: PostContext | null, home: string):
     }
     return null;
   };
-  return fromText(label) ?? (post ? fromText(post.location) : null) ?? (home.toUpperCase() || "US");
+  // "Sponsorship to remain in your current location" asks about where the person lives.
+  const here = /\b(?:your|current) (?:current )?(?:location|country)\b|\bwhere you (?:live|are)\b/i;
+  const homeKey = home.toUpperCase() || "US";
+  return (
+    fromText(label) ??
+    (here.test(label) ? homeKey : null) ??
+    (post ? fromText(post.location) : null) ??
+    homeKey
+  );
 }
 
 function rightsAnswer(
@@ -265,6 +273,36 @@ function rightsAnswer(
     return answers.workRights.EU?.[need] ?? null;
   }
   return null;
+}
+
+const COUNTRY_ALIASES = /^(?:america|the states|britain|great britain|holland)$/i;
+
+function countryWord(text: string, code: string): boolean {
+  const word = norm(text);
+  return (
+    text.replace(/\./g, "").length <= 3 ||
+    COUNTRY_ALIASES.test(word) ||
+    word === norm(countryName(code))
+  );
+}
+
+// Whether the country the person lives in is the one (or among the ones) a question names; null when Otto can't tell.
+export function locatedIn(label: string, home: string): boolean | null {
+  const code = home.toUpperCase();
+  if (!code) return null;
+  const places = findPlaces(label);
+  if (places.length === 0) return null;
+  let known = true;
+  for (const { place, text } of places) {
+    if (place.kind === "country") {
+      // "Austin" and "Texas" name a city and a state: only a country's own name says where in it they are.
+      if (!countryWord(text, place.code)) known = false;
+      else if (place.code === code) return true;
+    } else if (place.group === "eu") {
+      if (rightsRegionOf({ kind: "country", code }) === "eu") return true;
+    } else known = false;
+  }
+  return known ? false : null;
 }
 
 function payWant(question: Question, pay: Pay | null): Want | null {
@@ -361,8 +399,16 @@ export function planField(
       return { status: "fill", question, target, want: { kind: "file" } };
     case "contact": {
       const value = fill.contact[target.field];
-      const shown = target.field === "country" ? countryName(value) : value;
-      return fillWith(asText(question, shown)) ?? missing;
+      const shown =
+        target.field === "country"
+          ? countryName(value)
+          : target.field === "phone" && /\bphone-number\b/i.test(question.hints)
+            ? // Workday asks for the country code in a list of its own: the number goes in without it.
+              value.replace(/^\+\d{1,3}[\s.-]+/, "")
+            : value;
+      // A list of places that spells the state its own way ("Austin, Texas, United States") still has the city.
+      const city = target.field === "location" && fill.contact.city ? [fill.contact.city] : [];
+      return fillWith(asText(question, shown, city)) ?? missing;
     }
     case "current":
       return fillWith(asText(question, fill.current?.[target.field] ?? "")) ?? missing;
@@ -388,6 +434,14 @@ export function planField(
         fillWith(yesNo(question, rightsAnswer(fill.answers, place, target.need))) ??
         ask({ kind: "rights", place, need: target.need })
       );
+    }
+    case "located": {
+      const saved = customAnswer(fill.answers, question.label);
+      if (saved !== null)
+        return { status: "fill", question, target, want: customWant(question, saved) };
+      const here = yesNo(question, locatedIn(question.label, fill.contact.country));
+      if (here) return { status: "fill", question, target, want: here };
+      return question.required ? ask({ kind: "custom", question: question.label }) : skip;
     }
     case "custom": {
       const saved = customAnswer(fill.answers, question.label);

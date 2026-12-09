@@ -18,6 +18,7 @@ export type FilterMemory = {
   resumeId: string | null;
   workMode: WorkMode | null;
   hiring: boolean;
+  startup: boolean;
   // A city or a state is kept; the person's own location never is (it lives in the page while it's open).
   nearCity: CityOption | null;
   area: AreaOption | null;
@@ -41,6 +42,7 @@ export const NO_MEMORY: FilterMemory = {
   resumeId: null,
   workMode: null,
   hiring: false,
+  startup: false,
   nearCity: null,
   area: null,
   nearKm: null,
@@ -114,6 +116,7 @@ export function parseFilterMemory(raw: unknown): FilterMemory {
       ? (value.workMode as WorkMode)
       : null,
     hiring: value.hiring === true,
+    startup: value.startup === true,
     nearCity,
     area: nearCity ? null : areaOf(value.area),
     nearKm: (NEAR_KM as readonly unknown[]).includes(value.nearKm)
@@ -157,6 +160,7 @@ export function memoryFilters(
     remote,
     workMode: remote ? null : memory.workMode,
     hiring: memory.hiring,
+    startup: memory.startup,
     near,
     area,
   };
@@ -169,6 +173,7 @@ export function searchedOrNarrowed(filters: JobFilters): boolean {
     filters.eligibleOnly ||
     filters.workMode !== null ||
     filters.hiring ||
+    filters.startup ||
     filters.near !== null ||
     filters.area !== null
   );
@@ -176,7 +181,15 @@ export function searchedOrNarrowed(filters: JobFilters): boolean {
 
 // One removable chip per filter that narrows the list; remote-only shows in the Looking for line instead.
 export type FilterChipId =
-  "place" | "country" | "distance" | "nearMe" | "mode" | "posted" | "hiring" | "eligible";
+  | "place"
+  | "country"
+  | "distance"
+  | "nearMe"
+  | "mode"
+  | "posted"
+  | "hiring"
+  | "startup"
+  | "eligible";
 // A place chip's ✕ clears the place and puts back the Looking for place it moved (jobs-page.tsx).
 export type FilterChip = { id: FilterChipId; clear: Partial<FilterMemory>; place?: true };
 
@@ -195,6 +208,7 @@ export function filterChips(filters: JobFilters, country: string | null = null):
   if (filters.workMode) chips.push({ id: "mode", clear: { workMode: null } });
   if (filters.postedWithin !== null) chips.push({ id: "posted", clear: { postedWithin: null } });
   if (filters.hiring) chips.push({ id: "hiring", clear: { hiring: false } });
+  if (filters.startup) chips.push({ id: "startup", clear: { startup: false } });
   if (filters.eligibleOnly) chips.push({ id: "eligible", clear: { eligibleOnly: false } });
   return chips;
 }
@@ -205,6 +219,7 @@ export const CLEARED: Omit<FilterMemory, "resumeId"> = {
   eligibleOnly: false,
   workMode: null,
   hiring: false,
+  startup: false,
   nearCity: null,
   area: null,
   nearKm: null,

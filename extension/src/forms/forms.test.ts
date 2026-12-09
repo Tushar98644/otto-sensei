@@ -84,7 +84,7 @@ describe("Greenhouse", () => {
         "fill yes",
       );
       expect(outcome(items, "Why do you want to work at Discord?")).toBe("draft");
-      expect(outcome(items, "Are you currently located in the US?")).toBe("ask");
+      expect(outcome(items, "Are you currently located in the US?")).toBe("fill yes");
       expect(outcome(items, "Are you currently based in or willing to relocate")).toBe("ask");
       const files = items.filter((item) => item.question.kind === "file");
       expect(files.map((item) => item.status)).toEqual(["fill", "skip"]);
@@ -167,9 +167,10 @@ describe("Workday", () => {
     expect(outcome(items, "First Name")).toBe("fill Ana");
     expect(outcome(items, "Last Name")).toBe("fill Souza");
     expect(outcome(items, "Middle Name")).toBe("skip");
-    expect(outcome(items, "City")).toBe("fill San Francisco");
+    const city = items.find((item) => /city/.test(item.question.hints));
+    expect(city?.status === "fill" && city.want).toEqual({ kind: "text", value: "San Francisco" });
     expect(outcome(items, "Email Address")).toBe("fill ana@example.com");
-    expect(outcome(items, "Phone Number")).toBe("fill +1 415 555 0100");
+    expect(outcome(items, "Phone Number")).toBe("fill 415 555 0100");
     expect(outcome(items, "Phone Device Type")).toBe("skip");
     expect(outcome(items, "Country")).toBe("fill United States");
     expect(outcome(items, "How Did You Hear About Us?")).toBe("fill Company website");
@@ -368,5 +369,112 @@ describe("forms on other sites and Workday's first steps", () => {
     expect(formRoot("workday", signIn.root)).toBeNull();
     const upload = pageFromHtml(read("forms/workday-autofill.html"), WORKDAY);
     expect(formRoot("workday", upload.root)).not.toBeNull();
+  });
+});
+
+describe("forms seen on real sites in December 2026", () => {
+  const read = (file: string) =>
+    readFileSync(new URL(`../../fixtures/forms/${file}`, import.meta.url), "utf8");
+  const generic = (file: string, url: string) => {
+    const page = pageFromHtml(read(file), url);
+    const form = formRoot("generic", page.root);
+    expect(form).not.toBeNull();
+    return planForm(scanQuestions("generic", page.root, form!), profile(), POST);
+  };
+
+  it("never types the person's name where a JazzHR form asks who referred them", () => {
+    const items = generic(
+      "jazzhr.html",
+      "https://rethink.applytojob.com/apply/r8wE4oemmq/Dont-See-The-Role-Youre-Looking-For-Currently-Available-Apply-Here",
+    );
+    expect(outcome(items, "First Name")).toBe("fill Ana");
+    expect(outcome(items, "Who referred you")).toBe("skip");
+    const city = items.find((item) => /city/.test(item.question.hints));
+    expect(city?.status === "fill" && city.want).toEqual({ kind: "text", value: "San Francisco" });
+    expect(outcome(items, "Resume")).toBe("fill file");
+  });
+
+  it("names Workable's Yes and No questions by their group, and answers work rights", () => {
+    const items = generic(
+      "workable.html",
+      "https://apply.workable.com/huggingface/j/2F83B48969/apply/",
+    );
+    expect(items.some((item) => /^yes$/i.test(item.question.label))).toBe(false);
+    expect(outcome(items, /eligible to work/i)).toBe("fill yes");
+    expect(outcome(items, "First name")).toBe("fill Ana");
+  });
+
+  it("fills Ashby's place-to-work list from where the person lives", () => {
+    const { questions } = formOf(
+      "ashby-location.html",
+      "https://jobs.ashbyhq.com/ramp/34413f8d-26bf-4bbc-8ade-eb309a0e2245/application",
+    );
+    const items = planForm(questions, profile(), POST);
+    const place = items.find((item) => /plan on working from/i.test(item.question.label));
+    expect(place?.status === "fill" && place.want).toEqual({
+      kind: "choice",
+      values: ["San Francisco, CA", "San Francisco"],
+    });
+  });
+
+  it("offers no Fill on Workday's security check", () => {
+    const page = pageFromHtml(read("workday-security-check.html"), WORKDAY);
+    expect(formRoot("workday", page.root)).toBeNull();
+  });
+});
+
+describe("questions answered from where the person lives", () => {
+  const question = (
+    label: string,
+    kind: "text" | "combobox" | "radio" = "combobox",
+    hints = "",
+  ) => ({
+    key: label,
+    kind,
+    label,
+    hints,
+    inputType: "",
+    autocomplete: "",
+    required: true,
+    options: kind === "radio" ? ["Yes", "No"] : [],
+    section: "",
+    index: 0,
+    nodes: [],
+  });
+  const one = (q: ReturnType<typeof question>) => outcome(planForm([q], profile(), POST), q.label);
+
+  it("says whether they live in the country a question names", () => {
+    expect(one(question("Are you currently located in the US?"))).toBe("fill yes");
+    expect(one(question("Are you located in the US or Canada?", "radio"))).toBe("fill yes");
+    expect(one(question("Do you currently reside in the United Kingdom?"))).toBe("fill no");
+    expect(one(question("Are you based in Austin?"))).toBe("ask");
+  });
+
+  it('takes sponsorship "to remain in your current location" as where they live', () => {
+    expect(
+      placeKey(
+        "Will you require sponsorship to remain in your current location?",
+        { ...POST, location: "London, UK" },
+        "US",
+      ),
+    ).toBe("US");
+  });
+
+  it("types Workday's phone number without the country code it asks for apart", () => {
+    expect(one(question("Phone Number", "text", "phone-number formField-phone-number"))).toBe(
+      "fill 415 555 0100",
+    );
+    expect(one(question("Phone", "text", "phone"))).toBe("fill +1 415 555 0100");
+  });
+
+  it("leaves a question asking for words about open-source work to a draft", () => {
+    expect(
+      one(
+        question(
+          "Share 2–3 of your open-source contributions with links and a short note on each",
+          "text",
+        ),
+      ),
+    ).toBe("draft");
   });
 });

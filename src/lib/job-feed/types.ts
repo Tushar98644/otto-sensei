@@ -52,6 +52,9 @@ export type BoardSeed = {
   company: string;
   // Where a post that names no place is, for an employer that hires in one country only.
   place?: string;
+  // A startup's board (Startup filter, public startup pages); yc is its Y Combinator batch, such as "W24".
+  startup?: boolean;
+  yc?: string;
 };
 
 export const SENIORITIES = ["intern", "junior", "mid", "senior", "lead", "director"] as const;
@@ -139,6 +142,9 @@ export type FeedJob = {
   url: string;
   keywords: string[];
   closed: boolean;
+  // Set only for a startup's board (job_boards.startup); yc is its Y Combinator batch.
+  startup?: true;
+  yc?: string;
 };
 
 export type MatchLabel = "strong" | "good" | "stretch";
@@ -248,6 +254,7 @@ export const DEFAULT_FILTERS: JobFilters = {
   eligibleOnly: false,
   workMode: null,
   hiring: false,
+  startup: false,
   near: null,
   area: null,
 };

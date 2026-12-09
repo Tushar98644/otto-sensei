@@ -10,6 +10,7 @@ import {
 } from "@/lib/seo/json-ld";
 import { absoluteUrl } from "@/lib/seo/urls";
 import { type AtsGuide, guideHeadline, guideSources } from "./ats";
+import { type BlogArticle, wordCount } from "./blog";
 import { type Competitor, compareTitle } from "./compare";
 
 export type Crumb = { name: string; path: string };
@@ -119,6 +120,29 @@ export function compareJsonLd(
   );
 }
 
+// A blog article as the page shows it: its title, dates, byline and topic; English only.
+export function blogArticleJsonLd(article: BlogArticle, path: string, base: string): JsonLdData {
+  const url = absoluteUrl(path, base);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: article.published,
+    dateModified: article.updated,
+    inLanguage: "en",
+    image: shareImageUrl(base),
+    author: { "@type": "Organization", name: article.author, url: absoluteUrl("/", base) },
+    publisher: publisherJsonLd(base),
+    isPartOf: { "@id": websiteId(base) },
+    articleSection: article.topic,
+    wordCount: wordCount(article),
+  };
+}
+
 export function templateListJsonLd(
   formats: readonly { info: TemplateInfo; free: boolean }[],
   path: string,
@@ -172,6 +196,73 @@ export function pageListJsonLd(
         name: item.name,
         url: absoluteUrl(item.path, base),
       })),
+    },
+    language,
+  );
+}
+
+export type ListedJobLink = { title: string; company: string; url: string };
+
+// Jobs on a public list: each item names the job and links its original post, never a JobPosting (docs/job-sources.md).
+export function jobListJsonLd(
+  name: string,
+  path: string,
+  jobs: readonly ListedJobLink[],
+  base: string,
+  language?: string,
+): JsonLdData {
+  const page = absoluteUrl(path, base);
+  return inLanguage(
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${page}#jobs`,
+      name,
+      url: page,
+      numberOfItems: jobs.length,
+      itemListElement: jobs.map((job, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: `${job.title}, ${job.company}`,
+        url: job.url,
+      })),
+    },
+    language,
+  );
+}
+
+export type CompanyFacts = {
+  name: string;
+  path: string;
+  description: string;
+  careers: string | null;
+  city: { name: string; country: string } | null;
+};
+
+// A company page's subject: the employer, with its careers page and main city when known.
+export function companyJsonLd(company: CompanyFacts, base: string, language?: string): JsonLdData {
+  const page = absoluteUrl(company.path, base);
+  return inLanguage(
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": `${page}#organization`,
+      name: company.name,
+      description: company.description,
+      mainEntityOfPage: page,
+      ...(company.careers ? { sameAs: [company.careers] } : {}),
+      ...(company.city
+        ? {
+            location: {
+              "@type": "Place",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: company.city.name,
+                addressCountry: company.city.country,
+              },
+            },
+          }
+        : {}),
     },
     language,
   );

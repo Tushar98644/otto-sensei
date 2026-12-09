@@ -70,6 +70,7 @@ export function toFeedJob(row: FeedJob): FeedJob {
     url: row.url,
     keywords: row.keywords,
     closed: row.closed,
+    ...(row.startup ? { startup: true as const, ...(row.yc ? { yc: row.yc } : {}) } : {}),
   };
 }
 
@@ -144,6 +145,8 @@ const ROW_COLUMNS = {
   token: jobBoards.token,
   boardCompany: jobBoards.company,
   template: jobBoards.urlTemplate,
+  startup: jobBoards.startup,
+  yc: jobBoards.yc,
 };
 
 const selectRows = (db: Db | Tx, where: SQL) =>
@@ -187,6 +190,7 @@ function candidateOf(row: Stored, names: ReadonlyMap<number, string>): Candidate
     code: titleCodeFrom(row.code),
     post: row.post,
     city: row.city,
+    ...(row.startup ? { startup: true as const, ...(row.yc ? { yc: row.yc } : {}) } : {}),
   };
 }
 

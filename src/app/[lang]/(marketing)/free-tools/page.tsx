@@ -11,7 +11,7 @@ import { FREE_TEMPLATES, PLANS } from "@/config/plans";
 import { fmt } from "@/i18n/format";
 import type { Messages } from "@/i18n/messages";
 import type { Localize } from "@/i18n/pages";
-import { getLocalize, localizedMetadata, requirePublished } from "@/i18n/publish";
+import { getLocalize, isPublished, localizedMetadata, requirePublished } from "@/i18n/publish";
 import { getFormat, getLocale, getMessages } from "@/i18n/server";
 import { appUrl } from "@/lib/env";
 import { CHROME_STORE_URL } from "@/lib/extension/store";
@@ -27,7 +27,7 @@ import {
 import { pageListJsonLd } from "@/lib/seo-pages/json-ld";
 import { examplesIn } from "@/lib/seo-pages/locales/examples";
 import { FREE_TOOLS_PAGE, freeToolsCopy } from "@/lib/seo-pages/pages";
-import { OTTO_JOBS_MCP_PATH } from "@/lib/seo-pages/paths";
+import { OTTO_JOBS_MCP_PATH, SEO_PATHS } from "@/lib/seo-pages/paths";
 import { cn } from "@/lib/utils";
 import { displayItalic } from "../_components/display-italic";
 import { faqEntries } from "../_components/faq-list";
@@ -41,6 +41,7 @@ import {
   Frames,
 } from "../_components/section";
 import { Breadcrumbs, CELLS_BLEED, H2_CLASSES, PageIntro } from "../ats/_components/guide-parts";
+import { LatestArticles } from "../blog/_components/blog-parts";
 import { freeToolsFaq } from "./faq";
 
 const PATH = FREE_TOOLS_PAGE.path;
@@ -79,6 +80,8 @@ export default async function FreeToolsPage() {
   };
   const text = (template: string) => fmt(template, values);
   const faq = freeToolsFaq(t.faq);
+  // Only where the blog is published (English for now), so no page links to a 404.
+  const blog = (await isPublished(locale, SEO_PATHS.blog)) ? await getMessages("blog") : null;
   const seekers = tools.filter((tool) => tool.audience === "seekers");
   const hiring = tools.filter((tool) => tool.audience === "hiring");
   return (
@@ -174,6 +177,18 @@ export default async function FreeToolsPage() {
         <FrameGap />
         <McpSection t={t.mcp} serverUrl={absoluteUrl(OTTO_JOBS_MCP_PATH, base)} />
         <FrameGap />
+        {blog ? (
+          <>
+            <FramedSection id="blog" labelledBy="blog-title">
+              <h2 id="blog-title" className={H2_CLASSES}>
+                {blog.freeTools.title}
+              </h2>
+              <p className={LEAD_CLASSES}>{text(blog.freeTools.text)}</p>
+              <LatestArticles t={blog} format={format} />
+            </FramedSection>
+            <FrameGap />
+          </>
+        ) : null}
         <FaqSection
           id="free-tools-faq-title"
           title={t.faqTitle}

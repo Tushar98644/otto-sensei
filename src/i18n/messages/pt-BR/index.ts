@@ -24,6 +24,7 @@ import homeClose from "./home-close";
 import interviewEmail from "./interview-email";
 import jobForm from "./job-form";
 import jobMatch from "./job-match";
+import jobPages from "./job-pages";
 import jobPostChecker from "./job-post-checker";
 import jobs from "./jobs";
 import jobsShared from "./jobs-shared";
@@ -86,6 +87,7 @@ const ptBR: Translations = {
   interviewEmail,
   jobForm,
   jobMatch,
+  jobPages,
   jobPostChecker,
   jobs,
   jobsShared,

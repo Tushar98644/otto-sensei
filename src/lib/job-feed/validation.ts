@@ -110,6 +110,7 @@ export const JobFiltersSchema = z.object({
   eligibleOnly: z.boolean().default(false),
   workMode: z.enum(WORK_MODES).nullable().default(null),
   hiring: z.boolean().default(false),
+  startup: z.boolean().default(false),
   near: NearSchema.nullable().default(null),
   area: AreaSchema.nullable().default(null),
 });

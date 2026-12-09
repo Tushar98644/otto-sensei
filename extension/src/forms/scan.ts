@@ -67,14 +67,27 @@ function labelNode(platform: FormPlatform, box: PageNode | null, grouped = false
   const selectors = grouped ? ["legend", ...PLATFORMS[platform].label] : PLATFORMS[platform].label;
   for (const selector of selectors) {
     for (const found of all(box, selector)) {
-      // A label tied to one option ("Yes") names the option, not the question.
+      // A label tied to one option ("Yes"), or wrapped around it, names the option, not the question.
       const target = found.getAttribute("for");
-      if (grouped && found.tagName === "LABEL" && target && box.querySelector(`[id="${target}"]`))
-        continue;
+      const ofOption =
+        (target && box.querySelector(`[id="${target}"]`)) || found.querySelector("input");
+      if (grouped && found.tagName === "LABEL" && ofOption) continue;
       if (cleanLabel(found.textContent ?? "")) return found;
     }
   }
   return null;
+}
+
+// A group of options named by its fieldset or radiogroup ("aria-labelledby"), as Workable's are.
+function groupName(root: PageNode, node: PageNode): string {
+  const group = ancestors(node, 5).find(
+    (up) => up.tagName === "FIELDSET" || attr(up, "role") === "radiogroup",
+  );
+  const ids = group ? attr(group, "aria-labelledby").split(/\s+/).filter(Boolean) : [];
+  return ids
+    .map((id) => cleanLabel(byId(root, id)?.textContent ?? ""))
+    .join(" ")
+    .trim();
 }
 
 function containerLabel(platform: FormPlatform, box: PageNode | null, grouped = false): string {
@@ -158,7 +171,9 @@ function ignored(node: PageNode): boolean {
   const hints = `${attr(node, "id")} ${attr(node, "name")} ${attr(node, "class")}`.toLowerCase();
   if (/recaptcha|captcha|honeypot|iti__search/.test(hints)) return true;
   if (attr(node, "aria-hidden") === "true" && attr(node, "tabindex") === "-1") {
-    return kindOf(node) !== "file" && kindOf(node) !== "checkbox";
+    // Styled radios and checkboxes hide the real input behind their own look (Workable's Yes and No).
+    const kind = kindOf(node);
+    return kind !== "file" && kind !== "checkbox" && kind !== "radio";
   }
   return false;
 }
@@ -179,7 +194,15 @@ export function scanQuestions(platform: FormPlatform, root: PageNode, form: Page
     if (kind === "checkbox" && box?.querySelector("button[data-option]")) continue;
     const name = attr(node, "name");
     const automation = attr(node, "data-automation-id");
-    const hints = [name, attr(node, "id"), automation, box ? attr(box, "data-automation-id") : ""]
+    // Ashby names a system field on its wrapper ("_systemfield_location") and not on the input.
+    const hints = [
+      name,
+      attr(node, "id"),
+      automation,
+      attr(node, "data-testid"),
+      box ? attr(box, "data-automation-id") : "",
+      box ? attr(box, "data-field-path") : "",
+    ]
       .filter(Boolean)
       .join(" ");
     const grouped = kind === "radio" || kind === "checkbox" || kind === "yesno";
@@ -195,10 +218,11 @@ export function scanQuestions(platform: FormPlatform, root: PageNode, form: Page
         continue;
       }
       const questionLabel = labelNode(platform, box, true);
+      const named = groupName(root, node);
       const question: Question = {
         key: groupKey,
         kind,
-        label: cleanLabel(questionLabel?.textContent ?? "") || option,
+        label: named || cleanLabel(questionLabel?.textContent ?? "") || option,
         hints,
         inputType: kind,
         autocomplete: "",

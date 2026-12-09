@@ -62,6 +62,8 @@ export async function footerColumns(locale: Locale): Promise<FooterColumn[]> {
         { href: SEO_PATHS.applicationTracker, label: links.applicationTracker },
         { href: SEO_PATHS.ats, label: links.atsGuides },
         { href: SEO_PATHS.compare, label: links.comparisons },
+        { href: SEO_PATHS.startupJobs, label: links.startupJobs },
+        { href: SEO_PATHS.companies, label: links.companies },
       ],
     },
     {

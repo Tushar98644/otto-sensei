@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jobKey, sameJob } from "./job-key";
+import { jobKey, jobPageUrl, sameJob } from "./job-key";
 
 const WORKDAY =
   "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/US-CA-Remote/Senior-Infrastructure-Security-Engineer---EDA-Clusters_JR2028279";
@@ -45,5 +45,18 @@ describe("sameJob", () => {
     expect(sameJob(job, "https://www.northwind.example/careers/data-engineer")).toBe(false);
     expect(sameJob(job, "https://www.northwind.example/careers")).toBe(false);
     expect(sameJob("not a url", "not a url")).toBe(false);
+  });
+
+  it('keeps a job through "/applications/new" and points an apply step at the job\'s own page', () => {
+    const post =
+      "https://workwithus.pinpointhq.com/en/postings/6fc547ee-7139-41eb-92c8-add28d89e8c5";
+    expect(sameJob(post, `${post}/applications/new`)).toBe(true);
+    expect(jobPageUrl(`${post}/applications/new`)).toBe(post);
+    expect(
+      jobPageUrl("https://urrly.breezy.hr/p/f5c96237341d-junior-software-engineer/apply"),
+    ).toBe("https://urrly.breezy.hr/p/f5c96237341d-junior-software-engineer");
+    expect(jobPageUrl("https://apply.workable.com/huggingface/j/2F83B48969/apply/")).toBe(
+      "https://apply.workable.com/huggingface/j/2F83B48969",
+    );
   });
 });

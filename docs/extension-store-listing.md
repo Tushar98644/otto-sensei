@@ -30,7 +30,7 @@ The match runs on your computer. Checking a post sends nothing anywhere; only Sa
 
 On supported application forms, Fill with Otto fills in the form from your resume and the answers you saved, attaches your resume, and can draft answers to written questions. You check everything and press Submit yourself: Otto never sends an application and never answers self-identification or consent questions. When the company's page thanks you, Otto adds the application to your board.
 
-The badge, the match, the work-rights check and Save are free. Fill with Otto comes with Otto Pro and Max.
+The badge, the match and Save are free. The work-rights check and Fill with Otto come with Otto Pro and Max.
 
 Needs a free Otto Sensei account: the extension opens the connect page when you add it.
 

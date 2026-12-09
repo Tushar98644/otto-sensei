@@ -67,8 +67,10 @@
   color: var(--accent);
   stroke-width: 2.2;
 }
-.cta {
-  align-self: flex-start;
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 32px;
 }
 

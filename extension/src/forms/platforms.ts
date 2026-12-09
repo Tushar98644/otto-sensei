@@ -15,6 +15,8 @@ export function formPlatformOf(url: string): FormPlatform | null {
 type PlatformRules = {
   // Where the form lives; the first that matches wins.
   roots: readonly string[];
+  // Whether a root found by a looser selector is a real form: Workday's security check has inputs too.
+  real?: (root: PageNode) => boolean;
   find?: (root: PageNode) => PageNode | null;
   // An element that holds one question: its label and its control or options.
   isContainer: (node: PageNode) => boolean;
@@ -59,6 +61,9 @@ export const PLATFORMS: Record<FormPlatform, PlatformRules> = {
   },
   workday: {
     roots: ["[data-automation-id='applyFlowPage']", "main", "[role='main']"],
+    real: (found) =>
+      found.getAttribute("data-automation-id") === "applyFlowPage" ||
+      found.querySelector("[data-automation-id^='formField-'], [data-fkit-id]") !== null,
     isContainer: (node) => (node.getAttribute("data-automation-id") ?? "").startsWith("formField-"),
     label: ["label", "legend"],
     submit: ["[data-automation-id='bottom-navigation-next-button']", "button[type='submit']"],
@@ -86,6 +91,7 @@ export function formRoot(platform: FormPlatform, root: PageNode): PageNode | nul
   for (const selector of rules.roots) {
     const found = root.querySelector(selector);
     if (!found || !found.querySelector("input, textarea, select, button")) continue;
+    if (rules.real && !rules.real(found)) continue;
     if (found.querySelector("input[type='password']")) return null;
     return found;
   }

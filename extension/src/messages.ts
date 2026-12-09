@@ -50,6 +50,7 @@ export type Request =
   // The job this tab last showed, kept through its apply steps and sign-in pages.
   | { type: "remember-job"; post: JobPost }
   | { type: "recall-job" }
+  | { type: "top-page" }
   // Opens the small window whose button lets Otto open on every job site.
   | { type: "all-sites" }
   // From that window once the person allowed it; tab is the page they asked from.
@@ -64,6 +65,8 @@ export type State = {
 };
 
 export type RecallReply = { ok: true; post: JobPost | null };
+// The page a frame sits in, for a hiring system's form framed in a company's job page.
+export type TopPageReply = { ok: true; page: { html: string; url: string; title: string } | null };
 
 export type Failure = { ok: false; code: string; message: string };
 

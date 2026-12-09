@@ -23,7 +23,7 @@ describe("the public pages' nav", () => {
     const html = await nav();
     const main = html.slice(html.indexOf('<nav aria-label="Main"'), html.indexOf("</nav>"));
     expect(main).toContain(`href="${ROUTES.howItWorks}">Product<`);
-    expect(main).toContain(`href="${ROUTES.jobsSection}">Jobs<`);
+    expect(main).toContain(`href="${SEO_PATHS.startupJobs}">Jobs<`);
     expect(main).toContain(`href="${SEO_PATHS.freeTools}">Free tools<`);
     expect(main).toContain(`href="${ROUTES.pricing}">Pricing<`);
     expect(html).toMatch(/href="\/login"[^>]*>Sign in</);

@@ -19,7 +19,7 @@ import { robotsAllows } from "./robots";
 
 export const WORKDAY_LIMITS = {
   // Newest first, US jobs, then the other target countries, then the rest, so one giant tenant can't crowd out the others.
-  perBoard: 300,
+  perBoard: 100,
   // Each post is its own request, read only when the job is new or its listing changed.
   postsPerRead: 120,
   readMs: 180_000,

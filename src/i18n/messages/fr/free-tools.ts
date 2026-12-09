@@ -78,8 +78,8 @@ export default {
   chrome: {
     title: "Otto pour Chrome",
     intro: "Otto compare les offres d'emploi à ton CV, sur la page même où tu les lis.",
-    free: "Gratuit : le badge Otto sur chaque offre, la compatibilité des compétences, la vérification du droit de travailler et Enregistrer dans ton tableau.",
-    pro: "Avec {pro} et {max} : Remplir avec Otto, qui remplit les formulaires de candidature à partir de ton CV, et Rédiger avec Otto, qui écrit les réponses à leurs questions.",
+    free: "Gratuit : le badge Otto sur chaque offre, la compatibilité des compétences et Enregistrer dans ton tableau.",
+    pro: "Avec {pro} et {max} : la vérification du droit de travailler, Remplir avec Otto, qui remplit les formulaires de candidature à partir de ton CV, et Rédiger avec Otto, qui écrit les réponses à leurs questions.",
     submit:
       "Otto n'appuie jamais sur Envoyer. Tu vérifies chaque formulaire et tu l'envoies toi-même.",
     account: "Nécessite un compte {brand} gratuit.",
@@ -87,7 +87,7 @@ export default {
     soon: "Bientôt sur le Chrome Web Store.",
     newTab: "(s'ouvre dans un nouvel onglet)",
     summary:
-      "Une extension Chrome qui compare les offres d'emploi à ton CV, sur la page. Le badge, la compatibilité, la vérification du droit de travailler et Enregistrer sont gratuits ; Remplir avec Otto et Rédiger avec Otto viennent avec {pro} et {max}.",
+      "Une extension Chrome qui compare les offres d'emploi à ton CV, sur la page. Le badge, la compatibilité et Enregistrer sont gratuits ; la vérification du droit de travailler, Remplir avec Otto et Rédiger avec Otto viennent avec {pro} et {max}.",
   },
   mcp: {
     title: "Otto Jobs dans Claude et ChatGPT",

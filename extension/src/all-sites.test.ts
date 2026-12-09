@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scoutScript, SCOUT_ID, syncScout } from "./all-sites";
+import { manifestCovers, scoutScript, SCOUT_ID, syncScout } from "./all-sites";
 import type { RegisteredScript } from "./chrome";
 
 const ORIGIN = "https://www.ottosensei.com";
@@ -57,5 +57,33 @@ describe("the every-site scout", () => {
     const never = fakeChrome(false);
     await syncScout(never.api, ORIGIN);
     expect(never.calls).toEqual([]);
+  });
+
+  it("leaves to the manifest's own script only the pages it runs on", () => {
+    expect(
+      manifestCovers("https://jobs.lever.co/acme/6ed76ce8-4156-4b60-b120-403538bd66cd", false),
+    ).toBe(true);
+    expect(manifestCovers("https://apply.workable.com/huggingface/j/2F83B48969/", false)).toBe(
+      true,
+    );
+    expect(manifestCovers("https://www.linkedin.com/jobs/view/4471319619/", false)).toBe(true);
+    expect(manifestCovers("https://in.indeed.com/viewjob?jk=9848b2dc5272bd9c", false)).toBe(true);
+    expect(
+      manifestCovers("https://acme.wd5.myworkdayjobs.com/en-US/Site/job/Remote/Engineer_R1", false),
+    ).toBe(true);
+    // Job sites' other pages are the scout's.
+    expect(
+      manifestCovers("https://jobs.workable.com/view/kXfYPSCgvxV4fR4YZScQ7v/sales", false),
+    ).toBe(false);
+    expect(manifestCovers("https://careers.smartrecruiters.com/Acme", false)).toBe(false);
+    expect(manifestCovers("https://www.naukri.com/mnjuser/profile", false)).toBe(false);
+    // In a frame only Greenhouse's runs.
+    expect(
+      manifestCovers("https://jobs.lever.co/acme/6ed76ce8-4156-4b60-b120-403538bd66cd", true),
+    ).toBe(false);
+    expect(
+      manifestCovers("https://job-boards.greenhouse.io/embed/job_app?for=acme&token=1", true),
+    ).toBe(true);
+    expect(manifestCovers("not a link", false)).toBe(false);
   });
 });

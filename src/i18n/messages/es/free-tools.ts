@@ -79,15 +79,15 @@ export default {
     title: "Otto para Chrome",
     intro:
       "Otto compara las ofertas de empleo con tu currículum, en la misma página donde las lees.",
-    free: "Gratis: la insignia de Otto en cada oferta, la compatibilidad de habilidades, la revisión del permiso de trabajo y Guardar en tu tablero.",
-    pro: "Con {pro} y {max}: Rellenar con Otto, que completa formularios de postulación con tu currículum, y Redactar con Otto, que escribe respuestas a sus preguntas.",
+    free: "Gratis: la insignia de Otto en cada oferta, la compatibilidad de habilidades y Guardar en tu tablero.",
+    pro: "Con {pro} y {max}: la revisión del permiso de trabajo, Rellenar con Otto, que completa formularios de postulación con tu currículum, y Redactar con Otto, que escribe respuestas a sus preguntas.",
     submit: "Otto nunca pulsa Enviar. Tú revisas cada formulario y lo envías.",
     account: "Necesita una cuenta gratis de {brand}.",
     cta: "Añadir a Chrome",
     soon: "Pronto en Chrome Web Store.",
     newTab: "(se abre en una pestaña nueva)",
     summary:
-      "Una extensión de Chrome que compara las ofertas de empleo con tu currículum en la misma página. La insignia, la compatibilidad, la revisión del permiso de trabajo y Guardar son gratis; Rellenar con Otto y Redactar con Otto vienen con {pro} y {max}.",
+      "Una extensión de Chrome que compara las ofertas de empleo con tu currículum en la misma página. La insignia, la compatibilidad y Guardar son gratis; la revisión del permiso de trabajo, Rellenar con Otto y Redactar con Otto vienen con {pro} y {max}.",
   },
   mcp: {
     title: "Otto Jobs en Claude y ChatGPT",

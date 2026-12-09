@@ -41,6 +41,7 @@ const OUTSIDE_LANG = new Set([
   "formats",
   "guides",
   "home",
+  "sitemaps",
 ]);
 
 // App-level metadata routes; files at public/'s root have extensions the matcher in src/proxy.ts already skips.
@@ -53,6 +54,7 @@ const ROOT_FILES = new Set([
   "/sitemap.xml",
   "/llms.txt",
   "/llms-full.txt",
+  "/blog/rss.xml",
 ]);
 
 export type LocaleRoute =

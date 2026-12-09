@@ -62,16 +62,19 @@ export async function requirePublished(path: string): Promise<void> {
   if (!(await isPublished(await getLocale(), path))) notFound();
 }
 
-// pageMetadata in this request's locale, with the languages the page is published in.
-export async function localizedMetadata(
-  options: Omit<PageMetadataOptions, "locale" | "locales">,
-): Promise<Metadata> {
+// pageMetadata in this request's locale, with the languages the page is published in (or its own alone).
+export async function localizedMetadata({
+  ownLanguageOnly = false,
+  ...options
+}: Omit<PageMetadataOptions, "locale" | "locales"> & {
+  ownLanguageOnly?: boolean;
+}): Promise<Metadata> {
   const locale = await getLocale();
   const { brand } = await loadMessages(locale, "common");
   return pageMetadata({
     ...options,
     locale,
-    locales: await publishedLocales(options.path),
+    locales: ownLanguageOnly ? [locale] : await publishedLocales(options.path),
     imageAlt: `${BRAND.name}: ${brand.tagline}`,
   });
 }

@@ -662,6 +662,8 @@ async function scoredOpenings(
   if (filters.hiring)
     conditions.push(sql`exists (select 1 from companies c
       where c.board = l.board and c.company = l.company and c.newest >= ${hiringSince(now)}::int)`);
+  if (filters.startup)
+    conditions.push(sql`exists (select 1 from job_boards b where b.id = l.board and b.startup)`);
   if (query.near) {
     const cities = sql`${intArray(query.near)}::int[]`;
     const area = query.area;
