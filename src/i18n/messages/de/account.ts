@@ -398,9 +398,21 @@ export default {
       failed: "Das hat nicht geklappt",
       tryAgain: "Erneut versuchen",
       connectedAs: "Verbunden als {email}",
-      tryPost:
-        "Probier eine Stellenanzeige auf {sites} oder {last}. Auf jeder anderen Website drück meinen Button in der Symbolleiste.",
-      board: "Dein Board öffnen",
+      steps: [
+        { title: "Öffne eine Stellenanzeige", text: "Ottos Badge zeigt deinen Match von selbst." },
+        {
+          title: "Starte die Bewerbung",
+          text: "Drück auf Mit Otto ausfüllen (Pro). Deine Daten und dein Lebenslauf landen im Formular.",
+        },
+        { title: "Prüfen und senden", text: "Lies jede Antwort und klick selbst auf Absenden." },
+      ],
+      allSites: {
+        title: "Lass Otto auf jeder Jobseite von selbst aufgehen",
+        text: "Ein Klick in einem kleinen Otto-Fenster. Danach erscheint Otto bei Stellenanzeigen auf jeder Website und bleibt sonst still.",
+        button: "Einschalten",
+        on: "Otto geht auf jeder Jobseite von selbst auf.",
+      },
+      matches: "Deine Job-Matches",
       close: "Diesen Tab schließen",
     },
   },

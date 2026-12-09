@@ -1,7 +1,7 @@
 import { EXTENSION_LIMITS } from "@/lib/extension/types";
 import { canonicalJobUrl, jobSiteOf, type JobSite } from "@/lib/extension/urls";
 import { findJsonLdJob } from "@/lib/jobs/jsonld";
-import { all, blockText, oneLine, type Page, type PageNode } from "./dom";
+import { all, attribute, blockText, oneLine, type Page, type PageNode } from "./dom";
 import { SITE_READERS } from "./sites";
 
 export type PostSource = "jsonld" | "page" | "readable" | "selection";
@@ -148,6 +148,40 @@ export function readPost(page: Page): JobPost | null {
 export function readDeclaredPost(page: Page): JobPost | null {
   const ld = readJsonLd(page.root);
   return ld ? finish(jobSiteOf(page.url), page.url, ld, "jsonld") : null;
+}
+
+function readMicrodata(root: PageNode): PostFields | null {
+  const scope = root.querySelector("[itemtype*='JobPosting']");
+  if (!scope) return null;
+  const prop = (name: string) => oneLine(scope.querySelector(`[itemprop='${name}']`)?.textContent);
+  const organization = scope.querySelector("[itemprop='hiringOrganization']");
+  const description = scope.querySelector("[itemprop='description']");
+  return {
+    title: prop("title"),
+    company: oneLine(
+      organization?.querySelector("[itemprop='name']")?.textContent ?? organization?.textContent,
+    ),
+    location: prop("jobLocation"),
+    text: description ? blockText(description) : "",
+  };
+}
+
+// A page Otto found a job on by itself (detect.ts): what it declares, else its title and largest block of text.
+export function readPagePost(page: Page): JobPost | null {
+  const site = jobSiteOf(page.url);
+  const declared = readDeclaredPost(page);
+  if (declared) return declared;
+  const micro = readMicrodata(page.root);
+  const found = micro ? finish(site, page.url, micro, "page") : null;
+  if (found) return found;
+  const readable = readReadable(page.root);
+  const company = attribute(page.root, "meta[property='og:site_name']", "content");
+  return finish(
+    site,
+    page.url,
+    { title: micro?.title || readable.title || page.title, company, text: readable.text },
+    "readable",
+  );
 }
 
 export function postFromSelection(page: Page, selected: string): JobPost | null {

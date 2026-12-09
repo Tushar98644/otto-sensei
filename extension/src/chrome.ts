@@ -10,6 +10,16 @@ export type MessageSender = {
 };
 export type StorageChange = { oldValue?: unknown; newValue?: unknown };
 
+export type RegisteredScript = {
+  id: string;
+  matches?: string[];
+  excludeMatches?: string[];
+  js?: string[];
+  runAt?: "document_start" | "document_end" | "document_idle";
+  allFrames?: boolean;
+  persistAcrossSessions?: boolean;
+};
+
 type Event<Listener> = {
   addListener(listener: Listener): void;
   removeListener(listener: Listener): void;
@@ -35,6 +45,22 @@ export interface ChromeApi {
       ) => boolean | void
     >;
     onInstalled: Event<(details: { reason: string }) => void>;
+    onStartup: Event<() => void>;
+  };
+  permissions: {
+    contains(permissions: { origins: string[] }): Promise<boolean>;
+    request(permissions: { origins: string[] }): Promise<boolean>;
+    onAdded: Event<(permissions: { origins?: string[] }) => void>;
+    onRemoved: Event<(permissions: { origins?: string[] }) => void>;
+  };
+  windows: {
+    create(options: {
+      url: string;
+      type: "popup" | "normal";
+      width: number;
+      height: number;
+      focused?: boolean;
+    }): Promise<unknown>;
   };
   storage: {
     local: StorageArea;
@@ -44,15 +70,18 @@ export interface ChromeApi {
   };
   tabs: {
     create(properties: { url: string; active?: boolean; openerTabId?: number }): Promise<Tab>;
-    sendMessage(tabId: number, message: unknown): Promise<unknown>;
+    sendMessage(tabId: number, message: unknown, options?: { frameId?: number }): Promise<unknown>;
     onRemoved: Event<(tabId: number) => void>;
   };
   action: { onClicked: Event<(tab: Tab) => void> };
   scripting: {
     executeScript(injection: {
-      target: { tabId: number; allFrames?: boolean };
+      target: { tabId: number; allFrames?: boolean; frameIds?: number[] };
       files: string[];
     }): Promise<unknown[]>;
+    registerContentScripts(scripts: RegisteredScript[]): Promise<void>;
+    getRegisteredContentScripts(filter?: { ids?: string[] }): Promise<RegisteredScript[]>;
+    unregisterContentScripts(filter?: { ids?: string[] }): Promise<void>;
   };
 }
 

@@ -217,7 +217,10 @@ describe("t", () => {
       const html = [
         render({ kind: "connect", siteName: "LinkedIn" }, "card"),
         render({ kind: "no-resume", siteName: "LinkedIn" }, "card"),
-        render({ kind: "select", siteName: "LinkedIn", error: t("selectMore") }, "card"),
+        render(
+          { kind: "select", siteName: "LinkedIn", error: t("selectMore"), allSites: false },
+          "card",
+        ),
         render(
           {
             kind: "match",
@@ -240,8 +243,9 @@ describe("t", () => {
             busy: null,
             error: null,
             form: null,
+            allSites: false,
           },
-          "card",
+          "panel",
         ),
         toastHtml({
           kind: "applied",

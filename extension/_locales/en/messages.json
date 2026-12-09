@@ -748,5 +748,26 @@
   },
   "undoFailed": {
     "message": "Otto couldn't undo that."
+  },
+  "allSitesButton": {
+    "message": "Let Otto open on every job site"
+  },
+  "allSitesOffer": {
+    "message": "Otto can open by itself on job posts and application forms on any site."
+  },
+  "allSitesTitle": {
+    "message": "Open Otto on every job site"
+  },
+  "allSitesBody": {
+    "message": "Otto will open by itself on job posts and application forms on any site, not only the big job boards. It reads a page only to see whether it is a job post. Nothing leaves your computer unless you press Save or Fill with Otto."
+  },
+  "allSitesAsk": {
+    "message": "Your browser will ask you to let Otto read sites. You can turn it off at any time in the extension's settings."
+  },
+  "allSitesDone": {
+    "message": "Done. Otto will open by itself on job posts from now on."
+  },
+  "allSitesDenied": {
+    "message": "Nothing changed: Otto still opens on the big job boards. You can allow every site here at any time."
   }
 }

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { EXTENSION_SOURCE, PAGE_SOURCE, readExtensionMessage, readPageMessage } from "./bridge";
+import {
+  EXTENSION_SOURCE,
+  PAGE_SOURCE,
+  readAllSitesMessage,
+  readExtensionMessage,
+  readPageMessage,
+} from "./bridge";
 import { savedPostBoardPath, savedPostFromHash } from "./links";
 
 describe("the connect page's messages", () => {
@@ -24,10 +30,33 @@ describe("the connect page's messages", () => {
       type: "ready",
       version: "0.1.0",
       email: null,
+      allSites: null,
     });
     expect(
       readExtensionMessage({ source: PAGE_SOURCE, type: "connected", email: "a@b.c" }),
     ).toBeNull();
+  });
+
+  it("carries the every-site permission both ways", () => {
+    expect(readPageMessage({ source: PAGE_SOURCE, type: "all-sites" })).toEqual({
+      source: PAGE_SOURCE,
+      type: "all-sites",
+    });
+    expect(
+      readExtensionMessage({
+        source: EXTENSION_SOURCE,
+        type: "ready",
+        version: "0.2.6",
+        email: "a@b.c",
+        allSites: false,
+      }),
+    ).toMatchObject({ allSites: false });
+    const change = { source: EXTENSION_SOURCE, type: "all-sites", granted: true };
+    expect(readAllSitesMessage(change)).toEqual(change);
+    // Kept apart from the connect flow's own messages.
+    expect(readExtensionMessage(change)).toBeNull();
+    expect(readAllSitesMessage({ ...change, granted: "yes" })).toBeNull();
+    expect(readAllSitesMessage({ ...change, source: PAGE_SOURCE })).toBeNull();
   });
 });
 

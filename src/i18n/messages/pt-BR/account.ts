@@ -395,9 +395,21 @@ export default {
       failed: "Não conectou",
       tryAgain: "Tentar de novo",
       connectedAs: "Conectado como {email}",
-      tryPost:
-        "Teste com uma vaga no {sites} ou no {last}. Em qualquer outro site, aperte meu botão na barra de ferramentas.",
-      board: "Abrir seu quadro",
+      steps: [
+        { title: "Abra uma vaga", text: "O selo do Otto mostra sua compatibilidade sozinho." },
+        {
+          title: "Comece a candidatura",
+          text: "Clique em Preencher com o Otto (Pro). Seus dados e seu currículo entram sozinhos.",
+        },
+        { title: "Confira e envie", text: "Leia cada resposta e clique em Enviar você mesmo." },
+      ],
+      allSites: {
+        title: "Deixe o Otto abrir sozinho em qualquer site de vagas",
+        text: "Um clique numa janelinha do Otto. Depois o Otto aparece nas vagas de qualquer site e fica quieto no resto.",
+        button: "Ativar",
+        on: "O Otto abre sozinho em qualquer site de vagas.",
+      },
+      matches: "Ver suas vagas",
       close: "Fechar esta aba",
     },
   },

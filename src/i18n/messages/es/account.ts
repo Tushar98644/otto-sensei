@@ -393,9 +393,21 @@ export default {
       failed: "No se pudo conectar",
       tryAgain: "Intentar de nuevo",
       connectedAs: "Conectado como {email}",
-      tryPost:
-        "Prueba con una oferta en {sites} o {last}. En cualquier otro sitio, presiona mi botón en la barra de herramientas.",
-      board: "Abrir tu tablero",
+      steps: [
+        { title: "Abre una oferta", text: "La insignia de Otto te muestra tu encaje sola." },
+        {
+          title: "Empieza la solicitud",
+          text: "Pulsa Rellenar con Otto (Pro). Tus datos y tu currículum entran solos.",
+        },
+        { title: "Revisa y envía", text: "Lee cada respuesta y pulsa Enviar tú." },
+      ],
+      allSites: {
+        title: "Deja que Otto se abra solo en cualquier web de empleo",
+        text: "Un clic en una ventanita de Otto. Después Otto aparece en las ofertas de cualquier web y no molesta en las demás.",
+        button: "Activar",
+        on: "Otto se abre solo en cualquier web de empleo.",
+      },
+      matches: "Ver tus empleos",
       close: "Cerrar esta pestaña",
     },
   },

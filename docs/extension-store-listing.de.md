@@ -20,7 +20,7 @@ Otto prüft jede Stellenanzeige gegen deinen Lebenslauf, direkt auf der Seite, a
 
 Dann ein Klick: Speichern legt die Stelle mit einer Kopie der Anzeige auf dein Otto-Board, denn Anzeigen verschwinden.
 
-Auf jeder anderen Website drückst du Ottos Button in der Symbolleiste und markierst den Text der Stellenanzeige.
+Damit sich Otto auf Stellenanzeigen und Bewerbungsformularen jeder Website von selbst öffnet, drückst du einmal „Otto auf allen Jobseiten öffnen lassen“ und erlaubst es. Otto liest eine Seite nur, um zu sehen, ob sie eine Stellenanzeige ist. Auf einer Seite, auf der sich Otto nicht öffnet, drückst du Ottos Button in der Symbolleiste und markierst den Text der Stellenanzeige.
 
 Der Abgleich läuft auf deinem Computer. Das Prüfen einer Anzeige sendet nichts irgendwohin; nur Speichern schickt die Stelle an dein Otto-Konto.
 

@@ -6,9 +6,12 @@ describe("the extension's manifest", () => {
     const prod = manifest("prod", "1.2.3");
     expect(prod.permissions).toEqual(["storage", "activeTab", "scripting"]);
     expect(prod.host_permissions).toEqual([...JOB_MATCHES, "https://www.ottosensei.com/*"]);
-    expect(JSON.stringify(prod)).not.toMatch(/<all_urls>|\*:\/\/\*\/\*|https:\/\/\*\/\*/);
+    const { optional_host_permissions: optional, ...required } = prod;
+    expect(JSON.stringify(required)).not.toMatch(/<all_urls>|\*:\/\/\*\/\*|https:\/\/\*\/\*/);
     expect(prod).not.toHaveProperty("key");
     expect(prod.version).toBe("1.2.3");
+    // Every site only when the person asks, and https only.
+    expect(optional).toEqual(["https://*/*"]);
   });
 
   it("runs on LinkedIn's job pages only, and inside Greenhouse frames", () => {

@@ -281,6 +281,14 @@
   width: 100%;
   margin-top: 28px;
 }
+.plan .planBtnMax {
+  color: var(--ink);
+  background: #f3f4f6;
+  box-shadow: inset 0 0 0 1px var(--ink), var(--sh-1);
+}
+.plan .planBtnMax:hover {
+  background: #e9ebee;
+}
 .feats {
   display: flex;
   flex-direction: column;

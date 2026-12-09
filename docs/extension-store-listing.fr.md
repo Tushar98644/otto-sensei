@@ -20,7 +20,7 @@ Ouvre une offre d'emploi sur un site d'emploi ou sur la page carrières d'une en
 
 Ensuite, un clic : Enregistrer ajoute l'offre à ton tableau Otto, avec une copie de l'annonce, car les offres disparaissent.
 
-Sur n'importe quel autre site, appuie sur le bouton Otto dans la barre d'outils et sélectionne le texte de l'offre.
+Pour qu'Otto s'ouvre tout seul sur les offres d'emploi et les formulaires de candidature de n'importe quel site, appuie une fois sur « Laisser Otto s'ouvrir sur tous les sites d'emploi » et autorise-le. Otto ne lit une page que pour voir si c'est une offre d'emploi. Sur une page où Otto ne s'ouvre pas, appuie sur son bouton dans la barre d'outils et sélectionne le texte de l'offre.
 
 La comparaison se fait sur ton ordinateur. Vérifier une offre n'envoie rien nulle part ; seul Enregistrer envoie l'offre à ton compte Otto.
 

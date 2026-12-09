@@ -7,13 +7,27 @@ import { CONNECT_PATH, FILL_UPGRADE_PATH, savedPostBoardPath } from "@/lib/exten
 import type { ExtensionProfile, ExtensionResume } from "@/lib/extension/types";
 import { canonicalJobUrl, jobSiteOf, SITE_NAMES } from "@/lib/extension/urls";
 import { chrome } from "./chrome";
-import { formPlatformOf } from "./forms/platforms";
+import { formPlatformOf, type FormPlatform } from "./forms/platforms";
 import { createFormSession, payFrom, type FormSession } from "./forms/session";
 import { t } from "./i18n";
 import { badgeMatch, type BadgeMatch } from "./match";
-import { isTabMessage, type Request, type SaveReply, type State } from "./messages";
-import type { Page } from "./page/dom";
-import { postFromSelection, readDeclaredPost, readPost, type JobPost } from "./page/post";
+import {
+  isTabMessage,
+  type RecallReply,
+  type Request,
+  type SaveReply,
+  type State,
+} from "./messages";
+import { detectJobPage } from "./page/detect";
+import { oneLine, type Page } from "./page/dom";
+import { sameJob } from "./page/job-key";
+import {
+  postFromSelection,
+  readDeclaredPost,
+  readPagePost,
+  readPost,
+  type JobPost,
+} from "./page/post";
 import { asksForRating } from "./rate";
 import { chosenResume, countSave, readStored, writeStored } from "./storage";
 import { mountUi, type UiAction } from "./ui/mount";
@@ -24,6 +38,7 @@ const SCAN_DEBOUNCE_MS = 400;
 const SCAN_GAP_MS = 1_500;
 const URL_POLL_MS = 800;
 const SETTLE_MS = 500;
+const JOB_PAGE_TRIES = 3;
 // Keys only the badge's own look reads: a change to them needs no fresh state.
 const UI_KEYS: ReadonlySet<string> = new Set(["collapsed", "saveCount"]);
 
@@ -94,7 +109,8 @@ async function postFromJobPage(): Promise<JobPost | null> {
   const target = new URL(canonical);
   if (target.origin !== location.origin || target.href === location.href) return null;
   try {
-    const res = await fetch(target.href, { credentials: "omit" });
+    // The site's own cookies, as the page itself would send: some sites challenge a request without them.
+    const res = await fetch(target.href, { credentials: "same-origin" });
     if (!res.ok) return null;
     const doc = new DOMParser().parseFromString(await res.text(), "text/html");
     return readPost({ root: doc.documentElement, url: target.href, title: doc.title });
@@ -113,6 +129,20 @@ function pageSettled(): Promise<void> {
   return loaded.then(() => new Promise((resolve) => window.setTimeout(resolve, SETTLE_MS)));
 }
 
+// A form page on another site that names the job the person came from belongs to it.
+function mentions(title: string): boolean {
+  const wanted = oneLine(title).toLowerCase();
+  return wanted.length > 2 && oneLine(document.body?.textContent).toLowerCase().includes(wanted);
+}
+
+const sameSite = (a: string, b: string) => {
+  try {
+    return new URL(a).origin === new URL(b).origin;
+  } catch {
+    return false;
+  }
+};
+
 function start() {
   const framed = window !== window.top;
   const site = jobSiteOf(location.href);
@@ -127,21 +157,31 @@ function start() {
   // The post a form belongs to when the form's page doesn't show it.
   let formPost: JobPost | null = null;
   let formPostFor = "";
+  let formTries = 0;
   let formShown = false;
+  // The job this tab showed before a reload (an apply step, a sign-in page), from the worker.
+  let recalled: JobPost | null = null;
+  let remembered = "";
+  // On other sites: whether the page is a job post or an application form (detect.ts).
+  let detected = false;
+  let genericForm = false;
   const platform = formPlatformOf(location.href);
-  const session: FormSession | null = platform
-    ? createFormSession({
-        platform,
-        send,
-        post: () => post,
-        resumeId: () =>
-          state?.profile ? (chosenResume(state.profile, state.resumeId)?.id ?? null) : null,
-        changed: () => draw(),
-        reveal: () => {
-          if (mode === "mini" || mode === "answers") mode = "card";
-        },
-      })
-    : null;
+  let session: FormSession | null = null;
+
+  function ensureSession(kind: FormPlatform) {
+    session ??= createFormSession({
+      platform: kind,
+      send,
+      post: () => post,
+      resumeId: () =>
+        state?.profile ? (chosenResume(state.profile, state.resumeId)?.id ?? null) : null,
+      changed: () => draw(),
+      reveal: () => {
+        if (mode === "mini" || mode === "answers") mode = "card";
+      },
+    });
+  }
+  if (platform) ensureSession(platform);
   let key: string | null = null;
   let summoned = false;
   let busy: Busy = null;
@@ -169,8 +209,11 @@ function start() {
   }
 
   function view(): View {
+    const allSites = state?.allSites ?? true;
     if (!post)
-      return summoned ? { kind: "select", siteName, error: selectError } : { kind: "hidden" };
+      return summoned
+        ? { kind: "select", siteName, error: selectError, allSites }
+        : { kind: "hidden" };
     if (!state) return { kind: "hidden" };
     if (!state.connected) return { kind: "connect", siteName };
     const profile = state.profile;
@@ -189,6 +232,7 @@ function start() {
       askRating,
       busy,
       error,
+      allSites,
       form:
         session && (session.present() || session.state.phase !== "idle")
           ? { allowed: profile.access.fill, state: session.state }
@@ -203,12 +247,34 @@ function start() {
   function loadFormPost() {
     const canonical = canonicalJobUrl(location.href) ?? "";
     if (!session || post || formPostFor === canonical || !session.present()) return;
+    if (formTries >= JOB_PAGE_TRIES) return;
     formPostFor = canonical;
+    formTries += 1;
     void postFromJobPage().then((found) => {
-      if (formPostFor !== canonical || !found) return;
-      formPost = found;
-      scan();
+      if (formPostFor !== canonical) return;
+      // A failed read is tried again on a later look, a few times at most.
+      if (!found) formPostFor = "";
+      else formPost = found;
+      if (found) scan();
     });
+  }
+
+  // The job already found stays through its own apply steps and sign-in pages, even when they don't show it.
+  function kept(): JobPost | null {
+    const here = location.href;
+    if (formPost && sameJob(formPost.url, here)) return formPost;
+    if (post && post.source !== "selection" && sameJob(post.url, here)) return post;
+    if (!recalled) return null;
+    if (sameJob(recalled.url, here)) return recalled;
+    return genericForm && sameSite(recalled.url, here) && mentions(recalled.title)
+      ? recalled
+      : null;
+  }
+
+  function remember(found: JobPost) {
+    if (found.source === "selection" || remembered === found.url) return;
+    remembered = found.url;
+    void send({ type: "remember-job", post: found });
   }
 
   function savedRef() {
@@ -236,25 +302,41 @@ function start() {
     }
   }
 
-  function scan() {
-    lastScan = Date.now();
+  // What this page itself shows, on a supported job site or one detect.ts recognises.
+  function ownPost(page: Page): JobPost | null {
     if (onJobSite) {
       // Workday's apply steps reuse the job's address but show a form, not the post.
       const applyStep = platform === "workday" && /\/apply(?:\/|$)/i.test(location.pathname);
-      const own = applyStep ? null : readPost(currentPage());
-      const canonical = canonicalJobUrl(location.href);
-      const found = own ?? (formPost && formPost.url === canonical ? formPost : null);
-      if (found || !summoned) adopt(found);
-      else adopt(readDeclaredPost(currentPage()));
-      if (!found) loadFormPost();
-      // A form drawn after the post (Ashby's tab, Workday's next step) brings Fill with Otto in.
-      const form = session?.present() ?? false;
-      if (form !== formShown) {
-        formShown = form;
-        draw();
-      }
-    } else if (summoned && !post) {
-      adopt(readDeclaredPost(currentPage()));
+      return applyStep ? null : readPost(page);
+    }
+    const found = detectJobPage(page, framed);
+    detected = found !== null && found.kind !== "frame";
+    genericForm = found?.kind === "form";
+    if (genericForm && !platform) ensureSession("generic");
+    if (found?.kind === "post") return readPagePost(page);
+    return genericForm ? readDeclaredPost(page) : null;
+  }
+
+  function scan() {
+    lastScan = Date.now();
+    const page = currentPage();
+    const own = ownPost(page);
+    if (own) remember(own);
+    if (!onJobSite && !detected && !summoned) {
+      adopt(own ?? kept());
+      return;
+    }
+    let found = own ?? kept();
+    // A form with no post anywhere: its own title and words stand in, so Fill with Otto is still there.
+    if (!found && genericForm) found = readPagePost(page);
+    if (found || !summoned) adopt(found);
+    else if (!post) adopt(readDeclaredPost(page));
+    if (!found) loadFormPost();
+    // A form drawn after the post (Ashby's tab, Workday's next step) brings Fill with Otto in.
+    const form = session?.present() ?? false;
+    if (form !== formShown) {
+      formShown = form;
+      draw();
     }
   }
 
@@ -384,6 +466,8 @@ function start() {
         askRating = false;
         void send({ type: "rate" });
         return draw();
+      case "all-sites":
+        return void send({ type: "all-sites" });
       case "rate-dismiss":
         askRating = false;
         return draw();
@@ -396,7 +480,8 @@ function start() {
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (!isTabMessage(message)) return false;
-    if (framed && onJobSite && !post) return false;
+    // A frame answers the toolbar only for a post it shows; the page itself does the rest.
+    if (framed && !post) return false;
     if (!post && !summoned) {
       summoned = true;
       mode = "card";
@@ -420,6 +505,10 @@ function start() {
     void loadState();
   });
   scan();
+  void send<RecallReply>({ type: "recall-job" }).then((reply) => {
+    recalled = reply?.post ?? null;
+    if (recalled && !post) scan();
+  });
   // After the page's own scripts take over the document, so Otto isn't part of what they hydrate.
   void pageSettled().then(() => {
     settled = true;
@@ -427,18 +516,23 @@ function start() {
     draw();
   });
 
-  if (onJobSite) {
-    new MutationObserver(schedule).observe(document, {
-      childList: true,
-      subtree: true,
-      characterData: true,
-    });
-    window.setInterval(() => {
-      if (location.href === lastUrl) return;
-      lastUrl = location.href;
-      schedule();
-    }, URL_POLL_MS);
-  }
+  // Single-page sites: job sites are watched for good; other pages Otto was brought into follow their own navigation.
+  new MutationObserver(schedule).observe(document, {
+    childList: true,
+    subtree: true,
+    characterData: onJobSite,
+  });
+  const moved = () => {
+    if (location.href === lastUrl) return;
+    lastUrl = location.href;
+    schedule();
+  };
+  if (onJobSite) window.setInterval(moved, URL_POLL_MS);
+  (window as unknown as { navigation?: EventTarget }).navigation?.addEventListener(
+    "navigatesuccess",
+    moved,
+  );
+  window.addEventListener("popstate", moved);
 }
 
 const flags = window as unknown as Record<string, boolean>;

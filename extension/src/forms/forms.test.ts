@@ -4,6 +4,7 @@ import { pageFromHtml } from "../testing/mini-dom";
 import { formOf, profile } from "./fixture-profile";
 import { leftEmpty, planForm, pickOption, placeKey, type Planned } from "./plan";
 import { confirmation, formPlatformOf, formRoot } from "./platforms";
+import { scanQuestions } from "./scan";
 
 const GREENHOUSE = "https://job-boards.greenhouse.io/discord/jobs/8945798002";
 const EMBED = "https://job-boards.greenhouse.io/embed/job_app?for=discord&token=8945798002";
@@ -339,5 +340,33 @@ describe("a sent application", () => {
       ASHBY,
     ).root;
     expect(confirmation("ashby", ASHBY, ashbyDone, true)).toBe(true);
+  });
+});
+
+describe("forms on other sites and Workday's first steps", () => {
+  const read = (file: string) =>
+    readFileSync(new URL(`../../fixtures/${file}`, import.meta.url), "utf8");
+
+  it("fills a company's own application form from the resume", () => {
+    const page = pageFromHtml(
+      read("auto/apply-form.html"),
+      "https://www.northwind.example/careers/senior-full-stack-engineer/apply",
+    );
+    expect(formPlatformOf(page.url)).toBeNull();
+    const form = formRoot("generic", page.root);
+    expect(form?.getAttribute("id")).toBe("apply");
+    const items = planForm(scanQuestions("generic", page.root, form!), profile(), POST);
+    const status = (label: string) => outcome(items, label);
+    expect(status("First name")).toMatch(/^fill /);
+    expect(status("Email")).toMatch(/^fill .+@/);
+    expect(status("Resume/CV")).toBe("fill file");
+    expect(status("Why do you want")).toBe("draft");
+  });
+
+  it("offers Fill on Workday's resume upload, never on its sign-in", () => {
+    const signIn = pageFromHtml(read("forms/workday-signin.html"), WORKDAY);
+    expect(formRoot("workday", signIn.root)).toBeNull();
+    const upload = pageFromHtml(read("forms/workday-autofill.html"), WORKDAY);
+    expect(formRoot("workday", upload.root)).not.toBeNull();
   });
 });

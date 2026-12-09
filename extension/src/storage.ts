@@ -10,6 +10,8 @@ export type Stored = {
   resumeId: string | null;
   collapsed: boolean;
   saveCount: number;
+  // Mirrors the optional every-site permission, so open pages hear when it changes.
+  allSites: boolean;
 };
 
 const KEYS: (keyof Stored)[] = [
@@ -20,6 +22,7 @@ const KEYS: (keyof Stored)[] = [
   "resumeId",
   "collapsed",
   "saveCount",
+  "allSites",
 ];
 
 export async function readStored(): Promise<Stored> {
@@ -32,6 +35,7 @@ export async function readStored(): Promise<Stored> {
     resumeId: typeof raw.resumeId === "string" ? raw.resumeId : null,
     collapsed: raw.collapsed === true,
     saveCount: typeof raw.saveCount === "number" ? raw.saveCount : 0,
+    allSites: raw.allSites === true,
   };
 }
 

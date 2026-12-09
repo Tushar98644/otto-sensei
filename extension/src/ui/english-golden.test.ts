@@ -151,6 +151,7 @@ function view(overrides: Partial<MatchView> = {}): MatchView {
     busy: null,
     error: null,
     form: null,
+    allSites: true,
     ...overrides,
   };
 }
@@ -165,8 +166,11 @@ function renderAll() {
       render({ kind: "connect", siteName: "LinkedIn" }, "mini"),
       render({ kind: "loading", siteName: "LinkedIn" }, "card"),
       render({ kind: "no-resume", siteName: "LinkedIn" }, "card"),
-      render({ kind: "select", siteName: "example.com", error: null }, "card"),
-      render({ kind: "select", siteName: "example.com", error: "Too short." }, "card"),
+      render({ kind: "select", siteName: "example.com", error: null, allSites: true }, "card"),
+      render(
+        { kind: "select", siteName: "example.com", error: "Too short.", allSites: true },
+        "card",
+      ),
     ],
     match: modes.map((mode) => render(view(), mode)),
     saved: render(view({ saved: true, error: null }), "card"),
@@ -321,5 +325,17 @@ const withoutDrawings = (value: unknown) =>
 describe("the badge in English", () => {
   it("draws exactly what it drew before languages", async () => {
     await expect(withoutDrawings(renderAll())).toMatchFileSnapshot(GOLDEN);
+  });
+});
+
+describe("the every-site offer", () => {
+  it("shows on the toolbar card and in the panel only until the person allows it", () => {
+    const select = (allSites: boolean) =>
+      render({ kind: "select", siteName: "example.com", error: null, allSites }, "card");
+    expect(select(false)).toContain('data-action="all-sites"');
+    expect(select(false)).toContain("Let Otto open on every job site");
+    expect(select(true)).not.toContain("all-sites");
+    expect(render(view({ allSites: false }), "panel")).toContain('data-action="all-sites"');
+    expect(render(view({ allSites: false }), "card")).not.toContain("all-sites");
   });
 });

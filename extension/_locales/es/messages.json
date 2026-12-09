@@ -731,5 +731,26 @@
   },
   "undoFailed": {
     "message": "Otto no pudo deshacer eso."
+  },
+  "allSitesButton": {
+    "message": "Deja que Otto se abra en todas las webs de empleo"
+  },
+  "allSitesOffer": {
+    "message": "Otto puede abrirse solo en ofertas de empleo y formularios de solicitud de cualquier web."
+  },
+  "allSitesTitle": {
+    "message": "Abrir Otto en todas las webs de empleo"
+  },
+  "allSitesBody": {
+    "message": "Otto se abrirá solo en ofertas de empleo y formularios de solicitud de cualquier web, no solo en los grandes portales. Solo lee una página para ver si es una oferta de empleo. Nada sale de tu ordenador salvo que pulses Guardar o Rellenar con Otto."
+  },
+  "allSitesAsk": {
+    "message": "Tu navegador te pedirá que dejes a Otto leer las webs. Puedes desactivarlo cuando quieras en los ajustes de la extensión."
+  },
+  "allSitesDone": {
+    "message": "Listo. A partir de ahora Otto se abrirá solo en las ofertas de empleo."
+  },
+  "allSitesDenied": {
+    "message": "No ha cambiado nada: Otto sigue abriéndose en los grandes portales de empleo. Puedes permitir todas las webs aquí cuando quieras."
   }
 }

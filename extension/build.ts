@@ -17,7 +17,7 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const VERSION = (
   JSON.parse(readFileSync(path.join(ROOT, "version.json"), "utf8")) as { version: string }
 ).version;
-const ENTRIES = ["background", "content", "bridge"].map((name) =>
+const ENTRIES = ["background", "content", "bridge", "scout", "permission"].map((name) =>
   path.join(ROOT, "src", `${name}.ts`),
 );
 
@@ -56,6 +56,7 @@ async function build(target: BuildTarget): Promise<string> {
     path.join(out, "manifest.json"),
     `${JSON.stringify(manifest(target, VERSION, originFor(target)), null, 2)}\n`,
   );
+  writeFileSync(path.join(out, "permission.html"), PERMISSION_HTML);
   cpSync(path.join(ROOT, "_locales"), path.join(out, "_locales"), { recursive: true });
   cpSync(path.join(ROOT, "store", "icons"), path.join(out, "icons"), {
     recursive: true,
@@ -67,6 +68,19 @@ async function build(target: BuildTarget): Promise<string> {
   console.log(`${target}: ${out} (${sizes.join(", ")})`);
   return out;
 }
+
+// The window behind "Let Otto open on every job site"; permission.ts fills in the words.
+const PERMISSION_HTML = `<!doctype html>
+<html><head><meta charset="utf-8"><title>Otto</title><style>
+body{margin:0;font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#12241d;background:#fbfcfa}
+main{max-width:380px;margin:0 auto;padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+img{width:48px;height:48px}h1{font-size:19px;line-height:1.3;margin:0}p{margin:0;color:#475850}
+button{font:inherit;font-weight:600;color:#fff;background:#0e3b2e;border:0;border-radius:999px;padding:11px 18px;cursor:pointer}
+button:hover{background:#165140}button:disabled{opacity:.6;cursor:default}#status{color:#12241d;font-weight:500}
+</style></head><body><main>
+<img src="icons/48.png" alt=""><h1 id="title"></h1><p id="body"></p><button id="allow" type="button"></button><p id="ask"></p><p id="status" role="status"></p>
+</main><script src="permission.js"></script></body></html>
+`;
 
 type Store = "chrome" | "edge";
 

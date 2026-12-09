@@ -1,11 +1,16 @@
-import { EXTENSION_SOURCE, readPageMessage, type ExtensionMessage } from "@/lib/extension/bridge";
+import {
+  EXTENSION_SOURCE,
+  readPageMessage,
+  type AllSitesMessage,
+  type ExtensionMessage,
+} from "@/lib/extension/bridge";
 import { CONNECT_PATH } from "@/lib/extension/links";
 import { chrome } from "./chrome";
 import { OTTO_ORIGIN } from "./config";
 import type { ConnectReply, State } from "./messages";
 
 // Runs on Otto's own site only. It hands the connect page's token to the worker, and nothing else.
-function reply(message: ExtensionMessage) {
+function reply(message: ExtensionMessage | AllSitesMessage) {
   window.postMessage(message, OTTO_ORIGIN);
 }
 
@@ -18,6 +23,7 @@ async function ready() {
     type: "ready",
     version: chrome.runtime.getManifest().version,
     email: state.connected ? (state.profile?.email ?? null) : null,
+    allSites: state.allSites,
   });
 }
 
@@ -47,6 +53,13 @@ if (location.origin === OTTO_ORIGIN) {
     const message = readPageMessage(event.data);
     if (message?.type === "hello") void ready();
     else if (message?.type === "token") void connect(message.token, message.expiresAt);
+    else if (message?.type === "all-sites") void chrome.runtime.sendMessage({ type: "all-sites" });
+  });
+  // The worker mirrors the every-site permission into storage; the connect page hears each change.
+  chrome.storage.onChanged.addListener((changes, area) => {
+    const change = changes.allSites;
+    if (area !== "local" || !change || location.pathname !== CONNECT_PATH) return;
+    reply({ source: EXTENSION_SOURCE, type: "all-sites", granted: change.newValue === true });
   });
   if (location.pathname === CONNECT_PATH) void ready();
 }

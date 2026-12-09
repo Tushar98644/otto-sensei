@@ -372,9 +372,21 @@ export default {
       failed: "That didn't connect",
       tryAgain: "Try again",
       connectedAs: "Connected as {email}",
-      tryPost:
-        "Try a post on {sites} or {last}. On any other site, press my button in the toolbar.",
-      board: "Open your board",
+      steps: [
+        { title: "Open a job post", text: "Otto's badge shows your match by itself." },
+        {
+          title: "Start the application",
+          text: "Press Fill with Otto (Pro). Your details and resume go in.",
+        },
+        { title: "Check and send", text: "Read every answer, then press Submit yourself." },
+      ],
+      allSites: {
+        title: "Let Otto open by itself on every job site",
+        text: "One click in a small Otto window. Then Otto shows up on job posts on any site, and stays quiet everywhere else.",
+        button: "Turn it on",
+        on: "Otto opens by itself on every job site.",
+      },
+      matches: "See your job matches",
       close: "Close this tab",
     },
   },

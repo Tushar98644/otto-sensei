@@ -12,7 +12,7 @@ export default async function ExtensionConnectPage() {
   const { extension } = await getMessages("account");
   return (
     <div className="container-page flex justify-center py-16 sm:py-24">
-      <div className="w-full max-w-xl">
+      <div className="w-full max-w-3xl">
         <ConnectPage words={extension.connect} />
       </div>
     </div>

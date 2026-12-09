@@ -216,7 +216,12 @@ export async function HomePricing() {
               {view.cta ? (
                 <IntentLink
                   href={view.cta.href}
-                  className={cn(ui.btn, view.cta.primary ? ui.btnPri : ui.btnGhost, s.planBtn)}
+                  className={cn(
+                    ui.btn,
+                    view.cta.primary ? ui.btnPri : ui.btnGhost,
+                    s.planBtn,
+                    view.plan === "max" && s.planBtnMax,
+                  )}
                 >
                   {view.cta.label}
                 </IntentLink>

@@ -33,6 +33,8 @@ export type MatchView = {
   error: string | null;
   // On an application form Otto can fill.
   form: FormPanel | null;
+  // Otto already opens by itself on every job site; otherwise the panel offers it.
+  allSites: boolean;
 };
 
 export type View =
@@ -40,7 +42,7 @@ export type View =
   | { kind: "connect"; siteName: string }
   | { kind: "loading"; siteName: string }
   | { kind: "no-resume"; siteName: string }
-  | { kind: "select"; siteName: string; error: string | null }
+  | { kind: "select"; siteName: string; error: string | null; allSites: boolean }
   | MatchView;
 
 const MAX_SEGMENTS = 14;
@@ -202,7 +204,7 @@ function details(view: MatchView): string {
     ${picker}
     ${rows ? `<section><p class="eyebrow">${t("skillsHeading")}</p><ul class="rows">${rows}</ul></section>` : ""}
     ${findings ? `<section><p class="eyebrow">${t("canYouTakeIt")}</p><ul class="rows">${findings}</ul></section>` : ""}
-    <div class="foot"><button class="link-btn" data-action="otto">${t("openOtto")}</button><button class="link-btn" data-action="disconnect">${t("disconnect")}</button></div>
+    ${allSitesOffer(view.allSites)}<div class="foot"><button class="link-btn" data-action="otto">${t("openOtto")}</button><button class="link-btn" data-action="disconnect">${t("disconnect")}</button></div>
   </div>`;
 }
 
@@ -237,10 +239,16 @@ function matchCard(view: MatchView, mode: Mode): string {
   </section>`;
 }
 
-function simpleCard(meta: string, message: string, buttons: string, extra = ""): string {
+function simpleCard(
+  meta: string,
+  message: string,
+  buttons: string,
+  extra = "",
+  after = "",
+): string {
   return `<section class="card" role="region" aria-label="${t("panelLabel")}">
     ${head(meta, "card")}
-    <div class="body"><p class="message">${message}</p>${extra}<div class="actions">${buttons}</div></div>
+    <div class="body"><p class="message">${message}</p>${extra}<div class="actions">${buttons}</div>${after}</div>
   </section>`;
 }
 
@@ -253,6 +261,12 @@ function answersCard(view: MatchView, form: FormPanel): string {
     ${head(t("savedAnswersMeta"), "card")}
     <div class="details">${answersBody(form.state)}</div>
   </section>`;
+}
+
+// On a page Otto didn't open on by itself: one press to open on every job site from now on.
+function allSitesOffer(granted: boolean): string {
+  if (granted) return "";
+  return `<p class="offer">${t("allSitesOffer")} <button class="link-btn" data-action="all-sites">${t("allSitesButton")}</button></p>`;
 }
 
 export function render(view: View, mode: Mode): string {
@@ -286,6 +300,7 @@ export function render(view: View, mode: Mode): string {
         t("cantFindPost"),
         `<button class="btn primary" data-action="use-selection">${t("useSelection")}</button><button class="btn secondary" data-action="close">${t("notNow")}</button>`,
         view.error ? `<p class="note error" role="alert">${esc(view.error)}</p>` : "",
+        allSitesOffer(view.allSites),
       );
     case "match":
       return matchCard(view, mode);

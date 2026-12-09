@@ -48,6 +48,7 @@ function view(overrides: Partial<MatchView> = {}): MatchView {
     busy: null,
     error: null,
     form: null,
+    allSites: true,
     ...overrides,
   };
 }

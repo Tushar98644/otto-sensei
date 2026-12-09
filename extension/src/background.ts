@@ -9,6 +9,7 @@ import type {
   SavePostResponse,
 } from "@/lib/extension/types";
 import type { AnswerResult } from "@/lib/ai/types";
+import { ALL_SITES, syncScout } from "./all-sites";
 import { chrome, type MessageSender } from "./chrome";
 import { OTTO_ORIGIN, OTTO_VISIT_TTL_MS, ottoUrl, PENDING_TTL_MS, PROFILE_TTL_MS } from "./config";
 import { t } from "./i18n";
@@ -23,6 +24,7 @@ import type {
   FileReply,
   FillReply,
   Pending,
+  RecallReply,
   Request,
   SaveReply,
   State,
@@ -146,7 +148,12 @@ async function state(): Promise<State> {
   if (connected && (stored.profileAt === null || Date.now() - stored.profileAt > PROFILE_TTL_MS)) {
     void refresh();
   }
-  return { connected, profile: stored.profile, resumeId: stored.resumeId };
+  return {
+    connected,
+    profile: stored.profile,
+    resumeId: stored.resumeId,
+    allSites: await chrome.permissions.contains({ origins: ALL_SITES }),
+  };
 }
 
 function fromConnectPage(sender: MessageSender): boolean {
@@ -328,6 +335,85 @@ async function undoApplied(id: string): Promise<{ ok: true } | Failure> {
   return res.ok ? { ok: true } : res;
 }
 
+const jobKey = (tabId: number) => `job:${tabId}`;
+
+// The job a tab last showed, so its apply steps and sign-in pages (often full reloads) keep it.
+async function rememberJob(post: unknown, sender: MessageSender): Promise<void> {
+  const tabId = sender.tab?.id;
+  if (tabId === undefined) return;
+  await chrome.storage.session.set({ [jobKey(tabId)]: { post, at: Date.now() } });
+}
+
+async function recallJob(sender: MessageSender): Promise<RecallReply> {
+  const tabId = sender.tab?.id;
+  if (tabId === undefined) return { ok: true, post: null };
+  const key = jobKey(tabId);
+  const value = (await chrome.storage.session.get(key))[key] as
+    { post: RecallReply["post"]; at: number } | undefined;
+  if (!value || Date.now() - value.at > PENDING_TTL_MS) return { ok: true, post: null };
+  return { ok: true, post: value.post };
+}
+
+// One sync at a time: two at once could register the scout twice.
+let syncing: Promise<boolean> = Promise.resolve(false);
+
+function sync(): Promise<boolean> {
+  syncing = syncing
+    .catch(() => false)
+    .then(() => syncScout(chrome, OTTO_ORIGIN))
+    .then(async (granted) => {
+      await writeStored({ allSites: granted });
+      return granted;
+    });
+  return syncing;
+}
+
+// chrome.permissions.request needs a press inside the extension: a small window with one button.
+async function askAllSites(sender: MessageSender): Promise<void> {
+  const tab = sender.tab?.id;
+  await chrome.windows.create({
+    url: chrome.runtime.getURL(`permission.html${tab === undefined ? "" : `?tab=${tab}`}`),
+    type: "popup",
+    width: 440,
+    height: 420,
+    focused: true,
+  });
+}
+
+function fromPermissionPage(sender: MessageSender): boolean {
+  return (
+    sender.id === chrome.runtime.id &&
+    (sender.url ?? "").startsWith(chrome.runtime.getURL("permission.html"))
+  );
+}
+
+// The page the person asked from gets the scout at once, without a reload.
+async function allSitesReady(tab: number | null, sender: MessageSender): Promise<void> {
+  if (!fromPermissionPage(sender) || !(await sync()) || tab === null) return;
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab, allFrames: true },
+      files: ["scout.js"],
+    });
+  } catch {
+    // The tab closed, or is a page extensions can't run on.
+  }
+}
+
+async function inject(sender: MessageSender): Promise<{ ok: boolean }> {
+  const tabId = sender.tab?.id;
+  if (tabId === undefined || sender.frameId === undefined) return { ok: false };
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId, frameIds: [sender.frameId] },
+      files: ["content.js"],
+    });
+    return { ok: true };
+  } catch {
+    return { ok: false };
+  }
+}
+
 async function disconnect(): Promise<{ ok: true }> {
   await call("/api/extension/session", { method: "DELETE" });
   await clearAccount();
@@ -392,6 +478,19 @@ async function handle(message: Request, sender: MessageSender): Promise<unknown>
       return applied(sender);
     case "undo-applied":
       return undoApplied(message.id);
+    case "inject":
+      return inject(sender);
+    case "remember-job":
+      await rememberJob(message.post, sender);
+      return { ok: true };
+    case "recall-job":
+      return recallJob(sender);
+    case "all-sites":
+      await askAllSites(sender);
+      return { ok: true };
+    case "all-sites-ready":
+      await allSitesReady(message.tab, sender);
+      return { ok: true };
   }
 }
 
@@ -402,12 +501,16 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 chrome.tabs.onRemoved.addListener((tabId) => {
-  void chrome.storage.session.remove(pendingKey(tabId));
+  void chrome.storage.session.remove([pendingKey(tabId), jobKey(tabId)]);
 });
 
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   if (reason === "install") void chrome.tabs.create({ url: ottoUrl(CONNECT_PATH) });
+  void sync();
 });
+chrome.runtime.onStartup.addListener(() => void sync());
+chrome.permissions.onAdded.addListener(() => void sync());
+chrome.permissions.onRemoved.addListener(() => void sync());
 
 // On a job site the badge is already there; anywhere else the button brings Otto in for this tab only.
 chrome.action.onClicked.addListener((tab) => {

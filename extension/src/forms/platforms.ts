@@ -1,9 +1,11 @@
 import { jobSiteOf } from "@/lib/extension/urls";
+import { applicationForm } from "../page/detect";
 import { all, oneLine, type PageNode } from "../page/dom";
 
-// The application forms Fill with Otto works on. LinkedIn's and Naukri's own Easy Apply are never among them.
+// The application forms Fill with Otto knows by site. LinkedIn's and Naukri's own Easy Apply are never among them.
 export const FORM_PLATFORMS = ["greenhouse", "lever", "ashby", "workday"] as const;
-export type FormPlatform = (typeof FORM_PLATFORMS)[number];
+// "generic": any other site's application form that detect.ts finds (a resume upload, name and email).
+export type FormPlatform = (typeof FORM_PLATFORMS)[number] | "generic";
 
 export function formPlatformOf(url: string): FormPlatform | null {
   const site = jobSiteOf(url);
@@ -13,6 +15,7 @@ export function formPlatformOf(url: string): FormPlatform | null {
 type PlatformRules = {
   // Where the form lives; the first that matches wins.
   roots: readonly string[];
+  find?: (root: PageNode) => PageNode | null;
   // An element that holds one question: its label and its control or options.
   isContainer: (node: PageNode) => boolean;
   label: readonly string[];
@@ -61,12 +64,30 @@ export const PLATFORMS: Record<FormPlatform, PlatformRules> = {
     submit: ["[data-automation-id='bottom-navigation-next-button']", "button[type='submit']"],
     confirmedUrl: () => false,
   },
+  generic: {
+    roots: [],
+    find: applicationForm,
+    isContainer: (node) =>
+      node.tagName === "FIELDSET" ||
+      /(?:^|[\s_-])(?:field|form-group|form-field|form-row|question|input-group)(?:$|[\s_-])/i.test(
+        node.getAttribute("class") ?? "",
+      ),
+    label: ["label", "legend", ".label"],
+    submit: ["button[type='submit']", "input[type='submit']"],
+    confirmedUrl: (url) =>
+      /\/(?:thank-?you|thanks|confirmation|success|submitted)\/?$/i.test(url.pathname),
+  },
 };
 
+// Account pages (a password field) are never an application to fill.
 export function formRoot(platform: FormPlatform, root: PageNode): PageNode | null {
-  for (const selector of PLATFORMS[platform].roots) {
+  const rules = PLATFORMS[platform];
+  if (rules.find) return rules.find(root);
+  for (const selector of rules.roots) {
     const found = root.querySelector(selector);
-    if (found && found.querySelector("input, textarea, select, button")) return found;
+    if (!found || !found.querySelector("input, textarea, select, button")) continue;
+    if (found.querySelector("input[type='password']")) return null;
+    return found;
   }
   return null;
 }
@@ -99,6 +120,7 @@ const CONFIRM_SCOPES: Record<FormPlatform, readonly string[]> = {
     "[role='dialog']",
     "main",
   ],
+  generic: ["main", "[role='main']", "body"],
 };
 
 // A sent application: its thank-you address, or (once a submit was pressed) the page saying so in place of the form.

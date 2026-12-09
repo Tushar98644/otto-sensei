@@ -731,5 +731,26 @@
   },
   "undoFailed": {
     "message": "O Otto não conseguiu desfazer isso."
+  },
+  "allSitesButton": {
+    "message": "Deixe o Otto abrir em todos os sites de vagas"
+  },
+  "allSitesOffer": {
+    "message": "O Otto pode abrir sozinho em vagas e formulários de candidatura de qualquer site."
+  },
+  "allSitesTitle": {
+    "message": "Abrir o Otto em todos os sites de vagas"
+  },
+  "allSitesBody": {
+    "message": "O Otto vai abrir sozinho em vagas e formulários de candidatura de qualquer site, não só nos grandes portais. Ele só lê uma página para ver se é uma vaga. Nada sai do seu computador, a não ser que você toque em Salvar ou Preencher com o Otto."
+  },
+  "allSitesAsk": {
+    "message": "Seu navegador vai pedir para você deixar o Otto ler os sites. Você pode desligar isso quando quiser nas configurações da extensão."
+  },
+  "allSitesDone": {
+    "message": "Pronto. De agora em diante o Otto vai abrir sozinho nas vagas."
+  },
+  "allSitesDenied": {
+    "message": "Nada mudou: o Otto continua abrindo nos grandes portais de vagas. Você pode permitir todos os sites aqui quando quiser."
   }
 }

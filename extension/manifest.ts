@@ -26,6 +26,8 @@ export const JOB_MATCHES = [
   "https://apply.workable.com/*",
 ] as const;
 
+export const OPTIONAL_HOSTS = ["https://*/*"];
+
 // Keys that tie a package to Chrome's id or update server; Edge Add-ons takes the package without them.
 export const EDGE_DROPPED_KEYS = ["key", "update_url"] as const;
 
@@ -60,6 +62,8 @@ export function manifest(target: BuildTarget, version: string, origin = ORIGINS[
     background: { service_worker: "background.js" },
     permissions: ["storage", "activeTab", "scripting"],
     host_permissions: [...JOB_MATCHES, `${origin}/*`],
+    // Asked for only when the person presses "Let Otto open on every job site" (extension/src/all-sites.ts).
+    optional_host_permissions: OPTIONAL_HOSTS,
     content_scripts: [
       {
         matches: JOB_MATCHES.filter((match) => !match.includes("greenhouse")),

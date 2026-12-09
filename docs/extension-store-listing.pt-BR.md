@@ -20,7 +20,7 @@ Abra uma vaga em um site de empregos ou na página de carreiras de uma empresa. 
 
 Depois, um clique: Salvar adiciona a vaga ao seu quadro no Otto, com uma cópia do anúncio, porque vagas saem do ar.
 
-Em qualquer outro site, toque no botão do Otto na barra de ferramentas e selecione o texto da vaga.
+Para o Otto abrir sozinho em vagas e formulários de candidatura de qualquer site, toque uma vez em "Deixe o Otto abrir em todos os sites de vagas" e permita. O Otto só lê uma página para ver se é uma vaga. Numa página em que o Otto não abre, toque no botão dele na barra de ferramentas e selecione o texto da vaga.
 
 A comparação roda no seu computador. Analisar uma vaga não envia nada para lugar nenhum; só o Salvar envia a vaga para sua conta do Otto.
 

@@ -1,0 +1,22 @@
+<!-- Synthetic: a company's own application form on a site Otto has no reader for: a resume upload, name and email, a few questions. -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Apply: Senior Full-Stack Engineer · Northwind</title></head>
+<body>
+<header><nav><a href="/">Northwind</a> <a href="/careers">Careers</a></nav>
+<form class="search" action="/search"><input type="search" name="q" aria-label="Search"><button>Search</button></form></header>
+<main>
+  <h1>Apply: Senior Full-Stack Engineer</h1>
+  <form id="apply" action="/careers/senior-full-stack-engineer/apply" method="post">
+    <div class="form-field"><label for="first_name">First name *</label><input type="text" id="first_name" name="first_name" required></div>
+    <div class="form-field"><label for="last_name">Last name *</label><input type="text" id="last_name" name="last_name" required></div>
+    <div class="form-field"><label for="email">Email *</label><input type="email" id="email" name="email" required></div>
+    <div class="form-field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone"></div>
+    <div class="form-field"><label for="resume">Resume/CV *</label><input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required></div>
+    <div class="form-field"><label for="linkedin">LinkedIn profile</label><input type="text" id="linkedin" name="linkedin"></div>
+    <div class="form-field"><label for="why">Why do you want to work at Northwind?</label><textarea id="why" name="why"></textarea></div>
+    <button type="submit">Submit application</button>
+  </form>
+</main>
+</body>
+</html>

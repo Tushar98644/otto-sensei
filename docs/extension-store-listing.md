@@ -24,7 +24,7 @@ Open a job post on a job site or a company's careers page. A small Otto badge ap
 
 Then one click: Save adds the job to your Otto board, with a copy of the post, because posts get taken down.
 
-On any other site, press Otto's button in the toolbar and select the job post's text.
+To have Otto open by itself on job posts and application forms on any site, press "Let Otto open on every job site" once and allow it. Otto reads a page only to see whether it's a job post. On a page where Otto doesn't open, press its button in the toolbar and select the job post's text.
 
 The match runs on your computer. Checking a post sends nothing anywhere; only Save sends the job to your Otto account.
 

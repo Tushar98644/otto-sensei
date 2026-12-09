@@ -6,6 +6,7 @@ import type {
   SavePostResponse,
 } from "@/lib/extension/types";
 import type { FormPlatform } from "./forms/platforms";
+import type { JobPost } from "./page/post";
 
 // A form Otto filled, kept per tab until its thank-you page shows (or it goes stale).
 export type Pending = {
@@ -43,13 +44,26 @@ export type Request =
   | { type: "submitting" }
   | { type: "armed" }
   | { type: "applied" }
-  | { type: "undo-applied"; id: string };
+  | { type: "undo-applied"; id: string }
+  // The scout found a job page: bring the badge into this frame.
+  | { type: "inject" }
+  // The job this tab last showed, kept through its apply steps and sign-in pages.
+  | { type: "remember-job"; post: JobPost }
+  | { type: "recall-job" }
+  // Opens the small window whose button lets Otto open on every job site.
+  | { type: "all-sites" }
+  // From that window once the person allowed it; tab is the page they asked from.
+  | { type: "all-sites-ready"; tab: number | null };
 
 export type State = {
   connected: boolean;
   profile: ExtensionProfile | null;
   resumeId: string | null;
+  // The person let Otto open by itself on job pages on every site.
+  allSites: boolean;
 };
+
+export type RecallReply = { ok: true; post: JobPost | null };
 
 export type Failure = { ok: false; code: string; message: string };
 

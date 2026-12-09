@@ -20,7 +20,7 @@ Abre una oferta de empleo en un sitio de empleo o en la página de empleos de un
 
 Después, un clic: Guardar agrega el empleo a tu tablero de Otto, con una copia de la oferta, porque las ofertas se borran.
 
-En cualquier otro sitio, pulsa el botón de Otto en la barra de herramientas y selecciona el texto de la oferta.
+Para que Otto se abra solo en ofertas de empleo y formularios de solicitud de cualquier web, pulsa una vez «Deja que Otto se abra en todas las webs de empleo» y permítelo. Otto solo lee una página para ver si es una oferta de empleo. En una página donde Otto no se abra, pulsa su botón en la barra de herramientas y selecciona el texto de la oferta.
 
 La comparación se hace en tu computadora. Revisar una oferta no envía nada a ningún lado; solo Guardar envía el empleo a tu cuenta de Otto.
 

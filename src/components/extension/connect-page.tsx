@@ -7,7 +7,6 @@ import { errorMessage } from "@/components/account/errors";
 import { loginHref } from "@/components/account/next-path";
 import { useMe } from "@/components/account/use-me";
 import { Otto } from "@/components/mascot/otto";
-import { OttoNote } from "@/components/mascot/otto-note";
 import { SiteButton, siteButton } from "@/components/site-v2/button";
 import { Icon } from "@/components/site-v2/icons";
 import k from "@/components/site-v2/kit.module.css";
@@ -21,6 +20,7 @@ import { CHROME_STORE_URL } from "@/lib/extension/store";
 import { cn } from "@/lib/utils";
 import {
   PAGE_SOURCE,
+  readAllSitesMessage,
   readExtensionMessage,
   type ExtensionMessage,
   type PageMessage,
@@ -39,7 +39,6 @@ export type ConnectWords = Messages["account"]["extension"]["connect"];
 
 // The bridge script loads with the page, but may answer a moment after it.
 const LOOK_MS = 2_500;
-const SITES = ["LinkedIn", "Naukri", "Indeed", "Greenhouse", "Lever", "Ashby", "Workday"];
 
 function post(message: PageMessage) {
   window.postMessage(message, window.location.origin);
@@ -51,6 +50,7 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
   const { user, loading } = useMe();
   const [step, setStep] = useState<Step>({ kind: "looking" });
   const [attempt, setAttempt] = useState(0);
+  const [allSites, setAllSites] = useState<boolean | null>(null);
   const started = useRef(-1);
 
   async function connect(ready: Extract<ExtensionMessage, { type: "ready" }>) {
@@ -71,8 +71,10 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
   }
 
   const answer = useEffectEvent((message: ExtensionMessage) => {
-    if (message.type === "ready") void connect(message);
-    else if (message.type === "connected") {
+    if (message.type === "ready") {
+      setAllSites(message.allSites);
+      void connect(message);
+    } else if (message.type === "connected") {
       forgetExtensionStatus();
       setStep({ kind: "connected", email: message.email });
     } else setStep({ kind: "failed", message: message.message });
@@ -86,6 +88,8 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
     }
     function onMessage(event: MessageEvent) {
       if (event.source !== window || event.origin !== window.location.origin) return;
+      const sites = readAllSitesMessage(event.data);
+      if (sites) return setAllSites(sites.granted);
       const message = readExtensionMessage(event.data);
       if (message) answer(message);
     }
@@ -120,7 +124,7 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
         ) : step.kind === "connecting" ? (
           <LivePill busy>{words.connecting}</LivePill>
         ) : step.kind === "connected" ? (
-          <ConnectedCard words={words} email={step.email} />
+          <ConnectedCard words={words} email={step.email} allSites={allSites} />
         ) : step.kind === "missing" ? (
           <Alert
             variant="info"
@@ -153,24 +157,60 @@ export function ConnectPage({ words }: { words: ConnectWords }) {
   );
 }
 
-function ConnectedCard({ words, email }: { words: ConnectWords; email: string }) {
+function ConnectedCard({
+  words,
+  email,
+  allSites,
+}: {
+  words: ConnectWords;
+  email: string;
+  allSites: boolean | null;
+}) {
   return (
-    <div className={cn(k.card, "w-full max-w-md gap-5 p-5 text-left shadow-(--sh-2) sm:p-6")}>
-      <LivePill className="self-start">{fmt(words.connectedAs, { email })}</LivePill>
-      <OttoNote
-        size="sm"
-        live={false}
-        message={fmt(words.tryPost, {
-          sites: SITES.slice(0, -1).join(", "),
-          last: SITES.at(-1) ?? "",
-        })}
-      />
-      <div className="flex flex-wrap gap-2">
-        <Link href={ROUTES.dashboardApplications} className={siteButton({ size: "sm" })}>
-          {words.board}
+    <div className={cn(k.card, "w-full max-w-3xl items-center gap-6 p-5 shadow-(--sh-2) sm:p-8")}>
+      <LivePill>{fmt(words.connectedAs, { email })}</LivePill>
+      <ol className="grid w-full gap-3 text-left sm:grid-cols-3">
+        {words.steps.map((step, index) => (
+          <li
+            key={step.title}
+            className="flex flex-col gap-2 rounded-2xl bg-(--surface-2) p-4 sm:p-5"
+          >
+            <span className="flex size-7 items-center justify-center rounded-full bg-(--brand) text-[13px] font-semibold text-white tabular-nums">
+              {index + 1}
+            </span>
+            <span className="text-[15px] font-semibold text-(--ink)">{step.title}</span>
+            <span className="text-sm/relaxed text-pretty text-(--ink-2)">{step.text}</span>
+          </li>
+        ))}
+      </ol>
+      {allSites === false ? (
+        <div className="flex w-full flex-col items-center gap-3 rounded-2xl border border-(--line) p-4 text-center sm:flex-row sm:p-5 sm:text-left">
+          <div className="flex flex-1 flex-col gap-1">
+            <span className="text-[15px] font-semibold text-(--ink)">{words.allSites.title}</span>
+            <span className="text-sm/relaxed text-pretty text-(--ink-2)">
+              {words.allSites.text}
+            </span>
+          </div>
+          <SiteButton
+            variant="ghost"
+            size="sm"
+            onClick={() => post({ source: PAGE_SOURCE, type: "all-sites" })}
+          >
+            {words.allSites.button}
+          </SiteButton>
+        </div>
+      ) : allSites ? (
+        <p className="flex items-center gap-2 text-sm text-(--ink-2)">
+          <Icon name="check" />
+          {words.allSites.on}
+        </p>
+      ) : null}
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link href={ROUTES.dashboardJobs} className={siteButton()}>
+          {words.matches}
           <Icon name="arrow" />
         </Link>
-        <SiteButton variant="quiet" size="sm" onClick={() => window.close()}>
+        <SiteButton variant="quiet" onClick={() => window.close()}>
           {words.close}
         </SiteButton>
       </div>
