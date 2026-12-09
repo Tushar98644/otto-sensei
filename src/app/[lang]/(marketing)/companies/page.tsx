@@ -25,8 +25,8 @@ import { jobRelated } from "../startup-jobs/_components/copy";
 import { Section } from "../startup-jobs/_components/job-parts";
 import { CompanyTable } from "./_components/company-table";
 
-// Read once a day and dropped when the ingest finishes (public-cache.ts), so the page follows.
-export const revalidate = 86400;
+// Rebuilt hourly from the day's cached read (public-cache.ts), so a failed read, as in a build before its migration, never sticks for a day.
+export const revalidate = 3600;
 
 const PATH = SEO_PATHS.companies;
 const LIMITS = { startups: 40, most: 60 } as const;

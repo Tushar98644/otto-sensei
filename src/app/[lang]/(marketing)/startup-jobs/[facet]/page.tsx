@@ -39,8 +39,8 @@ import {
   TallyRows,
 } from "../_components/job-parts";
 
-// Rendered on first visit and kept a day; the ingest drops the cache it reads (public-cache.ts).
-export const revalidate = 86400;
+// Rebuilt hourly from the day's cached read (public-cache.ts), so a failed read, as in a build before its migration, never sticks for a day.
+export const revalidate = 3600;
 
 export function generateStaticParams(): { facet: string }[] {
   return [];
