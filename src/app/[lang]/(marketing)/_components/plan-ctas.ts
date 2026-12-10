@@ -5,7 +5,6 @@ import {
   isTrialing,
   PLAN_ORDER,
   PLANS,
-  PRICES_USD,
   PRO_TRIAL,
   type BillingInterval,
   type PaidPlanId,
@@ -13,7 +12,7 @@ import {
 } from "@/config/plans";
 import { fmt } from "@/i18n/format";
 import type { Format } from "@/i18n/intl";
-import { priceCopy, usd, type PriceCopy, type PricingMessages } from "./price-copy";
+import { priceCopy, type PriceCopy, type PricingMessages } from "./price-copy";
 
 // What the plan cards read; the pricing page hands these to its client islands.
 export type PlanMessages = Pick<PricingMessages, "prices" | "features" | "plans" | "copy">;
@@ -48,21 +47,13 @@ type Words = { t: PlanMessages; format: Format; prices: PriceCopy };
 
 const rank = (plan: PlanId) => PLAN_ORDER.indexOf(plan);
 
+// Only says when a plan can't be bought for the period picked; prices speak for themselves.
 function priceNotes(
-  { t, format, prices }: Words,
-  plan: PaidPlanId,
+  { t }: Words,
   interval: BillingInterval,
   picked: BillingInterval,
   choosing: boolean,
 ): string[] {
-  if (interval === "year") {
-    return [
-      fmt(t.plans.yearlyNote, {
-        perMonth: prices.perMonth(plan),
-        yearly: usd(format, PRICES_USD[plan].month * 12),
-      }),
-    ];
-  }
   return choosing && picked !== interval ? [t.plans.monthlyOnly] : [];
 }
 
@@ -163,18 +154,14 @@ export function planCards({
           : viewer
             ? fmt(t.plans.upgradeTo, { plan: name })
             : fmt(t.plans.get, { plan: name });
-      const notes = card.trial
-        ? []
-        : card.endsTrial
-          ? [prices.endsTrialSentence(plan, card.interval)]
-          : [t.copy[plan].note];
+      const notes = card.endsTrial ? [prices.endsTrialSentence(plan, card.interval)] : [];
       return {
         plan,
         interval: card.interval,
         cta: { href: upgradeHref(plan, card.interval), label, primary: plan === primary },
         manage: false,
         badge: plan === "pro" ? popular : null,
-        notes: [...notes, ...priceNotes(words, plan, card.interval, base, choosing)],
+        notes: [...notes, ...priceNotes(words, card.interval, base, choosing)],
       };
     }
     if (own && viewer) {

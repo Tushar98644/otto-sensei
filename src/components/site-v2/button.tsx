@@ -3,14 +3,15 @@ import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 import k from "./kit.module.css";
 
-// primary: the brand key; ghost: the white key with a ring (the home page's second button); quiet: no fill until hovered.
-export type SiteButtonVariant = "primary" | "ghost" | "quiet";
+// primary: the brand key; ghost: the white key with a ring (the home page's second button); quiet: no fill until hovered; max: the Max plan's dark green.
+export type SiteButtonVariant = "primary" | "ghost" | "quiet" | "max";
 export type SiteButtonSize = "sm" | "md" | "lg";
 
 const VARIANTS: Record<SiteButtonVariant, string> = {
   primary: k.btnPri ?? "",
   ghost: k.btnGhost ?? "",
   quiet: k.btnQuiet ?? "",
+  max: k.btnMax ?? "",
 };
 
 const SIZES: Record<SiteButtonSize, string | undefined> = {

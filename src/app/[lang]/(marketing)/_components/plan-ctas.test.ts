@@ -55,12 +55,12 @@ describe("plan cards for a visitor", () => {
     expect(TRIAL_EMAIL_NOTE).toBe("We'll email you the day before it renews.");
   });
 
-  it("drops the trial on yearly and says what a year works out to", () => {
+  it("drops the trial on yearly, with no notes under the buttons", () => {
     const { pro, max } = cardsFor(null, { trial: true, picked: "year" });
     expect(pro.interval).toBe("year");
     expect(pro.cta).toMatchObject({ href: upgradeHref("pro", "year"), label: "Get Pro" });
-    expect(pro.notes).toContain("About $12 a month, instead of $180 a year paid monthly.");
-    expect(max.notes).toContain("About $23.17 a month, instead of $348 a year paid monthly.");
+    expect(pro.notes).toEqual([]);
+    expect(max.notes).toEqual([]);
   });
 
   it("says when a plan is sold monthly only", () => {

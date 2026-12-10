@@ -106,7 +106,7 @@ export function PlanCard({
           <IntentLink
             href={cta.href}
             className={siteButton({
-              variant: cta.primary ? "primary" : "ghost",
+              variant: planId === "max" ? "max" : cta.primary ? "primary" : "ghost",
               className: "mt-7 w-full",
             })}
           >
