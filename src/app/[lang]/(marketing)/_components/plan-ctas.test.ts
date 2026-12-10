@@ -48,14 +48,10 @@ describe("plan cards for a visitor", () => {
     expect(max.badge).toBeNull();
   });
 
-  it("offers the trial with its price, the reminder email and its own allowance", () => {
+  it("offers the trial with no notes under its button", () => {
     const { pro } = cardsFor(null, { trial: true });
     expect(pro.cta?.label).toBe("Try Pro for 7 days");
-    expect(pro.notes).toEqual([
-      "$1 for 7 days, then $15 a month. Cancel anytime before the trial ends.",
-      TRIAL_EMAIL_NOTE,
-      "10 tailored versions · 15 letters and messages · 50 line fixes during the trial",
-    ]);
+    expect(pro.notes).toEqual([]);
     expect(TRIAL_EMAIL_NOTE).toBe("We'll email you the day before it renews.");
   });
 

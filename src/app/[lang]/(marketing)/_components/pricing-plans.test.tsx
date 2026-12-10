@@ -79,13 +79,12 @@ describe("PricingPlans", () => {
     expect(html).toContain("lg:order-2");
   });
 
-  it("promises the reminder email and shows the trial's allowance under the trial button", () => {
+  it("shows the trial button with no trial notes under it", () => {
     const html = text(renderToStaticMarkup(<PricingPlans {...EN} offer={OFFER} trial />));
     expect(html).toContain("Try Pro for 7 days");
-    expect(html).toContain("We'll email you the day before it renews.");
-    expect(html).toContain(
-      "10 tailored versions · 15 letters and messages · 50 line fixes during the trial",
-    );
+    expect(html).not.toContain("We'll email you the day before it renews.");
+    expect(html).not.toContain("Cancel anytime before the trial ends.");
+    expect(html).not.toContain("during the trial");
   });
 
   it("shows someone on the Pro trial their plan, and only Max to buy", () => {

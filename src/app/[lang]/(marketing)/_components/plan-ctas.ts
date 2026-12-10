@@ -14,7 +14,6 @@ import {
 import { fmt } from "@/i18n/format";
 import type { Format } from "@/i18n/intl";
 import { priceCopy, usd, type PriceCopy, type PricingMessages } from "./price-copy";
-import { quotaLine } from "./plan-features";
 
 // What the plan cards read; the pricing page hands these to its client islands.
 export type PlanMessages = Pick<PricingMessages, "prices" | "features" | "plans" | "copy">;
@@ -165,11 +164,7 @@ export function planCards({
             ? fmt(t.plans.upgradeTo, { plan: name })
             : fmt(t.plans.get, { plan: name });
       const notes = card.trial
-        ? [
-            prices.trialSentence(),
-            t.plans.trialEmail,
-            quotaLine(t, format, PRO_TRIAL.plan, "trial"),
-          ]
+        ? []
         : card.endsTrial
           ? [prices.endsTrialSentence(plan, card.interval)]
           : [t.copy[plan].note];
