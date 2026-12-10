@@ -44,7 +44,11 @@ export const howToFindStartupJobs: BlogArticle = {
           head: ["Hiring software", "Job pages live at", "Example search"],
           rows: [
             ["Ashby", "jobs.ashbyhq.com", "site:jobs.ashbyhq.com “founding engineer”"],
-            ["Greenhouse", "job-boards.greenhouse.io", "site:job-boards.greenhouse.io “product designer” remote"],
+            [
+              "Greenhouse",
+              "job-boards.greenhouse.io",
+              "site:job-boards.greenhouse.io “product designer” remote",
+            ],
             ["Lever", "jobs.lever.co", "site:jobs.lever.co “account executive” “Series A”"],
           ],
         },
@@ -55,6 +59,10 @@ export const howToFindStartupJobs: BlogArticle = {
         {
           type: "p",
           text: `This is also where Otto looks: it reads open jobs from employers' own career sites, lists the startup ones on its [startup jobs page](${SEO_PATHS.startupJobs}) by role, city and remote, and ranks them against your resume. A free account shows your ${FREE_JOB_MATCHES} closest matches, and ${PLANS.pro.name} shows every match. On ${PLANS.pro.name}, Otto's Chrome extension fills Greenhouse, Lever, Ashby and Workday application forms from your resume and saved answers, and you press Submit yourself. See [pricing](/pricing).`,
+        },
+        {
+          type: "p",
+          text: `To see which roles, cities and startups are hiring the most right now, read Otto's [startup hiring report](${SEO_PATHS.hiringReport}), counted every day from the same startup job boards.`,
         },
       ],
     },

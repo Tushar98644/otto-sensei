@@ -31,6 +31,7 @@ export default {
       blog: "Blog",
       startupJobs: "Startup jobs",
       companies: "Companies hiring",
+      hiringReport: "Startup hiring report",
       privacy: "Privacy",
       terms: "Terms",
       refunds: "Refunds",

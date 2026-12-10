@@ -23,6 +23,7 @@ export const SEO_PATHS = {
   blog: "/blog",
   startupJobs: "/startup-jobs",
   companies: "/companies",
+  hiringReport: "/startup-hiring-report",
   llms: "/llms.txt",
   llmsFull: "/llms-full.txt",
 } as const;
@@ -60,6 +61,9 @@ export function examplePath(slug: string): string {
 export function blogPath(slug: string): string {
   return `${SEO_PATHS.blog}/${slug}`;
 }
+
+// The hiring report's tables as CSV, served beside the page in English only.
+export const HIRING_REPORT_CSV_PATH = "/startup-hiring-report/data.csv";
 
 export const startupFacetPath = (slug: string): string => `${SEO_PATHS.startupJobs}/${slug}`;
 

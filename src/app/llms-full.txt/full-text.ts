@@ -62,7 +62,7 @@ import {
   payAmountPage,
   SALARY_CALCULATOR_PAGE,
 } from "@/lib/seo-pages/pages";
-import { SEO_PAGES_UPDATED } from "@/lib/seo-pages/paths";
+import { SEO_PAGES_UPDATED, SEO_PATHS } from "@/lib/seo-pages/paths";
 import { homeFaq } from "../[lang]/(marketing)/_components/faq";
 import type { FaqItem } from "../[lang]/(marketing)/_components/faq-list";
 import type { FeatureContent } from "../[lang]/(marketing)/_components/feature-page";
@@ -380,6 +380,20 @@ function blogLines(base: string): string[] {
   ];
 }
 
+// The hiring report's method; its numbers change every day, so this static file links the page for them.
+function hiringReportLines(base: string): string[] {
+  const t = englishMessages().hiringReport;
+  const keys = ["source", "startup", "window", "dedupe", "fields", "limits"] as const;
+  return [
+    ...pageHeader(t.crumb, SEO_PATHS.hiringReport, base),
+    t.meta.descriptionNone,
+    "",
+    `### ${t.method.title}`,
+    "",
+    ...keys.flatMap((key) => [`${t.method[key].title}: ${t.method[key].text}`, ""]),
+  ];
+}
+
 // One short block per pay amount page: its answer and every pay period, before tax.
 function payAmountLines(base: string): string[] {
   if (!isServed(SALARY_CALCULATOR_PAGE)) return [];
@@ -423,6 +437,7 @@ export function llmsFullTxt(base: string, offer: BillingOffer): string {
     ...atsLines(base),
     ...compareLines(base),
     ...blogLines(base),
+    ...hiringReportLines(base),
     "## Policies",
     "",
     ...LEGAL_LINKS.map((link) => linkLine(link, base)),

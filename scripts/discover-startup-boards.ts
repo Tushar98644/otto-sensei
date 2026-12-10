@@ -377,15 +377,23 @@ async function ycCompanies(): Promise<{ hiring: YcCompany[]; rest: YcCompany[] }
   };
 }
 
-const CC_CRAWLS = ["CC-MAIN-2026-47", "CC-MAIN-2026-43"];
+const CC_CRAWLS = [
+  "CC-MAIN-2026-47",
+  "CC-MAIN-2026-43",
+  "CC-MAIN-2026-39",
+  "CC-MAIN-2026-34",
+  "CC-MAIN-2026-30",
+  "CC-MAIN-2026-25",
+];
 const CC_HOSTS: Record<string, Ats> = {
   "jobs.ashbyhq.com": "ashby",
   "boards.greenhouse.io": "greenhouse",
   "job-boards.greenhouse.io": "greenhouse",
   "jobs.lever.co": "lever",
+  "apply.workable.com": "workable",
 };
 const CC_PREFIX =
-  /^(com,ashbyhq,jobs|io,greenhouse,boards|io,greenhouse,job-boards|co,lever,jobs)\)\//;
+  /^(com,ashbyhq,jobs|io,greenhouse,boards|io,greenhouse,job-boards|co,lever,jobs|com,workable,apply)\)\//;
 const CC_DATA = "https://data.commoncrawl.org/cc-index/collections";
 
 // Common Crawl's URL index, read from its files: cluster.idx says which compressed blocks hold the board hosts,
@@ -490,7 +498,7 @@ function commonCrawlTokens(): Map<string, { ats: Ats; token: string; seen: numbe
       if (ats !== "ashby") token = token.toLowerCase();
       const key = keyOf(ats, token);
       const entry = out.get(key) ?? { ats, token, seen: new Set<string>() };
-      const job = parts[1] === "jobs" ? parts[2] : parts[1];
+      const job = parts[1] === "jobs" || parts[1] === "j" ? parts[2] : parts[1];
       if (job && job !== "application") entry.seen.add(job);
       out.set(key, entry);
     }

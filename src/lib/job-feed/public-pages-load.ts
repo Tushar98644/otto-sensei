@@ -1,6 +1,7 @@
 import { getDb } from "@/db/client";
 import { cityById } from "@/lib/geo/cities";
 import { log } from "@/lib/log";
+import { hiringReport, type HiringReport } from "./hiring-report";
 import { cachedForDay } from "./public-cache";
 import {
   companyDetail,
@@ -65,6 +66,13 @@ export const loadStartupHub = () =>
 
 export const loadStartupSlice = (facet: FacetKey) =>
   safely("jobs.startup_facet_failed", () => dailySlice(facet));
+
+const dailyReport = cachedForDay("hiring-report", async (): Promise<Dated<HiringReport>> => {
+  const now = Date.now();
+  return { ...(await hiringReport(await getDb(), now)), builtAt: now };
+});
+
+export const loadHiringReport = () => safely("jobs.hiring_report_failed", () => dailyReport());
 
 export const loadCompanies = () => safely("jobs.companies_failed", () => dailyCompanies());
 

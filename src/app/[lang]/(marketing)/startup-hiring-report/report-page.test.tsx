@@ -1,0 +1,158 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getDb } from "@/db/client";
+import { setRootLang } from "@/i18n/testing";
+import { resetDb } from "@/lib/auth/test-helpers";
+import { saveJobs, syncBoards } from "@/lib/job-feed/store";
+import type { RawJob } from "@/lib/job-feed/parsers";
+import { reportMonth } from "@/lib/seo-pages/hiring-report";
+import { absoluteUrl } from "@/lib/seo/urls";
+import { GET as startupSitemap } from "../../../sitemaps/startup-jobs.xml/route";
+import StartupJobsPage from "../startup-jobs/page";
+import { GET as reportCsv } from "./data.csv/route";
+import HiringReportLayout from "./layout";
+import HiringReportPage, { generateMetadata } from "./page";
+
+// unstable_cache needs Next's server; here every call reads the database.
+vi.mock("@/lib/job-feed/public-cache", () => ({
+  cachedForDay: <Args extends unknown[], Result>(
+    _name: string,
+    load: (...args: Args) => Promise<Result>,
+  ) => load,
+}));
+
+const DAY = 24 * 60 * 60 * 1_000;
+
+const job = (id: string, title: string, location: string, remote = false): RawJob => ({
+  externalId: id,
+  company: "",
+  title,
+  location,
+  remote,
+  employmentType: "full_time",
+  postedAt: Date.now() - DAY,
+  validThrough: null,
+  url: `https://jobs.ashbyhq.com/rocket/${id}`,
+  text: "Build streaming pipelines.",
+});
+
+async function seed() {
+  const db = await getDb();
+  await syncBoards(db, [
+    { ats: "ashby", token: "rocket", company: "Rocket Labs", startup: true, yc: "W24" },
+    { ats: "greenhouse", token: "bigco", company: "BigCo" },
+  ]);
+  await saveJobs(
+    db,
+    { source: "ashby", board: "rocket" },
+    [
+      job("1", "Senior Software Engineer", "San Francisco, CA"),
+      job("2", "Backend Engineer", "Remote - US", true),
+      job("3", "Platform Engineer", "San Francisco, CA"),
+      job("4", "Frontend Engineer", "San Francisco, CA"),
+      job("5", "Staff Engineer", "San Francisco, CA"),
+      job("6", "Product Designer", "San Francisco, CA"),
+    ],
+    Date.now(),
+    { snapshot: true },
+  );
+  await saveJobs(
+    db,
+    { source: "greenhouse", board: "bigco" },
+    [
+      {
+        ...job("9", "Data Analyst", "London, UK"),
+        url: "https://job-boards.greenhouse.io/bigco/9",
+      },
+    ],
+    Date.now(),
+    { snapshot: true },
+  );
+}
+
+const jsonLd = (html: string) =>
+  [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(
+    (match) => JSON.parse(match[1]!) as Record<string, unknown>,
+  );
+const langParams = (lang: string) => ({ params: Promise.resolve({ lang }) });
+
+describe("the startup hiring report", () => {
+  beforeEach(resetDb);
+  afterEach(() => setRootLang("en"));
+
+  it("shows the day's startup numbers with their method, a citation and Dataset data", async () => {
+    await seed();
+    const month = reportMonth(Date.now());
+    const html = renderToStaticMarkup(await HiringReportPage());
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).toContain(month);
+    expect(html).toContain("Engineering is the largest role family at startups, with 5 open jobs");
+    expect(html).toContain("16.7% of startup jobs are remote, against 0% at the other companies");
+    expect(html).toContain('href="/companies/rocket-labs"');
+    expect(html).toContain('href="/startup-jobs/engineering"');
+    expect(html).toContain('href="/startup-jobs/san-francisco"');
+    expect(html).toContain("YC W24");
+    expect(html).toContain('id="method"');
+    expect(html).toContain("The 90-day rule");
+    expect(html).toContain(`“Startup hiring report, ${month}”`);
+    expect(html).toContain('href="/startup-hiring-report/data.csv"');
+    expect(html).not.toContain("Data Analyst");
+    const nodes = jsonLd(html);
+    expect(nodes.map((node) => node["@type"])).toEqual(
+      expect.arrayContaining(["BreadcrumbList", "Dataset"]),
+    );
+    const dataset = nodes.find((node) => node["@type"] === "Dataset");
+    expect(dataset).toMatchObject({
+      url: absoluteUrl("/startup-hiring-report"),
+      isAccessibleForFree: true,
+      distribution: [
+        {
+          encodingFormat: "text/csv",
+          contentUrl: absoluteUrl("/startup-hiring-report/data.csv"),
+        },
+      ],
+    });
+    expect(String(dataset?.description).length).toBeGreaterThanOrEqual(50);
+    const metadata = await generateMetadata();
+    expect(metadata.title).toEqual(expect.stringContaining(`Startup hiring report: ${month}`));
+    expect(metadata.alternates?.canonical).toBe("/startup-hiring-report");
+    expect(metadata.description).toMatch(/^6 open jobs at 1 startup on /);
+  });
+
+  it("says so, with no numbers, when there are no startup jobs", async () => {
+    const html = renderToStaticMarkup(await HiringReportPage());
+    expect(html).toContain("can&#x27;t be read right now");
+    expect(jsonLd(html).map((node) => node["@type"])).not.toContain("Dataset");
+  });
+
+  it("serves its tables as CSV in English only", async () => {
+    await seed();
+    const response = await reportCsv(new Request("http://localhost/"), langParams("en"));
+    expect(response.headers.get("content-type")).toBe("text/csv; charset=utf-8");
+    expect(response.headers.get("content-disposition")).toMatch(
+      /^attachment; filename="startup-hiring-report-\d{4}-\d{2}-\d{2}\.csv"$/,
+    );
+    const csv = await response.text();
+    expect(csv.split("\n")[0]).toBe("as_of,table,group,item,jobs,share_pct");
+    expect(csv).toContain(",top_startups,startups,Rocket Labs,6,100\n");
+    const spanish = await reportCsv(new Request("http://localhost/"), langParams("es"));
+    expect(spanish.status).toBe(404);
+  });
+
+  it("is English only: other languages 404 and their startup jobs page doesn't link it", async () => {
+    await seed();
+    expect(renderToStaticMarkup(await StartupJobsPage())).toContain(
+      'href="/startup-hiring-report"',
+    );
+    setRootLang("es");
+    await expect(HiringReportLayout({ children: null })).rejects.toThrow();
+    expect(renderToStaticMarkup(await StartupJobsPage())).not.toContain("startup-hiring-report");
+  });
+
+  it("is in the startup jobs sitemap, in English only", async () => {
+    await seed();
+    const xml = await (await startupSitemap()).text();
+    expect(xml).toContain(`<loc>${absoluteUrl("/startup-hiring-report")}</loc>`);
+    expect(xml).not.toContain("/de/startup-hiring-report");
+  });
+});

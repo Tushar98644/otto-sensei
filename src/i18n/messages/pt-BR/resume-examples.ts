@@ -7,7 +7,7 @@ export default {
     index: {
       title: "{count} exemplos de currículo para {year}, por cargo",
       description:
-        "{count} exemplos de currículo completos, de engenheiro de software e analista de dados a vendas, marketing e iniciantes, com linhas fortes, habilidades e erros.",
+        "{count} exemplos de currículo completos, de enfermeiro e professor a engenheiro de software, vendas e ofícios, com linhas fortes, habilidades e erros.",
     },
     long: "{headline} ({year}), com habilidades e dicas",
     short: "{headline} ({year})",
@@ -19,7 +19,7 @@ export default {
     title: "Exemplos de currículo",
     titleEm: "para {count} cargos.",
     intro:
-      "Currículos completos para os cargos mais buscados, na Índia e no exterior, de engenheiro de software a RH e recém-formados. Cada um mostra linhas mais fortes, as habilidades para listar e os erros a evitar.",
+      "Currículos completos para os cargos mais buscados, na Índia e no exterior, de enfermeiros e professores a engenheiros de software, operadores de caixa e eletricistas. Cada um mostra linhas mais fortes, as habilidades para listar e os erros a evitar.",
     listTitle: "Exemplos",
     howTitle: "Como estes exemplos são feitos",
     how: {

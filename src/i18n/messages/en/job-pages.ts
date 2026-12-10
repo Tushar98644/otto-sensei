@@ -35,11 +35,11 @@ export default {
       other:
         "{count} companies with open jobs on their own careers pages, startups first. See which hiring system each one uses, where its jobs are and how to apply.",
     },
-    companyTitle: "{company} jobs and how to apply",
+    companyTitle: "{company} jobs: how to apply",
     companyDescription: {
-      one: "{count} open job at {company}, from its own careers page and checked every day. Where the jobs are, which hiring system it uses and how to apply.",
+      one: "{count} open job at {company}, checked daily on its own careers page. Where it is, the hiring system it uses and how to apply.",
       other:
-        "{count} open jobs at {company}, from its own careers page and checked every day. Where the jobs are, which hiring system it uses and how to apply.",
+        "{count} open jobs at {company}, checked daily on its own careers page. Where they are, the hiring system it uses and how to apply.",
     },
   },
   titles: {

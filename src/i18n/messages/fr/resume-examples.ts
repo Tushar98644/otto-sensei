@@ -7,7 +7,7 @@ export default {
     index: {
       title: "{count} exemples de CV pour {year}, par métier",
       description:
-        "{count} exemples de CV complets, d'ingénieur logiciel à data analyst, vente, marketing et débutant : chacun avec lignes plus fortes, compétences et erreurs.",
+        "{count} exemples de CV complets, d'infirmier et professeur à ingénieur logiciel, vente et artisanat : chacun avec lignes plus fortes, compétences et erreurs.",
     },
     // The fuller title when it fits a search result.
     long: "{headline} ({year}), compétences et conseils",
@@ -20,7 +20,7 @@ export default {
     title: "Exemples de CV",
     titleEm: "pour {count} métiers.",
     intro:
-      "Des CV complets pour les métiers que l'on cherche le plus, en Inde et à l'étranger, de l'ingénieur logiciel aux RH et aux jeunes diplômés. Chacun montre des lignes plus percutantes, les compétences à citer et les erreurs à éviter.",
+      "Des CV complets pour les métiers que l'on cherche le plus, en Inde et à l'étranger, des infirmiers et professeurs aux ingénieurs logiciel, caissiers et électriciens. Chacun montre des lignes plus percutantes, les compétences à citer et les erreurs à éviter.",
     listTitle: "Exemples",
     howTitle: "Comment ces exemples sont conçus",
     how: {

@@ -8,7 +8,7 @@ describe("candidateCount", () => {
   });
 
   it("counts each skill Otto knows once, for the page's 'about' figure", () => {
-    expect(candidateCount()).toBe(378);
+    expect(candidateCount()).toBe(447);
   });
 });
 

@@ -37,6 +37,11 @@ export default function compare(v: CompareValues): CompareTranslation {
       detail:
         "Anhand eines Job-Links, mit belegten Hinweisen dazu, wie jedes System mit Bewerbungen umgeht.",
     },
+    apply: {
+      answer: "Du klickst auf Senden",
+      detail:
+        "Otto für Chrome zeigt dein Match direkt in der Stellenanzeige. Mit Pro und Max füllt Fill with Otto das Formular aus deinem Lebenslauf aus; du prüfst es und schickst es ab.",
+    },
   };
 
   const NO_SCORE = {
@@ -516,6 +521,255 @@ export default function compare(v: CompareValues): CompareTranslation {
       ],
       extras: [READ_BACK, FREE_PDFS, EMPLOYER_JOBS],
       sources: [{ label: "Canva-Pro-Preisseite" }],
+    },
+    simplify: {
+      rows: [
+        {
+          label: "Was es ist",
+          otto: OTTO.what,
+          them: {
+            answer: "Jobbörse und Autofill",
+            detail:
+              "Passende Jobs, Copilot zum Ausfüllen von Bewerbungen im Browser, ein Bewerbungs-Tracker mit Gmail und ein Lebenslauf-Editor. Autopilot bewirbt sich auf Jobs, die du auswählst.",
+          },
+        },
+        {
+          label: "Kostenloser Tarif",
+          otto: OTTO.free,
+          them: {
+            answer: "Ja, die Grundfunktionen",
+            detail:
+              "Jobsuche und Matches, das Ausfüllen mit Copilot, der Lebenslauf-Editor und der Bewerbungs-Tracker.",
+          },
+        },
+        {
+          label: "Bezahltarife",
+          otto: OTTO.paid,
+          them: {
+            answer: `Simplify+: ${v.usd(39.99)} pro Monat`,
+            detail: `Oder ${v.usd(19.99)} pro Woche oder ${v.usd(89.99)} alle 3 Monate. Dazu kommen KI-Anpassung des Lebenslaufs, KI-Anschreiben und -Antworten, E-Mail-Entwürfe, Empfehlungs-Tools und ${v.number(100)} Autopilot-Credits pro Woche.`,
+          },
+        },
+        {
+          label: "Bewerben",
+          otto: OTTO.apply,
+          them: {
+            answer: "Autofill oder Autopilot",
+            detail:
+              "Copilot füllt Formulare aus, die du selbst abschickst. Autopilot schickt Bewerbungen für dich ab und verbraucht pro gesendeter Bewerbung einen Credit.",
+          },
+        },
+      ],
+      differences: [
+        {
+          title: "Ein niedrigerer Monatspreis",
+          text: `Otto Pro kostet ${v.proMonthly} pro Monat. Simplify+ kostet ${v.usd(39.99)} pro Monat.`,
+        },
+        {
+          title: "KI-Korrekturen im Free-Tarif",
+          text: `Free enthält ${v.fixes} Zeilenkorrekturen pro Monat mit Otto. Die KI-Anpassung des Lebenslaufs bei Simplify gibt es mit Simplify+.`,
+        },
+      ],
+      extras: [READ_BACK, SOURCED_NOTES],
+      sources: [
+        { label: "Simplify-Hilfecenter, „What's included in Simplify+ (features and pricing)“" },
+        { label: "Simplify-Hilfecenter, „Autopilot credits and failed applications“" },
+        { label: "Simplify-FAQ" },
+      ],
+    },
+    huntr: {
+      rows: [
+        {
+          label: "Was es ist",
+          otto: OTTO.what,
+          them: {
+            answer: "Bewerbungs-Tracker und Lebensläufe",
+            detail:
+              "Ein Tracker für Jobs, Kontakte und Interviews, mit Lebenslauf-Editor, KI-angepassten Lebensläufen, Anschreiben, einem Lebenslauf-Check und dem Ausfüllen von Bewerbungen.",
+          },
+        },
+        {
+          label: "Kostenloser Tarif",
+          otto: OTTO.free,
+          them: {
+            answer: "Ja, immer kostenlos",
+            detail: `Unbegrenzt viele Basis-Lebensläufe, PDF-Export, alle Vorlagen, 2 angepasste Lebensläufe, Tracking für bis zu ${v.number(100)} Jobs sowie unbegrenzt Kontakte und Autofills.`,
+          },
+        },
+        {
+          label: "Bezahltarife",
+          otto: OTTO.paid,
+          them: {
+            answer: `Pro: ${v.usd(40)} pro Monat`,
+            detail: `Oder ${v.usd(90)} alle 3 Monate oder ${v.usd(160)} alle 6 Monate. Dazu kommen unbegrenzt angepasste Lebensläufe, KI-Anschreiben, KI-Lebenslauf-Reviews und unbegrenztes Job-Tracking.`,
+          },
+        },
+        {
+          label: "Vorlagen",
+          otto: OTTO.formats,
+          them: { answer: "Alle kostenlos" },
+        },
+      ],
+      differences: [
+        {
+          title: "Ein niedrigerer Monatspreis",
+          text: `Otto Pro kostet ${v.proMonthly} pro Monat. Huntr Pro kostet ${v.usd(40)} pro Monat.`,
+        },
+      ],
+      extras: [NO_SCORE, EMPLOYER_JOBS, READ_BACK],
+      sources: [{ label: "Huntr-Preisseite" }],
+    },
+    jobright: {
+      rows: [
+        {
+          label: "Was es ist",
+          otto: OTTO.what,
+          them: {
+            answer: "KI-Jobvorschläge",
+            detail:
+              "Passende Jobs zu deinem Lebenslauf, Ausfüllen per Klick in Bewerbermanagementsystemen wie Workday, Greenhouse und Lever, angepasste Lebensläufe, Kontakte für Empfehlungen und ein KI-Copilot namens Orion.",
+          },
+        },
+        {
+          label: "Kostenloser Tarif",
+          otto: OTTO.free,
+          them: {
+            answer: "Kostenlos zum Start",
+            detail:
+              "Seine Seiten laden zum kostenlosen Testen ein; welche Funktionen und Limits du bekommst, hängt von deinem Tarif ab.",
+          },
+        },
+        {
+          label: "Bezahltarife",
+          otto: OTTO.paid,
+          them: {
+            answer: "Im Konto angezeigt",
+            detail:
+              "Seine Seiten nennen verschiedene Tarife und bitten dich, Details, Preis und Verlängerung dort zu prüfen.",
+          },
+        },
+        {
+          label: "Jobs",
+          otto: OTTO.jobs,
+          them: {
+            answer: "KI-Matches",
+            detail:
+              "Sortiert nach deinem Lebenslauf und deinen Wünschen, dazu eine Liste mit Remote-Jobs in den USA, die laut Jobright stündlich aktualisiert wird.",
+          },
+        },
+      ],
+      differences: [
+        {
+          title: "Preise auf der Seite",
+          text: `Ottos Preise sind öffentlich: Pro kostet ${v.proMonthly} pro Monat und Max ${v.maxMonthly}. Die Seiten von Jobright bitten dich, Tarifdetails und Preise in deinem Konto zu prüfen.`,
+        },
+      ],
+      extras: [FREE_PDFS, NO_SCORE, READ_BACK],
+      sources: [
+        { label: "Jobright-Startseite" },
+        { label: "Jobright-Seite zu KI-Jobvorschlägen" },
+        { label: "Jobright-Seite zum KI-Lebenslauf-Editor" },
+        { label: "Jobright-Seite zum Autofill" },
+        { label: "Jobright-Seite zu Empfehlungen" },
+        { label: "Jobright-Seite zu Remote-Jobs" },
+      ],
+    },
+    lazyapply: {
+      rows: [
+        {
+          label: "Was es ist",
+          otto: OTTO.what,
+          them: {
+            answer: "Automatisches Bewerben",
+            detail:
+              "Sein Job GPT bewirbt sich für dich auf Seiten wie Greenhouse, Dice, Indeed und ZipRecruiter, mit E-Mails für Empfehlungen und einem Statistik-Dashboard.",
+          },
+        },
+        {
+          label: "Kostenloser Tarif",
+          otto: OTTO.free,
+          them: {
+            answer: "Kein kostenloser Tarif",
+            detail:
+              "Alle Tarife werden jährlich bezahlt. Die Suche nach Remote-Jobs ist kostenlos.",
+          },
+        },
+        {
+          label: "Bezahltarife",
+          otto: OTTO.paid,
+          them: {
+            answer: `Ab ${v.usd(99)} pro Jahr`,
+            detail: `Basic: ${v.usd(99)} pro Jahr für ${v.number(15)} Bewerbungen am Tag. Premium: ${v.usd(149)} für ${v.number(150)} am Tag. Ultimate: ${v.usd(999)} für ${v.number(1500)} am Tag. Erstattung innerhalb von 30 Tagen.`,
+          },
+        },
+        {
+          label: "Bewerben",
+          otto: OTTO.apply,
+          them: {
+            answer: "Bewirbt sich für dich",
+            detail:
+              "Es füllt Bewerbungen mit deinen Angaben aus und schickt sie ab; wie viele am Tag, hängt vom Tarif ab.",
+          },
+        },
+      ],
+      differences: [
+        {
+          title: "Ein kostenloser Tarif",
+          text: "Ottos Free-Tarif prüft, korrigiert und lädt einen Lebenslauf kostenlos herunter. Alle Tarife von LazyApply werden jährlich bezahlt.",
+        },
+        {
+          title: "Du schickst jede Bewerbung ab",
+          text: "Otto füllt das Formular aus und überlässt dir die letzte Prüfung und den Klick auf Senden. LazyApply schickt Bewerbungen für dich ab.",
+        },
+      ],
+      extras: [EMPLOYER_JOBS, NO_SCORE],
+      sources: [{ label: "LazyApply-Preisseite" }],
+    },
+    careerflow: {
+      rows: [
+        {
+          label: "Was es ist",
+          otto: OTTO.what,
+          them: {
+            answer: "Ein Karriere-Werkzeugkasten",
+            detail:
+              "Ein KI-Lebenslauf-Editor, ein Bewerbungs-Tracker, ein LinkedIn-Optimierer, KI-Anschreiben, Autofill, ein Networking-Tracker und KI-Probeinterviews.",
+          },
+        },
+        {
+          label: "Bewertung",
+          otto: OTTO.score,
+          them: {
+            answer: "Ein ATS-Score",
+            detail: "Premium bringt einen ATS-Score und eine Keyword-Analyse.",
+          },
+        },
+        {
+          label: "Kostenloser Tarif",
+          otto: OTTO.free,
+          them: {
+            answer: "Basic, mit Limits",
+            detail:
+              "Die Chrome-Erweiterung, Recruiter-Suche und Ratgeber, mit begrenztem Bewerbungs-Tracker, Autofill, Lebenslauf-Editor und Skill-Gap-Analyse sowie einer einfachen LinkedIn- und Lebenslauf-Analyse.",
+          },
+        },
+        {
+          label: "Bezahltarife",
+          otto: OTTO.paid,
+          them: {
+            answer: `Premium: ${v.usd(23.99)} pro Monat`,
+            detail: `Oder ${v.usd(8.99)} pro Woche, ${v.usd(54.99)} alle 3 Monate oder ${v.usd(172.99)} pro Jahr. Premium Plus mit KI-Probeinterviews kostet ${v.usd(44.99)} pro Monat.`,
+          },
+        },
+      ],
+      differences: [
+        {
+          title: "Ein niedrigerer Monatspreis",
+          text: `Otto Pro kostet ${v.proMonthly} pro Monat. Careerflow Premium kostet ${v.usd(23.99)} pro Monat.`,
+        },
+      ],
+      extras: [NO_SCORE, EMPLOYER_JOBS, FREE_PDFS],
+      sources: [{ label: "Careerflow-Startseite mit Tarifen und Preisen" }],
     },
   };
 }

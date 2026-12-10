@@ -6,9 +6,9 @@ export default {
   title: "{brand} vs {name}",
   meta: {
     index: {
-      title: "{brand} comparado com {count} outras ferramentas de currículo",
+      title: "{brand} comparado a {count} ferramentas de currículo e vagas",
       description:
-        "Comparativos justos e com fontes entre o {brand} e {count} ferramentas de currículo, como Jobscan, Rezi, Zety, Teal e Canva: pontos fortes e planos.",
+        "Comparativos justos e com fontes entre o {brand} e {count} ferramentas de currículo e vagas, como Jobscan, Teal, Simplify e Huntr: pontos fortes e planos.",
     },
     page: {
       title: "Alternativa ao {name}: {compare}",

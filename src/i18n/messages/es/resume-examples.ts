@@ -7,7 +7,7 @@ export default {
     index: {
       title: "{count} ejemplos de currículum para {year}, por empleo",
       description:
-        "{count} ejemplos completos de currículum, de software y datos a ventas, marketing y primer empleo, cada uno con líneas más sólidas, habilidades y errores.",
+        "{count} ejemplos completos de currículum, de enfermería y docencia a software, ventas y oficios, cada uno con líneas más sólidas, habilidades y errores.",
     },
     long: "{headline} ({year}), habilidades y consejos",
     short: "{headline} ({year})",
@@ -19,7 +19,7 @@ export default {
     title: "Ejemplos de currículum",
     titleEm: "para {count} empleos.",
     intro:
-      "Currículums completos para los empleos que más se buscan, en India y en el extranjero, desde ingeniero de software hasta recursos humanos y recién egresados. Cada uno muestra líneas más sólidas, las habilidades que conviene incluir y los errores que evitar.",
+      "Currículums completos para los empleos que más se buscan, en India y en el extranjero, desde enfermería y docencia hasta ingeniería de software, cajeros y electricistas. Cada uno muestra líneas más sólidas, las habilidades que conviene incluir y los errores que evitar.",
     listTitle: "Ejemplos",
     howTitle: "Cómo se hacen estos ejemplos",
     how: {

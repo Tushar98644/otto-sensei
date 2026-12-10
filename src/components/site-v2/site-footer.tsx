@@ -63,6 +63,7 @@ export async function siteFooterColumns(locale: Locale): Promise<SiteFooterColum
         { href: SEO_PATHS.blog, label: links.blog },
         { href: SEO_PATHS.startupJobs, label: links.startupJobs },
         { href: SEO_PATHS.companies, label: links.companies },
+        { href: SEO_PATHS.hiringReport, label: links.hiringReport },
       ],
     },
     {

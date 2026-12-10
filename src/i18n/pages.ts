@@ -39,6 +39,8 @@ export const PAGE_NAMESPACES = {
   // Public job pages: startup jobs by facet, and every company with open jobs.
   "/startup-jobs": ["product", "seo", "jobPages"],
   "/companies": ["product", "seo", "jobPages"],
+  // English only, like the blog: its own words are an English namespace until the report is translated.
+  "/startup-hiring-report": ["product", "jobPages", "hiringReport"],
 } as const satisfies Record<string, readonly Namespace[]>;
 
 export type PageKey = keyof typeof PAGE_NAMESPACES;

@@ -6,9 +6,9 @@ export default {
   title: "{brand} vs {name}",
   meta: {
     index: {
-      title: "{brand} im Vergleich mit {count} anderen Lebenslauf-Tools",
+      title: "{brand} im Vergleich mit {count} Lebenslauf- und Job-Tools",
       description:
-        "Faire, belegte Vergleiche von {brand} mit {count} Lebenslauf-Tools wie Jobscan, Rezi, Zety, Teal und Canva: was jedes gut kann und was die Tarife enthalten.",
+        "Faire, belegte Vergleiche von {brand} mit {count} Lebenslauf- und Job-Tools wie Jobscan, Teal, Simplify und Huntr: Stärken und was die Tarife bieten.",
     },
     page: {
       title: "{name}-Alternative: {compare} verglichen",

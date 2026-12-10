@@ -4,7 +4,7 @@ export default {
     index: {
       title: "{count} resume examples for {year}, by job",
       description:
-        "{count} full resume examples, from software engineer and data analyst to sales, marketing and entry-level roles, each with stronger lines, skills and mistakes.",
+        "{count} full resume examples, from registered nurse and teacher to software engineer, sales and the trades, each with stronger lines, skills and mistakes.",
     },
     // The fuller title when it fits a search result.
     long: "{headline} ({year}): skills and tips",
@@ -17,7 +17,7 @@ export default {
     title: "Resume examples",
     titleEm: "for {count} jobs.",
     intro:
-      "Complete resumes for jobs people search for most, in India and abroad, from software engineer to HR and new grads. Each one shows stronger lines, the skills to list and the mistakes to skip.",
+      "Complete resumes for jobs people search for most, in India and abroad, from nurses and teachers to software engineers, cashiers and electricians. Each one shows stronger lines, the skills to list and the mistakes to skip.",
     listTitle: "Examples",
     howTitle: "How these examples are made",
     how: {

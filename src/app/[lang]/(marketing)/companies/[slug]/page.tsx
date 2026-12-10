@@ -61,6 +61,12 @@ async function companyFor(params: Props["params"]): Promise<CompanyEntry> {
 
 const isBoard = (source: JobSourceId) => (BOARD_SOURCES as readonly string[]).includes(source);
 
+// A legal suffix ("Inc.", "s.r.o.") only makes the search title longer than Google shows.
+const LEGAL_SUFFIX =
+  /,?\s+(inc\.?|llc|l\.l\.c\.|ltd\.?|limited|gmbh|s\.r\.o\.|corp\.?|corporation|plc|ag|s\.a\.|b\.v\.|bv|pty\.? ltd\.?)$/i;
+
+const searchName = (name: string) => name.replace(LEGAL_SUFFIX, "").trim() || name;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [company, t, format, locale] = await Promise.all([
     companyFor(params),
@@ -69,9 +75,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getLocale(),
   ]);
   return localizedMetadata({
-    title: fmt(t.meta.companyTitle, { company: company.name }),
+    title: fmt(t.meta.companyTitle, { company: searchName(company.name) }),
     description: format.plural(t.meta.companyDescription, company.jobs, {
-      company: company.name,
+      company: searchName(company.name),
     }),
     path: companyPath(company.slug),
     // Too few jobs says too little, and translated copies are mostly the same English titles, so only English is for search.

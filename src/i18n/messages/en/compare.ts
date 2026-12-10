@@ -4,9 +4,9 @@ export default {
   title: "{brand} vs {name}",
   meta: {
     index: {
-      title: "{brand} compared with {count} other resume tools",
+      title: "{brand} compared with {count} resume and job search tools",
       description:
-        "Fair, sourced comparisons of {brand} with {count} resume tools, including Jobscan, Rezi, Zety, Teal and Canva: what each does well and what plans include.",
+        "Fair, sourced comparisons of {brand} with {count} resume and job search tools, like Jobscan, Teal, Simplify and Huntr: strengths and what plans include.",
     },
     page: {
       title: "{name} alternative: {compare} compared",

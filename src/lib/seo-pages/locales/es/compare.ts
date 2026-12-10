@@ -37,6 +37,11 @@ export default function compare(v: CompareValues): CompareTranslation {
       detail:
         "A partir del enlace de un empleo, con notas con fuente sobre cómo trata cada uno las postulaciones.",
     },
+    apply: {
+      answer: "Tú pulsas Enviar",
+      detail:
+        "Otto para Chrome muestra tu compatibilidad en la oferta. En Pro y Max, Fill with Otto rellena el formulario con tu currículum; tú lo revisas y lo envías.",
+    },
   };
 
   const NO_SCORE = {
@@ -528,6 +533,256 @@ export default function compare(v: CompareValues): CompareTranslation {
       ],
       extras: [READ_BACK, FREE_PDFS, EMPLOYER_JOBS],
       sources: [{ label: "Página de precios de Canva Pro" }],
+    },
+    simplify: {
+      rows: [
+        {
+          label: "Qué es",
+          otto: OTTO.what,
+          them: {
+            answer: "Empleos y autocompletado",
+            detail:
+              "Empleos compatibles, Copilot para rellenar solicitudes en tu navegador, un seguimiento de empleos con Gmail y un creador de currículum. Autopilot se postula a los empleos que eliges.",
+          },
+        },
+        {
+          label: "Plan gratis",
+          otto: OTTO.free,
+          them: {
+            answer: "Sí, lo básico gratis",
+            detail:
+              "Búsqueda de empleo y coincidencias, el autocompletado de Copilot, el creador de currículum y el seguimiento de empleos.",
+          },
+        },
+        {
+          label: "Planes de pago",
+          otto: OTTO.paid,
+          them: {
+            answer: `Simplify+: ${v.usd(39.99)} al mes`,
+            detail: `O ${v.usd(19.99)} por semana, o ${v.usd(89.99)} cada 3 meses. Suma adaptación del currículum con IA, cartas de presentación y respuestas con IA, borradores de correo, herramientas de referidos y ${v.number(100)} créditos de Autopilot por semana.`,
+          },
+        },
+        {
+          label: "Postulación",
+          otto: OTTO.apply,
+          them: {
+            answer: "Autocompletado o Autopilot",
+            detail:
+              "Copilot rellena los formularios para que tú los envíes. Autopilot envía las solicitudes por ti y usa un crédito por cada una enviada.",
+          },
+        },
+      ],
+      differences: [
+        {
+          title: "Un precio mensual más bajo",
+          text: `Otto Pro cuesta ${v.proMonthly} al mes. Simplify+ cuesta ${v.usd(39.99)} al mes.`,
+        },
+        {
+          title: "Correcciones con IA en Free",
+          text: `Free incluye ${v.fixes} correcciones de línea al mes con Otto. La adaptación del currículum con IA de Simplify viene con Simplify+.`,
+        },
+      ],
+      extras: [READ_BACK, SOURCED_NOTES],
+      sources: [
+        {
+          label:
+            "Centro de ayuda de Simplify, “What's included in Simplify+ (features and pricing)”",
+        },
+        { label: "Centro de ayuda de Simplify, “Autopilot credits and failed applications”" },
+        { label: "Preguntas frecuentes de Simplify" },
+      ],
+    },
+    huntr: {
+      rows: [
+        {
+          label: "Qué es",
+          otto: OTTO.what,
+          them: {
+            answer: "Seguimiento y currículums",
+            detail:
+              "Un seguimiento de empleos, contactos y entrevistas, con un creador de currículum, currículums adaptados con IA, cartas de presentación, un revisor de currículum y autocompletado de solicitudes.",
+          },
+        },
+        {
+          label: "Plan gratis",
+          otto: OTTO.free,
+          them: {
+            answer: "Sí, siempre gratis",
+            detail: `Currículums base ilimitados, exportación a PDF, todas las plantillas, 2 currículums adaptados, seguimiento de hasta ${v.number(100)} empleos, y contactos y autocompletados ilimitados.`,
+          },
+        },
+        {
+          label: "Planes de pago",
+          otto: OTTO.paid,
+          them: {
+            answer: `Pro: ${v.usd(40)} al mes`,
+            detail: `O ${v.usd(90)} cada 3 meses, o ${v.usd(160)} cada 6 meses. Suma currículums adaptados ilimitados, cartas de presentación con IA, revisiones del currículum con IA y seguimiento de empleos ilimitado.`,
+          },
+        },
+        {
+          label: "Plantillas",
+          otto: OTTO.formats,
+          them: { answer: "Todas, gratis" },
+        },
+      ],
+      differences: [
+        {
+          title: "Un precio mensual más bajo",
+          text: `Otto Pro cuesta ${v.proMonthly} al mes. Huntr Pro cuesta ${v.usd(40)} al mes.`,
+        },
+      ],
+      extras: [NO_SCORE, EMPLOYER_JOBS, READ_BACK],
+      sources: [{ label: "Página de precios de Huntr" }],
+    },
+    jobright: {
+      rows: [
+        {
+          label: "Qué es",
+          otto: OTTO.what,
+          them: {
+            answer: "Empleos compatibles con IA",
+            detail:
+              "Empleos compatibles según tu currículum, autocompletado con un clic en sistemas de selección como Workday, Greenhouse y Lever, currículums adaptados, contactos para referidos y un copiloto con IA, Orion.",
+          },
+        },
+        {
+          label: "Plan gratis",
+          otto: OTTO.free,
+          them: {
+            answer: "Gratis para empezar",
+            detail:
+              "Sus páginas te invitan a probarlo gratis; qué funciones y límites tienes depende de tu plan.",
+          },
+        },
+        {
+          label: "Planes de pago",
+          otto: OTTO.paid,
+          them: {
+            answer: "Se ven en tu cuenta",
+            detail:
+              "Sus páginas dicen que ofrece distintos planes y piden revisar allí los detalles, el precio y las condiciones de renovación.",
+          },
+        },
+        {
+          label: "Empleos",
+          otto: OTTO.jobs,
+          them: {
+            answer: "Coincidencias con IA",
+            detail:
+              "Ordenadas según tu currículum y tus preferencias, más una lista de empleos remotos en EE. UU. que, según dice, se actualiza cada hora.",
+          },
+        },
+      ],
+      differences: [
+        {
+          title: "Precios a la vista",
+          text: `Los precios de Otto son públicos: Pro cuesta ${v.proMonthly} al mes y Max ${v.maxMonthly}. Las páginas de Jobright piden revisar los detalles y precios del plan en tu cuenta.`,
+        },
+      ],
+      extras: [FREE_PDFS, NO_SCORE, READ_BACK],
+      sources: [
+        { label: "Página de inicio de Jobright" },
+        { label: "Página de empleos compatibles con IA de Jobright" },
+        { label: "Página del creador de currículum con IA de Jobright" },
+        { label: "Página de autocompletado de Jobright" },
+        { label: "Página de referidos de Jobright" },
+        { label: "Página de empleos remotos de Jobright" },
+      ],
+    },
+    lazyapply: {
+      rows: [
+        {
+          label: "Qué es",
+          otto: OTTO.what,
+          them: {
+            answer: "Postulación automática",
+            detail:
+              "Su Job GPT se postula por ti en sitios como Greenhouse, Dice, Indeed y ZipRecruiter, con correos para pedir referidos y un panel de estadísticas.",
+          },
+        },
+        {
+          label: "Plan gratis",
+          otto: OTTO.free,
+          them: {
+            answer: "Sin plan gratis",
+            detail: "Todos los planes se pagan por año. Su búsqueda de empleos remotos es gratis.",
+          },
+        },
+        {
+          label: "Planes de pago",
+          otto: OTTO.paid,
+          them: {
+            answer: `Desde ${v.usd(99)} al año`,
+            detail: `Basic: ${v.usd(99)} al año por ${v.number(15)} postulaciones al día. Premium: ${v.usd(149)} por ${v.number(150)} al día. Ultimate: ${v.usd(999)} por ${v.number(1500)} al día. Política de reembolso de 30 días.`,
+          },
+        },
+        {
+          label: "Postulación",
+          otto: OTTO.apply,
+          them: {
+            answer: "Se postula por ti",
+            detail: "Rellena y envía solicitudes con tus datos; cuántas al día depende del plan.",
+          },
+        },
+      ],
+      differences: [
+        {
+          title: "Un plan gratis",
+          text: "El plan Free de Otto revisa, corrige y descarga un currículum sin costo. Todos los planes de LazyApply se pagan por año.",
+        },
+        {
+          title: "Tú envías cada solicitud",
+          text: "Otto rellena el formulario y te deja a ti la revisión final y el botón Enviar. LazyApply envía las solicitudes por ti.",
+        },
+      ],
+      extras: [EMPLOYER_JOBS, NO_SCORE],
+      sources: [{ label: "Página de precios de LazyApply" }],
+    },
+    careerflow: {
+      rows: [
+        {
+          label: "Qué es",
+          otto: OTTO.what,
+          them: {
+            answer: "Un kit de carrera",
+            detail:
+              "Un creador de currículum con IA, seguimiento de empleos, optimizador de LinkedIn, cartas de presentación con IA, autocompletado, seguimiento de contactos y entrevistas de práctica con IA.",
+          },
+        },
+        {
+          label: "Puntuación",
+          otto: OTTO.score,
+          them: {
+            answer: "Una puntuación ATS",
+            detail: "Premium suma una puntuación ATS y un analizador de palabras clave.",
+          },
+        },
+        {
+          label: "Plan gratis",
+          otto: OTTO.free,
+          them: {
+            answer: "Basic, con límites",
+            detail:
+              "La extensión de Chrome, búsqueda de reclutadores y guías, con seguimiento de empleos, autocompletado, creador de currículum y análisis de brechas de habilidades limitados, y análisis básico de LinkedIn y del currículum.",
+          },
+        },
+        {
+          label: "Planes de pago",
+          otto: OTTO.paid,
+          them: {
+            answer: `Premium: ${v.usd(23.99)} al mes`,
+            detail: `O ${v.usd(8.99)} por semana, ${v.usd(54.99)} cada 3 meses o ${v.usd(172.99)} al año. Premium Plus, con entrevistas de práctica con IA, cuesta ${v.usd(44.99)} al mes.`,
+          },
+        },
+      ],
+      differences: [
+        {
+          title: "Un precio mensual más bajo",
+          text: `Otto Pro cuesta ${v.proMonthly} al mes. Careerflow Premium cuesta ${v.usd(23.99)} al mes.`,
+        },
+      ],
+      extras: [NO_SCORE, EMPLOYER_JOBS, FREE_PDFS],
+      sources: [{ label: "Página de inicio de Careerflow, con planes y precios" }],
     },
   };
 }

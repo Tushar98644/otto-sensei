@@ -16,6 +16,7 @@ import fileChecks from "./file-checks";
 import formats from "./formats";
 import freeTools from "./free-tools";
 import github from "./github";
+import hiringReport from "./hiring-report";
 import hiringSignals from "./hiring-signals";
 import home from "./home";
 import homeHero from "./home-hero";
@@ -80,6 +81,7 @@ const en = {
   formats,
   freeTools,
   github,
+  hiringReport,
   hiringSignals,
   home,
   homeHero,

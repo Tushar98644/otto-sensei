@@ -84,6 +84,10 @@ const OTTO_SIDE = {
     answer: `Spots ${systemCount} hiring systems`,
     detail: "From a job link, with sourced notes on how each one handles applications.",
   },
+  apply: {
+    answer: "You press Submit",
+    detail: `Otto for Chrome shows your match on the job post. On ${PLANS.pro.name} and ${PLANS.max.name}, Fill with Otto fills in the form from your resume; you check it and send it.`,
+  },
 } as const satisfies Record<string, CompareCell>;
 
 const NO_SCORE: CompareNote = {
@@ -721,7 +725,358 @@ const canva = {
   asListed: true,
 } as const satisfies Competitor;
 
-const LIST = [jobscan, rezi, kickresume, resumeio, enhancv, novoresume, zety, teal, canva] as const;
+const simplify = {
+  slug: "simplify",
+  name: "Simplify",
+  site: "https://simplify.jobs/",
+  summary:
+    "Simplify is a job search app: a job board with matches, Copilot to autofill applications in your browser, a job tracker and a resume builder. Simplify+ adds AI resume tailoring, AI cover letters and Autopilot, which sends applications to jobs you choose.",
+  rows: [
+    {
+      label: "What it is",
+      otto: OTTO_SIDE.what,
+      them: {
+        answer: "Job board and autofill",
+        detail:
+          "Job matches, Copilot to autofill applications in your browser, a job tracker with Gmail, and a resume builder. Autopilot applies to jobs you choose.",
+      },
+    },
+    {
+      label: "Free plan",
+      otto: OTTO_SIDE.free,
+      them: {
+        answer: "Yes, core tools free",
+        detail: "Job search and matches, Copilot autofill, the resume builder and the job tracker.",
+      },
+    },
+    {
+      label: "Paid plans",
+      otto: OTTO_SIDE.paid,
+      them: {
+        answer: "Simplify+: $39.99 a month",
+        detail:
+          "Or $19.99 a week, or $89.99 every 3 months. It adds AI resume tailoring, AI cover letters and answers, email drafts, referral tools and 100 Autopilot credits a week.",
+      },
+    },
+    {
+      label: "Applying",
+      otto: OTTO_SIDE.apply,
+      them: {
+        answer: "Autofill, or Autopilot",
+        detail:
+          "Copilot fills in forms for you to send. Autopilot submits applications for you, using one credit for each one sent.",
+      },
+    },
+  ],
+  strengths: [
+    "Free autofill with Copilot, and a free job tracker with Gmail integration.",
+    "A job board with matches, free to search.",
+    "Autopilot can send applications to jobs you choose, with 100 credits a week on Simplify+.",
+    "Simplify+ for a single week at $19.99, for a short search.",
+  ],
+  differences: [
+    {
+      title: "A lower monthly price",
+      text: `Otto Pro is ${proMonthly} a month. Simplify+ is $39.99 a month.`,
+    },
+    {
+      title: "AI line fixes on Free",
+      text: `Free includes ${fixes} line fixes a month with Otto. Simplify's AI resume tailoring comes with Simplify+.`,
+    },
+  ],
+  extras: [READ_BACK, SOURCED_NOTES],
+  pickThem:
+    "you want free autofill and a job board, or want applications sent for you to jobs you pick.",
+  pickOtto:
+    "you want a lower monthly price, AI line fixes on the free plan, and to press Submit yourself.",
+  sources: [
+    {
+      label: "Simplify help center, “What's included in Simplify+ (features and pricing)”",
+      url: "https://help.simplify.jobs/articles/5623502-whats-included-in-simplify-features-and-pricing",
+    },
+    {
+      label: "Simplify help center, “Autopilot credits and failed applications”",
+      url: "https://help.simplify.jobs/articles/4455305-autopilot-credits-and-failed-applications",
+    },
+    { label: "Simplify FAQ", url: "https://simplify.jobs/faq" },
+  ],
+  checked: "2026-12-10",
+} as const satisfies Competitor;
+
+const huntr = {
+  slug: "huntr",
+  name: "Huntr",
+  site: "https://huntr.co/",
+  summary:
+    "Huntr is a job search app built around a job tracker, with a resume builder, AI job-tailored resumes, cover letters, a resume checker, application autofill and a Chrome job clipper.",
+  rows: [
+    {
+      label: "What it is",
+      otto: OTTO_SIDE.what,
+      them: {
+        answer: "Job tracker and resumes",
+        detail:
+          "A tracker for jobs, contacts and interviews, with a resume builder, AI job-tailored resumes, cover letters, a resume checker and application autofill.",
+      },
+    },
+    {
+      label: "Free plan",
+      otto: OTTO_SIDE.free,
+      them: {
+        answer: "Yes, always free",
+        detail:
+          "Unlimited base resumes, PDF export, every template, 2 job-tailored resumes, tracking for up to 100 jobs, and unlimited contacts and autofills.",
+      },
+    },
+    {
+      label: "Paid plans",
+      otto: OTTO_SIDE.paid,
+      them: {
+        answer: "Pro: $40 a month",
+        detail:
+          "Or $90 every 3 months, or $160 every 6 months. It adds unlimited tailored resumes, AI cover letters, AI resume reviews and unlimited job tracking.",
+      },
+    },
+    {
+      label: "Templates",
+      otto: OTTO_SIDE.formats,
+      them: { answer: "All of them free" },
+    },
+  ],
+  strengths: [
+    "A free tracker for up to 100 jobs, with contacts, interviews, a map view and a Chrome job clipper.",
+    "Unlimited base resumes, PDF export and every template on Free.",
+    "Unlimited application autofills on Free.",
+    "Pro for $160 every 6 months, about $26.66 a month, for a longer search.",
+  ],
+  differences: [
+    {
+      title: "A lower monthly price",
+      text: `Otto Pro is ${proMonthly} a month. Huntr Pro is $40 a month.`,
+    },
+  ],
+  extras: [NO_SCORE, EMPLOYER_JOBS, READ_BACK],
+  pickThem:
+    "you want a free tracker for up to 100 jobs, unlimited autofills and every template at no cost.",
+  pickOtto: "you want a lower monthly price and open jobs ranked for your resume every day.",
+  sources: [{ label: "Huntr pricing page", url: "https://huntr.co/pricing" }],
+  checked: "2026-12-10",
+} as const satisfies Competitor;
+
+const jobright = {
+  slug: "jobright",
+  name: "Jobright",
+  site: "https://jobright.ai/",
+  summary:
+    "Jobright is an AI job search app: job matches from your resume, one-click autofill on common hiring systems, job-tailored resumes, referral connections and an AI career copilot called Orion. Its prices show in your account rather than on its public pages.",
+  rows: [
+    {
+      label: "What it is",
+      otto: OTTO_SIDE.what,
+      them: {
+        answer: "AI job matching app",
+        detail:
+          "Job matches from your resume, one-click autofill on hiring systems such as Workday, Greenhouse and Lever, tailored resumes, referral connections and an AI copilot, Orion.",
+      },
+    },
+    {
+      label: "Free plan",
+      otto: OTTO_SIDE.free,
+      them: {
+        answer: "Free to start",
+        detail:
+          "Its pages invite you to try it for free; which features and limits you get depends on your plan.",
+      },
+    },
+    {
+      label: "Paid plans",
+      otto: OTTO_SIDE.paid,
+      them: {
+        answer: "Shown in your account",
+        detail:
+          "Its pages say it offers different plans, and ask you to check the plan details, price and renewal terms there.",
+      },
+    },
+    {
+      label: "Jobs",
+      otto: OTTO_SIDE.jobs,
+      them: {
+        answer: "AI job matches",
+        detail:
+          "Ranked from your resume and preferences, plus a list of U.S. remote jobs it says is updated hourly.",
+      },
+    },
+  ],
+  strengths: [
+    "AI job matches from your resume, and a list of U.S. remote jobs updated hourly.",
+    "One-click autofill on many hiring systems, including Workday, Greenhouse, Lever, iCIMS and Ashby.",
+    "Referral help: it finds alumni and hiring managers to contact, with outreach templates.",
+    "An AI career copilot, Orion, for questions during the search.",
+  ],
+  differences: [
+    {
+      title: "Prices on the page",
+      text: `Otto's prices are public: Pro is ${proMonthly} a month and Max ${maxMonthly}. Jobright's pages ask you to check plan details and prices in your account.`,
+    },
+  ],
+  extras: [FREE_PDFS, NO_SCORE, READ_BACK],
+  pickThem: "you want AI job matches, autofill on many hiring systems and help finding referrals.",
+  pickOtto: "you want to see every price before you sign up, and free PDF downloads.",
+  sources: [
+    { label: "Jobright home page", url: "https://jobright.ai/" },
+    { label: "Jobright AI job matching page", url: "https://jobright.ai/ai-job-match" },
+    { label: "Jobright AI resume builder page", url: "https://jobright.ai/ai-resume-builder" },
+    { label: "Jobright autofill page", url: "https://jobright.ai/job-autofill" },
+    { label: "Jobright referral page", url: "https://jobright.ai/job-referral" },
+    { label: "Jobright remote jobs page", url: "https://jobright.ai/remote-jobs" },
+  ],
+  checked: "2026-12-10",
+} as const satisfies Competitor;
+
+const lazyapply = {
+  slug: "lazyapply",
+  name: "LazyApply",
+  site: "https://lazyapply.com/",
+  summary:
+    "LazyApply is an auto-apply tool: its Job GPT fills in and sends applications on job sites such as Greenhouse, Dice, Indeed and ZipRecruiter, and it can email employees at those companies about referrals.",
+  rows: [
+    {
+      label: "What it is",
+      otto: OTTO_SIDE.what,
+      them: {
+        answer: "An auto-apply tool",
+        detail:
+          "Its Job GPT applies to jobs for you on sites such as Greenhouse, Dice, Indeed and ZipRecruiter, with referral emails and an analytics dashboard.",
+      },
+    },
+    {
+      label: "Free plan",
+      otto: OTTO_SIDE.free,
+      them: {
+        answer: "No free plan",
+        detail: "Every plan is paid by the year. Its search of remote jobs is free to use.",
+      },
+    },
+    {
+      label: "Paid plans",
+      otto: OTTO_SIDE.paid,
+      them: {
+        answer: "From $99 a year",
+        detail:
+          "Basic: $99 a year for 15 applications a day. Premium: $149 for 150 a day. Ultimate: $999 for 1,500 a day. A 30-day refund policy.",
+      },
+    },
+    {
+      label: "Applying",
+      otto: OTTO_SIDE.apply,
+      them: {
+        answer: "Applies for you",
+        detail:
+          "It fills in and sends applications from your details; how many a day depends on the plan.",
+      },
+    },
+  ],
+  strengths: [
+    "Sends applications for you across several job sites, up to 1,500 a day on Ultimate.",
+    "Referral emails to employees at the companies you apply to.",
+    "Yearly plans from $99, about $8.25 a month.",
+    "A 30-day refund policy, if you ask within 30 days of buying.",
+  ],
+  differences: [
+    {
+      title: "A free plan",
+      text: "Otto's Free plan checks, fixes and downloads a resume at no cost. LazyApply's plans are all paid by the year.",
+    },
+    {
+      title: "You send each application",
+      text: "Otto fills in the form and leaves the final check and Submit to you. LazyApply sends applications for you.",
+    },
+  ],
+  extras: [EMPLOYER_JOBS, NO_SCORE],
+  pickThem: "you want applications sent for you in volume, with referral emails to employees.",
+  pickOtto: "you want a free plan, and to check each application and press Submit yourself.",
+  sources: [{ label: "LazyApply pricing page", url: "https://lazyapply.com/pricing" }],
+  checked: "2026-12-10",
+} as const satisfies Competitor;
+
+const careerflow = {
+  slug: "careerflow",
+  name: "Careerflow",
+  site: "https://www.careerflow.ai/",
+  summary:
+    "Careerflow is a career platform with an AI resume builder, a job tracker, a LinkedIn optimizer, AI cover letters, job autofill, a networking tracker and AI mock interviews, plus paid expert reviews.",
+  rows: [
+    {
+      label: "What it is",
+      otto: OTTO_SIDE.what,
+      them: {
+        answer: "A career toolkit",
+        detail:
+          "An AI resume builder, job tracker, LinkedIn optimizer, AI cover letters, job autofill, a networking tracker and AI mock interviews.",
+      },
+    },
+    {
+      label: "Score",
+      otto: OTTO_SIDE.score,
+      them: { answer: "An ATS score", detail: "Premium adds an ATS score and keyword analyzer." },
+    },
+    {
+      label: "Free plan",
+      otto: OTTO_SIDE.free,
+      them: {
+        answer: "Basic, with limits",
+        detail:
+          "The Chrome extension, recruiter search and guides, with limited job tracking, autofill, resume builder and skill gap analysis, and basic LinkedIn and resume analysis.",
+      },
+    },
+    {
+      label: "Paid plans",
+      otto: OTTO_SIDE.paid,
+      them: {
+        answer: "Premium: $23.99 a month",
+        detail:
+          "Or $8.99 a week, $54.99 every 3 months or $172.99 a year. Premium Plus, with AI mock interviews, is $44.99 a month.",
+      },
+    },
+  ],
+  strengths: [
+    "A LinkedIn optimizer and an AI LinkedIn post writer.",
+    "AI mock interviews with interview analysis on Premium Plus.",
+    "A networking tracker alongside the job tracker.",
+    "Weekly billing at $8.99 for a short search, or $172.99 a year, about $14.41 a month.",
+  ],
+  differences: [
+    {
+      title: "A lower monthly price",
+      text: `Otto Pro is ${proMonthly} a month. Careerflow Premium is $23.99 a month.`,
+    },
+  ],
+  extras: [NO_SCORE, EMPLOYER_JOBS, FREE_PDFS],
+  pickThem: "you want LinkedIn tools, a networking tracker or AI mock interviews in one place.",
+  pickOtto:
+    "you want a lower monthly price, open jobs ranked for your resume, and no made-up score.",
+  sources: [
+    { label: "Careerflow home page, with plans and prices", url: "https://www.careerflow.ai/" },
+  ],
+  checked: "2026-12-10",
+} as const satisfies Competitor;
+
+const LIST = [
+  jobscan,
+  rezi,
+  kickresume,
+  resumeio,
+  enhancv,
+  novoresume,
+  zety,
+  teal,
+  canva,
+  simplify,
+  huntr,
+  jobright,
+  lazyapply,
+  careerflow,
+] as const;
 
 export const COMPETITORS: readonly Competitor[] = LIST;
 

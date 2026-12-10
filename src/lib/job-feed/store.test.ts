@@ -165,6 +165,21 @@ describe("job store", () => {
     expect(await db.select(content).from(listings).orderBy(listings.ext)).toEqual(fresh);
   });
 
+  it("keeps fewer jobs from a non-startup company board than from a startup's", async () => {
+    const db = await getDb();
+    const limits = { perBoard: STORE_LIMITS.perBoard, perOtherBoard: STORE_LIMITS.perOtherBoard };
+    Object.assign(STORE_LIMITS, { perBoard: 4, perOtherBoard: 2 });
+    try {
+      const posts = ["1", "2", "3", "4", "5"].map((id, i) => raw(id, { postedAt: NOW - i * DAY }));
+      expect(await saveJobs(db, ACME, posts, NOW, { snapshot: true })).toMatchObject({ added: 2 });
+      await db.update(jobBoards).set({ startup: true }).where(eq(jobBoards.token, ACME.board));
+      expect(await saveJobs(db, ACME, posts, NOW, { snapshot: true })).toMatchObject({ added: 2 });
+      expect(await db.$count(listings)).toBe(4);
+    } finally {
+      Object.assign(STORE_LIMITS, limits);
+    }
+  });
+
   it("keeps the rebuild's marks when a read rewrites a job", async () => {
     const db = await getDb();
     await saveJobs(db, ACME, [raw("1")], NOW, { snapshot: true });

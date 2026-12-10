@@ -51,17 +51,22 @@ async function inEveryLanguage(
   return [...english, ...translated];
 }
 
-// The hub and every facet with enough open jobs to be indexed.
-export function startupJobsSitemap(hub: (StartupSlice & { builtAt: number }) | null) {
+// The hub and every facet with enough open jobs to be indexed, then the hiring report, in English only.
+export async function startupJobsSitemap(hub: (StartupSlice & { builtAt: number }) | null) {
   const lastModified = day(hub?.jobs[0]?.postedAt ?? hub?.builtAt ?? Date.now());
   const facets = hub ? startupFacets(hub).filter((facet) => indexable(facet.n)) : [];
-  return inEveryLanguage(
+  const pages = await inEveryLanguage(
     [
       { path: SEO_PATHS.startupJobs, lastModified },
       ...facets.map((facet) => ({ path: startupFacetPath(facet.slug), lastModified })),
     ],
     true,
   );
+  const report = {
+    url: absoluteUrl(SEO_PATHS.hiringReport),
+    lastModified: day(hub?.builtAt ?? Date.now()),
+  };
+  return hub && hub.total > 0 ? [...pages, report] : pages;
 }
 
 // The index in every language, then every company with enough open jobs, in English only.

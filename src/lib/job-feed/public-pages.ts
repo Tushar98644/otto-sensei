@@ -136,13 +136,13 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-const NAME = sql`coalesce(nullif(${listings.company}, ''), ${jobBoards.company})`;
-const POSTED = sql`least(${listings.posted}, ${listings.seen})`;
-const REMOTE = remoteOnly();
+export const NAME = sql`coalesce(nullif(${listings.company}, ''), ${jobBoards.company})`;
+export const POSTED = sql`least(${listings.posted}, ${listings.seen})`;
+export const REMOTE = remoteOnly();
 const HYBRID = sql`(not ${REMOTE} and ${listings.location} ilike '%hybrid%')`;
 
 // What any public page may show: openings (no copies, no general applications) from the last 90 days, never Himalayas'.
-function publicConditions(now: number): SQL[] {
+export function publicConditions(now: number): SQL[] {
   return [OPENINGS, shownConditions(now), sql`${jobBoards.source} <> ${HIDDEN_SOURCE}`];
 }
 
@@ -161,9 +161,9 @@ function facetCondition(facet: FacetKey): SQL | null {
   }
 }
 
-const FROM = sql`from ${listings} join ${jobBoards} on ${jobBoards.id} = ${listings.board}`;
+export const FROM = sql`from ${listings} join ${jobBoards} on ${jobBoards.id} = ${listings.board}`;
 
-async function withTimeout<T>(db: Db, run: (tx: Tx) => Promise<T>): Promise<T> {
+export async function withTimeout<T>(db: Db, run: (tx: Tx) => Promise<T>): Promise<T> {
   return db.transaction(async (tx) => {
     await tx.execute(
       sql`set local statement_timeout = ${sql.raw(`'${PUBLIC_PAGE_LIMITS.timeout}'`)}`,
@@ -281,7 +281,7 @@ export async function startupSlice(
   });
 }
 
-function mergeNamed(rows: readonly { name: string; yc: string | null; n: number }[]) {
+export function mergeNamed(rows: readonly { name: string; yc: string | null; n: number }[]) {
   const bySlug = new Map<string, { name: string; slug: string; yc: string | null; n: number }>();
   for (const row of rows) {
     const slug = companySlug(row.name);

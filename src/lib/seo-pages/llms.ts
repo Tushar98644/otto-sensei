@@ -188,6 +188,15 @@ export function llmsTxt(base: string): string {
     }),
   ];
 
+  const report = englishMessages().hiringReport;
+  const data: Link[] = [
+    {
+      title: report.crumb,
+      path: SEO_PATHS.hiringReport,
+      note: `${report.meta.descriptionNone} With a CSV of every table.`,
+    },
+  ];
+
   return [
     `# ${BRAND.name}`,
     "",
@@ -217,6 +226,8 @@ export function llmsTxt(base: string): string {
     section("Comparisons", comparisons, base),
     "",
     section("Blog", blog, base),
+    "",
+    section("Job market data", data, base),
     "",
     section("Optional", LEGAL_LINKS, base),
     "",

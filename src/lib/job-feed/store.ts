@@ -29,6 +29,8 @@ import { BOARD_SOURCES, FEED_SOURCES, type BoardSeed, type JobSourceId } from ".
 
 export const STORE_LIMITS = {
   perBoard: 1_000,
+  // Other company boards keep fewer, so startup jobs are most of the list (owner decision 2026-12-10).
+  perOtherBoard: 200,
   missedRunsToClose: 2,
   notFoundToClose: 2,
   feedMaxAgeMs: 30 * DAY_MS,
@@ -76,6 +78,7 @@ export type Board = {
   token: string;
   company: string;
   urlTemplate: string;
+  startup: boolean;
 };
 
 const BOARD_COLUMNS = {
@@ -84,6 +87,7 @@ const BOARD_COLUMNS = {
   token: jobBoards.token,
   company: jobBoards.company,
   urlTemplate: jobBoards.urlTemplate,
+  startup: jobBoards.startup,
 };
 
 // The board's row, made when a read comes before the seed list has it.
@@ -358,7 +362,8 @@ export async function saveJobs(
   for (const raw of [...raws].sort((a, b) => (b.postedAt ?? now) - (a.postedAt ?? now))) {
     if (raw.title.trim() && !byId.has(raw.externalId)) byId.set(raw.externalId, raw);
   }
-  const batch = [...byId.values()].slice(0, snapshot ? STORE_LIMITS.perBoard : byId.size);
+  const cap = board.startup ? STORE_LIMITS.perBoard : STORE_LIMITS.perOtherBoard;
+  const batch = [...byId.values()].slice(0, snapshot ? cap : byId.size);
   const feedCutoff = now - STORE_LIMITS.feedMaxAgeMs;
   const fresh = (
     snapshot

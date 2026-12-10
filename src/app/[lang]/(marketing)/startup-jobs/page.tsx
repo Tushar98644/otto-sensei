@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
 import { fmt } from "@/i18n/format";
-import { getLocalize, localizedMetadata } from "@/i18n/publish";
+import { getLocalize, isPublished, localizedMetadata } from "@/i18n/publish";
 import { getFormat, getLocale, getMessages } from "@/i18n/server";
 import { appUrl } from "@/lib/env";
 import {
@@ -49,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StartupJobsPage() {
-  const [t, product, seo, format, locale, href, hub] = await Promise.all([
+  const [t, product, seo, format, locale, href, hub, report] = await Promise.all([
     getMessages("jobPages"),
     getMessages("product"),
     getMessages("seo"),
@@ -57,7 +57,10 @@ export default async function StartupJobsPage() {
     getLocale(),
     getLocalize(),
     loadStartupHub(),
+    getMessages("hiringReport"),
   ]);
+  // The report is English only, so other languages don't link it.
+  const hasReport = await isPublished(locale, SEO_PATHS.hiringReport);
   const facets = hub ? startupFacets(hub) : [];
   const card = (facet: Facet) => ({
     href: href(startupFacetPath(facet.slug)),
@@ -151,6 +154,13 @@ export default async function StartupJobsPage() {
 
       <Section id="about-title" title={t.about.title}>
         <p className={TEXT_CLASSES}>{t.about.text}</p>
+        {hasReport ? (
+          <p className="mt-6">
+            <IntentLink href={SEO_PATHS.hiringReport} className={LINK_CLASSES}>
+              {report.link}
+            </IntentLink>
+          </p>
+        ) : null}
       </Section>
 
       <CheckCta

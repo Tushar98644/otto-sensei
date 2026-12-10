@@ -267,3 +267,46 @@ export function companyJsonLd(company: CompanyFacts, base: string, language?: st
     language,
   );
 }
+
+export type DatasetFacts = {
+  name: string;
+  description: string;
+  path: string;
+  csvPath: string;
+  // YYYY-MM-DD: the day the data was read, and the first day of its window.
+  dateModified: string;
+  from: string;
+  variables: readonly string[];
+  keywords: readonly string[];
+};
+
+// A data page: what it measures, over which days, by whom, and its CSV download.
+export function datasetJsonLd(dataset: DatasetFacts, base: string): JsonLdData {
+  const url = absoluteUrl(dataset.path, base);
+  const publisher = publisherJsonLd(base);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "@id": `${url}#dataset`,
+    name: dataset.name,
+    description: dataset.description,
+    url,
+    mainEntityOfPage: url,
+    dateModified: dataset.dateModified,
+    temporalCoverage: `${dataset.from}/${dataset.dateModified}`,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    keywords: dataset.keywords,
+    variableMeasured: dataset.variables,
+    creator: publisher,
+    publisher,
+    isPartOf: { "@id": websiteId(base) },
+    distribution: [
+      {
+        "@type": "DataDownload",
+        encodingFormat: "text/csv",
+        contentUrl: absoluteUrl(dataset.csvPath, base),
+      },
+    ],
+  };
+}

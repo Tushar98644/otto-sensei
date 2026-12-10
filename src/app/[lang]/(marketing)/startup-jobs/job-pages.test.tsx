@@ -167,7 +167,7 @@ describe("the company pages", () => {
       sameAs: ["https://jobs.ashbyhq.com/rocket"],
     });
     const rocket = await companyMetadata(params("slug", "rocket-labs"));
-    expect(rocket.title).toBe("Rocket Labs jobs and how to apply");
+    expect(rocket.title).toBe("Rocket Labs jobs: how to apply");
     expect(rocket.robots).toBeUndefined();
     const big = await companyMetadata(params("slug", "bigco"));
     expect(big.robots).toEqual({ index: false, follow: true });

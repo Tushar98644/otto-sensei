@@ -143,9 +143,9 @@ export const ATS_INDEX_PAGE: SeoPage = {
 
 export const COMPARE_INDEX_PAGE: SeoPage = {
   path: SEO_PATHS.compare,
-  title: `${BRAND.name} compared with ${COMPETITORS.length} other resume tools`,
+  title: `${BRAND.name} compared with ${COMPETITORS.length} resume and job search tools`,
   absoluteTitle: true,
-  description: `Fair, sourced comparisons of ${BRAND.name} with ${COMPETITORS.length} resume tools, including Jobscan, Rezi, Zety, Teal and Canva: what each does well and what plans include.`,
+  description: `Fair, sourced comparisons of ${BRAND.name} with ${COMPETITORS.length} resume and job search tools, like Jobscan, Teal, Simplify and Huntr: strengths and what plans include.`,
   lastModified: COMPETITORS_CHECKED,
 };
 
@@ -291,7 +291,7 @@ export const EXAMPLES_YEAR = latestExampleUpdate().slice(0, 4);
 export const RESUME_EXAMPLES_PAGE: SeoPage = {
   path: SEO_PATHS.resumeExamples,
   title: `${ROLE_EXAMPLES.length} resume examples for ${EXAMPLES_YEAR}, by job`,
-  description: `${ROLE_EXAMPLES.length} full resume examples, from software engineer and data analyst to sales, marketing and entry-level roles, each with stronger lines, skills and mistakes.`,
+  description: `${ROLE_EXAMPLES.length} full resume examples, from registered nurse and teacher to software engineer, sales and the trades, each with stronger lines, skills and mistakes.`,
   lastModified: latestExampleUpdate(),
 };
 

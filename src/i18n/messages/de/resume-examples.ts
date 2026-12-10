@@ -7,7 +7,7 @@ export default {
     index: {
       title: "{count} Lebenslauf-Beispiele für {year}, nach Beruf",
       description:
-        "{count} komplette Lebenslauf-Beispiele von Software und Datenanalyse bis Vertrieb, Marketing und Einstiegsjobs, mit stärkeren Zeilen, Fähigkeiten und Fehlern.",
+        "{count} komplette Lebenslauf-Beispiele von Pflege und Lehramt bis Software, Vertrieb und Handwerk, mit stärkeren Zeilen, Fähigkeiten und Fehlern.",
     },
     long: "{headline} ({year}) mit Fähigkeiten und Tipps",
     short: "{headline} ({year})",
@@ -19,7 +19,7 @@ export default {
     title: "Lebenslauf-Beispiele",
     titleEm: "für {count} Jobs.",
     intro:
-      "Vollständige Lebensläufe für die Jobs, nach denen am häufigsten gesucht wird, in Indien und im Ausland, von Softwareentwicklung bis HR und Berufseinstieg. Jeder zeigt stärkere Zeilen, die Fähigkeiten, die du nennen solltest, und die Fehler, die du vermeiden solltest.",
+      "Vollständige Lebensläufe für die Jobs, nach denen am häufigsten gesucht wird, in Indien und im Ausland, von Pflege und Lehramt bis Softwareentwicklung, Kasse und Elektrohandwerk. Jeder zeigt stärkere Zeilen, die Fähigkeiten, die du nennen solltest, und die Fehler, die du vermeiden solltest.",
     listTitle: "Beispiele",
     howTitle: "So entstehen diese Beispiele",
     how: {

@@ -34,6 +34,7 @@ export default {
       blog: "Blog",
       startupJobs: "Offres en startup",
       companies: "Entreprises qui recrutent",
+      hiringReport: "Rapport sur le recrutement en startup",
       privacy: "Confidentialité",
       terms: "Conditions",
       refunds: "Remboursements",
