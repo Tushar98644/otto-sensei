@@ -52,6 +52,32 @@ const CASES: Case[] = [
     says: ["- Expert in Figma and prototyping", "fully remote within APAC"],
   },
   {
+    file: "linkedin-2026.html",
+    url: "https://www.linkedin.com/jobs/search-results/?currentJobId=4000000003&keywords=platform",
+    expected: {
+      site: "linkedin",
+      url: "https://www.linkedin.com/jobs/view/4000000003/",
+      title: "Platform Engineer",
+      company: "Contoso Labs",
+      location: "Remote · Lisbon, Portugal",
+      source: "page",
+    },
+    says: ["- Run Kubernetes and Terraform in production", "sponsor work visas"],
+  },
+  {
+    file: "linkedin-2026.html",
+    url: "https://www.linkedin.com/jobs/view/4000000003/",
+    expected: {
+      site: "linkedin",
+      url: "https://www.linkedin.com/jobs/view/4000000003/",
+      title: "Platform Engineer",
+      company: "Contoso Labs",
+      location: "Remote · Lisbon, Portugal",
+      source: "page",
+    },
+    says: ["Own on-call for the build system"],
+  },
+  {
     file: "linkedin-view.html",
     url: "https://www.linkedin.com/jobs/view/4000000001/",
     expected: {

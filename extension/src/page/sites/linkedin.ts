@@ -1,4 +1,4 @@
-import { all, firstBlock, firstScope, firstText, oneLine } from "../dom";
+import { all, firstBlock, firstScope, firstText, oneLine, type PageNode } from "../dom";
 import type { SiteReader } from "../post";
 
 // Signed-in LinkedIn can't be saved as a fixture, so each field tries the current names, then older ones.
@@ -54,14 +54,83 @@ function workplace(pane: Parameters<typeof all>[0]): string {
   return "";
 }
 
+// The 2026 layout has no stable class names. The tab reads "Title | Company | LinkedIn"
+// (after any "(3) " count), and the job's text is the first expandable box.
+const BOX = "[data-testid='expandable-text-box']";
+const WORK = /^(Remote|Hybrid|On-site)$/i;
+
+function fromTab(tab: string): { title: string; company: string } | null {
+  const parts = oneLine(tab)
+    .replace(/^\(\d+\+?\)\s*/, "")
+    .split(" | ");
+  if (parts.length < 3 || parts.at(-1) !== "LinkedIn") return null;
+  return { title: parts[0] ?? "", company: parts[1] ?? "" };
+}
+
+// Inside the job's text, or inside a card in the list beside it.
+function aside(node: PageNode): boolean {
+  for (let up: PageNode | null = node; up; up = up.parentElement) {
+    if (up.getAttribute("data-testid") === "expandable-text-box") return true;
+    if ((up.getAttribute("componentkey") ?? "").startsWith("job-card")) return true;
+  }
+  return false;
+}
+
+const lineOf = (node: PageNode) =>
+  all(node, "p")
+    .map((n) => oneLine(n.textContent))
+    .find((t) => t.includes(" · ") && !/^promoted\b/i.test(t));
+
+// The top card: the title's nearest block with its "Bengaluru, India · 1 week ago" line.
+function topCard(root: PageNode, title: string): PageNode | null {
+  for (const named of all(root, "p, a, h1, h2, span")) {
+    if (oneLine(named.textContent) !== title || aside(named)) continue;
+    let node: PageNode | null = named;
+    for (let up = 0; node && up < 8; up++, node = node.parentElement) {
+      if (lineOf(node)) return node;
+    }
+  }
+  return null;
+}
+
+function workplaceNear(card: PageNode): string {
+  let node: PageNode | null = card;
+  for (let up = 0; node && up < 4 && (node.textContent ?? "").length < 1_000; up++) {
+    const word = all(node, "a, button, span")
+      .map((n) => oneLine(n.textContent))
+      .find((t) => WORK.test(t));
+    if (word) return word;
+    node = node.parentElement;
+  }
+  return "";
+}
+
+function readNew(root: PageNode, tab: string) {
+  const named = fromTab(tab);
+  if (!named?.title) return null;
+  // The tab's title must match what the page shows, so a stale tab never names another job.
+  const card = topCard(root, named.title);
+  if (!card) return null;
+  return {
+    title: named.title,
+    company: named.company,
+    location: [workplaceNear(card), lineOf(card)?.split(" · ")[0] ?? ""].filter(Boolean).join(" · "),
+    text: firstBlock(root, [BOX]),
+  };
+}
+
 export const linkedin: SiteReader = {
   isJobPage: (url) =>
     /^\/jobs\/view\/(?:[^/]*?-)?\d{6,}/.test(url.pathname) ||
     (url.pathname.startsWith("/jobs/") &&
       /^\d{6,}$/.test(url.searchParams.get("currentJobId") ?? "")),
   pageFirst: true,
-  read: ({ root }) => {
+  read: ({ root, title: tab }) => {
     const pane = firstScope(root, PANE);
+    if (!firstText(pane, TITLE)) {
+      const found = readNew(root, tab);
+      if (found) return found;
+    }
     // The first line reads "Bengaluru, Karnataka, India · 2 weeks ago · 100 applicants".
     const place = firstText(pane, LOCATION).split(" · ")[0] ?? "";
     const where = workplace(pane);
