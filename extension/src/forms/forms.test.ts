@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { pageFromHtml } from "../testing/mini-dom";
 import { formOf, profile } from "./fixture-profile";
 import { CITY_QUESTION, leftEmpty, planForm, pickOption, placeKey, type Planned } from "./plan";
+import { classify } from "./classify";
 import { confirmation, formPlatformOf, formRoot } from "./platforms";
 import { scanQuestions } from "./scan";
 
@@ -112,7 +113,10 @@ describe("a resume with no city", () => {
     const greenhouse = planForm(formOf("greenhouse.html", GREENHOUSE).questions, noPlace(), POST);
     const city = greenhouse.find((item) => item.question.label.startsWith("Location (City)"));
     expect(city?.status).toBe("ask");
-    expect(city?.status === "ask" && city.store).toEqual({ kind: "custom", question: CITY_QUESTION });
+    expect(city?.status === "ask" && city.store).toEqual({
+      kind: "custom",
+      question: CITY_QUESTION,
+    });
     const lever = planForm(formOf("lever.html", LEVER).questions, noPlace(), POST);
     const location = lever.find((item) => item.question.label.startsWith("Current location"));
     expect(location?.status === "ask" && location.store).toEqual({
@@ -420,6 +424,14 @@ describe("forms seen on real sites in December 2026", () => {
     );
     expect(outcome(items, "First Name")).toBe("fill Ana");
     expect(outcome(items, "Who referred you")).toBe("skip");
+    // City, State and Postal share one "Address" label: each is named by its own box.
+    expect(outcome(items, "City")).toBe("fill San Francisco");
+    expect(items.some((item) => item.question.label === "Postal")).toBe(true);
+    // The box to paste the resume as text stays empty: the file goes in.
+    const pasted = items.find(
+      (item) => item.question.kind === "textarea" && item.question.label === "Resume",
+    );
+    expect(pasted?.status).toBe("skip");
     const city = items.find((item) => /city/.test(item.question.hints));
     expect(city?.status === "fill" && city.want).toEqual({ kind: "text", value: "San Francisco" });
     expect(outcome(items, "Resume")).toBe("fill file");
@@ -516,5 +528,47 @@ describe("questions answered from where the person lives", () => {
         ),
       ),
     ).toBe("draft");
+  });
+});
+
+describe("forms in other languages", () => {
+  const target = (label: string) =>
+    classify({
+      key: label,
+      kind: "text",
+      label,
+      hints: "",
+      inputType: "",
+      autocomplete: "",
+      required: true,
+      options: [],
+      section: "",
+      index: 0,
+      nodes: [],
+    });
+
+  it("knows Personio's German start date, salary, notice and city, and their French, Spanish and Dutch twins", () => {
+    for (const label of [
+      "Verfügbar ab*",
+      "Frühestes Eintrittsdatum",
+      "Date de disponibilité",
+      "Beschikbaar vanaf",
+    ])
+      expect(target(label)).toEqual({ kind: "answer", field: "startDate" });
+    for (const label of [
+      "Gehaltsvorstellung* (erforderlich)",
+      "Prétentions salariales",
+      "Pretensión salarial",
+    ])
+      expect(target(label)).toEqual({ kind: "answer", field: "expectedPay" });
+    for (const label of ["Kündigungsfrist", "Opzegtermijn"])
+      expect(target(label)).toEqual({ kind: "answer", field: "noticePeriod" });
+    for (const label of ["Ort* (erforderlich)", "Wohnort", "Ville", "Woonplaats"])
+      expect(target(label)).toEqual({ kind: "contact", field: "city" });
+  });
+
+  it("never takes a word that only holds one of those inside it", () => {
+    expect(target("Arbeitsort")).not.toEqual({ kind: "contact", field: "city" });
+    expect(target("Sport")).not.toEqual({ kind: "contact", field: "city" });
   });
 });

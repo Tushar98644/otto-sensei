@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pageFromHtml } from "../testing/mini-dom";
-import { postFromSelection, readDeclaredPost, readFormPost, readPost } from "./post";
+import { postFromSelection, readDeclaredPost, readFormPost, readPost, readReadable } from "./post";
 
 function page(file: string, url: string) {
   return pageFromHtml(
@@ -234,10 +234,10 @@ describe("reading job posts", () => {
   });
 
   it("adds Lever's Remote, Hybrid or On-site to the place when the page declares no JobPosting", () => {
-    const html = readFileSync(new URL("../../fixtures/lever.html", import.meta.url), "utf8").replace(
-      /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
-      "",
-    );
+    const html = readFileSync(
+      new URL("../../fixtures/lever.html", import.meta.url),
+      "utf8",
+    ).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "");
     const post = readPost(
       pageFromHtml(html, "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd"),
     );
@@ -282,6 +282,47 @@ describe("reading job posts", () => {
 });
 
 describe("the toolbar button on other sites", () => {
+  it("takes the heading the tab's title starts with, not a company name above it", () => {
+    const text = "<p>" + "Work with our team on hard problems every day. ".repeat(12) + "</p>";
+    const html = `<html><head><title>Data Analyst - Northwind - Career Page</title></head><body><h1>Northwind</h1><h2>Data Analyst</h2><div>${text}</div></body></html>`;
+    expect(
+      readReadable(
+        pageFromHtml(html, "https://northwind.applytojob.com/apply/x/y").root,
+        "Data Analyst - Northwind - Career Page",
+      ).title,
+    ).toBe("Data Analyst");
+    expect(
+      readReadable(pageFromHtml(html, "https://northwind.applytojob.com/apply/x/y").root).title,
+    ).toBe("Northwind");
+  });
+
+  it("takes Remote or Hybrid from the page's place line when JSON-LD names only the office", () => {
+    const ld = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      title: "SEO Manager",
+      hiringOrganization: { "@type": "Organization", name: "Northwind" },
+      jobLocation: {
+        "@type": "Place",
+        address: { addressLocality: "Berlin", addressCountry: "DE" },
+      },
+      description: "<p>" + "Own our search work and grow organic traffic. ".repeat(12) + "</p>",
+    });
+    const html = (place: string) =>
+      `<html><head><script type="application/ld+json">${ld}</script></head><body><h1>SEO Manager</h1><div><span>${place}</span></div><a>Remote jobs in Berlin and beyond, everywhere we hire across Europe and the world today</a></body></html>`;
+    const url = "https://northwind.jobs.personio.de/job/2800938";
+    expect(readDeclaredPost(pageFromHtml(html("Berlin, Berlin (Remote)"), url))?.location).toMatch(
+      /^Remote · Berlin/,
+    );
+    expect(readDeclaredPost(pageFromHtml(html("Berlin (Hybrid)"), url))?.location).toMatch(
+      /^Hybrid · Berlin/,
+    );
+    // No place line saying so: the office stays as it is.
+    expect(readDeclaredPost(pageFromHtml(html("Berlin, Berlin"), url))?.location).not.toMatch(
+      /Remote|Hybrid/,
+    );
+  });
+
   it("reads a JobPosting the page declares", () => {
     const post = readDeclaredPost(
       page(

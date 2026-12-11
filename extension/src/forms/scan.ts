@@ -236,11 +236,16 @@ export function scanQuestions(platform: FormPlatform, root: PageNode, form: Page
       questions.push(question);
       continue;
     }
-    const raw =
-      ownLabel(root, node) ||
-      containerLabel(platform, box) ||
-      cleanLabel(attr(node, "placeholder")) ||
-      name;
+    const named = ownLabel(root, node);
+    const hint = cleanLabel(attr(node, "placeholder"));
+    // City, State and Postal under one "Address" label (JazzHR): each box is named by its own placeholder.
+    const shared =
+      !named &&
+      hint.length > 0 &&
+      hint.length <= 40 &&
+      box !== null &&
+      all(box, "input, textarea, select").length > 1;
+    const raw = named || (shared ? hint : containerLabel(platform, box)) || hint || name;
     const own = attr(node, "id")
       ? root.querySelector(`label[for="${attr(node, "id").replace(/"/g, '\\"')}"]`)
       : null;

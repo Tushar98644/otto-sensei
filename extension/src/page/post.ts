@@ -73,12 +73,23 @@ export function largestBlock(root: PageNode): PageNode | null {
   return bestScore >= 200 ? best : null;
 }
 
-export function readReadable(root: PageNode): PostFields {
+export function readReadable(root: PageNode, tab = ""): PostFields {
   const block = largestBlock(root);
   return {
-    title: oneLine(root.querySelector("h1")?.textContent),
+    title: headingTitle(root, tab),
     text: block ? blockText(block) : "",
   };
+}
+
+// The heading the tab's title starts with: a career site's first h1 is often its company ("RethinkFirst").
+function headingTitle(root: PageNode, tab: string): string {
+  const first = oneLine(root.querySelector("h1")?.textContent);
+  const start = oneLine(tab).toLowerCase();
+  if (!start) return first;
+  const match = all(root, "h1, h2")
+    .map((node) => oneLine(node.textContent))
+    .find((text) => text.length > 3 && start.startsWith(text.toLowerCase()));
+  return match ?? first;
 }
 
 const sameTitle = (a: string, b: string) =>
@@ -126,7 +137,7 @@ export function readPost(page: Page): JobPost | null {
   const merged: PostFields = {
     title: pick(first.title, second.title),
     company: pick(first.company, second.company),
-    location: pick(first.location, second.location),
+    location: withWorkMode(page.root, pick(first.location, second.location)),
     text: pick(
       (first.text?.length ?? 0) >= EXTENSION_LIMITS.minPostChars ? first.text : undefined,
       second.text,
@@ -136,7 +147,7 @@ export function readPost(page: Page): JobPost | null {
     declared !== null && first === declared && declared.text ? "jsonld" : "page";
   const found = finish(site, page.url, merged, source);
   if (found || !reader) return found;
-  const readable = readReadable(page.root);
+  const readable = readReadable(page.root, page.title);
   return finish(
     site,
     page.url,
@@ -148,7 +159,27 @@ export function readPost(page: Page): JobPost | null {
 // Any other page: only a JobPosting the page declares itself, or the text the person selects.
 export function readDeclaredPost(page: Page): JobPost | null {
   const ld = readJsonLd(page.root);
-  return ld ? finish(jobSiteOf(page.url), page.url, ld, "jsonld") : null;
+  if (!ld) return null;
+  const location = withWorkMode(page.root, ld.location ?? "");
+  return finish(jobSiteOf(page.url), page.url, { ...ld, location }, "jsonld");
+}
+
+const WORK_MODE = /\b(remote|hybrid)\b/i;
+const SAYS_MODE = /\b(?:remote|hybrid|on-?site|in[- ]office)\b/i;
+
+// JSON-LD often names only the office; the page's own place line ("Berlin, Berlin (Remote)") says how the work is done.
+function withWorkMode(root: PageNode, location: string): string {
+  if (!location || SAYS_MODE.test(location)) return location;
+  const city = (location.split(",")[0] ?? "").trim().toLowerCase();
+  if (city.length < 3) return location;
+  for (const node of all(root, "span, div, li, p, dd, td")) {
+    if (node.children.length > 0) continue;
+    const text = oneLine(node.textContent);
+    if (text.length > 80 || !text.toLowerCase().includes(city)) continue;
+    const mode = WORK_MODE.exec(text)?.[1];
+    if (mode) return `${mode[0]!.toUpperCase()}${mode.slice(1).toLowerCase()} · ${location}`;
+  }
+  return location;
 }
 
 function readMicrodata(root: PageNode): PostFields | null {
@@ -175,7 +206,7 @@ export function readPagePost(page: Page): JobPost | null {
   const micro = readMicrodata(page.root);
   const found = micro ? finish(site, page.url, micro, "page") : null;
   if (found) return found;
-  const readable = readReadable(page.root);
+  const readable = readReadable(page.root, page.title);
   const company = attribute(page.root, "meta[property='og:site_name']", "content");
   return finish(
     site,
@@ -201,7 +232,7 @@ function bareless(heading: string, tabTitle: string): string {
 export function readFormPost(page: Page): JobPost | null {
   const title = bareless(oneLine(page.root.querySelector("h1")?.textContent), page.title);
   const company = attribute(page.root, "meta[property='og:site_name']", "content");
-  const readable = readReadable(page.root).text;
+  const readable = readReadable(page.root, page.title).text;
   const body = page.root.querySelector("body") ?? page.root;
   // Words inside a form don't count as a post's text; its questions still say what the job is about.
   const questions = all(body, "label, legend").map((node) => oneLine(node.textContent));

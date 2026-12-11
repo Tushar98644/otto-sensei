@@ -158,7 +158,33 @@ const ANSWER_RULES: Rule[] = [
     /\bhow did you (?:hear|learn|find|come across)\b|\bwhere did you (?:hear|find|learn|see)\b|\bhow you (?:heard|found)\b|\bhear about (?:us|this)\b|\breferral source\b|^source$|\bformfield-source\b|sourceprompt/i,
     { kind: "answer", field: "heardFrom" },
   ],
+  // German, French, Spanish, Dutch, Portuguese and Italian forms (Personio, Recruitee, Teamtailor) ask the same things.
+  [
+    word("kündigungsfrist|préavis|preaviso|opzegtermijn|aviso prévio|preavviso"),
+    { kind: "answer", field: "noticePeriod" },
+  ],
+  [
+    word(
+      "gehaltsvorstellung(?:en)?|gehaltswunsch|wunschgehalt|prétentions? salariales?|salaire souhaité|rémunération souhaitée|pretensi[oó]n(?:es)? salarial(?:es)?|expectativa salarial|salario deseado|salarisindicatie|gewenst salaris|pretensão salarial|retribuzione desiderata|ral desiderata",
+    ),
+    { kind: "answer", field: "expectedPay" },
+  ],
+  [
+    word(
+      "verfügbar ab|frühest\\p{L}* (?:eintritts|start)\\p{L}*|eintrittsdatum|eintrittstermin|starttermin|disponible à partir|date de disponibilité|fecha de (?:incorporaci[oó]n|disponibilidad)|beschikbaar (?:vanaf|per)|startdatum|data de (?:in[ií]cio|disponibilidade)|data di inizio",
+    ),
+    { kind: "answer", field: "startDate" },
+  ],
+  [
+    word("ort|wohnort|stadt|ville|ciudad|localidad|woonplaats|cidade|città"),
+    { kind: "contact", field: "city" },
+  ],
 ];
+
+// A whole word in any language: \b only knows ASCII letters, so "verfügbar" needs its own edges.
+function word(words: string): RegExp {
+  return new RegExp(`(?<!\\p{L})(?:${words})(?!\\p{L})`, "iu");
+}
 
 function workTarget(hints: string, label: string): Target | null {
   const text = `${hints} ${label}`.toLowerCase();
@@ -269,6 +295,9 @@ export function classify(question: Question): Target {
   }
   if (NOT_A_QUESTION.test(label) || NOT_A_QUESTION.test(hints)) return { kind: "skip" };
   if (ATTENDED.test(label)) return { kind: "school", field: "school" };
+  // A box to paste the resume as text: the file goes in instead.
+  if (kind === "textarea" && /^(?:resume|cv|curriculum vitae)\b/i.test(label))
+    return { kind: "skip" };
   if ((kind === "text" || kind === "textarea") && SUMMARY.test(label)) return { kind: "summary" };
   const auto = AUTOCOMPLETE[question.autocomplete];
   if (auto) return auto;
