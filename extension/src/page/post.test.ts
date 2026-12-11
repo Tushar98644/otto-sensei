@@ -233,6 +233,29 @@ describe("reading job posts", () => {
     expect(readPost(pageFromHtml(html, "https://boards.greenhouse.io/gitlab"))).toBeNull();
   });
 
+  it("adds Lever's Remote, Hybrid or On-site to the place when the page declares no JobPosting", () => {
+    const html = readFileSync(new URL("../../fixtures/lever.html", import.meta.url), "utf8").replace(
+      /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+      "",
+    );
+    const post = readPost(
+      pageFromHtml(html, "https://jobs.lever.co/palantir/6ed76ce8-4156-4b60-b120-403538bd66cd"),
+    );
+    expect(post?.location).toBe("Hybrid · Singapore, Singapore");
+  });
+
+  it("reads Indeed's place from the company line when the page has no place field", () => {
+    const html = readFileSync(new URL("../../fixtures/indeed.html", import.meta.url), "utf8")
+      .replace('<div data-testid="job-location">Pune, Maharashtra</div>', "")
+      .replace(
+        "Tailspin Toys</a></div></div>",
+        'Tailspin Toys</a></div><div>·</div><div aria-label="3.3 out of 5 stars">3.3</div><div>Pune, Maharashtra</div></div>',
+      );
+    const post = readPost(pageFromHtml(html, "https://in.indeed.com/viewjob?jk=0123456789abcdef"));
+    expect(post?.company).toBe("Tailspin Toys");
+    expect(post?.location).toBe("Pune, Maharashtra");
+  });
+
   it("trusts what a single-page site shows over a JobPosting left from the last job", () => {
     const html = readFileSync(
       new URL("../../fixtures/workday.html", import.meta.url),

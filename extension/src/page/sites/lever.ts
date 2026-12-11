@@ -7,7 +7,13 @@ export const lever: SiteReader = {
     title: firstText(root, [".posting-headline h2", ".posting-headline h1", "h2"]),
     // Lever's tab title reads "Acme - Product Designer".
     company: title.split(" - ")[0]?.trim() ?? "",
-    location: firstText(root, [".posting-categories .location", ".location"]),
+    // "Remote · Germany", the same order as the other sites, so the work-rights check sees it's remote.
+    location: [
+      /^(Remote|Hybrid|On-site)$/i.exec(firstText(root, [".posting-categories .workplaceTypes"]))?.[1] ?? "",
+      firstText(root, [".posting-categories .location", ".location"]),
+    ]
+      .filter(Boolean)
+      .join(" · "),
     text: all(root, ".section-wrapper .section.page-centered")
       .filter((node) => !(node.getAttribute("class") ?? "").includes("posting-header"))
       .map(blockText)

@@ -1,4 +1,4 @@
-import { firstBlock, firstScope, firstText } from "../dom";
+import { all, firstBlock, firstScope, firstText, oneLine, type PageNode } from "../dom";
 import type { SiteReader } from "../post";
 
 const PANE = [
@@ -31,6 +31,18 @@ const TEXT = [
   "[data-testid='jobDescriptionText']",
 ];
 
+// Some job pages show the place only in the company line: "Giant Eagle · 3.3 · Bengaluru, Karnataka".
+function placeBesideCompany(pane: PageNode): string {
+  const line = pane.querySelector("[data-testid='company-info-metadata']");
+  if (!line) return "";
+  const company = firstText(line, ["a"]);
+  const leaves = all(line, "div, span")
+    .filter((node) => node.children.length === 0)
+    .map((node) => oneLine(node.textContent))
+    .filter((text) => text && text !== company && !/^[·•\d.,\s]+$/.test(text) && !/reviews?$/i.test(text));
+  return leaves.at(-1) ?? "";
+}
+
 export const indeed: SiteReader = {
   isJobPage: (url) =>
     url.pathname.startsWith("/viewjob") ||
@@ -42,7 +54,7 @@ export const indeed: SiteReader = {
       // "Software Engineer - job post" is how the title reads to screen readers on some pages.
       title: firstText(pane, TITLE).replace(/\s+-\s+job post$/i, ""),
       company: firstText(pane, COMPANY),
-      location: firstText(pane, LOCATION),
+      location: firstText(pane, LOCATION) || placeBesideCompany(pane),
       text: firstBlock(pane, TEXT),
     };
   },
