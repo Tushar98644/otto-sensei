@@ -115,6 +115,8 @@ export type FillProfile = {
   current: { company: string; title: string } | null;
   work: FillJob[];
   education: FillSchool[];
+  // The resume's summary, for forms that ask for one (servers before 0.2.6 leave it out).
+  summary?: string;
   // What the forms get: the saved answers with the work profile's rights beneath them.
   answers: ApplyAnswers;
   saved: ApplyAnswers;

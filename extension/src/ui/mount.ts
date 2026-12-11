@@ -10,6 +10,8 @@ export type Ui = { show: (view: View, mode: Mode, toast?: Toast | null) => void 
 
 const HOST_TAG = "otto-for-chrome";
 const MAX_RETURNS = 20;
+const STILL = [".card", ".mini", ".toast"];
+const SCROLLERS = [".body", ".details"];
 
 // Every field in the block a button belongs to; ticked boxes that share a name join with new lines.
 function fieldsOf(scope: Element): Record<string, string> {
@@ -104,11 +106,27 @@ export function mountUi(
       const active = shadow.activeElement as HTMLElement | null;
       const focused = active?.dataset.action;
       const field = active?.dataset.field;
+      // A redraw is not an arrival: what was already on screen stays put, without popping in again or losing its scroll.
+      const shown = new Set(STILL.filter((selector) => root.querySelector(selector)));
+      const scrolled = SCROLLERS.map((selector) => root.querySelector(selector)?.scrollTop ?? 0);
+      const widths = Array.from(root.querySelectorAll<HTMLElement>("[data-width]"), (bar) => bar.style.width);
       last = html;
       root.innerHTML = html;
-      for (const bar of root.querySelectorAll<HTMLElement>("[data-width]")) {
-        bar.style.width = `${bar.dataset.width}%`;
+      for (const selector of shown) {
+        root.querySelector<HTMLElement>(selector)?.style.setProperty("animation", "none");
       }
+      SCROLLERS.forEach((selector, index) => {
+        const box = root.querySelector(selector);
+        if (box && scrolled[index]) box.scrollTop = scrolled[index];
+      });
+      const bars = Array.from(root.querySelectorAll<HTMLElement>("[data-width]"));
+      bars.forEach((bar, index) => {
+        const before = widths[index];
+        if (before) bar.style.width = before;
+      });
+      // Bars start from their old width, so a new score slides instead of jumping.
+      if (bars.length) void root.offsetWidth;
+      for (const bar of bars) bar.style.width = `${bar.dataset.width}%`;
       const present = new Set<string>();
       for (const element of Array.from(root.querySelectorAll<HTMLElement>("[data-field]"))) {
         const key = editKey(element);

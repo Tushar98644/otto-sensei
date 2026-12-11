@@ -484,8 +484,11 @@ function start() {
         return ref ? open(savedPostBoardPath(ref.id)) : undefined;
       }
       case "resume":
-        if (value) void send({ type: "pick-resume", id: value });
-        return;
+        if (!value) return;
+        // Show the new resume's check at once; storage catches up behind it.
+        if (state) state = { ...state, resumeId: value };
+        draw();
+        return void send({ type: "pick-resume", id: value });
       case "otto":
         return open(state?.profile?.resumes.length ? "/dashboard" : "/studio");
       case "disconnect":

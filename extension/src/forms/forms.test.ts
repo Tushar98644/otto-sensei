@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pageFromHtml } from "../testing/mini-dom";
 import { formOf, profile } from "./fixture-profile";
-import { leftEmpty, planForm, pickOption, placeKey, type Planned } from "./plan";
+import { CITY_QUESTION, leftEmpty, planForm, pickOption, placeKey, type Planned } from "./plan";
 import { confirmation, formPlatformOf, formRoot } from "./platforms";
 import { scanQuestions } from "./scan";
 
@@ -96,6 +96,37 @@ describe("Greenhouse", () => {
     const survey = items.filter((item) => SELF_ID.test(item.question.label));
     expect(survey.length).toBeGreaterThanOrEqual(8);
     expect(new Set(survey.map((item) => item.status))).toEqual(new Set(["protected"]));
+  });
+});
+
+describe("a resume with no city", () => {
+  const noPlace = (custom: { question: string; answer: string; at: number }[] = []) => {
+    const base = profile();
+    return profile({
+      contact: { ...base.contact, location: "", city: "", country: "IN" },
+      answers: { ...base.answers, custom },
+    });
+  };
+
+  it("asks for the city once, for Greenhouse's city and Lever's location alike", () => {
+    const greenhouse = planForm(formOf("greenhouse.html", GREENHOUSE).questions, noPlace(), POST);
+    const city = greenhouse.find((item) => item.question.label.startsWith("Location (City)"));
+    expect(city?.status).toBe("ask");
+    expect(city?.status === "ask" && city.store).toEqual({ kind: "custom", question: CITY_QUESTION });
+    const lever = planForm(formOf("lever.html", LEVER).questions, noPlace(), POST);
+    const location = lever.find((item) => item.question.label.startsWith("Current location"));
+    expect(location?.status === "ask" && location.store).toEqual({
+      kind: "custom",
+      question: CITY_QUESTION,
+    });
+  });
+
+  it("fills every later form from the saved city, with the country where a location is asked", () => {
+    const saved = noPlace([{ question: CITY_QUESTION, answer: "Kolkata", at: 0 }]);
+    const greenhouse = planForm(formOf("greenhouse.html", GREENHOUSE).questions, saved, POST);
+    expect(outcome(greenhouse, "Location (City)")).toBe("fill Kolkata");
+    const lever = planForm(formOf("lever.html", LEVER).questions, saved, POST);
+    expect(outcome(lever, "Current location")).toBe("fill Kolkata, India");
   });
 });
 
@@ -375,11 +406,11 @@ describe("forms on other sites and Workday's first steps", () => {
 describe("forms seen on real sites in December 2026", () => {
   const read = (file: string) =>
     readFileSync(new URL(`../../fixtures/forms/${file}`, import.meta.url), "utf8");
-  const generic = (file: string, url: string) => {
+  const generic = (file: string, url: string, fill = profile()) => {
     const page = pageFromHtml(read(file), url);
     const form = formRoot("generic", page.root);
     expect(form).not.toBeNull();
-    return planForm(scanQuestions("generic", page.root, form!), profile(), POST);
+    return planForm(scanQuestions("generic", page.root, form!), fill, POST);
   };
 
   it("never types the person's name where a JazzHR form asks who referred them", () => {
@@ -402,6 +433,15 @@ describe("forms seen on real sites in December 2026", () => {
     expect(items.some((item) => /^yes$/i.test(item.question.label))).toBe(false);
     expect(outcome(items, /eligible to work/i)).toBe("fill yes");
     expect(outcome(items, "First name")).toBe("fill Ana");
+  });
+
+  it("puts the resume's summary in Workable's Summary, and asks nothing when there is none", () => {
+    const url = "https://apply.workable.com/huggingface/j/2F83B48969/apply/";
+    const summary = "Data analyst who ships dashboards people use.";
+    expect(outcome(generic("workable.html", url, profile({ summary })), "Summary")).toBe(
+      `fill ${summary}`,
+    );
+    expect(outcome(generic("workable.html", url), "Summary")).toBe("missing");
   });
 
   it("fills Ashby's place-to-work list from where the person lives", () => {

@@ -200,6 +200,7 @@ export async function readFillProfile(
     current: current ? { company: current.company, title: current.title } : null,
     work: jobs,
     education: schoolsOf(resume).filter((school) => school.school),
+    summary: resume.summary.trim(),
     answers: withWorkProfile(saved, profile),
     saved,
   };

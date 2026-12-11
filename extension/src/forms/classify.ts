@@ -41,6 +41,8 @@ export type Target =
   | { kind: "located" }
   // Self-identification and consent: Otto never touches them.
   | { kind: "protected"; why: "self-id" | "consent" }
+  // The resume's own summary, where a form asks for one.
+  | { kind: "summary" }
   // A question to write in words: Draft with Otto.
   | { kind: "free" }
   // A short question with no field of its own: asked once in the panel, then remembered.
@@ -67,6 +69,7 @@ const FACTS =
   /\b(?:citizen\w*|nationalit\w*|passport|clearance|criminal|convict\w*|non-?compete|related to|relatives?)\b/i;
 // "Who referred you? Enter their name" asks for someone else's name, never the person's own.
 const REFERRAL = /\breferr(?:ed|al|er|ing)\b/i;
+const SUMMARY = /^(?:(?:professional|profile|career|resume|cv|personal) )?summary\b/i;
 const ATTENDED = /\b(?:university|college|school)\b.*\b(?:attend\w*|graduat\w*|studied|study)\b/i;
 
 type Rule = [RegExp, Target];
@@ -266,6 +269,7 @@ export function classify(question: Question): Target {
   }
   if (NOT_A_QUESTION.test(label) || NOT_A_QUESTION.test(hints)) return { kind: "skip" };
   if (ATTENDED.test(label)) return { kind: "school", field: "school" };
+  if ((kind === "text" || kind === "textarea") && SUMMARY.test(label)) return { kind: "summary" };
   const auto = AUTOCOMPLETE[question.autocomplete];
   if (auto) return auto;
   for (const [pattern, target] of ANSWER_RULES) if (pattern.test(label)) return target;

@@ -229,6 +229,9 @@ export function websiteLinks(contact: FillContact): string[] {
   ].filter(Boolean);
 }
 
+// The one question a resume without a place is asked, whatever each form calls its city field.
+export const CITY_QUESTION = "Your city";
+
 const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 function countryName(code: string): string {
@@ -395,6 +398,8 @@ export function planField(
       return skip;
     case "free":
       return { status: "draft", question, target };
+    case "summary":
+      return fillWith(asText(question, fill.summary?.trim() ?? "")) ?? missing;
     case "resume":
       return { status: "fill", question, target, want: { kind: "file" } };
     case "contact": {
@@ -408,7 +413,21 @@ export function planField(
             : value;
       // A list of places that spells the state its own way ("Austin, Texas, United States") still has the city.
       const city = target.field === "location" && fill.contact.city ? [fill.contact.city] : [];
-      return fillWith(asText(question, shown, city)) ?? missing;
+      const found = fillWith(asText(question, shown, city));
+      if (found) return found;
+      if (target.field !== "city" && target.field !== "location") return missing;
+      // A resume with no place: the city is asked once, then every form's city or location gets it.
+      const saved = customAnswer(fill.answers, CITY_QUESTION)?.trim() ?? "";
+      if (saved) {
+        const country = countryName(fill.contact.country);
+        const place =
+          target.field === "location" && country && !saved.toLowerCase().includes(country.toLowerCase())
+            ? `${saved}, ${country}`
+            : saved;
+        return fillWith(asText(question, place, [saved])) ?? missing;
+      }
+      // Asked even where optional: one answer serves every form after it.
+      return ask({ kind: "custom", question: CITY_QUESTION });
     }
     case "current":
       return fillWith(asText(question, fill.current?.[target.field] ?? "")) ?? missing;

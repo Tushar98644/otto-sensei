@@ -60,7 +60,7 @@ a:hover { text-decoration-color: var(--ink); }
 .meter i { flex: 1; height: 6px; border-radius: 3px; background: var(--mist-strong); }
 .meter i.on { background: var(--forest); }
 .meter.bar { height: 6px; border-radius: 3px; background: var(--mist-strong); overflow: hidden; display: block; }
-.meter.bar span { display: block; height: 100%; border-radius: 3px; background: var(--forest); }
+.meter.bar span { display: block; height: 100%; border-radius: 3px; background: var(--forest); transition: width 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .missing { margin-top: 6px; color: var(--muted); }
 .missing mark { background: var(--highlight); color: var(--ink); border-radius: 3px; padding: 0 3px; font-weight: 500; }
 
