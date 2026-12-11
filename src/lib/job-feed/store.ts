@@ -98,8 +98,34 @@ export async function boardOf(db: Db | Tx, source: JobSourceId, token: string): 
     .where(and(eq(jobBoards.source, source), eq(jobBoards.token, token)))
     .limit(1);
   if (found) return found;
-  await db.insert(jobBoards).values({ source, token }).onConflictDoNothing();
-  return boardOf(db, source, token);
+  // A number another run takes first fails the id's unique index, and the next free one is tried.
+  for (let attempt = 0; attempt < BOARD_ID_TRIES; attempt += 1) {
+    const [id] = await freeBoardIds(db, 1);
+    if (id === undefined) throw new Error("Every board id is taken.");
+    await db.insert(jobBoards).values({ source, token, id }).onConflictDoNothing();
+    const [made] = await db
+      .select(BOARD_COLUMNS)
+      .from(jobBoards)
+      .where(and(eq(jobBoards.source, source), eq(jobBoards.token, token)))
+      .limit(1);
+    if (made) return made;
+  }
+  throw new Error(`No board id for ${source}/${token}.`);
+}
+
+const BOARD_ID_TRIES = 5;
+// listings.board is a smallint, and a listing's id carries its board, so a board keeps its number for life.
+const MAX_BOARD_ID = 32_767;
+
+// The lowest numbers no board holds. Boards get these, never the sequence: an upsert draws from a sequence
+// for every row it writes, even rows that already exist, and the daily sync ran it dry (2026-12-10).
+async function freeBoardIds(db: Db | Tx, wanted: number): Promise<number[]> {
+  if (wanted === 0) return [];
+  const result = await db.execute(sql`
+    select g.id from generate_series(1, ${MAX_BOARD_ID}) as g(id)
+    where not exists (select 1 from ${jobBoards} b where b.id = g.id)
+    order by g.id limit ${wanted}`);
+  return rowsOf<{ id: number }>(result).map((row) => Number(row.id));
 }
 
 // A Workday id is "{tenant}/{site}{path}", and its board is that site: the listing keeps the path.
@@ -300,8 +326,20 @@ export async function syncBoards(
       yc: null,
     })),
   ];
+  const held = new Map(
+    (
+      await db
+        .select({ source: jobBoards.source, token: jobBoards.token, id: jobBoards.id })
+        .from(jobBoards)
+    ).map((board) => [`${board.source}\t${board.token}`, board.id]),
+  );
+  const fresh = rows.filter((row) => !held.has(`${row.source}\t${row.token}`));
+  const free = await freeBoardIds(db, fresh.length);
+  if (free.length < fresh.length) throw new Error("Every board id is taken.");
+  fresh.forEach((row, index) => held.set(`${row.source}\t${row.token}`, free[index]!));
+  const numbered = rows.map((row) => ({ ...row, id: held.get(`${row.source}\t${row.token}`)! }));
   let changed = 0;
-  for (const part of chunks(rows, 500)) {
+  for (const part of chunks(numbered, 500)) {
     const written = await db
       .insert(jobBoards)
       .values(part)

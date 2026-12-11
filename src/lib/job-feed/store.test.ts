@@ -13,6 +13,7 @@ import { jobCounts, keptJob, listingRows, listSavedJobs, saveJob, skillWeights }
 import { JOB_LIMITS } from "./normalize";
 import {
   boardFailed,
+  boardOf,
   refreshSkillWeights,
   saveJobs,
   STORE_LIMITS,
@@ -62,6 +63,28 @@ describe("job store", () => {
   beforeEach(async () => {
     await resetDb();
     await syncBoards(await getDb(), SEEDS);
+  });
+
+  it("numbers boards without the sequence, so a spent sequence never stops the daily sync", async () => {
+    const db = await getDb();
+    await db.execute(sql`select setval('public.job_boards_id_seq', 32767)`);
+    const more = [
+      ...SEEDS,
+      { ats: "lever" as const, token: "beta", company: "Beta" },
+      { ats: "ashby" as const, token: "gamma", company: "Gamma" },
+    ];
+    for (let run = 0; run < 3; run += 1) await syncBoards(db, more);
+    const boards = await db
+      .select({ token: jobBoards.token, id: jobBoards.id })
+      .from(jobBoards)
+      .orderBy(jobBoards.token);
+    const acme = boards.find((board) => board.token === "acme")!.id;
+    expect(new Set(boards.map((board) => board.id)).size).toBe(boards.length);
+    // A board keeps its number: a listing's id carries it.
+    await syncBoards(db, more);
+    const again = await db.select({ id: jobBoards.id }).from(jobBoards).where(eq(jobBoards.token, "acme"));
+    expect(again[0]?.id).toBe(acme);
+    expect((await boardOf(db, "workable", "delta")).id).toBeLessThan(32767);
   });
 
   it("adds new jobs once and only marks unchanged ones as seen", async () => {
