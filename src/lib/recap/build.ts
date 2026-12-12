@@ -6,6 +6,8 @@ import {
   notEnoughLine,
   waitingLine,
   whatsWorking,
+  type Comparison,
+  type Finding,
   type ResumeKind,
   type WorkingApplication,
 } from "@/lib/applications/working";
@@ -172,7 +174,20 @@ function resumeKinds(resumes: readonly RecapResume[]): Map<string, ResumeKind> {
   return kinds;
 }
 
-function working(facts: RecapFacts, end: number): RecapWorking | null {
+// The "what's working" lines are stored with the week as text, so they are written in the account's language (./words).
+export type WorkingWords = {
+  finding(comparison: Comparison): Finding;
+  notEnough(comparison: Comparison): string;
+  waiting(count: number): string | null;
+};
+
+export const ENGLISH_WORKING: WorkingWords = {
+  finding: findingOf,
+  notEnough: notEnoughLine,
+  waiting: waitingLine,
+};
+
+function working(facts: RecapFacts, end: number, words: WorkingWords): RecapWorking | null {
   const applications = facts.applications.filter((item) => item.appliedAt < end);
   if (applications.length === 0) return null;
   const lettered = facts.pro
@@ -189,15 +204,15 @@ function working(facts: RecapFacts, end: number): RecapWorking | null {
     now: Math.min(end, facts.now),
   });
   const ready = result.resume.ready ? result.resume : result.letter?.ready ? result.letter : null;
-  if (ready) return { kind: "finding", ...findingOf(ready) };
+  if (ready) return { kind: "finding", ...words.finding(ready) };
   if (result.counted === 0) {
-    const waiting = waitingLine(result.waiting);
+    const waiting = words.waiting(result.waiting);
     return waiting ? { kind: "line", text: waiting } : null;
   }
   // A count of nothing on both sides says nothing worth a page.
   const { with: tailored, without: general } = result.resume;
   if (tailored.counted + general.counted === 0) return null;
-  return { kind: "line", text: notEnoughLine(result.resume) };
+  return { kind: "line", text: words.notEnough(result.resume) };
 }
 
 function viewsSince(total: number, before: number | null, since: number | null): RecapViews | null {
@@ -300,6 +315,7 @@ export function buildRecap(
   facts: RecapFacts,
   week: RecapWeekId,
   extras: LatestExtras | null,
+  words: WorkingWords = ENGLISH_WORKING,
 ): Recap {
   const range = weekRange(week, facts.timeZone);
   const lastRange = weekRange(addDays(week, -7), facts.timeZone);
@@ -328,7 +344,7 @@ export function buildRecap(
     effort,
     momentum: moved,
     attention: extras ? attention(facts, extras) : { share: null, portfolio: null },
-    working: extras ? working(facts, range.end) : null,
+    working: extras ? working(facts, range.end, words) : null,
     jobs,
     activeDays,
     next: extras ? nextSteps(facts, extras.ranked) : [],

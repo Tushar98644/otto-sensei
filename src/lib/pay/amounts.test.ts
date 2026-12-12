@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { PAY_AMOUNTS, amountAnswer, nearbyAmounts, payAmountBySlug, payAmountPath } from "./amounts";
+import {
+  PAY_AMOUNTS,
+  amountAnswer,
+  nearbyAmounts,
+  payAmountBySlug,
+  payAmountPath,
+} from "./amounts";
 
 describe("pay amount pages", () => {
   it("covers hourly and yearly amounts with unique slugs", () => {
@@ -17,8 +23,10 @@ describe("pay amount pages", () => {
   });
 
   it("links to neighbours in the same list only", () => {
-    const near = nearbyAmounts(payAmountBySlug("10-an-hour")!);
-    expect(near.map((item) => item.slug)).toEqual(["11-an-hour", "12-an-hour", "13-an-hour"]);
-    expect(nearbyAmounts(payAmountBySlug("60000-a-year")!).every((item) => item.period === "year")).toBe(true);
+    const near = nearbyAmounts(payAmountBySlug("7-an-hour")!);
+    expect(near.map((item) => item.slug)).toEqual(["8-an-hour", "9-an-hour", "10-an-hour"]);
+    expect(
+      nearbyAmounts(payAmountBySlug("60000-a-year")!).every((item) => item.period === "year"),
+    ).toBe(true);
   });
 });

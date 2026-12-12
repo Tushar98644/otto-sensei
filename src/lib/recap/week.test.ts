@@ -43,7 +43,7 @@ describe("weeks", () => {
     expect(weekLabel("2026-11-16")).toBe("Nov 16–22");
     expect(weekLabel("2026-11-30")).toBe("Nov 30 – Dec 6");
     expect(weekLabel("2026-12-28")).toBe("Dec 28 – Jan 3");
-    expect(weekDays("2026-11-16").map(weekdayName)).toEqual([
+    expect(weekDays("2026-11-16").map((day) => weekdayName(day))).toEqual([
       "Mon",
       "Tue",
       "Wed",
@@ -52,6 +52,17 @@ describe("weeks", () => {
       "Sat",
       "Sun",
     ]);
+  });
+
+  it("labels a week and its days in the reader's language", () => {
+    expect(weekLabel("2026-11-16", "es")).toBe("16–22 de nov");
+    expect(weekLabel("2026-11-30", "es")).toBe("30 nov – 6 dic");
+    expect(weekLabel("2026-11-16", "pt-BR")).toBe("16–22 de nov.");
+    expect(weekLabel("2026-11-16", "fr")).toBe("16–22 nov.");
+    expect(weekLabel("2026-11-16", "de")).toBe("16.–22. Nov.");
+    expect(weekLabel("2026-12-28", "de")).toBe("28. Dez. – 3. Jan.");
+    expect(weekdayName("2026-11-16", "es")).toBe("lun");
+    expect(weekdayName("2026-11-16", "de")).toBe("Mo");
   });
 
   it("checks days and time zones", () => {

@@ -91,6 +91,35 @@ describe("ensureRecap", () => {
     expect((await ensureRecap(user, TZ, NOW + 4 * HOUR_MS)).current?.seen).toBe(true);
   });
 
+  it("writes the bell note and the stored line in the account's language", async () => {
+    const user = await account();
+    const db = await getDb();
+    await db.insert(userSettings).values({ userId: user.id, locale: "es", updatedAt: NOW });
+    const own = createSampleResume(0);
+    await db.insert(resumes).values({
+      userId: user.id,
+      id: own.id,
+      data: { ...own, source: "import" },
+      createdAt: at(0),
+      updatedAt: at(0),
+    });
+    await apply(user, at(1));
+    await db.update(applications).set({ resumeId: own.id }).where(eq(applications.userId, user.id));
+
+    const index = await ensureRecap(user, TZ, NOW);
+    expect(await bell(user.id)).toMatchObject([
+      {
+        kind: "weekly_recap",
+        title: "Tu semana con Otto está lista",
+        body: "16–22 de nov: 1 postulación y 2 días con Otto.",
+      },
+    ]);
+    expect(index.current?.recap.working).toEqual({
+      kind: "line",
+      text: "1 postulación de los últimos 7 días aún no se cuenta: las respuestas tardan.",
+    });
+  });
+
   it("waits until the week is over where the person is", async () => {
     const user = await account();
     await apply(user, at(1));
@@ -128,7 +157,9 @@ describe("ensureRecap", () => {
     await apply(user, at(1));
     await apply(user, at(-12), "Figma");
     const index = await ensureRecap(user, TZ, NOW);
-    expect(index.earlier).toEqual([{ week: "2026-11-02", headline: "1 application" }]);
+    expect(index.earlier).toEqual([
+      { week: "2026-11-02", lead: { kind: "applications", count: 1 } },
+    ]);
     const earlier = await readRecap(user.id, "2026-11-02");
     expect(earlier).toMatchObject({ week: "2026-11-02", effort: { applications: 1 }, next: [] });
     expect(await bell(user.id)).toHaveLength(1);

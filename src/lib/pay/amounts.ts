@@ -2,13 +2,25 @@ import { SEO_PATHS } from "@/lib/seo-pages/paths";
 import { payIn, type PayPeriod } from "./convert";
 
 // The amounts people search as "$25 an hour is how much a year" or "60k a year is how much an hour", one page each.
-export type PayAmount = { slug: string; amount: number; period: Extract<PayPeriod, "hour" | "year"> };
+export type PayAmount = {
+  slug: string;
+  amount: number;
+  period: Extract<PayPeriod, "hour" | "year">;
+};
 
 const range = (from: number, to: number, step: number) =>
   Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 
-const HOURLY = [...range(10, 60, 1), ...range(65, 100, 5)];
-const YEARLY = [...range(20_000, 200_000, 5_000), 250_000, 300_000];
+// Search shows Otto's pages nearest the top for the less common amounts ($51 an hour, $165,000 a year), so the
+// lists run every dollar and every thousand through the pay most people have, then in wider steps.
+const HOURLY = [...range(7, 100, 1), ...range(105, 150, 5), 175, 200];
+const YEARLY = [
+  ...range(20_000, 150_000, 1_000),
+  ...range(155_000, 300_000, 5_000),
+  350_000,
+  400_000,
+  500_000,
+];
 
 export const PAY_AMOUNTS: readonly PayAmount[] = [
   ...HOURLY.map((amount) => ({ slug: `${amount}-an-hour`, amount, period: "hour" as const })),

@@ -41,6 +41,7 @@ import otto from "./otto";
 import pricing from "./pricing";
 import product from "./product";
 import promo from "./promo";
+import recap from "./recap";
 import resumeChecker from "./resume-checker";
 import resumeExamples from "./resume-examples";
 import resignationLetter from "./resignation-letter";
@@ -106,6 +107,7 @@ const en = {
   pricing,
   product,
   promo,
+  recap,
   resumeChecker,
   resumeExamples,
   resignationLetter,

@@ -1,3 +1,4 @@
+import { DEFAULT_LOCALE, intlLocale, type Locale } from "@/i18n/config";
 import { DAY_MS, MINUTE_MS } from "@/lib/time";
 import type { RecapWeekId } from "./types";
 
@@ -80,25 +81,31 @@ export function weekDays(week: RecapWeekId): RecapWeekId[] {
   return Array.from({ length: 7 }, (_, index) => addDays(week, index));
 }
 
-const MONTH = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
-const MONTH_DAY = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
+// Built once per language and shape: a week asks for the same one seven times.
+const formats = new Map<string, Intl.DateTimeFormat>();
 
-// "Nov 16–22", or "Nov 30 – Dec 6" when the week crosses a month.
-export function weekLabel(week: RecapWeekId): string {
-  const first = new Date(utcMidnight(week));
-  const last = new Date(utcMidnight(addDays(week, 6)));
-  if (first.getUTCMonth() === last.getUTCMonth()) {
-    return `${MONTH.format(first)} ${first.getUTCDate()}–${last.getUTCDate()}`;
+function dateFormat(locale: Locale, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = `${locale}|${JSON.stringify(options)}`;
+  let format = formats.get(key);
+  if (!format) {
+    format = new Intl.DateTimeFormat(intlLocale(locale), { ...options, timeZone: "UTC" });
+    formats.set(key, format);
   }
-  return `${MONTH_DAY.format(first)} – ${MONTH_DAY.format(last)}`;
+  return format;
 }
 
-const WEEKDAY = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: "UTC" });
+// "Nov 16–22", or "Nov 30 – Dec 6" when the week crosses a month; another language keeps its own order ("16–22 nov").
+export function weekLabel(week: RecapWeekId, locale: Locale = DEFAULT_LOCALE): string {
+  const first = new Date(utcMidnight(week));
+  const last = new Date(utcMidnight(addDays(week, 6)));
+  const monthDay = dateFormat(locale, { month: "short", day: "numeric" });
+  if (first.getUTCMonth() === last.getUTCMonth()) {
+    // The language's own range, with the dash kept tight.
+    return monthDay.formatRange(first, last).replace(/\s*–\s*/, "–");
+  }
+  return `${monthDay.format(first)} – ${monthDay.format(last)}`;
+}
 
-export function weekdayName(day: RecapWeekId): string {
-  return WEEKDAY.format(new Date(utcMidnight(day)));
+export function weekdayName(day: RecapWeekId, locale: Locale = DEFAULT_LOCALE): string {
+  return dateFormat(locale, { weekday: "short" }).format(new Date(utcMidnight(day)));
 }

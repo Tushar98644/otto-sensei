@@ -33,7 +33,9 @@ export function parseAmount(text: string, decimal: "." | "," = "."): number | nu
 }
 
 function decimalMark(locale: Locale): "." | "," {
-  const part = new Intl.NumberFormat(intlLocale(locale)).formatToParts(1.5).find((p) => p.type === "decimal");
+  const part = new Intl.NumberFormat(intlLocale(locale))
+    .formatToParts(1.5)
+    .find((p) => p.type === "decimal");
   return part?.value === "," ? "," : ".";
 }
 
@@ -47,14 +49,14 @@ export function SalaryCalculatorTool({
   t: Messages["salaryCalculator"]["tool"];
   locale: Locale;
   // An amount page opens the calculator on its own amount, written the way the page's language writes numbers.
-  initial?: { amount: string; period: PayPeriod };
+  initial?: { amount: string; period: PayPeriod; hoursPerWeek?: number };
 }) {
   const format = formatFor(locale);
   const [amount, setAmount] = useState(initial?.amount ?? "");
   const [period, setPeriod] = useState<PayPeriod>(initial?.period ?? "year");
   const [currency, setCurrency] = useState<PayCurrency>(LOCALE_CURRENCY[locale]);
   const [schedule, setSchedule] = useState<Record<keyof WorkSchedule, string>>({
-    hoursPerWeek: String(DEFAULT_SCHEDULE.hoursPerWeek),
+    hoursPerWeek: String(initial?.hoursPerWeek ?? DEFAULT_SCHEDULE.hoursPerWeek),
     daysPerWeek: String(DEFAULT_SCHEDULE.daysPerWeek),
     weeksPerYear: String(DEFAULT_SCHEDULE.weeksPerYear),
   });
@@ -133,7 +135,10 @@ export function SalaryCalculatorTool({
           <>
             <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {PAY_PERIODS.map((key) => (
-                <div key={key} className="flex items-baseline justify-between gap-4 border-b border-border pb-2">
+                <div
+                  key={key}
+                  className="flex items-baseline justify-between gap-4 border-b border-border pb-2"
+                >
                   <dt className="text-sm text-muted">{t.result.rows[key]}</dt>
                   <dd className="text-lg font-semibold text-ink tabular-nums">
                     {format.currency(pay[key], currency, {

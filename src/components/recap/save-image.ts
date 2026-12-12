@@ -1,7 +1,10 @@
-import { STATUS_NAMES } from "@/lib/applications/status";
+import { BRAND } from "@/config/brand";
+import { intlLocale } from "@/i18n/config";
+import { fmt } from "@/i18n/format";
 import { recapSummary } from "@/lib/recap/summary";
 import type { Recap } from "@/lib/recap/types";
 import { weekLabel } from "@/lib/recap/week";
+import { ENGLISH_SLIDES, journeyText, type SlideText } from "./slides";
 
 // Draws the week's summary card as a 1080 by 1920 PNG in the browser; nothing goes to a server.
 
@@ -15,53 +18,49 @@ const LINE = "#dbe4de";
 const HIGHLIGHT = "#e6dcff";
 const LEFT = 160;
 const WIDTH = 760;
+// A number's label, and the room it has before the next column.
+const STAT_SIZE = 34;
+const STAT_WIDTH = 370;
 
 export type ImageStat = { value: number; label: string };
 
-const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
-
-export function imageStats(recap: Recap): ImageStat[] {
+export function imageStats(
+  recap: Recap,
+  { words, format }: SlideText = ENGLISH_SLIDES,
+): ImageStat[] {
   const { effort, momentum, jobs, attention } = recap;
-  const days = recap.activeDays.length;
-  const stats: ImageStat[] = [
-    {
-      value: effort.applications,
-      label: plural(effort.applications, "application sent", "applications sent"),
-    },
-    {
-      value: effort.tailored,
-      label: plural(effort.tailored, "tailored version", "tailored versions"),
-    },
-    { value: effort.letters, label: plural(effort.letters, "cover letter", "cover letters") },
-    { value: momentum.interviews, label: plural(momentum.interviews, "interview", "interviews") },
-    { value: momentum.offers, label: plural(momentum.offers, "offer", "offers") },
-    { value: days, label: plural(days, "day with Otto", "days with Otto") },
-    { value: jobs?.matches ?? 0, label: plural(jobs?.matches ?? 0, "new match", "new matches") },
-    {
-      value: attention.share?.views ?? 0,
-      label: plural(attention.share?.views ?? 0, "resume open", "resume opens"),
-    },
-    {
-      value: attention.portfolio?.views ?? 0,
-      label: plural(attention.portfolio?.views ?? 0, "portfolio view", "portfolio views"),
-    },
+  const { stats } = words.image;
+  const counted = [
+    { value: effort.applications, forms: words.effort.applications },
+    { value: effort.tailored, forms: words.effort.tailored },
+    { value: effort.letters, forms: stats.letters },
+    { value: momentum.interviews, forms: stats.interviews },
+    { value: momentum.offers, forms: stats.offers },
+    { value: recap.activeDays.length, forms: stats.days },
+    { value: jobs?.matches ?? 0, forms: stats.matches },
+    { value: attention.share?.views ?? 0, forms: stats.opens },
+    { value: attention.portfolio?.views ?? 0, forms: stats.views },
   ];
-  return stats.filter((stat) => stat.value > 0).slice(0, 6);
+  return counted
+    .filter((stat) => stat.value > 0)
+    .slice(0, 6)
+    .map(({ value, forms }) => ({ value, label: format.plural(forms, value) }));
 }
 
 // Company and job names appear only when the person ticks "Include names".
-export function imageNames(recap: Recap): string[] {
-  const lines = recap.momentum.moves.map(
-    (move) => `${move.company}: ${move.path.map((status) => STATUS_NAMES[status]).join(" to ")}`,
+export function imageNames(recap: Recap, text: SlideText = ENGLISH_SLIDES): string[] {
+  const { words } = text;
+  const lines = recap.momentum.moves.map((move) =>
+    fmt(words.move, { company: move.company, journey: journeyText(move.path, text) }),
   );
-  if (recap.jobs?.best) {
-    lines.push(`Best match: ${recap.jobs.best.title}, ${recap.jobs.best.company}`);
-  }
+  if (recap.jobs?.best) lines.push(fmt(words.image.best, recap.jobs.best));
   return lines.slice(0, 3);
 }
 
 export type ImageInput = {
   recap: Recap;
+  // The words drawn into the picture, in the page's language.
+  text: SlideText;
   names: boolean;
   otto: SVGSVGElement | null;
   // The first family name of each page font, as the page's own @font-face rules call it.
@@ -147,22 +146,31 @@ function ottoMarkup(svg: SVGSVGElement | null): string {
   return new XMLSerializer().serializeToString(copy);
 }
 
-export function recapSvg({ recap, names, otto, display, sans }: ImageInput, fonts: string): string {
+export function recapSvg(
+  { recap, text, names, otto, display, sans }: ImageInput,
+  fonts: string,
+): string {
+  const { words, format } = text;
   const serif = `"${display}", Georgia, serif`;
   const plain = `"${sans}", system-ui, sans-serif`;
-  const label = weekLabel(recap.week);
+  const label = weekLabel(recap.week, format.locale);
   const labelWidth = measurer(`132px ${serif}`)(label);
-  const summary = wrap(recapSummary(recap), WIDTH, measurer(`38px ${plain}`)).slice(0, 2);
-  const stats = imageStats(recap);
+  const summary = wrap(recapSummary(recap, text), WIDTH, measurer(`38px ${plain}`)).slice(0, 2);
+  const stats = imageStats(recap, text);
   const rows = Math.max(1, Math.ceil(stats.length / 2));
-  const listed = names ? imageNames(recap) : [];
+  const listed = names ? imageNames(recap, text) : [];
+  const title = words.title.toLocaleUpperCase(intlLocale(format.locale));
+  const measureStat = measurer(`500 ${STAT_SIZE}px ${plain}`);
+  // A longer label in another language shrinks to stay inside its column.
+  const statSize = (stat: ImageStat) =>
+    Math.min(STAT_SIZE, Math.floor((STAT_SIZE * STAT_WIDTH) / measureStat(stat.label)));
   const listTop = 760 + (rows - 1) * 230 + 120;
   const measureList = measurer(`32px ${plain}`);
   const parts = [
     `<rect width="1080" height="1920" fill="${MIST}"/>`,
     `<g transform="translate(540 1000)"><rect x="-430" y="-740" width="860" height="1500" rx="56" fill="#fff" fill-opacity="0.6" transform="rotate(2.6)"/><rect x="-450" y="-750" width="900" height="1510" rx="56" fill="#fff" fill-opacity="0.8" transform="rotate(-1.7)"/></g>`,
     `<path d="M80 290V206a36 36 0 0 1 36-36h488a36 36 0 0 1 36 36v44H944a56 56 0 0 1 56 56v1388a56 56 0 0 1-56 56H136a56 56 0 0 1-56-56Z" fill="#fff"/>`,
-    `<text x="124" y="226" class="s" font-size="30" font-weight="500" letter-spacing="4" fill="${SUBTLE}">YOUR WEEK WITH OTTO</text>`,
+    `<text x="124" y="226" class="s" font-size="30" font-weight="500" letter-spacing="4" fill="${SUBTLE}">${escape(title)}</text>`,
     `<rect x="${LEFT - 8}" y="352" width="${labelWidth + 16}" height="96" rx="6" fill="${HIGHLIGHT}"/>`,
     `<text x="${LEFT}" y="432" class="d" font-size="132" fill="${INK}">${escape(label)}</text>`,
     ...summary.map(
@@ -172,7 +180,7 @@ export function recapSvg({ recap, names, otto, display, sans }: ImageInput, font
     ...stats.map((stat, index) => {
       const x = LEFT + (index % 2) * 400;
       const y = 760 + Math.floor(index / 2) * 230;
-      return `<text x="${x}" y="${y}" class="d" font-size="150" fill="${INK}">${stat.value}</text><text x="${x}" y="${y + 54}" class="s" font-size="34" font-weight="500" fill="${MUTED}">${escape(stat.label)}</text>`;
+      return `<text x="${x}" y="${y}" class="d" font-size="150" fill="${INK}">${stat.value}</text><text x="${x}" y="${y + 54}" class="s" font-size="${statSize(stat)}" font-weight="500" fill="${MUTED}">${escape(stat.label)}</text>`;
     }),
     listed.length > 0
       ? `<rect x="${LEFT}" y="${listTop}" width="${WIDTH}" height="2" fill="${LINE}"/>`
@@ -181,7 +189,7 @@ export function recapSvg({ recap, names, otto, display, sans }: ImageInput, font
       (line, index) =>
         `<text x="${LEFT}" y="${listTop + 60 + index * 50}" class="s" font-size="32" fill="${INK}">${escape(fit(line, WIDTH, measureList))}</text>`,
     ),
-    `<text x="${LEFT}" y="1690" class="s" font-size="30" font-weight="500" fill="${SUBTLE}">Made with Otto Sensei</text>`,
+    `<text x="${LEFT}" y="1690" class="s" font-size="30" font-weight="500" fill="${SUBTLE}">${escape(fmt(words.image.madeWith, { brand: BRAND.name }))}</text>`,
     ottoMarkup(otto),
   ];
   const style = `${fonts}.d{font-family:${serif};font-variant-numeric:lining-nums tabular-nums}.s{font-family:${plain}}`;

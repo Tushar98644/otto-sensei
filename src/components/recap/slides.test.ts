@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { formatFor } from "@/i18n/intl";
+import { loadMessages } from "@/i18n/messages";
 import type { Recap } from "@/lib/recap/types";
-import { momentumLine, slidesOf, stepCopy, viewsText } from "./slides";
+import { momentumLine, slidesOf, stepCopy, viewsText, type SlideText } from "./slides";
 
 function recap(overrides: Partial<Recap> = {}): Recap {
   return {
@@ -90,5 +92,51 @@ describe("slidesOf", () => {
     expect(stepCopy({ kind: "follow_up", company: "Notion", href: "/x" }).title).toBe(
       "Follow up with Notion",
     );
+  });
+
+  it("words every slide in the page's language", async () => {
+    const text: SlideText = {
+      words: await loadMessages("es", "recap"),
+      format: formatFor("es"),
+      statuses: (await loadMessages("es", "applications")).statuses,
+    };
+    const slides = slidesOf(
+      recap({
+        effort: {
+          applications: 4,
+          tailored: 0,
+          letters: 1,
+          messages: 0,
+          preps: 0,
+          last: { applications: 2, tailored: 0, letters: 0 },
+        },
+        momentum: {
+          replies: 1,
+          interviews: 1,
+          offers: 0,
+          moves: [{ company: "Figma", role: "", path: ["applied", "interview"] }],
+        },
+        attention: { share: { views: 1, since: null }, portfolio: null },
+        jobs: { matches: 1, best: null, saved: 2 },
+        activeDays: ["2026-11-16"],
+        next: [{ kind: "follow_up", company: "Notion", href: "/x" }],
+      }),
+      text,
+    );
+    expect(slides.map((slide) => [slide.tab, slide.text])).toEqual([
+      ["Tu semana", "Tu semana con Otto, 16–22 de nov. 4 postulaciones, 1 entrevista y 1 carta."],
+      [
+        "El trabajo",
+        "4 postulaciones enviadas, 1 carta de presentación escrita. 2 más que la semana pasada.",
+      ],
+      [
+        "Respuestas",
+        "Te respondió 1 empresa, con 1 entrevista. Figma: Postulada, luego En entrevistas.",
+      ],
+      ["Quién miró", "El enlace de tu currículum se abrió 1 vez hasta ahora."],
+      ["Empleos", "1 coincidencia nueva esta semana. Guardaste 2 ofertas."],
+      ["Tus días", "1 día con Otto esta semana."],
+      ["Próxima semana", "Para la próxima semana: Haz seguimiento con Notion."],
+    ]);
   });
 });

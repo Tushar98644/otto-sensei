@@ -8,7 +8,7 @@ import k from "@/components/site-v2/kit.module.css";
 import { fmt } from "@/i18n/format";
 import { getLocalize, localizedMetadata, requirePublished } from "@/i18n/publish";
 import { getFormat, getLocale, getMessages } from "@/i18n/server";
-import { amountLabel, amountMeta, money } from "@/lib/pay/amount-copy";
+import { amountLabel, amountMeta, HOURLY_ANSWER, money, scheduleFor } from "@/lib/pay/amount-copy";
 import {
   PAY_AMOUNTS,
   WEEKLY_HOURS,
@@ -17,7 +17,7 @@ import {
   payAmountPath,
   type PayAmount,
 } from "@/lib/pay/amounts";
-import { DEFAULT_SCHEDULE, PAY_PERIODS, payIn } from "@/lib/pay/convert";
+import { PAY_PERIODS, payIn } from "@/lib/pay/convert";
 import { faqJsonLd } from "@/lib/seo/json-ld";
 import { SEO_PATHS } from "@/lib/seo-pages/paths";
 import { cn } from "@/lib/utils";
@@ -64,12 +64,15 @@ export default async function PayAmountPage({ params }: Props) {
   const href = await getLocalize();
   const words = t.amount;
   const meta = amountMeta(words, item, locale);
-  const pay = payIn(item.amount, item.period);
+  const schedule = scheduleFor(locale);
+  const pay = payIn(item.amount, item.period, schedule);
   const hourPage = item.period === "hour";
-  const atHours = (hours: number) => {
-    const value = payIn(item.amount, item.period, { ...DEFAULT_SCHEDULE, hoursPerWeek: hours });
-    return hourPage ? money(value.year, locale, false) : money(value.hour, locale, true);
-  };
+  const payAt = (hours: number) =>
+    payIn(item.amount, item.period, { ...schedule, hoursPerWeek: hours });
+  const atHours = (hours: number) =>
+    hourPage ? money(payAt(hours).year, locale, false) : money(payAt(hours).hour, locale, true);
+  // The table answers what this language asks first: a month where pay is quoted by the month.
+  const byMonth = hourPage && HOURLY_ANSWER[locale] === "month";
   const partTime = 30;
   const values = { amount: money(item.amount, locale) };
   const faq: FaqItem[] = [
@@ -122,7 +125,7 @@ export default async function PayAmountPage({ params }: Props) {
                 <tr className="text-sm text-muted">
                   <th className="py-2 font-normal">{words.hoursHead}</th>
                   <th className="py-2 text-right font-normal">
-                    {hourPage ? words.hoursHour : words.hoursYear}
+                    {byMonth ? words.hoursMonth : hourPage ? words.hoursHour : words.hoursYear}
                   </th>
                 </tr>
               </thead>
@@ -131,7 +134,7 @@ export default async function PayAmountPage({ params }: Props) {
                   <tr key={hours} className="border-b border-border">
                     <td className="py-2.5 text-muted">{format.number(hours)}</td>
                     <td className="py-2.5 text-right font-semibold text-ink tabular-nums">
-                      {atHours(hours)}
+                      {byMonth ? money(payAt(hours).month, locale, false) : atHours(hours)}
                     </td>
                   </tr>
                 ))}
@@ -145,7 +148,11 @@ export default async function PayAmountPage({ params }: Props) {
           <SalaryCalculatorTool
             t={t.tool}
             locale={locale}
-            initial={{ amount: format.number(item.amount), period: item.period }}
+            initial={{
+              amount: format.number(item.amount),
+              period: item.period,
+              hoursPerWeek: schedule.hoursPerWeek,
+            }}
           />
         </ToolStage>
         <FrameGap />

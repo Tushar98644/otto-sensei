@@ -17,9 +17,10 @@ import { Otto, type OttoPose } from "@/components/mascot/otto";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { registerModalHost } from "@/components/ui/modal-stack";
-import { STATUS_NAMES, type ApplicationStatus } from "@/lib/applications/status";
-import { formatCount } from "@/lib/applications/stats";
-import { effortLines, recapSummary } from "@/lib/recap/summary";
+import { useFormat, useMessages } from "@/i18n/client";
+import { fmt } from "@/i18n/format";
+import type { ApplicationStatus } from "@/lib/applications/status";
+import { effortLines, recapSummary, type RecapWords } from "@/lib/recap/summary";
 import type { Recap, RecapStep, RecapViews } from "@/lib/recap/types";
 import { weekDays, weekdayName, weekLabel } from "@/lib/recap/week";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ import {
   stepCopy,
   type Slide,
 } from "./slides";
+import { useRecapText } from "./use-recap-text";
 
 export type RecapStoryProps = { recap: Recap; onClose: () => void };
 
@@ -44,7 +46,10 @@ function reducedMotion(): boolean {
 }
 
 export function RecapStory({ recap, onClose }: RecapStoryProps) {
-  const slides = useMemo(() => slidesOf(recap), [recap]);
+  const text = useRecapText();
+  const { words, format } = text;
+  const { close } = useMessages("ui");
+  const slides = useMemo(() => slidesOf(recap, text), [recap, text]);
   const [at, setAt] = useState(0);
   const [saving, setSaving] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -54,9 +59,10 @@ export function RecapStory({ recap, onClose }: RecapStoryProps) {
   const direction = useRef(0);
   const press = useRef<{ x: number; y: number } | null>(null);
   const titleId = useId();
-  const label = weekLabel(recap.week);
   const slide = slides[Math.min(at, slides.length - 1)]!;
   const last = at >= slides.length - 1;
+  // "2 of 7", for the slide's name and for what's read out when the page turns.
+  const place = { at: format.number(at + 1), count: format.number(slides.length) };
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -160,11 +166,11 @@ export function RecapStory({ recap, onClose }: RecapStoryProps) {
     >
       <div ref={hostRef} className="flex h-dvh flex-col">
         <h2 id={titleId} className="sr-only">
-          Your week with Otto, {label}
+          {fmt(words.titleWeekSpoken, { week: weekLabel(recap.week, format.locale) })}
         </h2>
         <header className="flex items-center gap-4 px-4 pt-3 sm:px-8 sm:pt-6">
           <Progress count={slides.length} at={at} />
-          <Button variant="ghost" size="icon-sm" aria-label="Close" onClick={onClose}>
+          <Button variant="ghost" size="icon-sm" aria-label={close} onClick={onClose}>
             <X aria-hidden />
           </Button>
         </header>
@@ -177,7 +183,7 @@ export function RecapStory({ recap, onClose }: RecapStoryProps) {
           <Button
             variant="secondary"
             size="icon"
-            aria-label="Previous slide"
+            aria-label={words.story.previous}
             className="absolute top-1/2 left-[max(1rem,calc(50%-23rem))] hidden -translate-y-1/2 rounded-full disabled:opacity-0 md:inline-flex"
             disabled={at === 0}
             onClick={() => go(at - 1)}
@@ -197,8 +203,8 @@ export function RecapStory({ recap, onClose }: RecapStoryProps) {
                 ref={slideRef}
                 key={at}
                 tabIndex={-1}
-                aria-roledescription="slide"
-                aria-label={`${at + 1} of ${slides.length}: ${slide.tab}`}
+                aria-roledescription={words.story.role}
+                aria-label={fmt(words.story.slide, { ...place, tab: slide.tab })}
                 className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-3xl rounded-tl-none bg-surface p-6 shadow-page outline-none sm:p-10"
               >
                 <SlideBody
@@ -222,7 +228,7 @@ export function RecapStory({ recap, onClose }: RecapStoryProps) {
           <Button
             variant="secondary"
             size="icon"
-            aria-label="Next slide"
+            aria-label={words.story.next}
             className="absolute top-1/2 right-[max(1rem,calc(50%-23rem))] hidden -translate-y-1/2 rounded-full disabled:opacity-0 md:inline-flex"
             disabled={last}
             onClick={() => go(at + 1)}
@@ -234,7 +240,7 @@ export function RecapStory({ recap, onClose }: RecapStoryProps) {
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label="Previous slide"
+            aria-label={words.story.previous}
             className="md:invisible"
             disabled={at === 0}
             onClick={() => go(at - 1)}
@@ -243,20 +249,18 @@ export function RecapStory({ recap, onClose }: RecapStoryProps) {
           </Button>
           <p className="text-sm/5 text-subtle">
             {last ? (
-              "That's your week."
+              words.story.end
             ) : (
               <>
-                <span className="pointer-fine:hidden">Tap or swipe to turn the page</span>
-                <span className="hidden pointer-fine:inline">
-                  Press → or Space for the next page
-                </span>
+                <span className="pointer-fine:hidden">{words.story.touchHint}</span>
+                <span className="hidden pointer-fine:inline">{words.story.keyHint}</span>
               </>
             )}
           </p>
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label="Next slide"
+            aria-label={words.story.next}
             className="md:invisible"
             disabled={last}
             onClick={() => go(at + 1)}
@@ -265,7 +269,7 @@ export function RecapStory({ recap, onClose }: RecapStoryProps) {
           </Button>
         </footer>
         <p className="sr-only" aria-live="polite">
-          {`${at + 1} of ${slides.length}. ${slide.text}`}
+          {fmt(words.story.announce, { ...place, text: slide.text })}
         </p>
       </div>
     </dialog>
@@ -318,9 +322,8 @@ function useCountUp(value: number): number {
   return shown;
 }
 
-const number = new Intl.NumberFormat("en-US");
-
 function BigNumber({ value, className }: { value: number; className?: string }) {
+  const format = useFormat();
   const shown = useCountUp(value);
   return (
     <span
@@ -329,8 +332,8 @@ function BigNumber({ value, className }: { value: number; className?: string }) 
         className,
       )}
     >
-      <span aria-hidden>{number.format(shown)}</span>
-      <span className="sr-only">{number.format(value)}</span>
+      <span aria-hidden>{format.number(shown)}</span>
+      <span className="sr-only">{format.number(value)}</span>
     </span>
   );
 }
@@ -389,27 +392,29 @@ function Opening({
   onNext: () => void;
   onClose: () => void;
 }) {
+  const text = useRecapText();
+  const { words, format } = text;
   return (
     <div className="flex flex-1 flex-col">
       <span aria-hidden className="-mt-2 -ml-3 self-start motion-safe:animate-pop">
         <Otto pose="wave" size={132} />
       </span>
       <div className="mt-6 flex flex-col gap-4">
-        <Eyebrow>Your week with Otto</Eyebrow>
+        <Eyebrow>{words.title}</Eyebrow>
         <p className="font-display text-6xl/none font-normal tracking-tight text-balance text-ink lining-nums sm:text-8xl/none">
-          {weekLabel(recap.week)}
+          {weekLabel(recap.week, format.locale)}
         </p>
         <p className="max-w-prose text-lg/7 text-pretty text-muted sm:text-xl/8">
-          {recapSummary(recap)} Here&apos;s how it went, page by page.
+          {fmt(words.opening.lead, { summary: recapSummary(recap, text) })}
         </p>
       </div>
       <div className="mt-auto flex flex-wrap gap-2 pt-8">
         <Button onClick={onNext}>
-          See your week
+          {words.opening.see}
           <ArrowRight aria-hidden />
         </Button>
         <Button variant="ghost" onClick={onClose}>
-          See it later
+          {words.opening.later}
         </Button>
       </div>
     </div>
@@ -417,7 +422,7 @@ function Opening({
 }
 
 function Comparison({ recap }: { recap: Recap }) {
-  const compared = effortComparison(recap);
+  const compared = effortComparison(recap, useRecapText());
   if (!compared) return null;
   return (
     <p
@@ -433,7 +438,8 @@ function Comparison({ recap }: { recap: Recap }) {
 }
 
 function Effort({ recap }: { recap: Recap }) {
-  const [lead, ...rest] = effortLines(recap);
+  const text = useRecapText();
+  const [lead, ...rest] = effortLines(recap, text);
   if (!lead) return null;
   return (
     <div className="flex flex-1 flex-col">
@@ -451,7 +457,7 @@ function Effort({ recap }: { recap: Recap }) {
               style={{ animationDelay: `${200 + index * 90}ms` }}
             >
               <span className="w-14 font-display text-4xl/10 text-ink lining-nums tabular-nums">
-                {number.format(line.count)}
+                {text.format.number(line.count)}
               </span>
               <span className="text-base/6 text-muted">{line.label}</span>
             </li>
@@ -466,6 +472,7 @@ function Effort({ recap }: { recap: Recap }) {
 const STOPS: ApplicationStatus[] = ["applied", "interview", "offer"];
 
 function Journey({ path }: { path: readonly ApplicationStatus[] }) {
+  const { statuses } = useRecapText();
   const reached = new Set(path);
   const end = Math.max(...path.map((status) => STOPS.indexOf(status)));
   const start = STOPS.indexOf(path[0] ?? "applied");
@@ -511,10 +518,10 @@ function Journey({ path }: { path: readonly ApplicationStatus[] }) {
             <span className={cn("text-xs/4", on ? "font-medium text-ink" : "text-subtle")}>
               {stop === "offer" && on ? (
                 <mark className="highlighter text-ink motion-safe:animate-highlight-in">
-                  {STATUS_NAMES[stop]}
+                  {statuses[stop]}
                 </mark>
               ) : (
-                STATUS_NAMES[stop]
+                statuses[stop]
               )}
             </span>
           </div>
@@ -525,11 +532,12 @@ function Journey({ path }: { path: readonly ApplicationStatus[] }) {
 }
 
 function Momentum({ recap }: { recap: Recap }) {
+  const text = useRecapText();
   const { moves } = recap.momentum;
   return (
     <div className="flex flex-1 flex-col">
       <p className="font-display text-4xl/10 font-normal tracking-tight text-balance text-ink sm:text-5xl/13">
-        {momentumLine(recap)}
+        {momentumLine(recap, text)}
       </p>
       {moves.length > 0 ? (
         <ul className="mt-8 flex flex-col gap-3">
@@ -554,24 +562,28 @@ function Momentum({ recap }: { recap: Recap }) {
 }
 
 function ViewsBlock({ views, kind }: { views: RecapViews; kind: "share" | "portfolio" }) {
-  const sentence =
+  const text = useRecapText();
+  const words = text.words.views;
+  const total = views.since === null;
+  const forms =
     kind === "share"
-      ? views.since === null
-        ? "times your resume link has been opened"
-        : `${views.views === 1 ? "time" : "times"} your resume was opened`
-      : views.since === null
-        ? `${views.views === 1 ? "view" : "views"} on your portfolio so far`
-        : `${views.views === 1 ? "view" : "views"} on your portfolio`;
+      ? total
+        ? words.shareTotal
+        : words.share
+      : total
+        ? words.portfolioTotal
+        : words.portfolio;
   return (
     <div className="flex flex-col gap-2">
       <BigNumber value={views.views} className="text-7xl/none sm:text-8xl/none" />
-      <p className="text-lg/7 font-medium text-ink">{sentence}</p>
-      <p className="text-sm/5 text-subtle">{sinceText(views)}</p>
+      <p className="text-lg/7 font-medium text-ink">{text.format.plural(forms, views.views)}</p>
+      <p className="text-sm/5 text-subtle">{sinceText(views, text)}</p>
     </div>
   );
 }
 
 function Attention({ recap }: { recap: Recap }) {
+  const { words } = useRecapText();
   const { share, portfolio } = recap.attention;
   return (
     <div className="flex flex-1 flex-col">
@@ -580,20 +592,19 @@ function Attention({ recap }: { recap: Recap }) {
         {portfolio ? <ViewsBlock views={portfolio} kind="portfolio" /> : null}
       </div>
       <OttoCorner pose="read">
-        <p className="text-sm/5 text-subtle">
-          Counted without you, link previews or search engines.
-        </p>
+        <p className="text-sm/5 text-subtle">{words.views.note}</p>
       </OttoCorner>
     </div>
   );
 }
 
 function Working({ recap }: { recap: Recap }) {
+  const { words } = useRecapText();
   const working = recap.working;
   if (!working) return null;
   return (
     <div className="flex flex-1 flex-col">
-      <Eyebrow>From your own applications</Eyebrow>
+      <Eyebrow>{words.working.eyebrow}</Eyebrow>
       {working.kind === "finding" ? (
         <>
           <p className="mt-5 font-display text-4xl/11 font-normal tracking-tight text-pretty text-ink sm:text-5xl/14">
@@ -611,21 +622,18 @@ function Working({ recap }: { recap: Recap }) {
         </p>
       )}
       <OttoCorner pose="think">
-        <p className="text-sm/5 text-subtle">
-          Otto only says which does better once there are enough to tell.
-        </p>
+        <p className="text-sm/5 text-subtle">{words.working.note}</p>
       </OttoCorner>
     </div>
   );
 }
 
 function Jobs({ recap }: { recap: Recap }) {
+  const { words, format } = useRecapText();
   const jobs = recap.jobs;
   if (!jobs) return null;
   const lead = jobs.matches ? jobs.matches : jobs.saved;
-  const leadLabel = jobs.matches
-    ? `new ${jobs.matches === 1 ? "match" : "matches"} posted this week`
-    : `${jobs.saved === 1 ? "job" : "jobs"} saved`;
+  const leadLabel = format.plural(jobs.matches ? words.jobs.matches : words.jobs.saved, lead);
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex flex-col gap-3">
@@ -634,14 +642,14 @@ function Jobs({ recap }: { recap: Recap }) {
       </div>
       {jobs.best ? (
         <div className="mt-8 rounded-2xl bg-surface-muted p-4 motion-safe:animate-fade-in sm:p-5">
-          <Eyebrow>Your best match</Eyebrow>
+          <Eyebrow>{words.jobs.best}</Eyebrow>
           <p className="mt-2 text-lg/7 font-medium text-pretty text-ink">{jobs.best.title}</p>
           <p className="text-base/6 text-muted">{jobs.best.company}</p>
         </div>
       ) : null}
       {jobs.matches && jobs.saved ? (
         <p className="mt-4 text-base/6 text-muted">
-          You saved {formatCount(jobs.saved, "job")} to come back to.
+          {format.plural(words.jobs.savedToo, jobs.saved)}
         </p>
       ) : null}
       <OttoCorner pose="read" />
@@ -649,14 +657,15 @@ function Jobs({ recap }: { recap: Recap }) {
   );
 }
 
-function daysLine(days: number): string {
-  if (days >= 7) return "Every single day.";
-  if (days >= 5) return "Most of the week.";
-  if (days >= 3) return "A steady week.";
-  return "Every visit moves it along.";
+function daysLine(days: number, words: RecapWords["days"]): string {
+  if (days >= 7) return words.every;
+  if (days >= 5) return words.most;
+  if (days >= 3) return words.steady;
+  return words.few;
 }
 
 function Days({ recap }: { recap: Recap }) {
+  const { words, format } = useRecapText();
   const active = new Set(recap.activeDays);
   const count = recap.activeDays.length;
   return (
@@ -664,12 +673,13 @@ function Days({ recap }: { recap: Recap }) {
       <div className="flex flex-col gap-3">
         <BigNumber value={count} />
         <p className="text-xl/8 font-medium text-ink">
-          {count === 1 ? "day with Otto" : "days with Otto"}. {daysLine(count)}
+          {format.plural(words.days.label, count, { line: daysLine(count, words.days) })}
         </p>
       </div>
       <ol className="mt-8 grid grid-cols-7 gap-1.5 sm:gap-2.5">
         {weekDays(recap.week).map((day, index) => {
           const on = active.has(day);
+          const name = weekdayName(day, format.locale);
           return (
             <li key={day} className="flex flex-col items-center gap-2">
               <span
@@ -682,8 +692,10 @@ function Days({ recap }: { recap: Recap }) {
                 {on ? <Check aria-hidden className="size-4" strokeWidth={2.5} /> : null}
               </span>
               <span className="text-xs/4 text-subtle">
-                {weekdayName(day)}
-                <span className="sr-only">{on ? ": with Otto" : ": a day off"}</span>
+                <span aria-hidden>{name}</span>
+                <span className="sr-only">
+                  {fmt(on ? words.days.on : words.days.off, { day: name })}
+                </span>
               </span>
             </li>
           );
@@ -695,7 +707,7 @@ function Days({ recap }: { recap: Recap }) {
 }
 
 function StepRow({ step }: { step: RecapStep }) {
-  const copy = stepCopy(step);
+  const copy = stepCopy(step, useRecapText());
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl bg-surface-muted p-4">
       <div className="min-w-0 flex-1 basis-48">
@@ -711,12 +723,11 @@ function StepRow({ step }: { step: RecapStep }) {
 }
 
 function Next({ recap }: { recap: Recap }) {
+  const { words, format } = useRecapText();
   return (
     <div className="flex flex-col">
       <p className="font-display text-4xl/10 font-normal tracking-tight text-balance text-ink sm:text-5xl/13">
-        {recap.next.length === 1
-          ? "One thing to do next."
-          : `${recap.next.length} things to do next.`}
+        {format.plural(words.next.title, recap.next.length)}
       </p>
       <ul className="mt-6 flex flex-col gap-2.5">
         {recap.next.map((step, index) => (
@@ -728,19 +739,22 @@ function Next({ recap }: { recap: Recap }) {
 }
 
 function Quiet({ recap }: { recap: Recap }) {
+  const { words, format } = useRecapText();
   const step = recap.next[0];
   return (
     <div className="flex flex-col">
       <span aria-hidden className="-mt-2 -ml-3 self-start">
         <Otto pose="read" size={120} />
       </span>
-      <Eyebrow className="mt-6">Your week with Otto · {weekLabel(recap.week)}</Eyebrow>
+      <Eyebrow className="mt-6">
+        {fmt(words.titleWeek, { week: weekLabel(recap.week, format.locale) })}
+      </Eyebrow>
       <p className="mt-4 font-display text-5xl/13 font-normal tracking-tight text-ink sm:text-6xl/none">
-        A quiet week.
+        {words.quiet.title}
       </p>
       <p className="mt-4 max-w-prose text-lg/7 text-pretty text-muted">
-        Weeks like this happen, and your resumes and jobs are right where you left them.
-        {step ? " When you're ready, here's one small step." : ""}
+        {words.quiet.body}
+        {step ? ` ${words.quiet.step}` : ""}
       </p>
       {step ? (
         <ul className="mt-6">
@@ -764,16 +778,17 @@ function Finish({
   onBack: () => void;
   onClose: () => void;
 }) {
+  const { story } = useRecapText().words;
   if (saving) return <RecapImagePanel recap={recap} onBack={onBack} />;
   return (
     <div className="mt-auto flex flex-wrap items-center justify-end gap-2 pt-8">
       {recap.quiet ? null : (
         <Button variant="secondary" onClick={onSave}>
           <Download aria-hidden />
-          Save as image
+          {story.save}
         </Button>
       )}
-      <Button onClick={onClose}>Done</Button>
+      <Button onClick={onClose}>{story.done}</Button>
     </div>
   );
 }

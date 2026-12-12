@@ -488,6 +488,8 @@ const SAME_AS_ENGLISH: Record<Exclude<Locale, "en">, ReadonlySet<string>> = {
     "check.reads.contact",
     "jobsView.title",
     "jobsView.chips.level",
+    // recap: the Jobs slide's tab, named like the Jobs page.
+    "tabs.jobs",
   ]),
 };
 

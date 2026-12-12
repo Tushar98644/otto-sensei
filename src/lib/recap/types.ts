@@ -87,8 +87,13 @@ export type Recap = {
   builtAt: number;
 };
 
+// One count of a week; the page that shows it words it in its own language.
+export type RecapFactKind =
+  "applications" | "offers" | "interviews" | "tailored" | "letters" | "days";
+export type RecapFact = { kind: RecapFactKind; count: number };
+
 // An earlier week in the list: its most telling fact, or null for a quiet one.
-export type RecapListing = { week: RecapWeekId; headline: string | null };
+export type RecapListing = { week: RecapWeekId; lead: RecapFact | null };
 
 export type RecapIndex = {
   // The week that ended last, when there's one to show.

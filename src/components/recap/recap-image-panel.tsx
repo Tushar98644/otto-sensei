@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Otto } from "@/components/mascot/otto";
 import { Button, buttonClasses } from "@/components/ui/button";
 import type { Recap } from "@/lib/recap/types";
+import { useRecapText } from "./use-recap-text";
 
 type Image = { url: string; names: boolean };
 
@@ -15,6 +16,8 @@ function firstFamily(element: Element | null, fallback: string): string {
 
 // Made in this browser from the numbers already on screen; names only when ticked.
 export function RecapImagePanel({ recap, onBack }: { recap: Recap; onBack: () => void }) {
+  const text = useRecapText();
+  const words = text.words.image;
   const [names, setNames] = useState(false);
   const [image, setImage] = useState<Image | null>(null);
   const [failed, setFailed] = useState(false);
@@ -35,6 +38,7 @@ export function RecapImagePanel({ recap, onBack }: { recap: Recap; onBack: () =>
       .then(({ drawRecapImage }) =>
         drawRecapImage({
           recap,
+          text,
           names,
           otto: ottoRef.current?.querySelector("svg") ?? null,
           display: firstFamily(serifRef.current, "Georgia"),
@@ -53,7 +57,7 @@ export function RecapImagePanel({ recap, onBack }: { recap: Recap; onBack: () =>
       cancelled = true;
       if (made) URL.revokeObjectURL(made);
     };
-  }, [recap, names]);
+  }, [recap, names, text]);
 
   return (
     <div ref={panelRef} data-recap-keep className="mt-auto flex flex-col gap-4 pt-8">
@@ -65,16 +69,12 @@ export function RecapImagePanel({ recap, onBack }: { recap: Recap; onBack: () =>
         <div className="aspect-[9/16] w-28 shrink-0 overflow-hidden rounded-xl bg-surface-muted shadow-page sm:w-32">
           {image ? (
             // eslint-disable-next-line @next/next/no-img-element -- a blob made in this browser
-            <img src={image.url} alt="Preview of the image" className="size-full object-cover" />
+            <img src={image.url} alt={words.preview} className="size-full object-cover" />
           ) : null}
         </div>
         <div className="flex min-w-0 flex-col gap-3">
-          <p className="text-base/6 font-medium text-ink">Save your week as an image</p>
-          <p className="text-sm/5 text-pretty text-muted">
-            {failed
-              ? "This browser couldn't draw the image."
-              : "1080 × 1920, made here in your browser. Only numbers unless you add names."}
-          </p>
+          <p className="text-base/6 font-medium text-ink">{words.title}</p>
+          <p className="text-sm/5 text-pretty text-muted">{failed ? words.failed : words.about}</p>
           {hasNames ? (
             <label htmlFor={checkId} className="flex items-center gap-2 text-sm/5 text-ink">
               <input
@@ -84,24 +84,24 @@ export function RecapImagePanel({ recap, onBack }: { recap: Recap; onBack: () =>
                 onChange={(event) => setNames(event.target.checked)}
                 className="size-4 accent-ink"
               />
-              Include names
+              {words.names}
             </label>
           ) : null}
         </div>
       </div>
       <div className="flex flex-wrap justify-end gap-2">
         <Button variant="ghost" onClick={onBack}>
-          Back
+          {words.back}
         </Button>
         {image && image.names === names ? (
           <a href={image.url} download={`otto-week-${recap.week}.png`} className={buttonClasses()}>
             <Download aria-hidden />
-            Download image
+            {words.download}
           </a>
         ) : (
           <Button disabled loading={!failed}>
             <Download aria-hidden />
-            Download image
+            {words.download}
           </Button>
         )}
       </div>

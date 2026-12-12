@@ -12,6 +12,7 @@ import {
   writings,
   type StoredRecap,
 } from "@/db/schema";
+import { savedLocale } from "@/lib/account/language";
 import { readHistory, readStage, readStatus } from "@/lib/applications/status";
 import type { SessionUser } from "@/lib/auth/types";
 import { readWorkProfile } from "@/lib/eligibility/records";
@@ -26,7 +27,7 @@ import { insertNotification } from "@/lib/notifications/records";
 import { defaultResume } from "@/lib/notifications/weekly-jobs";
 import { DAY_MS } from "@/lib/time";
 import { buildRecap, usedOtto, type RankedWeek, type RecapFacts } from "./build";
-import { readyBody, recapHighlights } from "./summary";
+import { readyBody, recapFacts } from "./summary";
 import {
   RECAP_EARLIER_WEEKS,
   recapCutoffDay,
@@ -36,6 +37,7 @@ import {
   type RecapWeekId,
 } from "./types";
 import { addDays, knownTimeZone, lastFullWeek, weekRange } from "./week";
+import { storedWords } from "./words";
 
 // Every query is filtered by user_id, so a guessed week never reads another account's recap.
 
@@ -230,7 +232,7 @@ async function readIndex(db: Db, userId: string, week: RecapWeekId): Promise<Rec
     .filter((key) => key < week)
     .map((key) => {
       const data = weeks[key]!.data;
-      return { week: key, headline: data.quiet ? null : (recapHighlights(data)[0] ?? null) };
+      return { week: key, lead: data.quiet ? null : (recapFacts(data)[0] ?? null) };
     });
   const latest = weeks[week];
   return {
@@ -280,7 +282,9 @@ export async function ensureRecap(
       ? { totals: before.data.totals, builtAt: before.builtAt }
       : null;
   const ranked = await rankWeek(db, user, range.end, now);
-  const recap = buildRecap(facts, week, { previous, ranked });
+  // Stored text follows the account's language, like every other bell note; a week already built keeps its words.
+  const { text, working } = await storedWords(await savedLocale(db, user.id));
+  const recap = buildRecap(facts, week, { previous, ranked }, working);
   const earlier: Recap[] = [];
   for (let back = 1; back <= RECAP_EARLIER_WEEKS; back += 1) {
     const day = addDays(week, -7 * back);
@@ -310,8 +314,8 @@ export async function ensureRecap(
         {
           userId: user.id,
           kind: "weekly_recap",
-          title: "Your week with Otto is ready",
-          body: readyBody(recap),
+          title: text.words.ready.title,
+          body: readyBody(recap, text),
           link: recapHref(week),
         },
         now,

@@ -4,7 +4,11 @@ import type { Namespace } from "@/i18n/messages";
 // The messages the dashboard's client components read; the layout sends only these to the browser.
 export const DASHBOARD_NAMESPACES = [
   ...APP_CHROME_NAMESPACES,
+  // Otto's name, for every picture of him drawn without a title.
+  "common",
   "dashboard",
+  // Your week with Otto: the Home card and its slides.
+  "recap",
   "jobs",
   "jobsShared",
   "applications",

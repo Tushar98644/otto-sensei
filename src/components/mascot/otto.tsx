@@ -1,8 +1,7 @@
-import type { CSSProperties } from "react";
-import { cn } from "@/lib/utils";
 import { drawOtto } from "./draw-otto";
+import { OttoFrame } from "./otto-frame";
+import { OttoNamed } from "./otto-named";
 import type { OttoPose } from "./otto-poses";
-import { OTTO_VIEWBOX } from "./palette";
 
 export { OTTO_POSES, PEEK_EDGE_Y, PLAY_TWICE, type OttoPose } from "./otto-poses";
 
@@ -22,24 +21,19 @@ export function Otto({
   pose = "wave",
   size = 160,
   className,
-  title = "Otto the otter",
+  title,
   animated = true,
   lively = false,
   settle = false,
   delay,
 }: OttoProps) {
+  const frame = { size, className, delay };
+  const drawing = drawOtto(pose, { animated, lively, settle, themed: true });
+  // With no title he takes his name in the page's language, which only a client part can read.
+  if (title === undefined) return <OttoNamed {...frame}>{drawing}</OttoNamed>;
   return (
-    <svg
-      viewBox={OTTO_VIEWBOX}
-      width={size}
-      height={size}
-      role="img"
-      aria-label={title}
-      className={cn("shrink-0 overflow-visible", className)}
-      style={delay === undefined ? undefined : ({ "--otto-delay": `${delay}s` } as CSSProperties)}
-    >
-      <title>{title}</title>
-      {drawOtto(pose, { animated, lively, settle, themed: true })}
-    </svg>
+    <OttoFrame {...frame} title={title}>
+      {drawing}
+    </OttoFrame>
   );
 }
