@@ -16,6 +16,11 @@ export function saysOnSite(line: string): boolean {
   if (OCCASIONAL.test(line)) return false;
   return ON_SITE.test(line) || OFFICE_DAYS.test(line) || AT_OFFICE.test(line);
 }
+// A rule about the office ("3 days a week in the office"), not the bare word "hybrid" or "on-site".
+export function saysOfficeRule(line: string): boolean {
+  if (OCCASIONAL.test(line)) return false;
+  return OFFICE_DAYS.test(line) || AT_OFFICE.test(line);
+}
 export const RELOCATION = /\breloca(?:te|tion|ting)\b/i;
 export const NO_RELOCATION =
   /\b(?:no|not|without|unable|cannot|can't|don't|do not)\b[^.\n]{0,30}\breloca/i;

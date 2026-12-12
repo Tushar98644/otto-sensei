@@ -14,6 +14,7 @@ import {
   describesTeamOnly,
   fieldSaysWorldwide,
   offersSponsorship,
+  saysOfficeRule,
   refusesSponsorship,
   restrictedPlaces,
   saysOnSite,
@@ -182,6 +183,7 @@ export function parsePost(post: PostInput): ParsedPost {
     else if (remoteField && fieldSaysWorldwide(location)) anywhere = { ...fieldClaim, places: [] };
   }
   const remote = REMOTE.test(all) && !notRemote;
+  const labelledRemote = /\bremote\b/i.test(location) && !ON_SITE.test(location);
 
   const parsed: ParsedUnit[] = [];
   for (const unit of units) {
@@ -231,7 +233,12 @@ export function parsePost(post: PostInput): ParsedPost {
     sponsorOffered: units.some((unit) => offersSponsorship(unit.text)),
     relocation: units.some((unit) => RELOCATION.test(unit.text) && !NO_RELOCATION.test(unit.text)),
     remote,
-    onSite: notRemote || ON_SITE.test(location) || units.some((unit) => saysOnSite(unit.text)),
+    onSite:
+      notRemote ||
+      ON_SITE.test(location) ||
+      // A post its own place line calls remote stays remote past a bare "hybrid" in its text
+      // (a perk, a team note): only a rule about the office outweighs the label.
+      units.some((unit) => (labelledRemote ? saysOfficeRule(unit.text) : saysOnSite(unit.text))),
     homeRights: units.some((unit) => HOME_COUNTRY.test(unit.text) && AUTHORIZATION.test(unit.text)),
     restricted,
     field,

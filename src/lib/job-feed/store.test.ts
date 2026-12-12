@@ -65,26 +65,43 @@ describe("job store", () => {
     await syncBoards(await getDb(), SEEDS);
   });
 
-  it("numbers boards without the sequence, so a spent sequence never stops the daily sync", async () => {
+  it("draws no number for a board it already has, and wraps round once the numbers run out", async () => {
     const db = await getDb();
-    await db.execute(sql`select setval('public.job_boards_id_seq', 32767)`);
+    const idOf = async (token: string) =>
+      (await db.select({ id: jobBoards.id }).from(jobBoards).where(eq(jobBoards.token, token)))[0]
+        ?.id;
+    const acme = await idOf("acme");
     const more = [
       ...SEEDS,
       { ats: "lever" as const, token: "beta", company: "Beta" },
       { ats: "ashby" as const, token: "gamma", company: "Gamma" },
     ];
-    for (let run = 0; run < 3; run += 1) await syncBoards(db, more);
-    const boards = await db
-      .select({ token: jobBoards.token, id: jobBoards.id })
-      .from(jobBoards)
-      .orderBy(jobBoards.token);
-    const acme = boards.find((board) => board.token === "acme")!.id;
-    expect(new Set(boards.map((board) => board.id)).size).toBe(boards.length);
-    // A board keeps its number: a listing's id carries it.
     await syncBoards(db, more);
-    const again = await db.select({ id: jobBoards.id }).from(jobBoards).where(eq(jobBoards.token, "acme"));
-    expect(again[0]?.id).toBe(acme);
-    expect((await boardOf(db, "workable", "delta")).id).toBeLessThan(32767);
+    const [beta, gamma] = [await idOf("beta"), await idOf("gamma")];
+    // Syncing again and again gives out nothing: the next new board follows straight on.
+    for (let run = 0; run < 3; run += 1) await syncBoards(db, more);
+    expect(await idOf("acme")).toBe(acme);
+    await syncBoards(db, [...more, { ats: "lever" as const, token: "delta", company: "Delta" }]);
+    const delta = await idOf("delta");
+    const boards = await db.select({ id: jobBoards.id }).from(jobBoards);
+    expect(new Set(boards.map((board) => board.id)).size).toBe(boards.length);
+    // A dropped board's number isn't handed to the next new board.
+    await syncBoards(db, [...SEEDS, { ats: "ashby" as const, token: "gamma", company: "Gamma" }]);
+    expect(await idOf("beta")).toBeUndefined();
+    expect((await boardOf(db, "workable", "epsilon")).id).not.toBe(beta);
+    expect(gamma).not.toBe(delta);
+
+    // The sequence at its end (as production's was): numbers start again from the lowest free one.
+    await db.execute(sql`select setval('public.job_boards_id_seq', 32767)`);
+    await syncBoards(db, [
+      ...SEEDS,
+      { ats: "ashby" as const, token: "gamma", company: "Gamma" },
+      { ats: "lever" as const, token: "zeta", company: "Zeta" },
+    ]);
+    const zeta = await idOf("zeta");
+    expect(zeta).toBeGreaterThan(0);
+    expect(zeta).toBeLessThan(32767);
+    expect(await idOf("acme")).toBe(acme);
   });
 
   it("adds new jobs once and only marks unchanged ones as seen", async () => {
@@ -198,6 +215,33 @@ describe("job store", () => {
       await db.update(jobBoards).set({ startup: true }).where(eq(jobBoards.token, ACME.board));
       expect(await saveJobs(db, ACME, posts, NOW, { snapshot: true })).toMatchObject({ added: 2 });
       expect(await db.$count(listings)).toBe(4);
+    } finally {
+      Object.assign(STORE_LIMITS, limits);
+    }
+  });
+
+  it("drops the jobs a new cap leaves out at once, without marking them missed", async () => {
+    const db = await getDb();
+    const limits = { perBoard: STORE_LIMITS.perBoard, perOtherBoard: STORE_LIMITS.perOtherBoard };
+    const posts = ["1", "2", "3", "4", "5"].map((id, i) => raw(id, { postedAt: NOW - i * DAY }));
+    try {
+      // The board held five jobs before the cap came down to two.
+      Object.assign(STORE_LIMITS, { perOtherBoard: 5 });
+      await saveJobs(db, ACME, posts, NOW, { snapshot: true });
+      expect(await db.$count(listings)).toBe(5);
+      Object.assign(STORE_LIMITS, { perOtherBoard: 2 });
+      expect(await saveJobs(db, ACME, posts, NOW, { snapshot: true })).toMatchObject({
+        closed: 3,
+        seen: 2,
+      });
+      // The newest two stay, and neither they nor anything else waits as "missed".
+      expect(await rows()).toEqual([
+        expect.objectContaining({ ext: "1", missed: 0 }),
+        expect.objectContaining({ ext: "2", missed: 0 }),
+      ]);
+      // A job the board stops listing still gets its run of grace.
+      await saveJobs(db, ACME, posts.slice(1), NOW, { snapshot: true });
+      expect((await rows()).find((row) => row.ext === "1")?.missed).toBe(1);
     } finally {
       Object.assign(STORE_LIMITS, limits);
     }

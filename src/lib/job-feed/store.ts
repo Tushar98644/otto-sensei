@@ -117,15 +117,25 @@ const BOARD_ID_TRIES = 5;
 // listings.board is a smallint, and a listing's id carries its board, so a board keeps its number for life.
 const MAX_BOARD_ID = 32_767;
 
-// The lowest numbers no board holds. Boards get these, never the sequence: an upsert draws from a sequence
-// for every row it writes, even rows that already exist, and the daily sync ran it dry (2026-12-10).
+// Numbers no board holds, from the one after the last number given out, wrapping round at the end:
+// a dropped board's number isn't given again until the rest have been, since a listing's id (and
+// what people saved or dismissed by it) carries its board. The sequence only remembers the last
+// number given: boards never draw from it, because an upsert draws for every row it writes, even
+// rows that already exist, and the daily sync ran it dry (2026-12-10).
 async function freeBoardIds(db: Db | Tx, wanted: number): Promise<number[]> {
   if (wanted === 0) return [];
   const result = await db.execute(sql`
-    select g.id from generate_series(1, ${MAX_BOARD_ID}) as g(id)
+    with seq as (
+      select case when is_called then last_value else 0 end as last from public.job_boards_id_seq
+    )
+    select g.id from generate_series(1, ${MAX_BOARD_ID}) as g(id), seq
     where not exists (select 1 from ${jobBoards} b where b.id = g.id)
-    order by g.id limit ${wanted}`);
-  return rowsOf<{ id: number }>(result).map((row) => Number(row.id));
+    order by (g.id <= seq.last), g.id
+    limit ${wanted}`);
+  const ids = rowsOf<{ id: number }>(result).map((row) => Number(row.id));
+  const last = ids.at(-1);
+  if (last !== undefined) await db.execute(sql`select setval('public.job_boards_id_seq', ${last})`);
+  return ids;
 }
 
 // A Workday id is "{tenant}/{site}{path}", and its board is that site: the listing keeps the path.
@@ -401,7 +411,13 @@ export async function saveJobs(
     if (raw.title.trim() && !byId.has(raw.externalId)) byId.set(raw.externalId, raw);
   }
   const cap = board.startup ? STORE_LIMITS.perBoard : STORE_LIMITS.perOtherBoard;
-  const batch = [...byId.values()].slice(0, snapshot ? cap : byId.size);
+  const newest = [...byId.values()];
+  const batch = newest.slice(0, snapshot ? cap : newest.length);
+  // Jobs the board still lists but the cap leaves out: deleted at once, never counted as missed.
+  // Counting them rewrote hundreds of rows a board a run, and the daily read timed out (2026-12-11).
+  const overCap = (snapshot ? newest.slice(cap) : []).map((raw) =>
+    listingId(board.id, listingExt(scope.source, board.token, raw.externalId)),
+  );
   const feedCutoff = now - STORE_LIMITS.feedMaxAgeMs;
   const fresh = (
     snapshot
@@ -524,6 +540,14 @@ export async function saveJobs(
         .returning({ id: listings.id });
       stats.added += added.length;
       for (const row of added) seenIds.push(row.id);
+    }
+
+    for (const part of chunks(overCap, 500)) {
+      const gone = await tx
+        .delete(listings)
+        .where(inArray(listings.id, part))
+        .returning({ id: listings.id });
+      stats.closed += gone.length;
     }
 
     if (snapshot) {

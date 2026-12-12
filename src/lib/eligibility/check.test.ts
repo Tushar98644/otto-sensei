@@ -186,6 +186,20 @@ You must have the right to work in the UK or be eligible for a Skilled Worker vi
       run("Berlin, Germany (Hybrid)", "Hybrid, 2 days in office.", BERLIN).location?.verdict,
     ).toBe("ok");
   });
+
+  it("keeps a post its place line calls remote as remote past a bare 'hybrid' in the text", () => {
+    // From a live Personio post: the place line said "Berlin (Remote)", a perk line said this.
+    const perk =
+      "Du hast die Möglichkeit in unserem brandneuen Büro in Berlin zu arbeiten und hybrid.";
+    const labelled = run("Remote · Berlin, DE", perk, MANILA).location;
+    expect(labelled?.note).not.toMatch(/isn't remote/);
+    expect(labelled?.note).toMatch(/says remote/);
+    // No label: the word alone still reads as office work.
+    expect(run("Berlin, DE", perk, MANILA).location?.note).toMatch(/isn't remote/);
+    // A rule about the office outweighs the label.
+    const rule = "This role is hybrid, 3 days a week in our Berlin office.";
+    expect(run("Remote · Berlin, DE", rule, MANILA).location?.note).toMatch(/isn't remote/);
+  });
 });
 
 describe("checkEligibility: posts without rules", () => {
