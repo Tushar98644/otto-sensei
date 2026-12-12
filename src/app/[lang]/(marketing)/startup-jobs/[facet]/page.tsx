@@ -48,6 +48,9 @@ export function generateStaticParams(): { facet: string }[] {
 
 type Props = { params: Promise<{ facet: string }> };
 
+// A page with fewer jobs than this also points to all startup jobs.
+const FEW_JOBS = 5;
+
 async function facetFor(params: Props["params"]) {
   const { facet: slug } = await params;
   const hub = await loadStartupHub();
@@ -68,7 +71,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: format.plural(t.meta.facetDescription, total, { title }),
     path: startupFacetPath(facet.slug),
-    // A facet with only a few jobs says too little to be worth a search result.
     noindex: !indexable(total),
   });
 }
@@ -129,7 +131,7 @@ export default async function StartupFacetPage({ params }: Props) {
             ]}
           />
 
-          {indexable(total) ? null : (
+          {total >= FEW_JOBS ? null : (
             <p className={`${TEXT_CLASSES} mt-10`}>
               {`${t.facet.few} `}
               <IntentLink href={href(SEO_PATHS.startupJobs)} className={LINK_CLASSES}>

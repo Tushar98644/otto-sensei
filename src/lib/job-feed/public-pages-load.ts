@@ -9,7 +9,6 @@ import {
   FAMILY_SLUGS,
   familyBySlug,
   isSlug,
-  PUBLIC_PAGE_LIMITS,
   slugify,
   startupSlice,
   type CompanyDetail,
@@ -27,7 +26,8 @@ export type Facet =
   | { kind: "remote"; slug: "remote"; n: number }
   | { kind: "yc"; slug: "yc"; n: number };
 
-export const indexable = (n: number, min: number = PUBLIC_PAGE_LIMITS.minFacetJobs) => n >= min;
+// Every page with an open job is for search; only an empty one stays out of it and the sitemap.
+export const indexable = (n: number) => n > 0;
 
 // Each day's reads, dropped with the jobs cache when the ingest finishes (public-cache.ts).
 const dailySlice = cachedForDay(

@@ -30,6 +30,11 @@ describe("a pay amount page", () => {
     setRootLang("de");
     const metadata = await generateMetadata(params("60000-a-year"));
     expect(String(metadata.title)).toMatch(/^60\.000\s€ im Jahr/);
+    expect(metadata.robots).toBeUndefined();
+    expect(metadata.alternates?.languages).toMatchObject({
+      de: "/de/salary-to-hourly-calculator/60000-a-year",
+      "x-default": "/salary-to-hourly-calculator/60000-a-year",
+    });
   });
 
   it("is in the sitemap list once per amount", () => {

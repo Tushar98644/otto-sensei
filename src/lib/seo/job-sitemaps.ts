@@ -1,11 +1,7 @@
 import { DEFAULT_LOCALE, type Locale } from "@/i18n/config";
 import { localizedPath } from "@/i18n/pages";
 import { publishedLocales } from "@/i18n/publish";
-import {
-  PUBLIC_PAGE_LIMITS,
-  type CompanyEntry,
-  type StartupSlice,
-} from "@/lib/job-feed/public-pages";
+import type { CompanyEntry, StartupSlice } from "@/lib/job-feed/public-pages";
 import { indexable, startupFacets } from "@/lib/job-feed/public-pages-load";
 import { SEO_PATHS, companyPath, startupFacetPath } from "@/lib/seo-pages/paths";
 import { absoluteUrl } from "./urls";
@@ -51,7 +47,7 @@ async function inEveryLanguage(
   return [...english, ...translated];
 }
 
-// The hub and every facet with enough open jobs to be indexed, then the hiring report, in English only.
+// The hub and every facet with an open job, then the hiring report, in English only.
 export async function startupJobsSitemap(hub: (StartupSlice & { builtAt: number }) | null) {
   const lastModified = day(hub?.jobs[0]?.postedAt ?? hub?.builtAt ?? Date.now());
   const facets = hub ? startupFacets(hub).filter((facet) => indexable(facet.n)) : [];
@@ -69,25 +65,23 @@ export async function startupJobsSitemap(hub: (StartupSlice & { builtAt: number 
   return hub && hub.total > 0 ? [...pages, report] : pages;
 }
 
-// The index in every language, then every company with enough open jobs, in English only.
+// The index, then every company with an open job, each in every language. A company's own page names its
+// other languages, so its lines here carry no language links: they would make the file five times as long.
 export async function companiesSitemap(
   companies: readonly CompanyEntry[] | null,
   builtAt: number = Date.now(),
 ) {
-  const listed = (companies ?? []).filter((company) =>
-    indexable(company.jobs, PUBLIC_PAGE_LIMITS.minCompanyJobs),
-  );
+  const listed = (companies ?? []).filter((company) => indexable(company.jobs));
   const newest = listed.reduce((at, company) => Math.max(at, company.newest), 0);
   const index = await inEveryLanguage(
     [{ path: SEO_PATHS.companies, lastModified: day(newest || builtAt) }],
     true,
   );
-  // Company pages are for search in English only (their pages say noindex elsewhere).
   const pages = listed.map((company) => ({
-    url: absoluteUrl(companyPath(company.slug)),
+    path: companyPath(company.slug),
     lastModified: day(company.newest || builtAt),
   }));
-  return [...index, ...pages];
+  return [...index, ...(pages.length > 0 ? await inEveryLanguage(pages, false) : [])];
 }
 
 const escapeXml = (text: string) =>

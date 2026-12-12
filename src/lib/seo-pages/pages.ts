@@ -48,8 +48,6 @@ export type SeoPage = {
   // Set when the title already names the brand, so the root template adds nothing.
   absoluteTitle?: boolean;
   noindex?: boolean;
-  // Indexed in English only: its other languages are served but kept out of search and the sitemap.
-  englishOnly?: boolean;
 };
 
 const freeFormats = FREE_TEMPLATES.map((id) => TEMPLATE_INFO[id].name).join(" and ");
@@ -318,7 +316,6 @@ export function payAmountPage(item: PayAmount): SeoPage {
     title,
     description,
     lastModified: FREE_TOOLS_UPDATED,
-    englishOnly: true,
   };
 }
 

@@ -216,13 +216,15 @@ describe("sitemap", () => {
     expect(new Set(paths).size).toBe(paths.length);
     for (const prefix of ["/es", "/pt-br", "/fr", "/de"]) {
       const own = paths.filter((path) => path === prefix || path.startsWith(`${prefix}/`));
-      expect(own, prefix).toHaveLength(entries.length - BLOG.length - AMOUNTS.length);
+      expect(own, prefix).toHaveLength(entries.length - BLOG.length);
       expect(
         own.filter((path) => path.includes("/blog")),
         prefix,
       ).toEqual([]);
       expect(own, prefix).toContain(`${prefix}/salary-to-hourly-calculator`);
-      expect(under(own, prefix, "salary-to-hourly-calculator/"), prefix).toHaveLength(0);
+      expect(under(own, prefix, "salary-to-hourly-calculator/"), prefix).toHaveLength(
+        AMOUNTS.length,
+      );
       const area = (name: string) => own.filter((path) => path.startsWith(`${prefix}/${name}`));
       expect(area("compare/"), prefix).toHaveLength(COMPARISONS.length);
       expect(area("compare"), prefix).toHaveLength(COMPARISONS.length + 1);
@@ -231,10 +233,11 @@ describe("sitemap", () => {
       expect(area("resume-templates"), prefix).toHaveLength(1);
       expect(own).not.toContain(`${prefix}/login`);
     }
-    expect(SITEMAP).toHaveLength(entries.length * 5 - BLOG.length * 4 - AMOUNTS.length * 4);
+    expect(SITEMAP).toHaveLength(entries.length * 5 - BLOG.length * 4);
+    const amount = AMOUNTS[0] ?? "";
     expect(
-      SITEMAP.find((entry) => pathOf(entry.url) === AMOUNTS[0])?.alternates?.languages,
-    ).toBeUndefined();
+      SITEMAP.find((entry) => pathOf(entry.url) === amount)?.alternates?.languages,
+    ).toMatchObject({ "pt-BR": absoluteUrl(`/pt-br${amount}`), "x-default": absoluteUrl(amount) });
     for (const slug of COMPARISONS) {
       expect(
         SITEMAP.find((entry) => pathOf(entry.url) === `/es/compare/${slug}`)?.alternates?.languages,

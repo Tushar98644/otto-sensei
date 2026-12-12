@@ -107,7 +107,7 @@ describe("the startup jobs pages", () => {
     expect(metadata.robots).toBeUndefined();
   });
 
-  it("indexes a facet with five jobs or more and keeps a thinner one out of search", async () => {
+  it("indexes every facet with an open job and keeps an empty one out of search", async () => {
     await seed();
     const engineering = await facetMetadata(params("facet", "engineering"));
     expect(engineering.title).toBe("Engineering jobs at startups");
@@ -116,7 +116,9 @@ describe("the startup jobs pages", () => {
     expect(html).toContain("Backend Engineer");
     expect(html).not.toContain("Product Designer");
     const design = await facetMetadata(params("facet", "design"));
-    expect(design.robots).toEqual({ index: false, follow: true });
+    expect(design.robots).toBeUndefined();
+    const legal = await facetMetadata(params("facet", "legal"));
+    expect(legal.robots).toEqual({ index: false, follow: true });
     const city = await facetMetadata(params("facet", "san-francisco"));
     expect(city.title).toBe("Startup jobs in San Francisco");
     await expect(FacetPage(params("facet", "nowhere"))).rejects.toThrow();
@@ -152,7 +154,7 @@ describe("the company pages", () => {
     expect(html).toContain('href="/ats/ashby"');
   });
 
-  it("explains how to apply from the facts, with Organization data and a noindex below three jobs", async () => {
+  it("explains how to apply from the facts, with Organization data, for search in every language", async () => {
     await seed();
     const html = renderToStaticMarkup(await CompanyPage(params("slug", "rocket-labs")));
     expect(html).toContain("How to apply to Rocket Labs jobs");
@@ -169,8 +171,12 @@ describe("the company pages", () => {
     const rocket = await companyMetadata(params("slug", "rocket-labs"));
     expect(rocket.title).toBe("Rocket Labs jobs: how to apply");
     expect(rocket.robots).toBeUndefined();
+    expect(rocket.alternates?.languages).toMatchObject({
+      de: "/de/companies/rocket-labs",
+      "x-default": "/companies/rocket-labs",
+    });
     const big = await companyMetadata(params("slug", "bigco"));
-    expect(big.robots).toEqual({ index: false, follow: true });
+    expect(big.robots).toBeUndefined();
     await expect(CompanyPage(params("slug", "no-such-company"))).rejects.toThrow();
   });
 });
@@ -178,19 +184,23 @@ describe("the company pages", () => {
 describe("the job sitemaps", () => {
   beforeEach(resetDb);
 
-  it("list indexable startup pages in every language and companies with three jobs or more, in English", async () => {
+  it("list every startup page and company with an open job, in every language", async () => {
     await seed();
     const startup = await (await startupSitemap()).text();
     expect(startup).toContain(`<loc>${absoluteUrl("/startup-jobs")}</loc>`);
     expect(startup).toContain(`<loc>${absoluteUrl("/startup-jobs/engineering")}</loc>`);
     expect(startup).toContain(`<loc>${absoluteUrl("/de/startup-jobs/engineering")}</loc>`);
     expect(startup).toContain(`hreflang="x-default" href="${absoluteUrl("/startup-jobs")}"`);
-    expect(startup).not.toContain("/startup-jobs/design<");
+    expect(startup).toContain(`<loc>${absoluteUrl("/startup-jobs/design")}</loc>`);
+    expect(startup).not.toContain("/startup-jobs/legal<");
     const companies = await (await companiesSitemap()).text();
     expect(companies).toContain(`<loc>${absoluteUrl("/companies/rocket-labs")}</loc>`);
     expect(companies).toContain(`<loc>${absoluteUrl("/fr/companies")}</loc>`);
-    expect(companies).not.toContain("/fr/companies/rocket-labs");
-    expect(companies).not.toContain("/companies/bigco");
+    expect(companies).toContain(`<loc>${absoluteUrl("/fr/companies/rocket-labs")}</loc>`);
+    expect(companies).toContain(`<loc>${absoluteUrl("/companies/bigco")}</loc>`);
+    expect(companies).not.toContain(
+      `hreflang="fr" href="${absoluteUrl("/fr/companies/rocket-labs")}"`,
+    );
     const index = await sitemapIndex().text();
     expect(index).toContain(`<loc>${absoluteUrl("/sitemaps/companies.xml")}</loc>`);
     expect(index).toContain(`<loc>${absoluteUrl("/sitemap.xml")}</loc>`);

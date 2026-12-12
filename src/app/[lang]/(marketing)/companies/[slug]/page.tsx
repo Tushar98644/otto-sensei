@@ -3,14 +3,13 @@ import { notFound } from "next/navigation";
 import { IntentLink } from "@/components/site/intent-link";
 import { JsonLd } from "@/components/site/json-ld";
 import { ROUTES } from "@/components/site/routes";
-import { DEFAULT_LOCALE } from "@/i18n/config";
 import { fmt } from "@/i18n/format";
 import { getLocalize, localizedMetadata } from "@/i18n/publish";
 import { rich } from "@/i18n/rich";
 import { getFormat, getLocale, getMessages } from "@/i18n/server";
 import { appUrl } from "@/lib/env";
 import { cityById } from "@/lib/geo/cities";
-import { PUBLIC_PAGE_LIMITS, type CompanyEntry } from "@/lib/job-feed/public-pages";
+import type { CompanyEntry } from "@/lib/job-feed/public-pages";
 import {
   cityName,
   companyBySlug,
@@ -68,11 +67,10 @@ const LEGAL_SUFFIX =
 const searchName = (name: string) => name.replace(LEGAL_SUFFIX, "").trim() || name;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const [company, t, format, locale] = await Promise.all([
+  const [company, t, format] = await Promise.all([
     companyFor(params),
     getMessages("jobPages"),
     getFormat(),
-    getLocale(),
   ]);
   return localizedMetadata({
     title: fmt(t.meta.companyTitle, { company: searchName(company.name) }),
@@ -80,9 +78,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       company: searchName(company.name),
     }),
     path: companyPath(company.slug),
-    // Too few jobs says too little, and translated copies are mostly the same English titles, so only English is for search.
-    noindex: locale !== DEFAULT_LOCALE || !indexable(company.jobs, PUBLIC_PAGE_LIMITS.minCompanyJobs),
-    ownLanguageOnly: true,
+    noindex: !indexable(company.jobs),
   });
 }
 

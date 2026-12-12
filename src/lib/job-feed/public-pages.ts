@@ -17,9 +17,6 @@ export const PUBLIC_PAGE_LIMITS = {
   topCities: 6,
   // The cities that get their own page, the most startup jobs first.
   cityFacets: 40,
-  // Fewer open jobs than this and a page stays out of search and the sitemap.
-  minFacetJobs: 5,
-  minCompanyJobs: 3,
   timeout: "15s",
 } as const;
 

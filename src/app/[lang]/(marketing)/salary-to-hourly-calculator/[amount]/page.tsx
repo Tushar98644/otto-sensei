@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { DEFAULT_LOCALE } from "@/i18n/config";
 import { notFound } from "next/navigation";
 import { SalaryCalculatorTool } from "@/components/salary-calculator/salary-calculator-tool";
 import { JsonLd } from "@/components/site/json-ld";
@@ -51,15 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getMessages("salaryCalculator");
   const locale = await getLocale();
   const { title, description } = amountMeta(t.amount, item, locale);
-  // The 99 amounts read alike in every language, so only the English ones are for search (the main calculator stays in all).
-  const english = locale === DEFAULT_LOCALE;
-  return localizedMetadata({
-    title,
-    description,
-    path: payAmountPath(item.slug),
-    noindex: !english,
-    ownLanguageOnly: true,
-  });
+  return localizedMetadata({ title, description, path: payAmountPath(item.slug) });
 }
 
 const ROW = "flex items-baseline justify-between gap-4 border-b border-border py-2.5";
