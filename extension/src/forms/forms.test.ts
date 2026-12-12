@@ -567,6 +567,12 @@ describe("forms in other languages", () => {
       expect(target(label)).toEqual({ kind: "contact", field: "city" });
   });
 
+  it("takes a British form's Town as the city", () => {
+    for (const label of ["Town", "Town / City", "Town or city"])
+      expect(target(label)).toEqual({ kind: "contact", field: "city" });
+    expect(target("Hometown newspaper")).not.toEqual({ kind: "contact", field: "city" });
+  });
+
   it("never takes a word that only holds one of those inside it", () => {
     expect(target("Arbeitsort")).not.toEqual({ kind: "contact", field: "city" });
     expect(target("Sport")).not.toEqual({ kind: "contact", field: "city" });

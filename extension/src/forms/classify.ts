@@ -109,7 +109,10 @@ const CONTACT_RULES: Rule[] = [
     { kind: "contact", field: "phone" },
   ],
   [/\bcountry\b/i, { kind: "contact", field: "country" }],
-  [/\bcity\b|addresssection_city/i, { kind: "contact", field: "city" }],
+  [
+    /\bcity\b|^town\b|\btown ?(?:\/|or) ?city\b|addresssection_city/i,
+    { kind: "contact", field: "city" },
+  ],
   [
     /^(?:current |your )?location\b|\bwhere (?:are you|do you) (?:currently )?(?:based|live|located)\b|\bwhere (?:do|will|would) you (?:plan (?:on|to) )?(?:be )?work(?:ing)? from\b|candidate-location|_systemfield_location/i,
     { kind: "contact", field: "location" },
