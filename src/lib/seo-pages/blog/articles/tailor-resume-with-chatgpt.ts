@@ -17,7 +17,7 @@ export const tailorResumeWithChatgpt: BlogArticle = {
     "Three copy-paste prompts to tailor your resume to a job description with ChatGPT, Claude or Gemini, without invented numbers, plus how to check the result.",
   topic: "Resumes",
   published: "2026-12-09",
-  updated: "2026-12-09",
+  updated: "2026-12-12",
   author: BLOG_AUTHOR,
   lead: "Ask ChatGPT to “tailor my resume to this job” and it will, often by inventing a tool you never used or a number you can't explain. Split the job into three smaller prompts and it does the useful part, using the post's words for what you've really done, and leaves the rest alone.",
   top: {
@@ -199,6 +199,10 @@ export const tailorResumeWithChatgpt: BlogArticle = {
         {
           type: "p",
           text: `On ${PLANS.pro.name}, Otto tailors a copy of your resume to a job post for you, with ${PLANS.pro.limits.tailor} tailored versions a month, and you still read every line before you send it. Otto for Chrome's Fill with Otto, also ${PLANS.pro.name}, then fills Workday, Greenhouse, Lever and Ashby application forms from that resume and never presses Submit ([see plans](/pricing)). The job match check and the other checks in this article stay free.`,
+        },
+        {
+          type: "p",
+          text: "Still comparing AI tools for your job hunt? Directories such as [AIMYTOOL](https://aimytool.com/) list them by category, and Otto Sensei is listed there too.",
         },
       ],
     },
