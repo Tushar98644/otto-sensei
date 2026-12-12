@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getDb } from "@/db/client";
+import * as dbClient from "@/db/client";
 import { setRootLang } from "@/i18n/testing";
 import { resetDb } from "@/lib/auth/test-helpers";
 import { saveJobs, syncBoards } from "@/lib/job-feed/store";
@@ -39,7 +39,7 @@ const job = (id: string, title: string, location: string, remote = false): RawJo
 });
 
 async function seed() {
-  const db = await getDb();
+  const db = await dbClient.getDb();
   await syncBoards(db, [
     { ats: "ashby", token: "rocket", company: "Rocket Labs", startup: true, yc: "W24" },
     { ats: "greenhouse", token: "bigco", company: "BigCo" },
@@ -178,6 +178,17 @@ describe("the company pages", () => {
     const big = await companyMetadata(params("slug", "bigco"));
     expect(big.robots).toBeUndefined();
     await expect(CompanyPage(params("slug", "no-such-company"))).rejects.toThrow();
+  });
+
+  it("throws when a read fails, so the page kept for a day is never an empty one or a 404", async () => {
+    await seed();
+    const down = vi.spyOn(dbClient, "getDb").mockRejectedValue(new Error("db down"));
+    try {
+      await expect(CompanyPage(params("slug", "rocket-labs"))).rejects.toThrow("the read failed");
+      await expect(FacetPage(params("facet", "engineering"))).rejects.toThrow("the read failed");
+    } finally {
+      down.mockRestore();
+    }
   });
 });
 

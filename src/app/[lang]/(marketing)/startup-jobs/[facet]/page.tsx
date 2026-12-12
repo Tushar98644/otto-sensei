@@ -14,6 +14,7 @@ import {
   indexable,
   loadStartupHub,
   loadStartupSlice,
+  loaded,
   startupFacets,
   type Facet,
 } from "@/lib/job-feed/public-pages-load";
@@ -39,8 +40,8 @@ import {
   TallyRows,
 } from "../_components/job-parts";
 
-// Rebuilt hourly from the day's cached read (public-cache.ts), so a failed read, as in a build before its migration, never sticks for a day.
-export const revalidate = 3600;
+// Kept a day. The ingest drops it with the jobs cache (public-cache.ts), and a failed read throws, so Next keeps the last good page and reads again on the next visit. Rebuilt hourly, crawlers ran a function on 9 of 10 visits (13K in 12 hours).
+export const revalidate = 86400;
 
 export function generateStaticParams(): { facet: string }[] {
   return [];
@@ -53,10 +54,10 @@ const FEW_JOBS = 5;
 
 async function facetFor(params: Props["params"]) {
   const { facet: slug } = await params;
-  const hub = await loadStartupHub();
+  const hub = loaded(await loadStartupHub());
   const facet = facetBySlug(hub, slug);
   if (!facet) notFound();
-  return { hub, facet, slice: await loadStartupSlice(facetKey(facet)) };
+  return { hub, facet, slice: loaded(await loadStartupSlice(facetKey(facet))) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getFormat(),
   ]);
   const title = facetTitle(t, facet);
-  const total = slice?.total ?? 0;
+  const total = slice.total;
   return localizedMetadata({
     title,
     description: format.plural(t.meta.facetDescription, total, { title }),
@@ -91,15 +92,15 @@ export default async function StartupFacetPage({ params }: Props) {
     title: facetTitle(t, other),
     meta: countMeta(t, format, other.n),
   });
-  const facets = hub ? startupFacets(hub) : [];
+  const facets = startupFacets(hub);
   const cityPages = new Map(
     facets.flatMap((other) => (other.kind === "city" ? [[other.city, other.slug] as const] : [])),
   );
   const others = facets
     .filter((other) => other.slug !== facet.slug && indexable(other.n))
     .slice(0, 24);
-  const total = slice?.total ?? 0;
-  const topCity = slice?.cities[0] ? cityName(slice.cities[0].key) : null;
+  const total = slice.total;
+  const topCity = slice.cities[0] ? cityName(slice.cities[0].key) : null;
   return (
     <div className={PAGE_CLASSES}>
       <Breadcrumbs
@@ -116,7 +117,7 @@ export default async function StartupFacetPage({ params }: Props) {
         <p>{t.hub.introTail}</p>
       </PageIntro>
 
-      {slice && total > 0 ? (
+      {total > 0 ? (
         <>
           <JsonLd data={jobListJsonLd(title, path, slice.jobs, appUrl(), locale)} />
           <StatCells
@@ -192,7 +193,7 @@ export default async function StartupFacetPage({ params }: Props) {
         </>
       ) : (
         <p className={`${TEXT_CLASSES} mx-auto mt-12 text-center`}>
-          {`${slice ? t.facet.few : t.unavailable} `}
+          {`${t.facet.few} `}
           <IntentLink href={href(SEO_PATHS.startupJobs)} className={LINK_CLASSES}>
             {t.facet.seeAll}
           </IntentLink>

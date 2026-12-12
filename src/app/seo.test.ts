@@ -16,7 +16,7 @@ import {
   PRODUCT_PAGES_UPDATED,
   SEO_PAGES_UPDATED,
 } from "@/lib/seo-pages/paths";
-import { AI_CRAWLERS } from "@/lib/seo/crawlers";
+import { AI_CRAWLERS, SLOWED_CRAWLERS } from "@/lib/seo/crawlers";
 import { absoluteUrl } from "@/lib/seo/urls";
 import nextConfig from "../../next.config";
 import { GET as getFullText } from "./llms-full.txt/route";
@@ -335,7 +335,17 @@ describe("robots", () => {
       expect(AI_CRAWLERS).toContain(bot);
     }
     expect(rules[1]).toEqual({ userAgent: [...AI_CRAWLERS], allow: "/", disallow: KEPT_OUT });
-    expect(rules).toHaveLength(2);
+    expect(rules).toHaveLength(3);
+  });
+
+  it("slows the link-index crawler to a page a minute, on the same pages as everyone else", () => {
+    expect([...SLOWED_CRAWLERS]).toEqual(["AhrefsBot"]);
+    expect(rules[2]).toEqual({
+      userAgent: ["AhrefsBot"],
+      allow: "/",
+      disallow: KEPT_OUT,
+      crawlDelay: 60,
+    });
   });
 
   it("points crawlers at every sitemap: the site's pages, then the job and company pages", () => {

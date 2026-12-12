@@ -61,6 +61,12 @@ async function safely<T>(event: string, load: () => Promise<T>): Promise<T | nul
   }
 }
 
+// For a page kept a day: a failed read throws instead of rendering, so it is never the page that is kept.
+export function loaded<T>(read: T | null): T {
+  if (read === null) throw new Error("public job pages: the read failed");
+  return read;
+}
+
 export const loadStartupHub = () =>
   safely("jobs.startup_hub_failed", () => dailySlice({ kind: "all" }));
 

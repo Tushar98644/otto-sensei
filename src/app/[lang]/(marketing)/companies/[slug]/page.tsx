@@ -16,6 +16,7 @@ import {
   indexable,
   loadCompanies,
   loadCompanyDetail,
+  loaded,
 } from "@/lib/job-feed/public-pages-load";
 import { SOURCE_INFO } from "@/lib/job-feed/sources";
 import { BOARD_SOURCES, type JobSourceId } from "@/lib/job-feed/types";
@@ -42,8 +43,8 @@ import {
   type JobWords,
 } from "../../startup-jobs/_components/job-parts";
 
-// Rebuilt hourly from the day's cached read (public-cache.ts), so a failed read, as in a build before its migration, never sticks for a day.
-export const revalidate = 3600;
+// Kept a day. The ingest drops it with the jobs cache (public-cache.ts), and a failed read throws, so Next keeps the last good page and reads again on the next visit. Rebuilt hourly, crawlers ran a function on 9 of 10 visits (13K in 12 hours).
+export const revalidate = 86400;
 
 export function generateStaticParams(): { slug: string }[] {
   return [];
@@ -53,7 +54,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 async function companyFor(params: Props["params"]): Promise<CompanyEntry> {
   const { slug } = await params;
-  const company = companyBySlug((await loadCompanies())?.companies, slug);
+  const company = companyBySlug(loaded(await loadCompanies()).companies, slug);
   if (!company) notFound();
   return company;
 }
@@ -117,7 +118,7 @@ export default async function CompanyPage({ params }: Props) {
     getLocale(),
     getLocalize(),
   ]);
-  const detail = await loadCompanyDetail(company);
+  const detail = loaded(await loadCompanyDetail(company));
   const path = companyPath(company.slug);
   const percentOf = (n: number) =>
     format.number(company.jobs > 0 ? Math.round((n / company.jobs) * 100) : 0);
@@ -130,7 +131,7 @@ export default async function CompanyPage({ params }: Props) {
     : company.startup
       ? t.company.eyebrowStartup
       : t.company.eyebrow;
-  const jobs = detail?.jobs ?? [];
+  const jobs = detail.jobs;
   return (
     <div className={PAGE_CLASSES}>
       <Breadcrumbs
@@ -229,11 +230,11 @@ export default async function CompanyPage({ params }: Props) {
             <JobList jobs={jobs} t={t} format={format} href={href} linkCompany={false} />
           </>
         ) : (
-          <p className={TEXT_CLASSES}>{detail ? t.company.none : t.unavailable}</p>
+          <p className={TEXT_CLASSES}>{t.company.none}</p>
         )}
       </Section>
 
-      {detail && detail.families.length > 1 ? (
+      {detail.families.length > 1 ? (
         <Section id="roles-title" title={t.company.roles}>
           <TallyRows
             rows={detail.families.map((tally) => ({
@@ -245,7 +246,7 @@ export default async function CompanyPage({ params }: Props) {
         </Section>
       ) : null}
 
-      {detail && detail.cities.length > 1 ? (
+      {detail.cities.length > 1 ? (
         <Section id="cities-title" title={t.company.cities}>
           <TallyRows
             rows={detail.cities.flatMap((tally) => {
